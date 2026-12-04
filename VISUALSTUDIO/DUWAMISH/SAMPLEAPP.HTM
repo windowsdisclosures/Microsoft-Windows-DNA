@@ -1,0 +1,558 @@
+<HTML>
+<HEAD>
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso-8859-1">
+<META NAME="MS.LOCALE" CONTENT="EN-US">
+<TITLE>Microsoft Windows DNA XML Resource Kit Volume 2: Duwamish Books Sample Application</TITLE>
+<LINK REL=STYLESHEET TYPE="text/css" HREF="../../css/ie4.css">
+</HEAD>
+
+<BODY BGCOLOR="#FFFFFF" TEXT="#000000" LEFTMARGIN=0 TOPMARGIN=0>
+
+<TABLE WIDTH="100%" BORDER="0" CELLSPACING="0" CELLPADDING="0" VALIGN="TOP">
+    <TR>
+        <TD VALIGN="top" WIDTH="23">
+		<IMG ALT="" BORDER=0 HEIGHT=1 SRC="../../images/ts.gif" WIDTH=23></TD>
+	<TD>
+	
+<!--THIRD LEVEL NAVIGATION START-->
+	<TABLE ALIGN=RIGHT WIDTH=150 CELLPADDING=0 CELLSPACING=0 BORDER=0 BORDERCOLOR="#FFFFFF" BGCOLOR="#ffffff">
+<TR><TD>
+<TABLE ALIGN=RIGHT CELLPADDING="0" CELLSPACING="0" WIDTH="100%" BORDER="0">
+
+<TR>
+<TD BGCOLOR="#3366CC" WIDTH=10 VALIGN="top"><IMG SRC="../../images/tab-leftoff.gif" WIDTH=10 HEIGHT=17 BORDER=0 ALT=""></TD>
+<TD BGCOLOR="#3366CC" COLSPAN="1" CLASS="clsCategory"><FONT COLOR="#FFFFFF">&nbsp;</FONT></TD>
+		</TR>
+		
+<TR>
+<TD HEIGHT="1" COLSPAN="2" VALIGN="top" BGCOLOR="#FFFFFF">&nbsp;
+</TD>
+</TR>
+<TR>
+<TD BGCOLOR="#FFFFFF" VALIGN=TOP><FONT SIZE=1>
+<SPAN CLASS="clsLeftNavDot">&nbsp;&#149;&nbsp;</SPAN></FONT></TD>
+<TD BGCOLOR="#FFFFFF"><FONT SIZE=1><a href="dw1intro.htm">An Introduction to the Duwamish Books Sample Application</a></FONT>
+</TD>
+</TR>
+
+
+
+<TR>
+<TD HEIGHT="7" COLSPAN="2" VALIGN="top" BGCOLOR="#FFFFFF"></TD>
+</TR>
+
+<TR>
+<TD BGCOLOR="#FFFFFF" VALIGN=TOP><SPAN CLASS="clsLeftNavDot">&nbsp;&#149;&nbsp;</SPAN></TD>
+<TD BGCOLOR="#FFFFFF"><FONT SIZE="1">
+<a href="sampleapp.htm"><b>Duwamish Books, Phase 4: Welcome to the Web</b></a></FONT>
+</TD>
+</TR>
+
+<TR>
+<TD HEIGHT="7" COLSPAN="2" VALIGN="top" BGCOLOR="#FFFFFF"></TD>
+</TR>
+
+<TR>
+<TD BGCOLOR="#FFFFFF" VALIGN=TOP><SPAN CLASS="clsLeftNavDot">&nbsp;&#149;&nbsp;</SPAN></TD>
+<TD BGCOLOR="#FFFFFF"><FONT SIZE="1"><a href="d4wflapi.htm">The Duwamish Books, Phase 4 Workflow API Reference</a></FONT>
+</TD>
+</TR>
+
+<TR>
+<TD HEIGHT="7" COLSPAN="2" VALIGN="top" BGCOLOR="#FFFFFF"></TD>
+</TR>
+<TR>
+<TD BGCOLOR="#FFFFFF" VALIGN=TOP><SPAN CLASS="clsLeftNavDot">&nbsp;&#149;&nbsp;</SPAN></TD>
+<TD BGCOLOR="#FFFFFF"><FONT SIZE="1"><a href="d4appcmp.htm">Three Approaches for Three Client Types</a></FONT>
+</TD>
+</TR>
+
+<TR>
+<TD HEIGHT="7" COLSPAN="2" VALIGN="top" BGCOLOR="#FFFFFF"></TD>
+</TR>
+
+
+<TR>
+<TD HEIGHT="7" COLSPAN="2" VALIGN="top" BGCOLOR="#FFFFFF"></TD>
+</TR>
+<TR>
+<TD BGCOLOR="#FFFFFF" VALIGN=TOP><SPAN CLASS="clsLeftNavDot">&nbsp;&#149;&nbsp;</SPAN></TD>
+<TD BGCOLOR="#FFFFFF"><FONT SIZE="1"><a href="d4wfldes.htm">Workflow Design for a Web Commerce Application</a></FONT>
+</TD>
+</TR>
+
+<TR>
+<TD HEIGHT="7" COLSPAN="2" VALIGN="top" BGCOLOR="#FFFFFF"></TD>
+</TR>
+<TR>
+<TD BGCOLOR="#FFFFFF" VALIGN=TOP><SPAN CLASS="clsLeftNavDot">&nbsp;&#149;&nbsp;</SPAN></TD>
+<TD BGCOLOR="#FFFFFF"><FONT SIZE="1"><a href="d4setup.htm">Installing Duwamish Books, Phase 4</a></FONT>
+</TD>
+</TR>
+
+<TR>
+<TD HEIGHT="7" COLSPAN="2" VALIGN="top" BGCOLOR="#FFFFFF"></TD>
+</TR>
+</TABLE>
+</TD></TR>
+</TABLE>
+
+<!--THIRD LEVEL NAVIGATION END-->
+<H1>Duwamish Books, Phase 4: Welcome to the Web</H1>
+<P>&nbsp;</P>
+<!--CONTENT START-->
+
+<P>by Kevin Ledley<br>
+Updated October 1, 1999</P>
+
+<p>&nbsp;</p>
+
+<BLOCKQUOTE><B>Editor's Note:</B> <a href="d4sp1bugs.htm">Service Pack 1 for Phase 4</a> of the Duwamish Books sample application is now available. The purpose of this service pack upgrade was to fix several bugs, some of which were related to running the sample on Windows 2000. See the sidebar for more information on how to download Service Pack 1 and get the list of bugs the service pack fixes.</BLOCKQUOTE>  
+
+<P>Phase 4 of the Duwamish Books sample is now complete -- and ready
+for you to <a href="d4samp.htm">download</A>.
+The download includes all the source code as well as a Setup program that
+allows you to install the database, COM components, and ASP scripts across a
+number of servers. Duwamish Books, Phase 4 brings our fictitious bookstore onto
+the Web as a Windows DNA application. Instead of the Win32 clients used by
+store employees in the earlier phases, our Web store implements three different
+client applications that allow for multiple browser types: standard HTML 3.2
+browsers, Internet Explorer 4, and Internet Explorer 5. From a convenient
+start page in the application, you can choose to try out any of the three
+types. Remember, however, that you'll need Internet Explorer 5 installed to be
+able to run all three.</p>
+
+<H2>Architectural Highlights</H2>
+
+<P>Since <A HREF="http://msdn.microsoft.com/isapi/msdnlib.idc?theURL=/library/techart/d2root.htm" target="_blank">Phase 2</A> <img src="../../images/leave-site.gif" width=17 height=11 alt="" border="0">
+of the sample, we have been gradually replacing, layer by layer, overlapping
+code from individual client applications with shared code in COM components. We
+continue this process with Phase 4, breaking out the workflow logic. However,
+unlike previous phases, where the logic excised from the client was transferred
+to a single COM component, we have implemented a more sophisticated combination of a
+COM component and ASP technology running on Internet Information Server (IIS).
+The COM object uses XML to encapsulate data, providing scalability and client
+independence.</p>
+
+<H3>The Workflow</H3>
+
+<P>Figure 1 shows the architecture of the sample, with special
+attention paid to the Workflow Layer. Here's roughly how it works: The Workflow Layer 
+(WFL) component converts ADO Recordsets it receives from the Business Logic
+Layer (BLL) component into XML data. In the case of client type 1, the XML is transformed to 
+HTML on the server. In the case of client type 3, the XML is passed to an Internet Explorer
+5 client and parsed there. Client type 2 is a little trickier. We use a data
+source object on the client to get XML from the server and populate a DHTML
+table. In client types 2 and 3, the XML data sent to the client is the same.</p>
+
+<P>For more details about the client types, read Paul Johns' article
+<A HREF="d4appcmp.htm">&quot;Three Approaches for
+Three Client Types.&quot;</A> Steve Kirk can give you the skinny on all the complexities of the Phase 4
+Workflow Layer in <A HREF="d4wfldes.htm">&quot;Workflow
+Design for a Web Application.&quot;</A></p>
+
+<P>As you can see from Figure 1, although we consider Workflow to be
+an application layer, all the logic is not necessarily implemented on the same
+tier. In client types 2 and 3, significant workflow logic runs on the
+presentation, or client, tier. </p>
+
+<TABLE WIDTH="100%" BORDER="0" CELLSPACING="2" CELLPADDING="5">
+
+<TR
+VALIGN="top">
+
+<TH WIDTH=33%
+BGCOLOR="#C0C5DE"><CENTER><font FACE="VERDANA"
+size="2" COLOR="#006633"><B><A
+style="color:#006633;" HREF="d4appcmp.htm#d4appcmp_type1">Client
+1</A><BR>for<BR>HTML 3.2 Browsers</B></FONT>
+
+</CENTER></TH>
+
+<TH WIDTH=33%
+BGCOLOR="#C0C5DE"><CENTER><font FACE="VERDANA"
+size="2" COLOR="#660000"><B><A
+style="color:#660000;"
+HREF="d4appcmp.htm#d4appcmp_type2">Client
+2</A><BR>for<BR>Internet Explorer 4.0</B></FONT>
+
+</CENTER></TH>
+
+<TH WIDTH=34%
+BGCOLOR="#C0C5DE"><CENTER><font FACE="VERDANA"
+size="2" COLOR="#000033"><B><A
+style="color:#000033;"
+HREF="d4appcmp.htm#d4appcmp_type3">Client
+3</A><BR>for<BR>Internet Explorer 5</B></FONT>
+
+</CENTER></TH>
+
+</TR>
+
+<TR
+VALIGN="top">
+
+<TD WIDTH=33%
+BGCOLOR="#C0C5DE">&nbsp;</TD>
+
+<TD WIDTH=33%
+BGCOLOR="#E9E99E"><font FACE="VERDANA"
+size="2" COLOR="#660000"><CENTER><A
+style="color:#666600"
+HREF="d4appcmp.htm#d4appcmp_dso">Data
+source object (DSO)</A>: data binding and client-side XML data
+cache</CENTER></FONT></TD>
+
+<TD WIDTH=34%
+BGCOLOR="#E9E99E"><font FACE="VERDANA"
+size="2" COLOR="#000033"><CENTER>Formatting:
+XML+XSL=HTML</CENTER></FONT></TD>
+
+</TR>
+
+</TABLE>
+
+<BR>
+
+<CENTER><IMG SRC="d4intro_internet.gif" WIDTH=450 HEIGHT=70 BORDER=0 ALT=""></CENTER>
+
+<BR>
+
+<TABLE CELLPADDING=4
+CELLSPACING=0 WIDTH="100%" BORDER=0>
+
+<TR
+VALIGN="top">
+
+<TD WIDTH=100%
+BGCOLOR="#E9E99E" COLSPAN=3><CENTER><A
+style="color:#666600"
+HREF="d4wfldes.htm"><B>ASP
+Scripting</B></A></CENTER></td>
+
+</TR>
+
+<TR
+VALIGN="top">
+
+<TD WIDTH=33%
+BGCOLOR="#E9E99E"><font FACE="VERDANA"
+size="2" COLOR="#006633"><CENTER><A
+style="color:#006633"
+HREF="d4appcmp.htm#d4appcmp_html1">Stores
+HTML data</A> in <A style="color:#006633" HREF="http://msdn.microsoft.com/isapi/msdnlib.idc?theURL=/library/techart/d4cache.htm" target="_blank">Cache</A></CENTER></FONT></TD>
+
+<TD WIDTH=33%
+BGCOLOR="#E9E99E"><font FACE="VERDANA"
+size="2" COLOR="#660000"><CENTER><A
+style="color:#660000"
+HREF="d4appcmp.htm#d4appcmp_xml">Stores
+XML</A> and HTML data in <A style="color:#660000"
+HREF="http://msdn.microsoft.com/isapi/msdnlib.idc?theURL=/library/techart/d4cache.htm" target="_blank">Cache</A></CENTER></FONT></TD>
+
+<TD WIDTH=34%
+BGCOLOR="#E9E99E"><font FACE="VERDANA"
+size="2" COLOR="#000033"><CENTER>Stores XML data
+in <A style="color:#000033"
+HREF="http://msdn.microsoft.com/isapi/msdnlib.idc?theURL=/library/techart/d4cache.htm" target="_blank">Cache</A></CENTER></FONT></TD>
+
+</TR>
+
+<TR
+VALIGN="top">
+
+<TD WIDTH=33%
+BGCOLOR="#E9E99E"><font FACE="VERDANA"
+size="2" COLOR="#006633"><CENTER>Formatting:
+XML+XSL=HTML</CENTER></FONT></TD>
+
+<TD WIDTH=33%
+BGCOLOR="#E9E99E"><font FACE="VERDANA"
+size="2"
+COLOR="#660000"><CENTER>&nbsp;</CENTER></FONT></TD>
+
+<TD WIDTH=34%
+BGCOLOR="#E9E99E"><font FACE="VERDANA"
+size="2"
+COLOR="#000033"><CENTER>&nbsp;</CENTER></FONT></TD>
+
+</TR>
+
+</TABLE>
+
+<TABLE CELLPADDING=5
+CELLSPACING=2 WIDTH="100%" BORDER=0>
+
+<TR
+VALIGN="top">
+
+<TD WIDTH=100%
+BGCOLOR="#FFFFFF" COLSPAN=3>
+
+</TD>
+
+</TR>
+
+<TR
+VALIGN="top">
+
+<TD WIDTH=100%
+BGCOLOR="#E9E99E" COLSPAN=3><CENTER><A
+style="color:#666600" HREF="d4wfldes.htm"><B>Workflow
+Component</B></A></CENTER>
+
+</TD>
+
+</TR>
+
+<TR
+VALIGN="top">
+
+<TD WIDTH=100%
+BGCOLOR="#F0C5BF" COLSPAN=3><CENTER><A
+style="color:#990000"
+HREF="http://msdn.microsoft.com/isapi/msdnlib.idc?theURL=/library/techart/d4bllmig.htm" target="_blank"><B>BLL
+Component</B></A></CENTER>
+
+</TD>
+
+</TR>
+
+<TR
+VALIGN="top">
+
+<TD WIDTH=100%
+BGCOLOR="#9ED371" COLSPAN=3><CENTER><A
+style="color:#006600"
+HREF="http://msdn.microsoft.com/isapi/msdnlib.idc?theURL=/library/techart/d35dal.htm" target="_blank"><B>DAL
+Component</B></A></CENTER>
+
+</TD>
+
+</TR>
+
+<TR>
+
+<TD width=33%
+VALIGN="top"><CENTER>
+
+<!--LEGEND-->
+
+<TABLE CELLPADDING=5
+CELLSPACING=0 WIDTH="80%" BORDER=1>
+
+<TR
+VALIGN="top">
+
+<TH
+COLSPAN=2><FONT
+SIZE=2><B>Legend</B></FONT></TH></TR>
+
+<TR
+VALIGN="top">
+
+<TD
+WIDTH="10%" BGCOLOR="#C0C5DE">&nbsp;</TD>
+
+<TD><FONT
+SIZE=1>Presentation Layer</FONT></TD></TR>
+
+<TR
+VALIGN="top">
+
+<TD
+WIDTH="10%" BGCOLOR="#E9E99E">&nbsp;</TD>
+
+<TD><FONT
+SIZE=1>Workflow Layer</FONT></TD></TR>
+
+<TR
+VALIGN="top">
+
+<TD
+WIDTH="10%" BGCOLOR="#F0C5BF">&nbsp;</TD>
+
+<TD><FONT
+SIZE=1>Business Logic Layer</FONT></TD></TR>
+
+<TR
+VALIGN="top">
+
+<TD
+WIDTH="10%" BGCOLOR="#9ED371">&nbsp;</TD>
+
+<TD><FONT
+SIZE=1>Data Layer</FONT></TD></TR>
+
+</TABLE>
+
+</CENTER></TD>
+
+&nbsp;
+
+<TD width=33%
+VALIGN="top"><CENTER><A
+HREF="http://msdn.microsoft.com/isapi/msdnlib.idc?theURL=/library/techart/d4schema.htm" target="_blank"><IMG SRC="d4intro_db.gif" WIDTH=77 HEIGHT=99 BORDER="0" ALT=""></A></CENTER></TD>
+
+&nbsp;
+
+<TD width=34%
+VALIGN="top"></TD>
+
+</TR>
+
+</TABLE>
+
+<p><B>Figure 1. The Phase 4 architecture</B></p>
+
+<H3>The Cache</H3>
+
+<P>In some ways, the Cache component and caching strategy is a
+remarkable sample in its own right. This very simple concept gave us a twenty-fold increase in performance against the database.
+For results of our testing,
+see Bernadette Bly's <A HREF="http://msdn.microsoft.com/library/default.asp?URL=/library/techart/d4perftest.htm" target="_blank">&quot;Performance
+Testing a Scalable Application.&quot;</A> <img src="../../images/leave-site.gif" width=17 height=11 alt="" border="0"></p>
+
+<P>While this concept is rather simple, we think the design and
+implementation is unique and very effective. Because it is relatively
+expensive, performance-wise, to convert the data to XML, we store the most requested pages as HTML or XML (depending on the client type) in the cache on
+the Web server. So, instead of going all the way back to the database, a good
+percentage of the requests can be filled from cached pages on the Web server.</p>
+
+<P>Additionally, we save even more with client type 1 by caching HTML, thereby
+reducing the amount of the very expensive XML-to-HTML conversion that needs to
+be done. Robert Coleridge, who developed the Cache component in Visual C++, explains
+the design and implementation in <A HREF="http://msdn.microsoft.com/library/default.asp?URL=/library/techart/d4cache.htm" target="_blank">&quot;Creating a Page Cache Object.&quot;</A> <img src="../../images/leave-site.gif" width=17 height=11 alt="" border="0">
+All the Cache interfaces are documented in the <A HREF="http://msdn.microsoft.com/library/default.asp?URL=/library/techart/d4cacheapi.htm" target="_blank">Cache API reference</A> <img src="../../images/leave-site.gif" width=17 height=11 alt="" border="0">.</p>
+
+<H3>The Business Logic Layer</H3>
+
+<P>Of course, this is not the first time the logical layers and
+physical tiers have not completely meshed. Server-side business logic, as first
+implemented in <A HREF="http://msdn.microsoft.com/library/default.asp?URL=/library/techart/d3root.htm" target="_blank">Phase 3</A> <img src="../../images/leave-site.gif" width=17 height=11 alt="" border="0">
+and <A HREF="http://msdn.microsoft.com/library/default.asp?URL=/library/techart/d35root.htm" target="_blank">Phase 3.5</A> <img src="../../images/leave-site.gif" width=17 height=11 alt="" border="0">,
+is a combination of the BLL component, acting as a client of the Data Access Layer
+(DAL) component, and SQL stored procedures running on the database server.</p>
+
+<P>In
+Phase 4, we still use that combination. However, the BLL has been modified to
+serve the updated Workflow Layer. In order to let clients from previous phases
+use the same component, we created a strategy for special migration components
+to act as intermediaries. However, we left the actual coding of these components as an exercise for the reader. Steve Kirk explains the modifications and migration strategy in detail in
+his article, <A HREF="http://msdn.microsoft.com/library/default.asp?URL=/library/techart/d4bllmig.htm" target="_blank">&quot;Migrating a
+Business Logic Component to a Web Application.&quot;</A> <img src="../../images/leave-site.gif" width=17 height=11 alt="" border="0"></p>
+
+    <H3>The Data Access Layer</H3>
+
+    <P>The DAL component remains unchanged. You can read the articles we've
+    written in the past about its design: <A HREF="http://msdn.microsoft.com/library/default.asp?URL=/library/techart/d3dalchg.htm" target="_blank">&quot;Duwamish
+    Books Data Access Layer, Phase 3&quot;</A> <img src="../../images/leave-site.gif" width=17 height=11 alt="" border="0">
+    and <A HREF="http://msdn.microsoft.com/library/default.asp?URL=/library/techart/d35dal.htm" target="_blank">&quot;Moving a Data Access
+Layer into Microsoft Transaction Server.&quot;</A> <img src="../../images/leave-site.gif" width=17 height=11 alt="" border="0"></p>
+
+    <P>However, the database itself has been souped up—normalized and
+    optimized for search.</p>
+
+<H2>Database Optimization and Data Access</H2>
+
+<P>We set our new database guru, David Willson, loose on the legacy
+database from Phase 3.5 and he made some great improvements. First, he
+normalized it by reducing redundancy, implementing lookup tables, and
+decomposing problematic tables. David discusses the process, as well as
+benefits and possible consequences (not all good) of normalizing a database in <A HREF="http://msdn.microsoft.com/library/default.asp?URL=/library/techart/d4datanorm.htm" target="_blank">&quot;Normalizing the Duwamish
+Books, Phase 4 Database.&quot;</A> <img src="../../images/leave-site.gif" width=17 height=11 alt="" border="0">
+</p>
+
+    <P>David then optimized the database for different search methods. Because the application is search-intensive, our strategy is to
+provide a progressive choice of searches. We encourage users to try less
+expensive (more scalable) search methods before resorting to more expensive
+methods. In <A HREF="http://msdn.microsoft.com/library/default.asp?URL=/library/techart/d4search.htm" target="_blank">&quot;Building a Search Engine for
+the Duwamish Books, Phase 4 Database,&quot;</A> <img src="../../images/leave-site.gif" width=17 height=11 alt="" border="0"> David explains the design of the keyword tables and the English
+    Query
+functionality. If you just want to see the big picture of the database design, you can go straight to the Phase 4 <A HREF="http://msdn.microsoft.com/library/default.asp?URL=/library/techart/d4schema.htm" target="_blank">database schema</A> <img src="../../images/leave-site.gif" width=17 height=11 alt="" border="0">.</p>
+
+<H2>Performance Testing</H2>
+
+<P>In order to test performance of an application, you first need to
+set some goals to direct your testing efforts. In a real e-commerce
+scenario, a company may want to first establish its broader business goals,
+such as gross annual profit, market share, or number of concurrent users, and
+then calculate performance goals for the Web application based on the business
+goal.</p>
+
+<P>In <A HREF="http://msdn.microsoft.com/library/default.asp?URL=/library/techart/d4perfgoal.htm" target="_blank">&quot;Setting Performance Goals for Duwamish Books, Phase
+4,&quot;</A> <img src="../../images/leave-site.gif" width=17 height=11 alt="" border="0">
+David Willson offers some insight into how to determine performance goals for a
+Web application. David takes a hypothetical business goal of dollars per year and
+turns it into a performance goal of requests per minute. As the article
+explains, a good, scalable Web application such as Duwamish Books should be
+able to meet almost any business goal by scaling to meet the projected
+performance requirements.</p>
+
+<P>Once you have your performance goals, it's time to test your
+application against them. You can read about how we tested Duwamish and see
+the results in Bernadette Bly's article <A HREF="http://msdn.microsoft.com/library/default.asp?URL=/library/techart/d4perftest.htm" target="_blank">&quot;Performance Testing a Scalable Application.&quot;</A> <img src="../../images/leave-site.gif" width=17 height=11 alt="" border="0">
+In all modesty, I have to say that the Duwamish Books application did very well.
+On just two PIII-500 machines, Duwamish Books surpassed the performance goals
+we had set for it. We think that our Mom and Pop who started Duwamish Books in <A HREF="http://msdn.microsoft.com/library/default.asp?URL=/library/techart/d1root.htm" target="_blank">Phase 1</A> <img src="../../images/leave-site.gif" width=17 height=11 alt="" border="0">
+would be proud.</p>
+
+<H2>Payments</H2>
+
+<P>One of the obvious requirements for an e-commerce application is
+to receive payment for the product. Because we were focused on
+architectural issues, we didn't develop the credit card authorization piece of
+the application. However, Robert Carter, in <A HREF="http://msdn.microsoft.com/library/default.asp?URL=/library/techart/d4paymnt.htm" target="_blank">&quot;Collecting Payment with an Online Business,&quot;</A> <img src="../../images/leave-site.gif" width=17 height=11 alt="" border="0">
+discusses a few different collection options, including the use of an
+independent payment service provider. In fact, we've asked a few third-party
+providers to show how their solution could be implemented with Duwamish Books.
+Watch this space in the future for information about the progress of these
+efforts.</p>
+
+<H2>Conclusion</H2>
+
+<P>Phase 4 marks a huge step forward from the previous phases. Most
+obviously, it radically changes the Duwamish Books business model to a
+Web-based store.</p>
+
+<P>From an architectural standpoint, breaking out the workflow logic increases scalability and (especially through use of the cache) enables the
+performance necessary to serve the requests and concurrent users that a successful
+Web-based store requires. To learn more about how we did all this, read the
+articles, download the sample, and examine the application and the source. We've also created a newsgroup for the sample at <A HREF="news://msnews.microsoft.com/microsoft.public.msdn.duwamish" target="_blank">news://msnews.microsoft.com/microsoft.public.msdn.duwamish</A> <img src="../../images/leave-site.gif" width=17 height=11 alt="" border="0"> We'll be monitoring the activity (but won't be offering traditional tech support for the sample).</P>
+
+<P>As usual, feel free to leverage as much of the code as you want in your own
+projects. One warning
+though: Before running Setup, be sure to read the <A HREF="d4setup.htm">setup instructions</A> carefully. The computers and applications that you install Duwamish Books on
+(such as SQL Server, IIS, and MTS) require a fair bit of complex configuration.</p>
+<BR>
+
+
+		
+
+
+
+<!--CONTENT END-->
+
+
+<P>&nbsp;</P>
+        </TD>
+        <TD VALIGN="top" WIDTH="15">&nbsp;</TD>
+    </TR>
+
+
+
+     
+    
+    <TR>
+        <TD VALIGN="top">&nbsp;</TD>
+        <TD VALIGN="top">
+        <FONT FACE="Verdana, Arial, Helvetica"
+        SIZE="1">&#169; 2000 Microsoft
+        Corporation. All rights reserved. Terms of Use.</FONT> 
+            <P></P>
+        </TD>
+        <TD VALIGN="top">&nbsp;</TD>
+    </TR>
+</TABLE>
+</BODY>
+</HTML>

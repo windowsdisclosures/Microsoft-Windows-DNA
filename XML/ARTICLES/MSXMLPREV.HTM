@@ -1,0 +1,199 @@
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+<meta name="MS.LOCALE" content="EN-US">
+<title>Microsoft Windows DNA XML Resource Kit Volume 2: What's New in the March 2000 Microsoft XML Parser Technology Preview</title>
+<link rel=stylesheet type="text/css" href="../../css/ie4.css">
+</head>
+
+<body bgcolor="#FFFFFF" text="#000000" leftmargin=0 topmargin=0>
+
+<table width="100%" border="0" cellspacing="0" cellpadding="0" valign="TOP">
+    <tr>
+        <td valign="top" width="23">
+		<img alt="" border=0 height="1" width="23" src="../../images/ts.gif" ></td>
+	<td>
+<h1>What's New in the March 2000 Microsoft XML Parser Technology Preview</h1>
+<p>&nbsp;</p>
+<!--CONTENT START-->
+<P>Charlie Heinemann<BR>March 2000</P>
+<p>&nbsp;</p>
+<P><B>Summary:</B> The March 2000 Microsoft® XML Parser (MSXML) Technology 
+Preview is an update to the January 2000 technology preview. This latest release 
+of MSXML represents a step beyond the January 2000 release, providing improved 
+XSLT/XPath standard compliance and a number of bug fixes. </P>
+<P>This article outlines the new features in the March 2000 MSXML Technology 
+Preview release. For more detailed information about the new features mentioned 
+below, see the MSXML reference documentation that accompanies the parser.</P>
+<P>For information on the new features in the previous version of the MSXML 
+Technology Preview, see <A 
+href="msxmlprev01262000.htm">"What's New in the January Microsoft XML Parser Technology Preview."</A> Please note that 
+any new features from the previous version continue to be supported in the March 
+2000 version.</P>
+<H2>Side-by-Side Functionality</H2>
+<P>In order to ensure that installing the new MSXML Parser Technology Preview 
+will not disrupt your current XML-enabled applications, the parser is a new file 
+(Msxml3.dll) that is installed along side any existing version of the Microsoft 
+XML Parser. The ClassIDs and ProgIDs for the MSXML Technology Preview are now 
+different than in previous versions of the Microsoft XML Parser. Therefore, you 
+will have to code to these new ClassIDs and ProgIDs to take advantage of the new 
+functionality.</P>
+<P>The version-independent ClassIDs and ProgIDs, however, are the same as with 
+the January 2000 MSXML Technology Preview (Msxml2.dll). This makes it possible 
+for developers using the current technology preview to upgrade to the new parser 
+without changing existing code.</P>
+<P>This does mean that yet another MSXML parser (Msxml3.dll) will be installed 
+on your system. However, upcoming releases of the parser will overwrite the 
+March 2000 MSXML Technology Preview Parser because they will represent further 
+support built into version 3.0 of the parser.&nbsp; </P>
+<P>Details of the side-by-side implementation are explained in the reference 
+documentation.</P>
+<H2>XSLT/XPath Support</H2>
+<P>The XSLT/XPath implementation within the latest parser is greater than 90 
+percent compliant with the XSLT and XPath specifications. The following features 
+have now been implemented: 
+<UL type=disc>
+  <LI>Named Templates <BR><BR>
+  <LI>HTML, XML, and text output method support in XSLT <BR><BR>
+  <LI>Complete XPath function support </LI></UL>
+<H3>Named Templates</H3>
+<P>The MSXML Parser now supports the &lt;xsl:call-template&gt; element and the 
+<B>name</B> attribute on the &lt;xsl:template&gt; element. Use these to call 
+templates by name rather than through the &lt;xsl:apply-templates&gt; element. 
+</P>
+<P>For example, the following XSLT style sheet uses named templates to transform 
+&lt;book&gt; elements using multiple calls to a template named "BodyTemplate". 
+The value of the <I>color</I> parameter is changed each time the "BodyTemplate" 
+template is called:</P><p><pre class=clscode>&lt;xsl:stylesheet version="1.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform"&gt;
+
+&lt;xsl:output method="xml" indent="yes"/&gt;
+
+&lt;xsl:template name="BodyTemplate"&gt;
+  &lt;xsl:param name="color"&gt;red&lt;/xsl:param&gt;
+  &lt;tr&gt;&lt;td nowrap="nowrap"&gt;
+    &lt;span style="color:{$color}"&gt;&lt;xsl:value-of select="title"/&gt;&lt;/span&gt;
+  &lt;/td&gt;&lt;/tr&gt;
+&lt;/xsl:template&gt;
+
+&lt;xsl:template match="/"&gt;
+&lt;html&gt;
+&lt;body&gt;
+  &lt;hr/&gt;
+  &lt;table border="1" cellspacing="0" cellpadding="5"&gt;
+    &lt;xsl:for-each select="books/book"&gt;
+      &lt;xsl:choose&gt;
+        &lt;xsl:when test="contains(string(category),'HTML')"&gt;
+          &lt;xsl:call-template name="BodyTemplate"&gt;
+            &lt;xsl:with-param name="color"&gt;blue&lt;/xsl:with-param&gt;
+          &lt;/xsl:call-template&gt;
+        &lt;/xsl:when&gt;
+        &lt;xsl:when test="contains(string(category),'Scripting')"&gt;
+          &lt;xsl:call-template name="BodyTemplate"/&gt;
+        &lt;/xsl:when&gt;
+      &lt;/xsl:choose&gt;
+    &lt;/xsl:for-each&gt;
+  &lt;/table&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+&lt;/xsl:template&gt;
+
+&lt;/xsl:stylesheet&gt;</PRE></p>
+<H3>HTML Output Method</H3>
+<P>This release of the MSXML Technology Preview Parser supports the HTML output 
+method in XSLT.</P>
+<P>In the preceding example, the output method for the XSLT style sheet is 
+"xml". When the following XML document is transformed using the previous style 
+sheet:</P><p><pre class=clscode>&lt;books&gt;
+  &lt;book&gt;
+    &lt;title&gt;Instant JavaScript&lt;/title&gt;
+    &lt;code&gt;16-048&lt;/code&gt;
+    &lt;category&gt;Scripting&lt;/category&gt;
+    &lt;release_date&gt;1998-04-21&lt;/release_date&gt;
+    &lt;price&gt;$49.34&lt;/price&gt;
+  &lt;/book&gt;
+  &lt;book&gt;
+    &lt;title&gt;Instant HTML&lt;/title&gt;
+    &lt;code&gt;16-041&lt;/code&gt;
+    &lt;category&gt;HTML&lt;/category&gt;
+    &lt;release_date&gt;1998-03-07&lt;/release_date&gt;
+    &lt;price&gt;$34.23&lt;/price&gt;
+  &lt;/book&gt;
+&lt;/books&gt;</PRE></p>
+<P>the following document is created:</P>
+<p><pre class=clscode>&lt;?xml version="1.0" encoding="UTF-16"?&gt;
+&lt;html&gt;
+&lt;body&gt;
+&lt;hr/&gt;
+&lt;table border="1" cellspacing="0" cellpadding="5"&gt;
+&lt;tr&gt;&lt;td nowrap="nowrap"&gt;
+&lt;span style="color:red"&gt;Instant JavaScript&lt;/span&gt;
+&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td nowrap="nowrap"&gt;
+&lt;span style="color:blue"&gt;Instant HTML&lt;/span&gt;
+&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;
+&lt;/body&gt;
+&lt;/html&gt;</PRE></p>
+<P>However, this is an HTML document, and it might be preferable to output it in 
+a more HTML-friendly way. Use the HTML output method by setting the 
+<B>method</B> attribute on the &lt;xsl:output&gt; element to "html":</P><p><pre class=clscode>&lt;xsl:output method="html" indent="yes"/&gt;</PRE></p>
+<P>This causes the document output by the XSLT processor to look like this:</P>
+<p><pre class=clscode>&lt;html&gt;
+&lt;body&gt;
+&lt;hr&gt;
+&lt;table border="1" cellspacing="0" cellpadding="5"&gt;
+&lt;tr&gt;&lt;td nowrap&gt;
+&lt;span style="color:red"&gt;Instant JavaScript&lt;/span&gt;
+&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td nowrap&gt;
+&lt;span style="color:blue"&gt;Instant HTML&lt;/span&gt;
+&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;
+&lt;/body&gt;
+&lt;/html&gt;</PRE></p>
+<P>With the "html" output method, HTML elements without content, like 
+&lt;hr&gt;, &lt;br&gt;, &lt;img&gt;, and so on, are not closed. Boolean 
+attributes such as <B>nowrap</B> are appropriately output without their 
+attribute value.</P>
+<H3>Text Output Method</H3>
+<P>With this release of the MSXML Technology Preview Parser, it is also possible 
+to output just text. The text output method is employed when the <B>method</B> 
+attribute on the &lt;xsl:output&gt; element is set to "text":</P>
+<p><pre class=clscode>&lt;xsl:output method="text"/&gt;</PRE></p>
+<P>This causes the XSLT processor to output the following:</P>
+<p><pre class=clscode>Instant JavaScriptInstant HTML</PRE></p>
+<P>This makes it easier to output HTML, XML, and straight text using the same 
+style sheets with different output methods.</P>
+<H3>XPath Function Support</H3>
+<P>The March 2000 MSXML Technology Preview contains complete XPath function 
+support, which includes full support for the <B>Node Set</B>, <B>Number</B>, 
+<B>String</B>, and <B>Boolean</B> functions. In addition to the full XPath 
+function support, this release includes expanded support for the additional XSLT 
+functions, <B>generate-id()</B> and <B>format-number()</B>.</P>
+<P>For more information about the details of each of these functions, see the 
+XPath Functions documentation accompanying the parser.</P>
+<!--CONTENT END-->
+
+
+<p>&nbsp;</p>
+        </td>
+        <td valign="top" width="15">&nbsp;</td>
+    </tr>
+
+
+
+     
+    
+    <tr>
+        <td valign="top">&nbsp;</td>
+        <td valign="top">
+        <font face="Verdana, Arial, Helvetica"
+        size="1">&#169; 2000 Microsoft
+        Corporation. All rights reserved. Terms of Use.</font> 
+            <p></p>
+        </td>
+        <td valign="top">&nbsp;</td>
+    </tr>
+</table>
+</body>
+</html>

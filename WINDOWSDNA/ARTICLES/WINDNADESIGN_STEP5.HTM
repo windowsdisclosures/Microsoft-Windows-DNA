@@ -1,0 +1,521 @@
+<HTML>
+<HEAD>
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso-8859-1">
+<META NAME="MS.LOCALE" CONTENT="EN-US">
+<TITLE>Microsoft Windows DNA XML Resource Kit Volume 2: Windows DNA Technical Articles</TITLE>
+<LINK REL=STYLESHEET TYPE="text/css" HREF="../../css/ie4.css">
+</HEAD>
+
+<BODY BGCOLOR="#FFFFFF" TEXT="#000000" LEFTMARGIN=0 TOPMARGIN=0>
+
+<TABLE WIDTH="100%" BORDER="0" CELLSPACING="0" CELLPADDING="0" VALIGN="TOP">
+    <TR>
+        <TD VALIGN="top" WIDTH="23">
+		<IMG ALT="" BORDER=0 HEIGHT=1 SRC="../../images/ts.gif" WIDTH=23></TD>
+	<TD>
+<H1><A NAME="windnadesign_step5"></A>Step 5: Create Emissaries to Issue Business Operation Requests</H1>
+<P>&nbsp;</P>
+<!--CONTENT START-->
+
+
+ 
+
+
+
+<P>Emissaries exist to help clients issue perfectly formatted business operation requests. Creating emissaries involves:
+
+<UL type=disc>
+	<LI>Providing any supplemental data that clients may need to issue valid requests.<BR><BR></LI>
+
+	<LI>Pre-validating each client request as much as possible before issuing it to an executant for execution.</LI>
+</UL>
+
+<H2>Provide Data that Clients Need to Issue Valid Requests</H2>
+
+<P>Emissaries are responsible for helping Windows DNA application clients issue perfectly formatted requests for executants to perform various business operations. This responsibility includes providing clients with any supplemental information they need from the application to formulate valid business operation requests. To identify such supplemental data, developers must analyze each business operation request. For example, the DNA PurchaseOrder application requires clients issuing purchase order creation requests to provide several pieces of information, including the order's destination shipping address and the inventory ID of each item they wish to purchase as part of the order. While the user doesn't require any supplemental information from the application to supply the order's destination shipping address, the user does need the application to provide the inventory IDs of the various items the user wants to purchase. The DNA PurchaseOrder application provides users with this information by presenting a list that includes each inventory item's ID along with its description, cost, and current quantity on hand.</P>
+
+<P><img src="windnadesign14.gif" ALT="" BORDER=0 WIDTH=540 HEIGHT=211></P>
+
+<P class=label><B>Figure 14. Inventory selection</B></P>
+
+<P>Emissaries are responsible for helping Windows DNA application clients issue perfectly formatted requests for executants to perform various business operations, which includes providing clients with any supplemental information they need from the application to formulate valid business operation requests. The Windows DNA PurchaseOrder application requires clients issuing purchase order creation requests to provide several pieces of information, including the order's destination shipping address and the inventory ID of each item that they wish to purchase as part of the order.</P>
+
+<P>The DNA PurchaseOrder application provides special iterator objects to assist emissaries in providing clients with the supplemental information they need to issue business operation requests. The DNA PurchaseOrder application's iterator objects are designed to behave like ADO recordsets and even provide similar properties and methods.</P>
+
+<P class=label><B>Table 17. DNA PurchaseOrder Application Iterator Object Properties and Methods</B></P>
+
+<TABLE WIDTH="530" BORDER="1" CELLPADDING="5" COLS="3" FRAME="below" RULES="rows">
+
+<TR VALIGN="top">
+<td class=label width=26%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2"><B>Property/method</B></FONT></TD>
+<td class=label width=15%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2"><B>Data type</B></FONT></TD>
+<td class=label width=59%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2"><B>Description</B></FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=26%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">(P) AbsolutePage</FONT></TD>
+<td width=15%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Long</FONT></TD>
+<td width=59%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Specifies which page to move for a new current record.</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=26%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">(P) AbsolutePosition</FONT></TD>
+<td width=15%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Long</FONT></TD>
+<td width=59%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Specifies the ordinal position of the internal recordset's current record.</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=26%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">(P) BOF</FONT></TD>
+<td width=15%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Boolean</FONT></TD>
+<td width=59%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Indicates whether the current record position is before the first record in the internal recordset.</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=26%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">(P) Bookmark</FONT></TD>
+<td width=15%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Variant</FONT></TD>
+<td width=59%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Specifies a bookmark that uniquely identifies a record in the internal recordset.</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=26%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">(P) CacheSize</FONT></TD>
+<td width=15%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Long</FONT></TD>
+<td width=59%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Specifies the number of records that are cached locally in memory.</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=26%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">(M) Clone</FONT></TD>
+<td width=15%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Recordset</FONT></TD>
+<td width=59%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Creates a duplicate recordset.</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=26%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">(P) EOF</FONT></TD>
+<td width=15%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Boolean</FONT></TD>
+<td width=59%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Indicates that the current record position is after the last record in the internal recordset.</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=26%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">(P) Filter</FONT></TD>
+<td width=15%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">String</FONT></TD>
+<td width=59%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Indicates the selection criteria for selectively screening out records.</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=26%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">(M) Initialize</FONT></TD>
+<td width=15%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Boolean</FONT></TD>
+<td width=59%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Initializes the iterator object by instructing it to issue a request to obtain an ADO disconnected recordset for internal usage.</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=26%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">(P) Item</FONT></TD>
+<td width=15%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Object</FONT></TD>
+<td width=59%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Returns an emissary that represents the record identified by the current record position.</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=26%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">(P) MaxRecords</FONT></TD>
+<td width=15%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Long</FONT></TD>
+<td width=59%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Indicates the maximum number of records to return from a query.</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=26%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">(M) Move</FONT></TD>
+<td width=15%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">N/A</FONT></TD>
+<td width=59%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Moves the current record position a user-specified number of records forward or backward.</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=26%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">(M) MoveFirst</FONT></TD>
+<td width=15%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">N/A</FONT></TD>
+<td width=59%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Moves the current record position to the first record in the internal recordset.</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=26%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">(M) MoveLast</FONT></TD>
+<td width=15%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">N/A</FONT></TD>
+<td width=59%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Moves the current record position to the last record in the internal recordset.</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=26%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">(M) MoveNext</FONT></TD>
+<td width=15%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">N/A</FONT></TD>
+<td width=59%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Moves the current record position one record forward, toward the bottom of the internal recordset.</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=26%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">(M) MovePrevious</FONT></TD>
+<td width=15%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">N/A</FONT></TD>
+<td width=59%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Moves the current record position one record backward, toward the top of the internal recordset.</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=26%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">(P) PageCount</FONT></TD>
+<td width=15%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Long</FONT></TD>
+<td width=59%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Indicates how many pages of data the internal recordset contains.</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=26%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">(P) PageSize</FONT></TD>
+<td width=15%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Long</FONT></TD>
+<td width=59%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Indicates how many records constitute one page in the internal recordset.</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=26%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">(P) RecordCount</FONT></TD>
+<td width=15%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Long</FONT></TD>
+<td width=59%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Indicates the current number of records in the internal recordset.</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=26%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">(P) Sort</FONT></TD>
+<td width=15%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">String</FONT></TD>
+<td width=59%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Sorts the records in the internal recordset.</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=26%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">(P) State</FONT></TD>
+<td width=15%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Long</FONT></TD>
+<td width=59%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Indicates the current state of the internal recordset.</FONT></TD>
+</TR>
+</TABLE><BR>
+
+<P>However, unlike an ADO recordset, an iterator is designed to return an emissary that represents the record identified by the current record position. The emissary returned by an iterator can be used like any other emissary to prepare and issue requests for executants to perform various business operations. Before a client can use an iterator, the iterator must be initialized. Clients initialize iterators by providing the selection criteria that describes the records they're interested in. The iterator uses the user-provided selection criteria to formulate and issue a request to the appropriate executant, which responds by returning an ADO disconnected recordset to the iterator. The iterator caches the disconnected recordset and uses it to perform the various operations defined by the iterator. The following code snippet illustrates how the DNA PurchaseOrder application uses an inventory iterator to display the list of inventory items available for purchase:</P>
+
+<PRE><CODE>Private Sub DisplayInventory()
+    Dim objInventory As Inventory
+    Dim objListViewItemAdded As ListItem
+    
+    ' Clear any existing contents
+    lvInventory.ListItems.Clear
+    Set mobjInventoryIterator = New InventoryIterator
+    mobjInventoryIterator.Initialize
+    ' Sort the items
+    mobjInventoryIterator.Sort = "Description ASC"
+    ' Display the Inventory Items
+    Do While Not mobjInventoryIterator.EOF
+        Set objInventory = mobjInventoryIterator.Item
+        Set objListViewItemAdded = lvInventory.ListItems.Add(, "Key=" &amp; CStr(objInventory.ID),
+		_CStr(objInventory.ID))
+        ' Description
+        objListViewItemAdded.SubItems(1) = objInventory.Description
+        ' Price
+        objListViewItemAdded.SubItems(2) = Format$(objInventory.Price, "Currency")
+        ' Quantity on Hand
+        objListViewItemAdded.SubItems(3) = CStr(objInventory.QOH)
+        mobjInventoryIterator.MoveNext
+    Loop
+    ' Enable the Done button if necessary
+    cmdDone.Enabled = Not (lvInventory.SelectedItem Is Nothing)
+    
+    ' Clean Up
+    Set objListViewItemAdded = Nothing
+    Set objInventory = Nothing
+End Sub
+</CODE></PRE>
+
+<P>Because the DNA PurchaseOrder application's iterators are built on top of ADO disconnected recordsets, they are capable of being downloaded and executed on the client's machine.</P>
+
+<P>The DNA PurchaseOrder application relies on four different iterators to provide clients with the supplemental data they need to issue properly formatted business operation requests: the <B>AccountIterator</B>, the <B>InventoryIterator</B>, the <B>LineItemIterator</B>, and the <B>PurchaseOrderIterator</B>, each of which is designed to return a specific type of emissary.</P>
+
+<P class=label><B>To create the iterators used by the DNA PurchaseOrder application</B>
+
+<OL>
+	<LI>Start Visual Basic if it's not already running.<BR><BR></LI>
+
+	<LI>From the <B>File </B>menu, select <B>New Project</B>.<BR><BR></LI>
+
+	<LI>Select <B>ActiveX DLL </B>from the <B>New Project </B>window and click <B>OK</B>.<BR><BR></LI>
+
+	<LI>From the <B>Project </B>menu, select <B>Project1 Properties</B>,<B> </B>type <I>POEmissaries</I><B> </B>in the <B>Project Name </B>text box, and click <B>OK</B>.<BR><BR></LI>
+
+	<LI>From the <B>Project</B> menu, select <B>References</B>, place check marks next to <B>POInterfaces</B> and <B>Microsoft ActiveX Data Access Objects 2.1 Library</B> in the <B>Available References</B> list box, and click <B>OK</B>.<BR><BR></LI>
+
+	<LI>Create three additional class modules (for a total of four) to contain the iterators, and name them <B>AccountIterator</B>, <B>InventoryIterator</B>, <B>LineItemIterator</B>, and <B>PurchaseOrderIterator</B>.<BR><BR></LI>
+
+	<LI>Implement each iterator using the code in <A HREF="windnadesign_listings.htm#windnadesign_topic43">Listings 43-46</A>.</LI>
+</OL>
+
+<H2>Validate Each Request Prior to Issuing to an Executant</H2>
+
+<P>To minimize the network traffic associated with issuing invalid business operation requests, emissaries should validate each client request as thoroughly as possible before actually issuing the request to an executant. For example, in order to create a new customer account, the DNA PurchaseOrder application requires the customer to provide their five-digit United States Postal Service (U.S.P.S) ZIP code. Unless the Account emissary has access to the entire list of valid U.S.P.S. ZIP codes, there is no way for the emissary to <I>completely </I>validate whether the ZIP code supplied by the customer is valid. However, the Account emissary can surely validate whether the ZIP code supplied by the customer is exactly five numeric characters.</P>
+
+<PRE><CODE>Private Property Let IAccount_Zip(ByVal RHS As String)
+    Dim intCharacterCode As Integer
+    Dim intPos As Integer
+    Dim blnInvalid As Boolean
+    
+    ' Perform any data validation that does not require
+    ' access to the data services
+    
+    ' Zip must be 5 numeric characters
+    If Len(RHS) = 5 Then
+        blnInvalid = False
+        For intPos = 1 To 5
+            intCharacterCode = Asc(Mid$(RHS, intPos, 1))
+            If intCharacterCode &lt; 48 Or intCharacterCode &gt; 57 Then
+                blnInvalid = True
+                Exit For
+            End If
+        Next intPos
+        ' If the new value is valid then save it
+        If Not blnInvalid Then
+            mstrZip = RHS
+        End If
+    Else
+        blnInvalid = True
+    End If
+    ' Track whether or not the property is invalid
+    mobjInvalidProperties.Track IDS_INVALID_ACCOUNT_ZIP, blnInvalid
+    ' Notify the client of any error
+    If blnInvalid Then
+        Err.Raise vbObjectError + IDS_INVALID_ACCOUNT_ZIP,
+		_LoadResString(IDS_PROJECTNAME), LoadResString(IDS_INVALID_ACCOUNT_ZIP)
+    End If
+End Property
+</CODE></PRE>
+
+<P>So, while emissaries may not always be able to completely validate each client request, they should always attempt to validate client requests as thoroughly as possible in order to minimize the unnecessary network traffic associated with issuing invalid requests.</P>
+
+<P>When validating client data, emissaries should perform <I>property-level validation </I>as well as <I>object-level validation</I>. Property-level validation is the process of ensuring an individual property is within a predefined range of acceptable values. Supporting property-level validation allows emissaries to provide immediate feedback to interactive clients (for example, clients with dynamic HTML or Win32-based presentation services).</P>
+
+<P><img src="windnadesign15.gif" ALT="" BORDER=0 width=454 height=341></P>
+
+<P class=label><B>Figure 15.</B> <B>Supporting property-level validation allows emissaries to provide immediate feedback to interactive clients like clients that rely on dynamic HTML or Win32-based presentation services.</B></P>
+
+<P>Object-level validation is the process of ensuring <I>all</I> of an object's properties are within their respective predefined ranges of acceptable values. Supporting object-level validation allows emissaries to provide feedback to non-interactive clients (for example, clients with HTML 3.2-based presentation services supported via Active Server Pages (ASP) or Internet Server API (ISAPI) filters or extensions).</P>
+
+<P><img src="windnadesign16.gif" ALT="" BORDER=0 width=410 height=373></P>
+
+<P class=label><B>Figure 16. Supporting object-level validation allows emissaries to provide feedback to non-interactive clients like clients that rely on HTML 3.2-based presentation services supported via Active Server Pages (ASP) or Internet Server API (ISAPI) filters or extensions.</B></P>
+
+<P><img src="windnadesign17.gif" ALT="" BORDER=0 width=410 height=372></P>
+
+<P class=label><B>Figure 17. Supporting object-level validation allows emissaries to provide feedback to non-interactive clients like clients that rely on HTML 3.2-based presentation services supported via Active Server Pages (ASP) or Internet Server API (ISAPI) filters or extensions.</B></P>
+
+<P>Each DNA PurchaseOrder emissary supports both property-level and object-level validation. To provide object-level validity, each DNA PurchaseOrder emissary relies on a special <B>InvalidProperties</B> helper object to track each invalid property individually:</P>
+
+<PRE><CODE>' Track whether or not the property is invalid
+    mobjInvalidProperties.Track INVALID_ACCOUNT_ZIP, blnInvalid
+</CODE></PRE>
+
+<P>By tracking invalid properties, the <B>InvalidProperties</B> object makes it easy for the emissary to provide object-level validation:</P>
+
+<PRE><CODE>Private Property Get IAccount_Valid() As Boolean
+    ' The entire object cannot be valid unless
+    ' all of its properties are valid
+    IAccount_Valid = (mobjInvalidProperties.Count = 0)
+End Property
+</CODE></PRE>
+
+<P class=label><B>To implement the DNA PurchaseOrder emissaries and related support objects</B>
+
+<OL>
+	<LI>Create six new class modules to contain the various emissaries and helper objects, name them <B>InvalidProperties</B>, <B>Account</B>, <B>Inventory</B>, <B>LineItem</B>, <B>LineItems</B>, and <B>PurchaseOrder</B>, and use the Properties window to set their <B>Persistable</B> property to <B>1-Persistable</B>.<BR><BR></LI>
+
+	<LI>Implement each object using the code in <A HREF="windnadesign_listings.htm#windnadesign_topic47">Listings 47-52</A>.<BR><BR></LI>
+
+	<LI>Create a new class module and name it <B>Constants</B>.<BR><BR></LI>
+
+	<LI>Use the code in <A HREF="windnadesign_listings.htm#windnadesign_topic53">Listing 53</A> to define constants used for the various "invalid property" error messages that are capable of being validated.<BR><BR></LI>
+
+	<LI>Create a resource file to contain the "invalid property" error messages defined in the following table. (See "Working with Resource Files" in the section "More about Programming" included in the Visual Basic documentation for more information on using resources files with Visual Basic.)</LI>
+</OL>
+
+<P class=label><B>Table 18. "Invalid Property" Error Messages</B></P>
+
+<TABLE WIDTH="530" BORDER="1" CELLPADDING="5" COLS="2" FRAME="below" RULES="rows">
+
+<TR VALIGN="top">
+<td class=label width=9%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2"><B>Value</B></FONT></TD>
+<td class=label width=91%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2"><B>Description</B></FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=9%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">101</FONT></TD>
+<td width=91%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">DNA Purchase Order.</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=9%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">102</FONT></TD>
+<td width=91%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">The account must have a first name.</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=9%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">103</FONT></TD>
+<td width=91%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">The account must have a last name.</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=9%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">104</FONT></TD>
+<td width=91%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">The account must have an address.</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=9%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">105</FONT></TD>
+<td width=91%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">The account must have a city.</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=9%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">106</FONT></TD>
+<td width=91%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">The account must have a two-character state abbreviation.</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=9%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">107</FONT></TD>
+<td width=91%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">The account must have a five-digit ZIP code.</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=9%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">108</FONT></TD>
+<td width=91%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">The account could not be destroyed. Make sure that the account exists, and that you have the proper authorization to delete an account.</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=9%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">109</FONT></TD>
+<td width=91%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">The account could not be saved. Make sure that you have the proper authorization to save an account.</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=9%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">110</FONT></TD>
+<td width=91%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">The inventory item must have a description.</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=9%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">111</FONT></TD>
+<td width=91%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">The inventory item cannot have a negative price.</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=9%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">112</FONT></TD>
+<td width=91%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">The inventory item cannot have a negative quantity on hand.</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=9%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">113</FONT></TD>
+<td width=91%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">The inventory item could not be destroyed. Make sure that the item exists, and that you have the proper authorization to delete an inventory item.</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=9%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">114</FONT></TD>
+<td width=91%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">The inventory item could not be saved. Make sure that you have the proper authorization to save an inventory item.</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=9%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">115</FONT></TD>
+<td width=91%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">The line item must have a valid inventory item.</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=9%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">116</FONT></TD>
+<td width=91%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">The line item cannot have a negative price.</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=9%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">117</FONT></TD>
+<td width=91%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">The line item cannot have a negative quantity.</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=9%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">118</FONT></TD>
+<td width=91%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">The line item could not be destroyed. Make sure that the item exists, and that you have the proper authorization to delete a line item.</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=9%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">119</FONT></TD>
+<td width=91%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">The line item could not be saved. Make sure that you have the proper authorization to save a line item.</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=9%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">120</FONT></TD>
+<td width=91%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">The purchase order must have a valid account number.</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=9%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">121</FONT></TD>
+<td width=91%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">The purchase order cannot have a negative shipping charge.</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=9%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">122</FONT></TD>
+<td width=91%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">The purchase order must have a "ShipToFirstName."</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=9%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">123</FONT></TD>
+<td width=91%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">The purchase order must have a "ShipToLastName."</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=9%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">124</FONT></TD>
+<td width=91%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">The purchase order must have a "ShipToAddress."</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=9%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">125</FONT></TD>
+<td width=91%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">The purchase order must have a "ShipToCity."</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=9%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">126</FONT></TD>
+<td width=91%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">The purchase order must have a two-character "ShipToState" abbreviation.</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=9%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">127</FONT></TD>
+<td width=91%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">The purchase order must have a five-digit numeric "ShipToZip" code.</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=9%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">128</FONT></TD>
+<td width=91%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">The purchase order cannot have a negative tax rate.</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=9%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">129</FONT></TD>
+<td width=91%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">The purchase order cannot have a negative total.</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=9%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">130</FONT></TD>
+<td width=91%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">The purchase order could not be cancelled. Make sure that you have the proper authorization to cancel a purchase order.</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=9%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">131</FONT></TD>
+<td width=91%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">The purchase order could not be destroyed. Make sure that the purchase order exists, and that you have the proper authorization to delete a purchase order.</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=9%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">132</FONT></TD>
+<td width=91%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">The purchase order could not be saved. Make sure that you have the proper authorization to save a purchase order.</FONT></TD>
+</TR>
+</TABLE><BR>
+
+<P>Once all of the emissaries and support objects have been completely implemented, save your work, and compile the ActiveX DLL into POEmissaries.dll.</P>
+
+
+<!--CONTENT END-->
+
+
+<P>&nbsp;</P>
+        </TD>
+        <TD VALIGN="top" WIDTH="15">&nbsp;</TD>
+    </TR>
+
+
+
+     
+    
+    <TR>
+        <TD VALIGN="top">&nbsp;</TD>
+        <TD VALIGN="top">
+        <FONT FACE="Verdana, Arial, Helvetica"
+        SIZE="1">&#169; 2000 Microsoft
+        Corporation. All rights reserved. Terms of Use.</FONT> 
+            <P></P>
+        </TD>
+        <TD VALIGN="top">&nbsp;</TD>
+    </TR>
+</TABLE>
+</BODY>
+</HTML>

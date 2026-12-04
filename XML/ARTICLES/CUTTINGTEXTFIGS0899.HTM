@@ -1,0 +1,357 @@
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+<meta name="MS.LOCALE" content="EN-US">
+<title>Microsoft Windows DNA XML Resource Kit Volume 2: Figures 0899</title>
+<link rel=stylesheet type="text/css" href="../../css/ie4.css">
+</head>
+
+<body bgcolor="#FFFFFF" text="#000000" leftmargin=0 topmargin=0>
+
+<table width="100%" border="0" cellspacing="0" cellpadding="0" valign="TOP">
+    <tr>
+        <td valign="top" width="23">
+		<img alt="" border=0 height="1" width="23" src="../../images/ts.gif" ></td>
+	<td>
+<p>&nbsp;</p>
+<!--CONTENT START-->
+
+<h2><a name="fig4">Figure 4 </a>&nbsp;Loading Recordsets</h2><p>
+<pre><code>
+ &lt;xml xmlns:s='uuid:BDC6E3F0-6DA3-11d1-A2A3-00AA00C14882'
+      xmlns:dt='uuid:C2F41010-65B3-11d1-A29F-00AA00C14882'
+      xmlns:rs='urn:schemas-microsoft-com:rowset'
+      xmlns:z='#RowsetSchema'&gt;
+ 
+ &lt;s:Schema id='RowsetSchema'&gt;
+    &lt;s:ElementType name='row' content='eltOnly'&gt;
+        &lt;s:attribute type='EmployeeID'/&gt;        
+        &lt;s:attribute type='LastName'/&gt;    
+        &lt;s:attribute type='FirstName'/&gt;
+        &lt;s:extends type='rs:rowbase'/&gt;
+    &lt;/s:ElementType&gt;
+    &lt;s:AttributeType name='EmployeeID' rs:number='1'&gt;
+        &lt;s:datatype dt:type='int' dt:maxLength='4' 
+                     rs:precision='10' 
+                     rs:fixedlength='true' 
+                     rs:maybenull='false'/&gt;
+    &lt;/s:AttributeType&gt;
+    &lt;s:AttributeType name='LastName' 
+                     rs:number='2' 
+                     rs:nullable='true' 
+                     rs:writeunknown='true'&gt;        
+        &lt;s:datatype dt:type='string' dt:maxLength='20'/&gt;
+    &lt;/s:AttributeType&gt;
+    &lt;s:AttributeType name='FirstName' 
+                     rs:number='3' 
+                     rs:nullable='true' 
+                     rs:writeunknown='true'&gt;        
+        &lt;s:datatype dt:type='string' dt:maxLength='10'/&gt;
+    &lt;/s:AttributeType&gt;
+ &lt;/s:Schema&gt;
+ 
+ &lt;rs:data&gt;
+   &lt;z:row EmployeeID='1' LastName='Davolio' FirstName='Nancy'/&gt;
+   &lt;z:row EmployeeID='2' LastName='Fuller' FirstName='Andrew'/&gt;
+   &lt;z:row EmployeeID='3' LastName='Leverling' FirstName='Janet'/&gt;
+ &lt;/rs:data&gt;
+&lt;/xml&gt;
+</code></pre>
+<FORM action="">
+<input type="button" value="Back to Article" onClick="history.back()">
+</form><hr color=6699cc align=left width=500>
+
+
+<p>
+
+
+<h2><a name="fig6">Figure 6</a>&nbsp;Rendering XML with HTML</h2><p>
+<pre><code>
+ &lt;?xml version=&quot;1.0&quot;?&gt;
+ 
+ &lt;xsl:stylesheet xmlns:xsl=&quot;http://www.w3.org/TR/WD-xsl&quot; 
+                 xmlns:html=&quot;http://www.w3.org/TR/REC-html40&quot;
+                 result-ns=&quot;&quot;
+                 language=&quot;JScript&quot;&gt;
+ 
+ &lt;xsl:template match=&quot;/&quot;&gt;
+ 
+ &lt;html&gt;
+ &lt;head&gt;
+ &lt;title&gt;RowsetSchema&lt;/title&gt;
+ &lt;style&gt;
+ .stdText {
+   font-Family:verdana;
+   font-Size: 9px;
+ }
+ &lt;/style&gt;
+ &lt;/head&gt;
+ &lt;body&gt;
+ 
+ &lt;table width=&quot;100%&quot; border=&quot;1&quot;&gt;
+ 
+ &lt;xsl:for-each select=&quot;xml/s:Schema/s:ElementType/s:attribute&quot;&gt;
+   &lt;th class=&quot;stdText&quot;&gt;&lt;xsl:value-of select=&quot;@type&quot; /&gt;&lt;/th&gt;
+ &lt;/xsl:for-each&gt;
+ 
+ &lt;xsl:for-each select=&quot;xml/rs:data/z:row&quot;&gt;
+ &lt;tr&gt;
+ &lt;xsl:for-each select=&quot;@*&quot;&gt;
+ &lt;td class=&quot;stdText&quot; valign=&quot;top&quot;&gt;&lt;xsl:value-of match=&quot;@*&quot;/&gt;&lt;/td&gt;
+ &lt;/xsl:for-each&gt;
+ 
+ &lt;/tr&gt;
+ &lt;/xsl:for-each&gt;
+ 
+ &lt;/table&gt;
+ 
+ &lt;/body&gt;
+ &lt;/html&gt;
+ &lt;/xsl:template&gt;
+ 
+ &lt;/xsl:stylesheet&gt;
+</code></pre>
+
+<FORM action="">
+<input type="button" value="Back to Article" onClick="history.back()">
+</form><hr color=6699cc align=left width=500>
+
+
+
+<h2><a name="fig7">Figure 7 </a>&nbsp;XML Transformed into a Table</h2><p>
+
+<table>
+<tr>
+<td bgcolor="#FFFFFF"><img src="../../images/cuttingfig089907.gif" height=432 width=600 alt="Figure 7: XML Transformed into a Table" border=0></td></tr>
+</table>
+
+<FORM action="">
+<input type="button" value="Back to Article" onClick="history.back()">
+</form><hr color=6699cc align=left width=500>
+
+
+<p>
+<h2><a name="fig9">Figure 9</a>&nbsp;A Record in XML</h2><p>
+<pre><code>
+ ?&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;
+ &lt;?xml-stylesheet type=&quot;text/xsl&quot; href=&quot;Tree.xsl&quot;?&gt;
+ &lt;recordset total=&quot;9&quot;&gt;
+ &lt;row id=&quot;1&quot;&gt;
+ &lt;field name=&quot;EmployeeID&quot;&gt;1&lt;/field&gt;
+ &lt;field name=&quot;LastName&quot;&gt;Davolio&lt;/field&gt;
+ &lt;field name=&quot;FirstName&quot;&gt;Nancy&lt;/field&gt;
+ &lt;field name=&quot;Title&quot;&gt;Sales Representative&lt;/field&gt;
+ &lt;field name=&quot;TitleOfCourtesy&quot;&gt;Ms.&lt;/field&gt;
+ &lt;field name=&quot;HireDate&quot;&gt;5/1/92&lt;/field&gt;
+ &lt;field name=&quot;City&quot;&gt;Seattle&lt;/field&gt;
+ &lt;field name=&quot;Notes&quot;&gt;Education includes a BA in psychology from Colorado
+ State University in 1970. She also completed &quot;The Art of the Cold Call.&quot; 
+ Nancy is a member of Toastmasters International.&lt;/field&gt;
+ &lt;/row&gt;
+ &lt;/recordset&gt;
+</code></pre>
+
+<FORM action="">
+<input type="button" value="Back to Article" onClick="history.back()">
+</form><hr color=6699cc align=left width=500>
+
+
+<p>
+<h2><a name="fig12">Figure 12</a>&nbsp;tree.xsl</h2><p>
+<pre><code>
+ &lt;?xml version=&quot;1.0&quot;?&gt;
+ 
+ &lt;xsl:stylesheet xmlns:xsl=&quot;http://www.w3.org/TR/WD-xsl&quot; 
+                 xmlns:html=&quot;http://www.w3.org/TR/REC-html40&quot;
+                 result-ns=&quot;&quot;
+                 language=&quot;JScript&quot;&gt;
+ 
+ &lt;xsl:template match=&quot;/&quot;&gt;
+ 
+ &lt;html&gt;
+ &lt;head&gt;
+ &lt;title&gt;Tree of Employees&lt;/title&gt;
+ &lt;style&gt;
+ .div {
+   background-color:beige;
+ }
+ &lt;/style&gt;
+ &lt;/head&gt;
+ 
+ &lt;script language=&quot;jscript&quot;&gt;
+ function Expand(id) {
+   state = document.all(id).style.display;
+   if (state == &quot;&quot;)
+     document.all(id).style.display = &quot;none&quot;;
+   else
+     document.all(id).style.display = &quot;&quot;;
+ }
+ 
+ function hilite() {
+   obj = window.event.srcElement;
+   if (obj.id == &quot;hilite&quot;)
+     obj.style.color = &quot;red&quot;;
+ }
+ function unhilite() {
+   obj = window.event.srcElement;
+   if (obj.id == &quot;hilite&quot;)
+     obj.style.color = &quot;&quot;;
+ }
+ &lt;/script&gt;
+ 
+ &lt;body onmouseover=&quot;hilite()&quot; onmouseout=&quot;unhilite()&quot;&gt;
+ 
+ &lt;table width=&quot;100%&quot; border=&quot;1&quot;&gt;
+ 
+ &lt;xsl:for-each select=&quot;recordset&quot;&gt;
+     &lt;xsl:apply-templates select=&quot;row&quot;/&gt;
+ &lt;/xsl:for-each&gt;
+ 
+ &lt;/table&gt;
+ 
+ &lt;/body&gt;
+ &lt;/html&gt;
+ &lt;/xsl:template&gt;
+ 
+ &lt;xsl:template match=&quot;row&quot;&gt;
+ &lt;tr&gt;
+ &lt;td valign=&quot;top&quot;&gt;
+ &lt;b&gt;
+ 
+ &lt;xsl:element name=&quot;a&quot;&gt;
+    &lt;xsl:attribute name=&quot;href&quot;&gt;&lt;xsl:eval&gt;FormatFuncName()&lt;/xsl:eval&gt;&lt;/xsl:attribute&gt;
+    &lt;xsl:attribute name=&quot;id&quot;&gt;hilite&lt;/xsl:attribute&gt;
+ &lt;xsl:eval&gt;FormatName()&lt;/xsl:eval&gt;
+ &lt;/xsl:element&gt;
+ 
+ &lt;/b&gt;
+ 
+ &lt;xsl:element name=&quot;div&quot;&gt;
+    &lt;xsl:attribute name=&quot;id&quot;&gt;a&lt;xsl:value-of select=&quot;@id&quot; /&gt;&lt;/xsl:attribute&gt;
+    &lt;xsl:attribute name=&quot;style&quot;&gt;display:none&lt;/xsl:attribute&gt;
+    &lt;xsl:attribute name=&quot;class&quot;&gt;div&lt;/xsl:attribute&gt;
+    &lt;xsl:eval&gt;FormatText()&lt;/xsl:eval&gt;    
+    &lt;br/&gt;&lt;b&gt;Personal Notes: &lt;/b&gt;
+    &lt;i&gt;&lt;xsl:eval&gt;FormatNotes()&lt;/xsl:eval&gt;&lt;/i&gt;
+ &lt;/xsl:element&gt;
+ 
+ &lt;/td&gt;
+ &lt;/tr&gt;
+ &lt;/xsl:template&gt;
+ 
+ &lt;xsl:script language=&quot;JScript&quot;&gt;
+ &lt;![CDATA[
+ 
+ EMPLOYEEID = 0
+ LASTNAME = 1
+ FIRSTNAME = 2
+ COURTESY = 4
+ TITLE = 3
+ HIRED = 5
+ CITY = 6
+ NOTES = 7
+ 
+ function FormatName() {
+   list = this.selectNodes(&quot;field&quot;);
+   if(list.length == 0) {
+      return &quot;No info found.&quot;;
+   } else {
+      str = &quot;&quot;;
+      str = list.item(EMPLOYEEID).text + &quot; - &quot; +
+            list.item(COURTESY).text  + &quot; &quot; +
+            list.item(FIRSTNAME).text  + &quot; &quot; +
+            list.item(LASTNAME).text  + &quot; &quot;;
+          
+      return str;
+   }
+ } 
+ 
+ function FormatText() {
+   list = this.selectNodes(&quot;field&quot;);
+   if(list.length == 0) {
+      return &quot;No info found.&quot;;
+   } else {
+      str = &quot;Hired on &quot;;
+      str = list.item(HIRED).text + &quot;. Office of &quot; +
+            list.item(CITY).text;
+          
+      return str;
+   }
+ } 
+ 
+ function FormatFuncName() {
+      return &quot;javascript:Expand(\&quot;a&quot; + this.attributes.getNamedItem(&quot;id&quot;).text + &quot;\&quot;)&quot;;
+ } 
+ 
+ function FormatTitle() {
+   list = this.selectNodes(&quot;field&quot;);
+   if(list.length == 0) {
+      return &quot;No info found.&quot;;
+   } else {
+      str = &quot;&quot;;
+      str = list.item(TITLE).text + &quot; hired on: &quot; +
+            list.item(HIRED).text;
+          
+      return str;
+   }
+ } 
+ 
+ function FormatCity() {
+   list = this.selectNodes(&quot;field&quot;);
+   if(list.length == 0) {
+      return &quot;No info found.&quot;;
+   } else {
+      str = &quot;&quot;;
+      str = list.item(CITY).text;
+          
+      return str;
+   }
+ } 
+ 
+ function FormatNotes() {
+   list = this.selectNodes(&quot;field&quot;);
+   if(list.length == 0) {
+      return &quot;No info found.&quot;;
+   } else {
+      str = &quot;&quot;;
+      str = list.item(NOTES).text;
+          
+      return str;
+   }
+ } 
+ 
+ ]]&gt;
+ &lt;/xsl:script&gt;
+ 
+ &lt;/xsl:stylesheet&gt;
+</code></pre>
+
+<FORM action="">
+<input type="button" value="Back to Article" onClick="history.back()">
+</form>
+
+<!--CONTENT END-->
+
+
+<p>&nbsp;</p>
+        </td>
+        <td valign="top" width="15">&nbsp;</td>
+    </tr>
+
+
+
+     
+    
+    <tr>
+        <td valign="top">&nbsp;</td>
+        <td valign="top">
+        <font face="Verdana, Arial, Helvetica"
+        size="1">&#169; 2000 Microsoft
+        Corporation. All rights reserved. Terms of Use.</font> 
+            <p></p>
+        </td>
+        <td valign="top">&nbsp;</td>
+    </tr>
+</table>
+</body>
+</html>

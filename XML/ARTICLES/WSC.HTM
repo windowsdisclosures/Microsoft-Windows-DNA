@@ -1,0 +1,506 @@
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+<meta name="MS.LOCALE" content="EN-US">
+<title>Microsoft Windows DNA XML Resource Kit Volume 2: Convert ADO Recordsets to XML with our WSC Component</title>
+<link rel=stylesheet type="text/css" href="../../css/ie4.css">
+</head>
+
+<body bgcolor="#FFFFFF" text="#000000" leftmargin=0 topmargin=0>
+
+<table width="100%" border="0" cellspacing="0" cellpadding="0" valign="TOP">
+    <tr>
+        <td valign="top" width="23">
+		<img alt="" border=0 height="1" width="23" src="../../images/ts.gif" ></td>
+	<td>
+<p>	<img src="../../images/asplogo.gif" width=350 height=96 border=0 alt=""></p>
+<h1>Convert ADO Recordsets to XML with our WSC Component</h1>
+<p>&nbsp;</p>
+<!--CONTENT START-->
+<p>Mike D. Jones<br>
+January 2000</p>
+<p>&nbsp;</p>
+<p>In the November 1999 article, "<a href="asp99b5.htm">Generate  XML with the XML Document Object Model</a>," we showed you how to use 
+  Microsoft's new XML document object model to create XML documents. 
+  Specifically, we hard-coded each node to illustrate XML node creation. 
+  However, chances are you'll often need to build an XML document dynamically 
+  from an ADO recordset. While you could create script that gathers specific 
+  field names and their values, you'd need to recode the field names each time 
+  you wanted to use the VBScript with different data sources. Wouldn't it be 
+  nice if you could create a procedure that generated XML from any ADO 
+  recordset? Well, look no further, because in this article, we'll create a 
+  Scripting component that will do just that. When we're through, we'll show you 
+  how to dynamically create XML documents from ADO recordsets just like the one 
+  in Figure A. Before we do, however, let's take a look at some strategies for 
+  converting ADO recordsets into XML. 
+  </p>
+  
+  <p><b>Figure A:</b> The xmlConvert component transforms multiple ADO 
+  recordsets into an XML hierarchy.</p><p><img alt=" Figure A " border=0 height=466 
+  src="../../images/asp0011a.gif" 
+  width=470> </p>
+  
+  <h2>Basic single-table conversion</h2>
+  <p>In a nutshell, when converting ADO 
+  records into XML, you loop through each record, and then create a node for 
+  each field. For example, if you have a table of authors, which in turn 
+  consists of author IDs (AuthID) and names (AuthName), you create a node named 
+  AuthID, populate it with the data, then create a node for the author's name, 
+  and fill it with the corresponding data. However, this is where we run into 
+  the first sticky aspect of dynamically generating an XML document. Listing A 
+  shows the code we might use to implement this basic technique. It takes the 
+  RootName parameter in which you indicate what you want to name the XML 
+  document's root node. If we ran the procedure, it would generate XML like that 
+  shown in Figure B.</p> 
+  
+
+  <p><b>Listing A:</b> Basic ADO conversion </p>
+  <p><pre class="clscode"><code>&lt;% Sub BasicConversion(RootName)
+Dim ADORst, XMLDoc, XMLRoot, XMLChild
+Dim strConn As String, SQLString, fld
+Set XMLDoc = Server.CreateObject("Microsoft.XMLDOM")
+strConn = "Provider=Microsoft.Jet.OLEDB.4.0;" &amp; _
+	"Data Source=D:\Inetpub\wwwroot\Biblio.mdb"
+SQLString = "Select Au_ID AS AuthID, Author as AuthName FROM Authors"
+Set ADORst = Server.CreateObject("ADODB.Recordset")
+ADORst.Open SQLString, strConn, 1
+ADORst.MoveFirst
+Set XMLRoot = XMLDoc.createElement(RootName)
+XMLDoc.appendChild XMLRoot
+Do Until ADORst.EOF
+	For Each fld In ADORst.Fields
+		Set XMLChild = XMLDoc.createElement(fld.Name)
+		If Not IsNull(fld.Value) Then XMLChild.Text = CStr(fld.Value)
+		XMLRoot.appendChild XMLChild 
+	Next
+	ADORst.MoveNext
+Loop
+XMLDoc.save "D:\InetPub\wwwroot\XMLBasic.xml"
+Set XMLChild = Nothing
+Set fld = Nothing
+Set ADORst = Nothing
+Set XMLDoc = Nothing
+End Sub
+%&gt;
+</code></pre></p>
+
+  <p><b>Figure B:</b> Using our basic conversion technique, we generated an XML 
+  document.</p><p><img alt=" Figure B " border=0 height=466 
+  src="../../images/asp0011b.gif" 
+  width=470> </p>
+  
+  <p><b>Warning:</b> XML tag names can't contain the special characters in Table 
+  A, or spaces. Therefore, when you use ADO field names as XML tags, make sure 
+  to rename the table fields, if necessary, in the SQL statement. </P>
+  <p><b>Table A:</b> Reserved XML characters </p>
+ 
+<p>
+<table bgcolor=#008080 border=1 cellpadding=5>
+ 
+  <tr>
+    <td>&lt;</td>
+    <td>&amp;lt;</td></tr>
+
+  <tr bgcolor=#daceb0>
+    <td>&amp;</td>
+    <td>&amp;amp;</td></tr>
+
+  <tr>
+    <td>&gt;</td>
+    <td>&amp;gt;</td></tr>
+
+  <tr bgcolor=#daceb0>
+    <td>&quot;</td>
+    <td>&amp;quot;</td></tr>
+
+  <tr>
+    <td>'</td>
+    <td>&amp;apos;</td></tr></table></p>
+	
+<h2>The first glitch</h2>
+<p>Notice, however, that while the procedure created an 
+XML document with the appropriate fields, it destroyed the data integrity. In 
+the document, there's no way to programmatically determine which ID belongs with 
+which name, especially since nodes can be moved around within the hierarchy. 
+Therefore, any solution we build must include the concept of a data entity. That 
+is, just as the Authors table holds individual records, the XML Authors document 
+must include Author entities. Each Author entity tag should contain an 
+AuthID/AuthName pair. Listing B shows the modifications we made to the code in 
+Listing A to accommodate this weakness. As you can see, it accepts the 
+EntityName parameter, and then creates a parent node based on this string for 
+each record in the recordset. Next, it attaches the child nodes to this element 
+instead of the root node. Finally, it creates the XML structure seen in Figure 
+C.</p> 
+
+<p><b>Listing B:</b> Modified conversion procedure </p>
+
+<p><pre class="clscode"><code>&lt;%
+Sub BasicConvEntity(RootName, EntityName)
+Dim ADORst, XMLDoc, XMLRoot, XMLChild 
+Dim strConn, SQLString, fld, XMLParent
+Set XMLDoc = Server.CreateObject("Microsoft.XMLDOM")
+strConn = "Provider=Microsoft.Jet.OLEDB.4.0;" &amp; _
+	"Data Source=D:\Inetpub\wwwroot\Biblio.mdb"
+SQLString = "Select Au_ID AS AuthID, Author as AuthName FROM Authors"
+Set ADORst = Server.CreateObject("ADODB.Recordset")
+ADORst.Open SQLString, strConn, 1
+ADORst.MoveFirst
+Set XMLRoot = XMLDoc.createElement(RootName)
+XMLDoc.appendChild XMLRoot
+
+Do Until ADORst.EOF
+	Set XMLParent = XMLDoc.createElement(EntityName)
+	XMLRoot.appendChild XMLParent
+	For Each fld In ADORst.Fields
+			Set XMLChild = XMLDoc.createElement(fld.Name)
+			If Not IsNull(fld.Value) Then
+				XMLChild.Text = CStr(fld.Value)
+			End If
+			XMLParent.appendChild XMLChild
+	Next fld
+
+	ADORst.MoveNext
+Loop
+XMLDoc.save "D:\InetPub\wwwroot\XMLBasic.xml"
+Set XMLChild = Nothing
+Set fld = Nothing
+Set ADORst = Nothing
+Set XMLDoc = Nothing
+End Sub
+%&gt;
+</code></pre></p>
+
+<p><b>Figure C:</b> Our modified procedure created an Author tag for each 
+record.</p><p><img alt=" Figure C " border=0 height=467 
+src="../../images/asp0011c.gif" 
+width=470> </p>
+<h2>The second glitch</h2>
+<p>Again, however, while this procedure works just fine 
+for recordsets based on a single data source--a single table or a recordset 
+based on a single table--most likely when you add data to a Web page, you'll 
+want to add parent/child data. For example, in addition to the authors, we might 
+want to add all the books assigned to each author--a classic one-to-many 
+relationship. To do so, we could use the following SQL statement:</p> 
+ <p><pre><code>Select Authors.Au_ID AS AuthID, 
+Authors.Author as AuthName, 
+[Title Author].ISBN FROM Authors 
+LEFT JOIN [Title Author] ON 
+Authors.Au_ID = [Title Author].Au_ID;
+</code></pre></p>
+
+
+<p>If we used our basic procedure with this SQL statement, the resulting 
+document would contain a lot of repetitive data, as shown in Figure D. Also, the 
+document doesn't describe the data's hierarchy very well, and after all, isn't 
+that the whole point of XML? If we wanted static, flat data we could have stayed 
+with HTML output. So, as an added feature, our XML conversion component must 
+accommodate one to many relationships. </p>
+<p><b>Figure D:</b> Our basic conversion script can't accommodate one-to-many 
+relationships.</p><p><img alt=" Figure D " border=0 height=467 
+src="../../images/asp0011d.gif" 
+width=470> </p>
+<h2>Accommodating parent/child data in an XML conversion</h2>
+<p>To accommodate 
+parent/child data in our XML conversion component, we'll still use the same 
+basic idea we've discussed previously. We'll loop through each record in a 
+recordset and then all the fields, creating the appropriate tag as we go. And 
+we'll still do all of this to each data source separately. That is, instead of 
+combining the parent/child data into one recordset, we'll add the data fields 
+form the parent first, reopen the XML document, and add the child fields to the 
+appropriate parent nodes. Of course, doing so requires a little more complicated 
+code than we've outlined so far. As a result, we'll need a Script component to 
+help us out, so let's build that next.</p> 
+<h2>Building the xmlConvert WSC component</h2>
+<p>We used the Windows Script 
+Component Wizard to build our conversion component. (If you don't already have 
+the wizard, you'll find it at <a href="http://msdn.microsoft.com/scripting/" 
+target="_blank">http://msdn.microsoft.com/scripting/</a>. <img src="../../images/leave-site.gif" width="17" height="11" alt="Leave CD" border="0">)</p> 
+
+<p>To begin, launch the Windows Script Component Wizard. Name the component 
+<i>xmlConvert</i>, and create the properties and methods shown in <b>Table B</b>. 
+When you've finished adding them, click finish. The wizard creates the component 
+and adds it to your desktop. </p>
+<p><b>Table B: </b>xmlConvert's properties and methods 
+<p><table bgcolor=#008080 border=1 cellpadding=5>
+
+  <tr bgcolor=#daceb0>
+    <td><b>Property </b></td>
+    <td><b>Type</b></td>
+    <td><b>Default</b></td></tr>
+
+  <tr>
+    <td>XMLEntityName</td>
+    <td>Read/Write</td>
+    <td>Item</td></tr>
+
+  <tr>
+    <td>XMLRootName</td>
+    <td>Read/Write</td>
+    <td>Items</td></tr>
+
+  <tr>
+    <td>SQLString</td>
+    <td>Read/Write</td>
+    <td><br></td></tr>
+
+  <tr>
+    <td>ConnectString</td>
+    <td>Read/Write</td>
+    <td><br></td></tr>
+
+  <tr>
+    <td>XMLFile</td>
+    <td>Read/Write</td>
+    <td>Server.MapPath("XMLDoc" &amp; Day(Now) &amp; ".xml")</td></tr>
+
+  <tr>
+    <td>Method </td>
+    <td>Parameters</td>
+    <td></td></tr>
+
+  <tr>
+    <td>AppendFields</td>
+    <td>blnNewFile, LinkChildFld, LinkParFld</td>
+    <td></td></tr></table></p>
+<p>At this point, we still need to add the main portion of code. To do so, 
+double-click on the xmlConvert shortcut on your desktop. Windows now displays 
+the stub code in Notepad. Listing D shows the modified code for the AppendFields 
+method. Also, we changed the variable names to better represent internal, or 
+member, variables. Replace the existing line of code in the AppendFields 
+function with the provided script. When you've finished, we'll create an ASP 
+page that generates the requested XML document.</p> 
+<p><b>Listing D:</b> The WSC component methods<p> <pre class="clscode"><code>Option Explicit
+
+Dim mSQLString, mConnectString, mXMLFile, mXMLRootName
+Dim mXMLEntityName, mXMLNodeList, mXMLDoc
+
+mXMLFile = Server.MapPath("XMLDoc" &amp; Day(Now) &amp; ".xml")
+mXMLRootName = "Items"
+mXMLEntityName = "Item"
+
+function AppendFields(blnNewFile, LinkChildFld, LinkParFld)
+Dim ADORst, x, fld, XMLRoot, XMLChild, XMLParNodes, XMLItem
+Dim mXMLDoc, XMLParent, blnParRecs, blnEnd, strCrit
+Const adFilterNone = 0
+blnEnd = False
+blnParRecs = CBool(Len(LinkParFld) = 0)
+
+Set mXMLDoc = Server.CreateObject("Microsoft.XMLDOM")
+Set ADORst = Server.CreateObject("ADODB.Recordset")
+ADORst.Open mSQLString, mConnectString, 1
+ADORst.MoveFirst
+
+If blnNewFile Then
+	Set XMLRoot = mXMLDoc.createElement(mXMLRootName)
+	mXMLDoc.appendChild XMLRoot
+Else
+	mXMLDoc.Load mXMLFile
+	Set XMLRoot = mXMLDoc.documentElement
+End If
+
+Set XMLParNodes = mXMLDoc.getElementsByTagName(LinkParFld)
+x = 0
+Do Until blnEnd
+	If blnParRecs Then
+		Set XMLParent = XMLRoot
+	Else
+		Set XMLParent = XMLParNodes(x)
+		ADORst.Filter = LinkChildFld &amp; " = " &amp; XMLParent.Text
+	End If
+	Do Until ADORst.EOF
+		Set XMLItem = mXMLDoc.createElement(mXMLEntityName)
+		XMLParent.appendChild XMLItem
+		For Each fld In ADORst.Fields
+			If fld.Name &lt;&gt; LinkParFld Then
+				Set XMLChild = mXMLDoc.createElement(fld.Name)
+				If Not IsNull(fld.Value) Then
+					XMLChild.Text = CStr(fld.Value)
+				End If
+				XMLItem.appendChild XMLChild
+			End If
+		Next
+		ADORst.MoveNext
+	Loop
+	If blnParRecs Then
+		blnEnd = True
+	Else
+		blnEnd = (x = XMLParNodes.length - 1)
+	End If
+	x = x + 1
+	ADORst.Filter = adFilterNone
+Loop
+mXMLDoc.save mXMLFile
+ADORst.Close
+Set ADORst = Nothing
+Set XMLParNodes = Nothing
+Set XMLItem = Nothing
+Set XMLChild = Nothing
+Set XMLParent = Nothing
+Set XMLRoot = Nothing
+Set mXMLDoc = Nothing
+end function 
+</code></pre></p>
+
+<h2>Create the XML document of authors and books</h2>
+<p>To take advantage of our 
+component, we'll need to create an instance of it in an ASP page. We'll then set 
+its ADO-related properties and run the AppendFields method. <b>Listing E</b> shows 
+the basic Web page that we created to generate and display the XML document 
+shown in Figure A. When you run the ASP page, it automatically generates the XML 
+document indicated. Of course, if you wanted, you could modify the page to use 
+input field data for the component's properties.</p> 
+<p><b>Listing E:</b> Calling our component from an ASP page</p><p> <pre class="clscode"><code>&lt;%
+Dim objXMLConv
+Set objXMLConv = Server.CreateObject("XMLConvert.WSC")
+
+With objXMLConv
+	.ConnectString = "Provider=Microsoft.Jet.OLEDB.4.0;" &amp; _
+		"Data Source=D:\Inetpub\wwwroot\Biblio.mdb"
+	.XMLFile = Server.MapPath("XMLAuthors.xml")
+	.XMLRootName = "Authors"
+	.XMLEntityName = "Author"
+	.SQLString = "SELECT Au_ID AS AuthID, Author AS " &amp; _
+		"AuthName FROM Authors"
+	.AppendFields True, "", ""
+' Add child Book records to Authors
+	.XMLEntityName = "Book"
+	.SQLString = "SELECT Au_ID as AuthID, ISBN FROM [Title Author]"
+	.AppendFields False, "AuthID", "AuthID"
+
+End With
+
+strPath = objxmlconv.XMLFile
+Set objXMLConv = Nothing
+%&gt;
+&lt;FORM &gt;
+&lt;INPUT TYPE=button onClick="window.open('&lt;%=strPath%&gt;')"
+	VALUE="View XML"&gt;&lt;/FORM&gt;
+</code></pre></p>
+<h2>Adding tag attributes</h2>
+<p>You probably noticed that our component still has 
+one major piece missing. Namely, it doesn't let you add attributes to an XML 
+tag. For example, suppose you wanted to store the publisher ID associated with 
+each book (probably not the best use of an attribute, but it can still serve as 
+an example). To accommodate this feature, we can add two new methods to our 
+component, AddAttribName, and RemoveAttribName. We'll store prospective 
+attributes in a VBScript array, and then add them in during the AppendFields 
+method. To add these two methods, enter them directly into the xmlConvert 
+component. <b>Listing F</b> shows the completed script. Don't forget to add the 
+corresponding XML tags to the script component.</p> 
+<p><b>Listing F:</b> The AddAttribName and RemoveAttribName methods</p><p> <pre class="clscode"><code>'add to general declarations
+Dim mXMLRootAttribs()
+ReDim mXMLRootAttribs(0)
+
+Function AddAttribName(newAttrib)
+Dim iTotal
+Dim x, blnFound
+blnFound = False
+iTotal = UBound(mXMLRootAttribs)
+For x = 0 To iTotal
+	If newAttrib = mXMLRootAttribs(x) Then blnFound = True
+Next
+If Not blnFound Then
+	If iTotal = 0 And mXMLRootAttribs(0) = "" Then
+		iTotal = 0
+	Else
+		iTotal = iTotal + 1
+		ReDim Preserve mXMLRootAttribs(iTotal)
+	End If
+	mXMLRootAttribs(iTotal) = newAttrib
+End If
+End Function
+
+Function RemoveAttribName(Attrib)
+Dim iTotal
+Dim x, FoundIndex
+FoundIndex = -1
+iTotal = UBound(mXMLRootAttribs)
+For x = 0 To iTotal
+	If newAttrib = mXMLRootAttribs(x) Then
+		FoundIndex = x
+		Exit For
+	End If
+Next
+If FoundIndex &gt; -1 Then
+	For x = FoundIndex To iTotal
+		mXMLRootAttribs(x) = mXMLRootAttribs(x + 1)
+	Next
+	ReDim Preserve mXMLRootAttribs(iTotal - 1)
+End If
+End Function
+</code></pre></p>
+
+<p>Next, in the AppendFields procedure after the </P>
+ <p><pre><code>Set XMLParNodes = mXMLDoc _
+	.getElementsByTagName(LinkParFld)
+</code></pre></p>
+
+<p>statement, enter </P>
+ <p><pre><code>For X = 0 To UBound(mXMLRootAttribs)
+	strAttrib = strAttrib &amp; "," _
+		&amp; mXMLRootAttribs(X)
+Next
+</code></pre></p>
+
+<p>Finally, modify the code as shown in <b>Listing G</b>, which actually does the 
+work of adding the attributes to the node. To add an attribute, use </p>
+ <p><pre><code>objXMLConvert.AddAttribName "PubID"
+</code></pre></p>
+
+<p>and then make sure the same name appears in the extracted recordset. Figure E 
+shows the XML document with the PubID attribute. </p>
+<p><b>Listing G:</b> Modifications to the AppendFields procedure <p><pre class="clscode"><code>For Each fld In ADORst.Fields
+	If InStr(LCase(strAttrib), "," &amp; LCase(fld.Name)) Then
+		XMLItem.setAttribute fld.Name, fld.Value
+	Else
+		If fld.Name &lt;&gt; LinkParFld Then
+			Set XMLChild = mXMLDoc.createElement(fld.Name)
+			If Not IsNull(fld.Value) Then
+				XMLChild.Text = CStr(fld.Value)
+			End If
+			XMLItem.appendChild XMLChild
+		End If
+	End If
+Next
+</code></pre></p>
+
+<p><b>Figure E:</b> We added the PubID attribute to the XML document.</p><p><img 
+alt=" Figure &#10;E " border=0 height=456 
+src="../../images/asp0011e.gif" 
+width=470> </p>
+
+<p><i>Many thanks go to Scot Johnson, regular contributor extraordinaire, who 
+provided the idea for this component.</i> 
+<p>
+<p><font color=gray face="Arial, Helv" size=-2>Copyright © 2000, ZD Inc. All 
+rights reserved. <a href="http://www.zdjournals.com/whoweare.htm" target="_blank">ZD 
+Journals</a> <img src="../../images/leave-site.gif" width="17" height="11" alt="Leave CD" border="0"> and the ZD Journals logo are trademarks of ZD Inc. Reproduction in 
+whole or in part in any form or medium without express written permission of ZD 
+Inc. is prohibited. All other product names and logos are trademarks or 
+registered trademarks of their respective owners.</font></p>
+
+<!--CONTENT END-->
+
+
+<p>&nbsp;</p>
+        </td>
+        <td valign="top" width="15">&nbsp;</td>
+    </tr>
+
+
+
+     
+    
+    <tr>
+        <td valign="top">&nbsp;</td>
+        <td valign="top">
+        <font face="Verdana, Arial, Helvetica"
+        size="1">&#169; 2000 Microsoft
+        Corporation. All rights reserved. Terms of Use.</font> 
+        
+        </td>
+        <td valign="top">&nbsp;</td>
+    </tr>
+</table>
+</body>
+</html>

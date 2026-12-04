@@ -1,0 +1,647 @@
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+<meta name="MS.LOCALE" content="EN-US">
+<title>Microsoft Windows DNA XML Resource Kit Volume 2: XML Server Pages</title>
+<link rel=stylesheet type="text/css" href="../../css/ie4.css">
+</head>
+
+<body bgcolor="#FFFFFF" text="#000000" leftmargin=0 topmargin=0>
+
+<table width="100%" border="0" cellspacing="0" cellpadding="0" valign="TOP">
+    <tr>
+        <td valign="top" width="23">
+		<img alt="" border=0 height="1" width="23" src="../../images/ts.gif" ></td>
+	<td>
+	
+	<p><img src="../../images/mindlogo.gif" width=116 height=26 border=0 alt=""></p>
+
+<p><img src="../../images/cuttingedge.gif" width=300 height=44 border=0 alt=""></p>
+<h1>XML Server Pages</h1>
+<p>&nbsp;</p>
+<!--CONTENT START-->
+<p>Dino Esposito<br>
+July 1999</p>
+<p>&nbsp;</p>
+
+<p><a href="0799cutting.exe"><img src="../../images/icodownl.gif" width=16 height=16 border=0 alt=""> Download the code (5KB)</a>.</p>
+
+<p>Last month (<a 
+      href="http://msdn.microsoft.com/library/periodic/period99/cutting0699.htm" target="_blank">June 
+      1999</a> <img src="../../images/leave-site.gif" width="17" height="11" alt="Leave CD" border="0">) I discussed how to create XML-based languages to manage specific 
+      data types. By defining a grammar file, you can write XML documents whose 
+      syntax is checked at two levels: for compliance with the XML standard and 
+      for adherence to the grammar you defined. A familiar example of an 
+      XML-based grammar is the Microsoft<font size=1>®</font> Channel 
+      Definition Format (CDF).
+      </p>
+      <p>The beauty of XML is that it lets you 
+      concentrate on the data and create tags that suit the problem domain. An 
+      XML-derived language includes only the tags you listed in your definition 
+      file. This gives you a specialized language to describe your data, but 
+      what about when you want to display the data?</p>
+      <p>An XML document only describes the data and 
+      must be rendered to become usable by the user. To date, most XML articles 
+      and applications had emphasized the role of the markup language to store 
+      and analyze pieces of data, either on the client or the server. You can 
+      embed XML code in regular HTML pages (through data islands) and then read 
+      and manipulate XML strings from within, say, an ASP page. This is a useful 
+      and cutting-edge solution, but there's much more you can do with XML and 
+      Microsoft Internet Explorer 5.0.</p>
+      <p>In this article, I'll look at how an XSL 
+      (extensible stylesheet language) document can take an XML source file and 
+      transform it into a viewable HTML page. After I look at XSL, I'll 
+      demonstrate how this machinery can be moved to the server side and used 
+      with ASP pages.</p>
+     <h2>Taking Advantage of  XSL</h2>
+      <p>Suppose you have a complex and 
+      strongly structured data type you want to publish through the Web. You 
+      decide to describe it using XML, and create a specific language for 
+      it&#8212;similar to what I showed you in the June installment of Cutting Edge. 
+      At this point you must find a reliable and flexible way to make this 
+      document available to users. Basically, you need a tool that automatically 
+      converts XML to HTML.</p>
+      <p>Last month, I showed how to achieve this by 
+      using scripting code and implementing the XML object model. With Internet 
+      Explorer 5.0, there's a more elegant and direct approach: using XSL. This 
+      will let you automatically display a collection of XML-based documents 
+      through Internet Explorer.</p>
+      <p>By using ASP to embed script blocks within the 
+      XML tags, you can prepare dynamic and active XML documents. Such documents 
+      will only be visible through an XML-enabled browser, but this doesn't have 
+      to be a showstopper. It's easy to write code that detects the calling 
+      browser and provides a regular HTML page if the browser isn't Internet 
+      Explorer 5.0.</p>
+      <h2>Extensible Stylesheets</h2>
+      <p>Basically, an XSL file does with an 
+      XML file what ASP does with an HTML page: it analyzes the source code to 
+      dynamically create an HTML page. But this comparison holds only at the 
+      highest level of abstraction. They differ in that XML doesn't rely on 
+      Microsoft Internet Information Server (IIS) and Microsoft Transaction 
+      Server as the ASP engine does; XSL scripts are processed on the client 
+      while ASP works on the server. In both cases, however, you have a kind of 
+      processor that takes input and outputs a dynamic HTML 
+      page.</p>
+	  
+<p><img alt="Figure 1: XSL and the Web" height=177 
+      src="../../images/Cuttingfig079901.gif" 
+      width=204></p>
+	  <p><b>Figure 1: XSL and the Web</b></p>
+	  
+	 <p> <b>Figure 1</b> shows the role of 
+      XSL documents in a Web scenario. The user navigates to an XML file using 
+      Internet Explorer 5.0, and gets an XML file with an embedded stylesheet 
+      document from IIS. When Internet Explorer renders the XML document, it 
+      automatically processes any embedded XSL. The result is an HTML page.</p>
+      
+      <p>Basically, an XSL file provides a replaceable 
+      layout manager to render the XML tags into HTML. This parallels the 
+      Windows document/view model; the XML file functions as the document and 
+      the XSL file functions as one of its views. Last month I showed you how to 
+      define a language to describe a magazine's content. In this issue I'll 
+      create an HTML-based view for it.</p>
+      <h2>Direct Browsing with Internet Explorer 5.0</h2>
+      <p>Internet Explorer 4.0 was 
+      XML-aware, but Internet Explorer 5.0 offers enhanced XML support. The 
+      coolest feature is Direct Browsing, which lets Internet Explorer 5.0 
+      automatically display XML files, just as it does with HTML or GIF files. 
+      This capability requires the use of XSL, since XML tags have no predefined 
+      visual behavior. The Direct Browsing feature includes a default and hidden 
+      XSL schema that provides a simple, tree-based view of the content (see 
+      <b>Figure 2</b>).</p>
+<p><img alt="Figure 2: The Direct Browsing Feature" 
+      height=250 
+      src="../../images/Cuttingfig079902.gif" 
+      width=420></p>
+	  
+	  <p><b>Figure 2: The Direct Browsing Feature</b> </p>
+
+<p>
+To produce the Direct Browsing 
+      feature, a client-side processor scans the XML source code and expands any 
+      tag with the corresponding HTML code. You can use loops and conditional 
+      statements, create attributes, and add script code to the final HTML page. 
+      If needed, you could also execute some script code during XML processing.
+     </p>
+      <p>The syntax to associate an XML document with 
+      its stylesheet is: </p>
+<p><pre><code>
+ &lt;?xml-stylesheet type="text/xsl" href="magazine.xsl"?&gt;
+</code></pre></p>
+<p>If you're using XML to manage your own data types (for example, 
+      magazine publication information), the following would be a good heading 
+      for all files:</p>
+<p><pre><code>
+ &lt;?xml version="1.0" encoding="UTF-8"?&gt;
+ &lt;?xml-stylesheet type="text/xsl" href="magazine.xsl"?&gt;
+ &lt;!DOCTYPE magazine SYSTEM "magazine.dtd"&gt;
+</code></pre></p>
+
+      <h2>The XSL Syntax</h2> 
+ 
+      <p>As I showed you last month, you 
+      don't need XSL to display an XML document. <a 
+      href="cuttingtextfigs0799.htm#fig3"><b>Figure 
+      3</b></a> shows some XML source code, while <b>Figure 4</b> displays the 
+      result. To display the data, I defined an HTML page with script code to 
+      parse and import the content of a separate XML file. <a 
+      href="cuttingtextfigs0799.htm#fig5"><b>Figure 
+      5</b></a> is the DTD (Document Type Definition) of the language used in 
+      the XML document. </p>
+<p><img alt="Figure 4: The Resulting Dialog" height=287 
+      src="../../images/Cuttingfig079904.gif" 
+      width=380></p>
+<p><b>Figure 4: The Resulting Dialog</b> </p>
+
+<p>
+With XSL, the source XML is 
+      interpreted by Internet Explorer 5.0 and rendered as the XSL file 
+      suggests. <a 
+      href="cuttingtextfigs0799.htm#fig6"><b>Figure 
+      6</b></a> describes the main XSL keywords. The following is typical 
+      startup code for an XSL document:</p>
+<p><pre><code>
+ &lt;?xml version="1.0" encoding="UTF-8"?&gt;
+ &lt;xsl:stylesheet 
+     xmlns:xsl="http://www.w3.org/TR/WD-xsl" 
+     xmlns:html="http://www.w3.org/TR/REC-html40"
+     result-ns=""
+     language="JScript"&gt;
+ &lt;xsl:template match="/"&gt;
+</code></pre></p>
+
+The first line is optional; it declares that the document follows the 
+      XML 1.0 standard and employs the specified character set. Compliance with 
+      the 1.0 standard is recommended, but imposes minor inconveniences: you 
+      must enclose names in quotes and enclose script code within special 
+      delimiters.
+</p>
+      <p>The next block of code declares which namespace 
+      must be used to identify the tags in the document. Here, the tags prefixed 
+      by xsl and html refer to the related URLs for their meaning and role. The 
+      line </p>
+<p><pre><code>
+ result-ns=""
+</code></pre></p>
+<p>makes the latter namespace the default. This means that &lt;TABLE&gt; 
+      and &lt;html:TABLE&gt; are equivalent in this XSL context. As a result, 
+      the HTML tags won't be processed, but just outputted. XSL tags, in 
+      contrast, will be parsed and expanded. Last, the language attribute 
+      defines the default script language for the document.
+</p>
+      <p>As mentioned earlier, the link between the XML 
+      and XSL files is established when the XML file includes a reference to the 
+      XSL file with a line like this: </p>
+<p><pre><code>
+ &lt;?xml-stylesheet type="text/xsl" href="magazine.xsl"?&gt;
+</code></pre></p>
+<p>Normally, an XSL file works by applying templates to the XML source 
+      code. An XSL document is a sequence of templates, each of which applies to 
+      one or more XML tags.</p>
+ 
+      <p>This is a schema you'll frequently see in XSL 
+      files: </p>
+<p><pre><code>
+ &lt;xsl:template match="/"&gt;
+ &#8226;&#8226;&#8226;
+ &lt;/xsl:template&gt;
+ &lt;xsl:template match="tagName1"&gt;
+ &#8226;&#8226;&#8226;
+ &lt;/xsl:template&gt;
+ &lt;xsl:template match="tagName2"&gt;
+ &#8226;&#8226;&#8226;
+ &lt;/xsl:template&gt;
+</code></pre></p>
+
+<p>It means that the code between the initial and the closing tags must 
+      be processed for all tags whose names match the value of the attribute 
+      match. For example, the following tag applies to the entire document and 
+      defines a virtual tag that is the parent of the actual root tag:</p> 
+    
+<p>	<pre><code>
+ &lt;xsl:template match="/"&gt;
+</code></pre></p>
+
+<p>In other cases, you give the name 
+      of a specific tag. For example, this tag applies those rules to the tag 
+      COLUMN.</p>
+	  
+	 <p> <pre><code>
+ &lt;xsl:template match="COLUMN"&gt;
+ &#8226;&#8226;&#8226;
+ &lt;/xsl:template&gt;
+</code></pre>
+</p>
+<p>Normally, you would define and apply templates for the whole document, 
+      and for any tags that are repeated in the document. This is the case with 
+      COLUMN, which renders an article for any of <i>MIND</i>'s columns.</p> 
+  
+      <p>Templates are processed in much the same way as 
+      ASP code. The ASP parser leaves the HTML code unchanged and expands what 
+      is between &lt;% and %&gt;. Here, the HTML tags, which are recognized via 
+      the namespace, are simply copied, while &lt;xsl:<i>xxx</i>&gt; tags are 
+      processed to produce raw text or HTML code.</p>
+      <p>This code defines the header section of the 
+      HTML page: </p>
+	  <p>
+	  <pre><code>
+ &lt;HEAD&gt;&lt;TITLE&gt;
+ &lt;xsl:value-of select="MSMAG/@name"/&gt;, 
+ &lt;xsl:value-of select="MSMAG/EDITORIAL/@month"/&gt; 
+ &lt;xsl:value-of select="MSMAG/EDITORIAL/@year"/&gt; 
+ &lt;/TITLE&gt;&lt;/HEAD&gt;
+</code></pre></p>
+<p>
+With the XML file shown in <a 
+      href="cuttingtextfigs0799.htm#fig3"><b>Figure 
+      3</b></a> and the DTD in <a 
+      href="cuttingtextfigs0799.htm#fig5"><b>Figure 
+      5</b></a>, it produces this HTML: </p>
+	  
+	  <p>
+	  <pre><code>
+ &lt;HEAD&gt;&lt;TITLE&gt;
+ Microsoft Internet Developer, March 1999
+ &lt;/TITLE&gt;&lt;/HEAD&gt;
+</code></pre></p>
+
+<p>For clarity, I omitted the line that links the Cascading Style Sheet 
+      (CSS) file. Notice that the MSMAG name evaluates to a shortcut defined in 
+      the DTD, and that year has a default value.</p>
+      
+      <p>The tag &lt;xsl:value-of&gt; returns the 
+      content of the specified tag. For instance, the following code returns the 
+      value of the month attribute in the EDITORIAL node: 
+  </p>
+<p><pre><code>
+ &lt;xsl:value-of select="MSMAG/EDITORIAL/@month"/&gt; 
+</code></pre>
+</p>
+<p>Notice that you must specify the full path to the node using a 
+      notation like a file path. Whether you specify a full or a relative path 
+      depends upon which node in the template is selected. This fragment is 
+      taken from the template that applies to the root document, so the full 
+      path is necessary. If the template applied to EDITORIAL, just specifying 
+      @month would have worked.</p>
+ 
+      <p>Notice also that an attribute name must be 
+      prefixed by @, and that you need to respect the case of the tag names. The 
+      following tag isn't meaningful and will be silently discarded: 
+      </p>
+<p><pre><code>
+ &lt;xsl:value-of select="msmag/editorial/@month"/&gt; 
+</code></pre></p>
+
+<p>There will be no output, but no error messages either. So be sure to 
+      check the case of the tag names. </p>
+ 
+      <p>If the HTML code you want to produce depends 
+      upon the values stored in some attributes or needs to be calculated on the 
+      fly, you have two options: use a conditional XSL statement or run a script 
+      procedure. Your choice will depend upon the context. In either case, 
+      here's how to proceed: </p><p><pre><code>
+ &lt;xsl:if test="MSMAG/COVER"&gt;
+   &lt;xsl:value-of select="MSMAG/COVER"/&gt; 
+ &lt;/xsl:if&gt;
+</code></pre></p>
+<p>This code checks whether the COVER tag exists, and if so, displays its 
+      contents. In contrast, the following code compares an attribute against a 
+      specific value: </p>
+<p><pre><code>
+ &lt;xsl:if test=".[MSMAG/EDITORIAL/@year='1999']"&gt;
+   This year
+ &lt;/xsl:if&gt;
+</code></pre></p>
+<p>To embed a piece of script code, 
+      you must use the &lt;xsl:eval&gt; tag. For example, to check for the 
+      existence of the COVER tag you could also employ a JScript<font 
+      size=1>®</font> function that reads in the source code and branches 
+      accordingly. The &lt;xsl:if&gt; tag doesn't support an else branch, so the 
+      script approach lets you specify an alternative text.</p> 
+  
+<p><pre><code>
+ &lt;TD class="IssueTitle"&gt;
+ &lt;xsl:eval&gt;GetCoverTitle()&lt;/xsl:eval&gt;  
+ &lt;/TD&gt;
+</code></pre></p>
+<p>The XSL processor supports more 
+      flexible constructs. For example the statements &lt;xsl:when&gt;, 
+      &lt;xsl:choose&gt;, and &lt;xsl:otherwise&gt; together act like a Select 
+      Case or a switch statement. Another frequently used XSL statement is 
+      &lt;xsl:for-each&gt;, which you can use to loop through all the tags of a 
+      certain type. The following is the typical way to use a for-each tag: </p>
+<p><pre><code>
+ &lt;xsl:for-each select="MSMAG/ARTICLES"&gt;
+     &lt;xsl:apply-templates select="FEATURE"/&gt;
+ &lt;/xsl:for-each&gt;
+</code></pre></p>
+<p>Note that once you select a node, the iteration will work only on its 
+      child nodes. The previous code demonstrates how to apply a template to all 
+      the FEATURE tags inside the ARTICLES node. Here, the XSL template is like 
+      a subroutine that works on a subset of tags. </p>
+      <h2>Creating HTML Tags on the Fly</h2> 
+      <p>I'll conclude this overview of XSL 
+      tags with a few words on creating HTML elements and attributes on the fly. 
+      In most cases, an XSL document is an HTML template. The processor writes 
+      out the various tags by reading the XML source code and applying the 
+      rules. Sometimes, however, you may need to create an HTML element or a 
+      simple attribute during processing. </p>
+      <p>A subtle problem you'll encounter is that the 
+      final HTML code must be XML-compliant, whether or not you use the version 
+      directive. This means that you must use quotes for attribute values, and 
+      closing tags for even basic tags. For example, for the horizontal line tag 
+      you must use &lt;HR /&gt; instead of &lt;HR&gt;.</p>
+      <p>If you want the value of a XML attribute to 
+      become the value of an HTML attribute, you must know how to manage quotes. 
+      Let's say you have the following XML code 
+</p>
+<p><pre><code>
+ &lt;MAGAZINE cover="march99.gif" /&gt;
+</code></pre></p>
+<p>and want the GIF file to become the source image of an &lt;IMG&gt; tag 
+      in the final HTML code. You may think to use a similar pattern in the XSL 
+      file: </p>
+<p><pre><code>
+ &lt;IMG id="cover" src=&lt;xsl:value-of select="@cover"&gt; /&gt;
+</code></pre></p>
+<p>But this doesn't work because the processor expects to find an opening 
+      quote after src=. If you enclose the &lt;xsl:value-of&gt; tag in quotes, 
+      then you'll be warned that a &lt; character can't be part of an attribute 
+      value.</p>
+ 
+      <p> possible solution is to force the XSL file to 
+      add a bit of script code to execute at startup (the onload event) that 
+      will set the src tag of the specified element: 
+ </p>
+<p><pre><code>
+ &lt;SCRIPT&gt;
+ function Init() {
+   s = &amp;quot;&lt;xsl:value-of select="MAGAZINE/@cover"/&gt;&amp;quot;;
+   document.all("cover").src = s;
+ }
+ &lt;/SCRIPT&gt;
+ &lt;BODY onload="Init()"&gt;
+</code></pre></p>
+<p>Since you aren't specifying the content of an attribute, you can put 
+      quotes around the tag &lt;xsl:value-of&gt;. This approach works, but it 
+      requires Internet Explorer 4.0 or higher because it exploits the Dynamic 
+      HTML object model. A solution that will work with any browser is to create 
+      the needed element or attribute at runtime: </p>
+
+<p><pre><code>
+ &lt;xsl:element name="img"&gt;
+   &lt;xsl:attribute name="src"&gt;
+     &lt;xsl:value-of select="MAGAZINE/@cover"/&gt;
+   &lt;/xsl:attribute&gt;
+ &lt;/xsl:element&gt;
+</code></pre></p>
+<p>The output is just what you were waiting for: </p>
+  
+<p><pre><code>
+ &lt;IMG src="march99.gif" /&gt;
+</code></pre></p>
+
+      <h2>The XML Object Model</h2>
+      <p>XSL can contain script code written 
+      in any language that supports Active Scripting. In virtually every case, 
+      the script code must work on the node that the processor is dealing with. 
+      More generally, it may need to get information from the XML source code. 
+      By using the this keyword, any function may access the current node and 
+      manipulate it through the methods of the Internet Explorer 5.0 XML object 
+      model.</p>
+      <p>Let's take an in-depth look at the source code 
+      I mentioned earlier. This code returns the cover title of the magazine: 
+     </p>
+<p><pre><code>
+ &lt;xsl:script language="JScript"&gt;
+ &lt;![CDATA[
+ function GetTitle() {
+   list = this.selectNodes("MSMAG/COVER");
+   if (list.length == 0)  // no cover node!
+     return "No title provided"; 
+   else {
+     coverAttribs = list.item(0).attributes;
+     return coverAttribs.getNamedItem("title").text;
+   }
+ } ]]&gt;
+ &lt;/xsl:script&gt;
+</code></pre></p>
+<p>This function is invoked in the main template, so the this keyword 
+      points to the parent of the root node. By calling selectNodes, you can 
+      select the node you need and access its collection of attributes. Notice 
+      that the XML object model in Internet Explorer 5.0 is significantly 
+      different from the one in Internet Explorer 4.0. </p>
+    
+      <p> <a 
+      href="cuttingtextfigs0799.htm#fig7"><b>Figure 
+      7</b></a> shows the complete XSL code that transforms an XML page written 
+      according to the language rules in <a 
+      href="cuttingtextfigs0799.htm#fig5"><b>Figure 
+      5</b></a> into an HTML page like the one shown in <b>Figure 
+      4</b>.</p>
+      <h2>Moving to ASP</h2> 
+
+      <p>So far I've written an XML file to 
+      describe magazine data and display it (under Internet Explorer 5.0) using 
+      the XSL information exposed within the file. To change the way the data is 
+      presented, you only need to replace the XSL file, which constitutes the 
+      HTML presentation layer for the XML source code. In principle, an XSL file 
+      could be used to convert the XML code (the data layer) into other 
+      renderable formats such as RTF.</p>
+    <p> <img alt="Figure 8: The XML Cycle" height=207 
+            src="../../images/Cuttingfig079908.gif" 
+            width=78></p><p><b>Figure 8: The XML Cycle</b> </p>
+           <p>Once 
+      you've defined a DTD or a data schema, you have an XML-based language with 
+      a well- defined syntax and an HTML rendering engine. The same XSL file is 
+      used for all the XML documents that follow the rules of the DTD. <b>Figure 
+      8</b> illustrates the development process; developers write XML documents 
+      and users see the HTML-based output through Internet Explorer 
+      5.0.</p>
+	  
+	  <p>Put this way, it seems that 
+      XML files replace HTML files in the development process. However, XML 
+      files are static objects, just as HTML pages were before the advent of 
+      ASP. Don't be fooled by the fact that you can embed script code and some 
+      logic into XSL. An XSL document is a general set of transformation rules 
+      that apply at the level of the XML language you're working with. If you 
+      need to create an XML file whose content must be decided at runtime, you 
+      can't rely on XSL unless you maintain separate XSL files for each XML 
+      document.</p>
+<p><img alt="Figure 9: An ASP Page that uses XML" 
+      height=283 
+      src="../../images/Cuttingfig079909.gif" 
+      width=380></p><p><b>Figure 9: An ASP Page that uses XML</b> </p>
+
+<p>
+But there is another solution: you 
+      can write ASP pages using XML instead of HTML tags. To do this seamlessly, 
+      just rename the XML file so it has an ASP file type, and put it in a 
+      directory on your Web server. In <b>Figure 9</b> you can see that the 
+      source code of the ASP page is pure XML code. Since the XML source code is 
+      an ASP page, you can add a &lt;%&#8230;%&gt; block within it. Of course, make 
+      sure that the final output is XML-compliant. For example, this is 
+      perfectly valid code:</p>
+<p><pre><code>
+ &lt;COVER
+    title=&lt;%=Request("Title")%&gt;
+    subtitle="What Every Web Developer Needs to Know"&gt;
+ &lt;/COVER&gt;
+</code></pre></p>
+<p>And nothing prevents you from navigating to a URL like this: </p>
+      
+<p><pre><code>
+ http://expoware/xml/mind0399.asp?Title="Windows 2000"
+</code></pre></p>
+
+      <h2>Supporting Other Browsers</h2>
+      <p>DTD validation and Direct Browsing 
+      are supported features on the client side, so dynamic XML files still 
+      require a browser capable of XSL processing. At press time, only Internet 
+      Explorer 5.0 supports XSL. However, the use of ASP code with the powerful 
+      XML object model can be of some help. The idea is to write your XML-based 
+      ASP pages with a special heading that can work around the browser's 
+      differences, like this: </p>
+<p><pre><code>
+ &lt;% 
+   uAgent = Request.ServerVariables("HTTP_USER_AGENT")
+   if Instr(uAgent, "MSIE 5.0") &lt;= 0 then
+     ' 1. Transform XML code into HTML
+     ' 2. Response.Write the HTML code
+     Response.End
+   end if
+ %&gt;
+</code></pre></p>
+<p>If the name of the calling browser 
+      contains the substring "MSIE 5.0", then the browser is Internet Explorer 
+      5.0 and you don't need any special processing. The XML source code can be 
+      sent as-is to the browser, which will then perform the required 
+      transformation. Otherwise, the XML-to-HTML transformation must take place 
+      on the server side so that the browser will receive pure HTML code.</p>
+ 
+      <p>There are two main steps in implementing this 
+      solution. First, the XML source code is converted to HTML using the XSL 
+      stylesheet information. Second, the final string is sent back to the 
+      browser using the ASP Response object.</p>
+      <p>The conversion from XML to HTML requires you to 
+      install a translation component on the server. This component may not 
+      support XSL. The Internet Explorer 5.0 XML object model is one such 
+      component, but you are free to use another. You could even write your own. 
+      Simple XML parsers exist in many forms, including Java language applets 
+      and COM objects. In last month's column I wrote one by embedding script 
+      code to parse XML code and output HTML text.</p>
+      <p>Most XML parsers require that you initialize 
+      the engine by passing it a file name. This is the case with the Internet 
+      Explorer 4.0 XML object model. If you want to pass an XML string, write it 
+      to a temporary text file before proceeding.</p>
+      <p>In this article, I assume that you have 
+      Internet Explorer 5.0 or at least its XML modules on the server, so that 
+      the following code can be used to create an instance of the Internet 
+      Explorer 5.0 XML parser: </p>
+<p><pre><code>
+ Set xml = Server.CreateObject("Microsoft.XMLDOM")
+</code></pre></p>
+<p><a 
+      href="cuttingtextfigs0799.htm#fig10"><b>Figure 
+      10</b></a> shows the full source code for an ASP page that detects the 
+      browser and returns a translated HTML page.</p>
+ 
+      <p>Two instances of the parser are needed because 
+      I'll be working with two separate XML documents: the XML file itself and 
+      the XSL file. Each document needs separate parsing. The ASP page is 
+      converted into HTML code and the result is returned to the browser.</p>
+      <p>The conversion assumes the presence of the 
+      original XML file in the same folder as the ASP page. (Of course, the XSL, 
+      DTD, and CSS files must also be there.) The XML file has the same path and 
+      name as the ASP file, but a different extension. If you don't want 
+      duplicate XML and ASP documents, you can extract the XML code from the ASP 
+      page. The assumption is that any XML-derived ASP page is identified by a 
+      heading of script code and the body of the XML document. This means that 
+      the XML code can be found after the first closing %&gt; (see <a 
+      href="cuttingtextfigs0799.htm#fig11"><b>Figure 
+      11</b></a>). Notice this is specified as 
+</p>
+<p><pre><code>
+ Chr(37) &amp; "&gt;" 
+</code></pre></p>
+to prevent confusion while parsing.
+     
+      <p>The code reads the ASP code into a variable, 
+      then strips off the characters until the closing %&gt;. What remains is 
+      assumed to be the XML body, and is written to a temporary file. This file 
+      is used to initialize the XML parser, and is deleted before the final call 
+      to Response.End. In this way, you deal only with ASP pages and can manage 
+      the XML portion of the process behind the scenes.</p>
+      <p><a 
+      href="cuttingtextfigs0799.htm#fig12"><b>Figure 
+      12</b></a> lists the full ASP code for an XML page that any browser can 
+      access and display. It requires only that the ASP page have a special code 
+      heading, and that an XML parser resides on the server. (The parser doesn't 
+      necessarily have to be Microsoft.XMLDOM.) <a 
+      href="cuttingtextfigs0799.htm#fig13"><b>Figure 
+      13</b></a> lists a JScript batch file for offline conversions between XML 
+      and HTML. Finally, <b>Figure 14</b> demonstrates how Netscape Communicator 
+      works with the code in <a 
+      href="cuttingtextfigs0799.htm#fig12"><b>Figure 
+      12</b></a>.</p>
+<p><img alt="Figure 14: Netscape does XML" height=259 
+      src="../../images/Cuttingfig079914.gif" 
+      width=380></p><p><b>Figure 14: Netscape does XML</b> </p>
+
+
+
+ <h2>New XML Server Pages?</h2>
+      <p>Let me summarize what I've 
+      discussed so far. The starting point is that Internet Explorer 5.0 
+      supports Direct Browsing of XML files. In other words, it can provide an 
+      HTML-based view of any XML content. The translation takes place on the 
+      client side, based on an XSL stylesheet document that's embedded in the 
+      XML body. As of this writing, no other browser provides a similar 
+      capability.</p>
+      <p>If you have to work with pages that render 
+      data, you will find it easier to describe the data with XML than to 
+      immerse yourself in the graphical details of the traditional HTML 
+      approach. However, by replacing the raw HTML with XML and XSL, you'll lose 
+      the features of dynamic ASP pages.</p>
+      <p>I've shown you how to rename XML files using an 
+      .asp extension to gain the benefits of ASP. Under Internet Explorer 5.0, 
+      the browser will transform the XML to HTML via XSL. With other browsers, 
+      if you have an XML parser on the server, you can use ASP to detect the 
+      browser, translate the XML to HTML, and send back pure HTML code.</p>
+      <p>Since the browser refers to an ASP page, you 
+      must extract the XML code to process it. You can maintain separate XML 
+      files with the same name as the ASP files, or you can dynamically extract 
+      the XML code from the ASP page and create a temporary file.</p>
+      <p>XSL is a powerful technology that you will want 
+      to try, but currently it can only be used with Internet Explorer 5.0. 
+      Combining XML with ASP enables you to offer compatibility with other 
+      browsers today.
+   </p>
+<p><i>From the July 1999 issue of Microsoft Internet Developer.</i>
+</p>
+
+<!--CONTENT END-->
+
+
+<p>&nbsp;</p>
+        </td>
+        <td valign="top" width="15">&nbsp;</td>
+    </tr>
+
+
+
+     
+    
+    <tr>
+        <td valign="top">&nbsp;</td>
+        <td valign="top">
+        <font face="Verdana, Arial, Helvetica"
+        size="1">&#169; 2000 Microsoft
+        Corporation. All rights reserved. Terms of Use.</font> 
+            <p></p>
+        </td>
+        <td valign="top">&nbsp;</td>
+    </tr>
+</table>
+</body>
+</html>

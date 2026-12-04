@@ -1,0 +1,97 @@
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+<meta name="MS.LOCALE" content="EN-US">
+<title>Microsoft Windows DNA XML Resource Kit Volume 2: What's New in the May 2000 Microsoft XML Parser Technology Preview</title>
+<link rel=stylesheet type="text/css" href="../../css/ie4.css">
+</head>
+
+<body bgcolor="#FFFFFF" text="#000000" leftmargin=0 topmargin=0>
+
+<table width="100%" border="0" cellspacing="0" cellpadding="0" valign="TOP">
+    <tr>
+        <td valign="top" width="23">
+		<img alt="" border=0 height="1" width="23" src="../../images/ts.gif" ></td>
+	<td>
+<h1>What's New in the May 2000 Microsoft XML Parser Technology Preview</h1>
+<p>&nbsp;</p>
+<!--CONTENT START-->
+<P>Charlie Heinemann<BR>Microsoft Corporation<br>May 2000</P>
+<p>&nbsp;</p>
+<!-- DOCUMENT CONTENT START -->
+
+
+<P>The May 2000 Microsoft® XML Parser (MSXML) Technology Preview is an update to the March 2000 technology preview. This latest release of MSXML represents a step beyond the March 2000 release, providing improved XSLT/XPath standard compliance, Simple API for XML (SAX) support and a number of bug fixes.</P>
+
+<P>This article outlines the new features in the May 2000 MSXML Technology Preview release. For more detailed information on the new features mentioned below, see the MSXML reference documentation that accompanies the parser.</P>
+
+<P>For information on the new features in the previous version of the MSXML Technology Preview, see <A HREF="msxmlprev.htm">What's New in the March Microsoft XML Parser Technology Preview</A>. Please note that any new features from the previous version continue to be supported in the May 2000 version.</P>
+
+<H2>Side-by-Side Functionality</H2>
+
+<P>There has been no change to the parser in this regard. The May 2000 MSXML Technology Preview has the same ProgIDs and ClassIDs as the March 2000 technology preview. The name of the actual file (Msxml3.dll) has also not changed for this release.</P>
+
+<H2>SAX2 Support</H2>
+
+<P>The May 2000 MSXML Technology Preview now contains an implementation of the SAX2 specification to enable low-level parsing of XML documents. The SAX2 implementation is a push model parser, representing the second generation of the SAX specification. The SAX2 parser can be used to improve performance in scenarios such as the following:
+
+<UL type=disc>
+	<LI>High-throughput situations where the application needs to quickly scan the XML document for a few particular nodes. For example, you may scan a purchase order for the name of the customer and then just pass it on.<BR><BR></LI>
+
+	<LI>Processing large documents on the server, where creating an entire DOM tree might be too expensive.</LI>
+</UL>
+
+<P>For the specific details concerning Microsoft's SAX2 implementation and for code samples, please see <A HREF="http://msdn.microsoft.com/xml/articles/SAX2Jumpstart.asp" target="_blank">SAX2 Jumpstart for XML Developers</A> <img src="../../images/leave-site.gif" width=17 height=11 border=0 alt="">.</P>
+
+<H2>XSLT/XPath Support</H2>
+
+<P>The following XSLT features are now implemented in this release.
+
+<UL type=disc>
+	<LI>&lt;xsl:import&gt;, which enables the importing of style sheets<BR><BR></LI>
+
+	<LI>&lt;xsl:apply-imports&gt;, which enables the overriding of imported template rules<BR><BR></LI>
+
+	<LI>&lt;xsl:number&gt;, which inserts a formatted number into the output document<BR><BR></LI>
+
+	<LI>&lt;xsl:attribute-set&gt;, which enables the creation and use of named attribute sets</LI>
+</UL>
+
+<P>The following XPath features are now implemented in this release.
+
+<UL type=disc>
+	<LI>following axis<BR><BR></LI>
+
+	<LI>preceding axis<BR><BR></LI>
+
+	<LI>following-sibling axis<BR><BR></LI>
+
+	<LI>preceding-sibling axis</LI>
+</UL>
+
+
+<!--CONTENT END-->
+
+
+<p>&nbsp;</p>
+        </td>
+        <td valign="top" width="15">&nbsp;</td>
+    </tr>
+
+
+
+     
+    
+    <tr>
+        <td valign="top">&nbsp;</td>
+        <td valign="top">
+        <font face="Verdana, Arial, Helvetica"
+        size="1">&#169; 2000 Microsoft
+        Corporation. All rights reserved. Terms of Use.</font> 
+            <p></p>
+        </td>
+        <td valign="top">&nbsp;</td>
+    </tr>
+</table>
+</body>
+</html>

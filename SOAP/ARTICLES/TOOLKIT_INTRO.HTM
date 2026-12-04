@@ -1,0 +1,85 @@
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+<meta name="MS.LOCALE" content="EN-US">
+<title>Microsoft Windows DNA XML Resource Kit Volume 2: Web Services and the SOAP Toolkit for Visual Studio 6.0</title>
+<link rel=stylesheet type="text/css" href="../../css/ie4.css">
+</head>
+
+<body bgcolor="#FFFFFF" text="#000000" leftmargin=0 topmargin=0>
+
+<table width="100%" border="0" cellspacing="0" cellpadding="0" valign="TOP">
+    <tr>
+        <td valign="top" width="23">
+		<img alt="" border=0 height="1" width="23" src="../../images/ts.gif" ></td>
+	<td>
+
+<h1>Web Services and the SOAP Toolkit for Visual Studio 6.0</h1>
+<p>&nbsp;</p>
+<!--CONTENT START-->
+
+
+
+<P>Microsoft Corporation<BR>
+May 2000</P>
+<p>&nbsp;</p>
+<p>
+<A href="soaptk.exe"><IMG ALT="Download Toolkit" BORDER=0 HEIGHT=16 WIDTH=16 src="../../images/icodownl.gif"></A> <A HREF="soaptk.exe" TITLE="Download the SOAP Toolkit for Visual Studio 6.0">Download the SOAP Toolkit for Visual Studio 6.0</A>.</p>
+
+<P>Application development is undergoing a major shift. Applications are no longer aggregations of basic operating system services, such as the file system and graphics system. Increasingly, applications integrate higher-level applications, such as a database or a transaction monitor, and add unique value on top of that integration. The developer can focus on unique business value rather than building infrastructure. The result is shorter time to market, higher developer productivity and, ultimately, higher-quality software. </P>
+
+<P>Web Services represent the next evolution of this shift, extending the concept of off-the-shelf software with that of software delivered as a service. Web Services are building blocks that enable developers to build and aggregate applications and services from local and remote resources for a range of clients. </P>
+
+<P>Conceptually, developers integrate this business logic into their applications by calling "Web APIs" just as they call local services. The difference is that this call can be routed across the Internet to a service residing on a remote system. For example, a service such as Microsoft® Passport could enable a developer to provide authentication for an application. By programming against the Passport service, the developer can take advantage of Passport's infrastructure and rely on Passport to maintain the database of users, make sure that it is up and running, backed up properly, and so on.</P>
+
+<P>The concept of distributing application logic over a network isn't new. The concept of distributing and integrating application logic over the Web is.</P>
+
+<P>Web Services call for systems that are loosely coupled—meaning you can change the implementation at either end of a connection and the application will continue working. Technically, this translates to using message-based, asynchronous technology to achieve robustness, and using Web protocols such as HTTP, SMTP, and, most importantly, using Extensible Markup Language (XML) to achieve universal reach.</P>
+
+<H2>XML on the Wire</H2>
+
+<P>The key to making Web Services work across the Web and its heterogeneous infrastructure is to agree to a simple data description format. That format is XML. Specifically, Web Services require XML for three things: the basic wire format, service description, and service discovery. </P>
+
+<P class=indent><B>Basic Wire Format.</B> At the lowest level, systems need to speak the same language. In particular, communicating applications need to have a set of rules for how they are going to represent different data types (for example, integers and arrays) and how they are going to represent commands (that is, what should be done with the data). Also, the applications need a way to extend this language when necessary. <A HREF="soaptemplate.htm">The Simple Object Access Protocol (SOAP)</A>, an implementation of XML, represents one common set of rules about how data and commands will be represented and extended. </P>
+
+<P class=indent><B>Service Description.</B> Once applications have general rules for how they will represent data types and commands, they need a way to describe the specific data and commands they accept. It's not enough for an application to say that it accepts integers; somehow, there must be a way to deterministically say that if you give it two integers it will multiply them. The Service Description Language (SDL) is an XML grammar that developers and development tools can use to represent the capabilities of a Web Service. </P>
+
+<P class=indent><B>Service Discovery.</B> The final layer required is a set of rules for how to locate a service's description: Where does a person (or a tool) look by default to discover a service's capabilities? You can easily imagine a simple specification that provides enough information so a person (or a tool) can easily locate an SDL description of the service.</P>
+
+<P>Once these three layers are in place, a developer can automatically find a Web Service, instantiate it as an object, integrate it into an application, and build enough infrastructure so that the resulting application can communicate back to the Web Service.</P>
+
+<H2>The SOAP Toolkit for Visual Studio 6.0</H2>
+
+<P>One example of that kind of infrastructure is the SOAP Toolkit for Visual Studio&reg; 6.0. Included in this toolkit is the infrastructure necessary to expose SOAP Web Services on Windows operating systems and to consume them using Visual Studio 6.0.</P>
+
+<P>Although you can expose Web Services using any programming language, object model or operating system, Microsoft Windows®, COM, and our tools make it a snap. The SOAP Toolkit automates all the key parts of creating a Web Service. </P>
+
+<P>If you have an existing COM component, the SOAP Toolkit makes it easy to turn it into a Web Service and to consume it in, for example, Microsoft Visual Basic®. The SOAP Toolkit includes a tool that will extract the type library from an existing COM component and turn it into an SDL contract that represents that component's capabilities. It will also produce other necessary files to implement the service for consumption, based on your preferences. (You can also generate this contract by hand.) </P>
+
+<P>Once you have a contract, it includes an extension for Visual Studio that will automatically turn the contract into a proxy that you can program against just like a local COM component. The Toolkit also contains SOAP listeners that receive SOAP calls and directs them to the appropriate service.</P>
+
+<!--CONTENT END-->
+
+
+<p>&nbsp;</p>
+        </td>
+        <td valign="top" width="15">&nbsp;</td>
+    </tr>
+
+
+
+     
+    
+    <tr>
+        <td valign="top">&nbsp;</td>
+        <td valign="top">
+        <font face="Verdana, Arial, Helvetica"
+        size="1">&#169; 2000 Microsoft
+        Corporation. All rights reserved. Terms of Use.</font> 
+            <p></p>
+        </td>
+        <td valign="top">&nbsp;</td>
+    </tr>
+</table>
+</body>
+</html>

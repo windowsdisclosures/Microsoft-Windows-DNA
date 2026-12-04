@@ -1,0 +1,219 @@
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+<meta name="MS.LOCALE" content="EN-US">
+<title>Microsoft Windows DNA XML Resource Kit Volume 2: XSL ISAPI Extension 1.1</title>
+<link rel=stylesheet type="text/css" href="../../css/ie4.css">
+</head>
+
+<body bgcolor="#FFFFFF" text="#000000" leftmargin=0 topmargin=0>
+
+<table width="100%" border="0" cellspacing="0" cellpadding="0" valign="TOP">
+    <tr>
+        <td valign="top" width="23">
+		<img alt="" border=0 height="1" width="23" src="../../images/ts.gif" ></td>
+	<td>
+<h1>XSL ISAPI Extension 1.1</h1>
+<p>&nbsp;</p>
+<!--CONTENT START-->
+
+<P>January 26, 2000</P>
+<P>The Microsoft XSL ISAPI Extension simplifies the task of performing 
+server-side XSL transformations. It features automatic execution of XSL style 
+sheets on the server, choosing alternate style sheets based on browser type, 
+style-sheet caching for improved server performance, the capability to specify 
+output encodings, and customizable error messages. This product is being made 
+available as a technology preview with full source code. (Note: version 1.0 was 
+not publicly released.)</P>
+<P><A href="xslisapi.exe"><IMG 
+alt=Download border=0 height=16 hspace=5 
+src="../../images/icodownl.gif" width=16> 
+Download the XSL ISAPI Extension 1.1 (82K)</A>. 
+<P>For more information about ISAPI Extensions, see 
+"<A href="http://msdn.microsoft.com/workshop/networking/isapi/isfilter.asp" target="_blank">Building ISAPI Filters and the CVTDOC Sample</A>." <img src="../../images/leave-site.gif" width="17" height="11" alt="Leave CD" border="0"></P>
+<H2>Installation</H2>
+<BLOCKQUOTE><B>Note</B>&nbsp;&nbsp;&nbsp;The following information is included 
+  as a readme in the download file.</BLOCKQUOTE>
+<P>Install the Microsoft XSL ISAPI Extension on a server running Internet 
+Information Services (IIS) as follows: 
+<OL>
+  <LI>Download xslisapi.dll. 
+  <LI>Place xslisapi.dll in your %SystemRoot%\SYSTEM32\INETSRV directory. 
+  <LI>From the <B>Internet Services Manager</B> console, open the 
+  <B>Properties</B> dialog box for the Default Web site, select the <B>Home 
+  Directory</B> tab, and click the <B>Configuration</B> button. 
+  <LI>Select the <B>App Mappings</B> tab and click <B>Add</B>. Specify 
+  xslisapi.dll as the executable and the extension as ".xml". If you are using 
+  IIS 5.0, specify <B>HEAD</B> and <B>GET</B> in the <B>Limit to</B> box. If you 
+  are using IIS 4 specify <B>PUT</B>, <B>POST&gt;</B>, and <B>DELETE</B> in the 
+  method exclusions box. 
+  <LI>Clear the <B>Script engine</B> check box, and select <B>Check that file 
+  exists</B>. Click <B>OK</B>. 
+  <LI>Select the <B>Home Directory</B> tab. In the <B>Execute Permissions</B> 
+  box, select <B>Scripts and Executables</B> so that the ISAPI Extension is 
+  allowed to execute over any XML document on your Web site. </LI></OL>
+<P>The ISAPI filter will now be live. The next <B>GET</B> request for an XML 
+document on your Web site will go through the ISAPI Extension.</P>
+<H2>Usage</H2>
+<P>The XSL ISAPI Extension is invoked each time that a file with the extension 
+".xml" is requested from the server. It checks the client browser type in the 
+HTTP user agent string and decides whether to pass the XML directly to the 
+client or to perform an XSL transformation and return the result.</P>
+<P>By default, the XSL ISAPI Extension passes XML directly to clients reporting 
+"MSIE 5" (Microsoft Internet Explorer 5) and attempts to perform XSL 
+transformation for all other browser clients.</P>
+<P>When performing server-side transformations, the XSL ISAPI Extension will 
+look for an &lt;?xml-stylesheet?&gt; processing instruction, such as the 
+following:</P><PRE>&lt;?xml-stylesheet type="text/xsl" href="style.xsl"?&gt;</PRE>
+<P>It takes the first one it encounters and uses the XSL style sheet referenced 
+in the <B>href</B> attribute. If the processing instruction does not specify 
+"text/xsl"<I>,</I> no processing is done. Specifically, server-side Cascading 
+Style Sheet (CSS) processing with <CODE>type="text/css"</CODE> is not supported, 
+and the XML is returned without processing.</P>
+<P>Different style sheets can be specified for server-side and client-side use 
+within the same processing instruction. By default the XSL ISAPI looks first for 
+an attribute called <B>server-href</B> and uses this to retrieve the XSL style 
+sheet instead of using the <B>href</B> attribute. In the following example, 
+"style-others.xsl" will be used for server-side transformations, and 
+"style-ie5.xsl" will be passed down for use by Internet Explorer 5:</P><PRE>&lt;?xml-stylesheet type="text/xsl" href="style-ie5.xsl"
+         server-href="style-others.xsl"?&gt;</PRE>
+<H2>Configuration</H2>
+<P>A config.xml file placed in the same directory as xslisapi.dll configures the 
+XSL ISAPI Extension. A basic config.xml file might look like this:</P><PRE>&lt;config&gt;
+ &lt;client name="MSIE 5.0; Windows NT 5.0" href="server-href"/&gt;
+ &lt;cache cleanup="3600"/&gt;
+ &lt;output encoding="utf-16"/&gt;
+&lt;/config&gt;</PRE>
+<P>Configuration files are optional. The configuration file is automatically 
+reloaded if the file is changed.</P>
+<H3>&lt;client&gt; Element</H3>
+<P>The configuration file can list exceptions to the default rules for acquiring 
+the correct XSL using &lt;client&gt; elements. Each &lt;client&gt; element 
+associates a user agent string (<B>name</B> attribute) with an attribute name in 
+the style-sheet processing instruction (<B>href</B> attribute). The ISAPI 
+Extension looks first for the requested attribute name when processing XSL for 
+the requested user agent.</P>
+<P>For example, a bad bug preventing XML browsing in Internet Explorer 5 shipped 
+with Windows 2000 Beta 3. In order to indicate that these user agents should use 
+server-side processing, the following &lt;client&gt;<B> </B>element could be 
+designated to use the XSL files specified in an attribute named "nt5b3-href" in 
+the style-sheet processing instruction:</P><PRE>&lt;client name="MSIE 5.0; Windows NT 5.0" href="nt4b3-href"/&gt;</PRE>
+<P>If no such "nt5b3-href" attribute was found, the ISAPI would revert to its 
+default behavior, looking first for a <B>server-href</B> attribute and then for 
+an <B>href</B> attribute. A document instance might thus contain: </P><PRE>&lt;?xml-stylesheet type="text/xsl" 
+         href="advanced.xsl"
+         server-href="ie4.xsl"
+         nt5b3-href="fixed.xsl"?&gt;</PRE>
+<H3>&lt;cache&gt; Element</H3>
+<P>The XSL ISAPI Extension caches XSL documents in memory for improved 
+performance. The default behavior is to hold on to XSL documents for up to one 
+hour. If they are not used within that hour, they are deleted from the cache. 
+The cache always checks the file-modified date and automatically updates XSL 
+files that have changed.</P>
+<P>The &lt;cache&gt; element allows this setting to be changed. The 
+<B>cleanup</B> attribute specifies the number of minutes to cache style sheets 
+before deleting them. The following command instructs the XSL ISAPI Extension to 
+cache documents for 60 hours (3600 minutes) before deleting them:</P><PRE>&lt;cache cleanup="3600"/&gt;</PRE>
+<H3>&lt;output&gt; Element</H3>
+<P>By default, the output of server-side XSL processing is Unicode (utf-16). 
+This can be changed by specifying an &lt;output&gt; element in the configuration 
+file. For example, the following command changes the default to utf-8:</P><PRE>&lt;output encoding="utf-8"/&gt;</PRE>
+<P>Supported encoding strings are "ucs-2," "utf-16," "utf-8," and 
+"windows-nnnn," where <I>nnnn</I> is an installed Windows code page. </P>
+<H2>Custom Errors</H2>
+<P>The XSL ISAPI Extension generates HTML-formatted error messages when it 
+encounters problems with server-size XSL transformations. For example, the XSL 
+file might not exist or the output encoding might not be supported. These errors 
+are transformed into HTML using a built-in XSL style sheet. You can override 
+this style sheet by placing a file called errors.xsl in the same directory as 
+the XSL ISAPI Extension. See the sample errors.xml file for an example of input 
+that the XSL must handle, and see the sample errors.xsl file for the source of 
+the built-in style sheet.</P>
+<H2>Source Code</H2>
+<P>Download the source code for the XSL ISAPI Extension, contained in 
+xslisapi-sources.zip.</P>
+<P>The XSL ISAPI project is comprised of the following source files. </P>
+<TABLE border=0 cellPadding=2 cellSpacing=2 class=clsRef width=589>
+
+  <TR bgColor=#a6caf0>
+    <TH vAlign=top><B>File name</B></TD> 
+    <TH vAlign=top><B>Purpose</B></TD> </TR>
+  <TR vAlign=top>
+    <TD bgColor=#eeeeee>Resource.h </TD>
+    <TD bgColor=#eeeeee>Defines constants used in resource files.</TD></TR>
+  <TR vAlign=top>
+    <TD bgColor=#eeeeee>StdAfx </TD>
+    <TD bgColor=#eeeeee>Contains standard include files used to build 
+      precompiled headers (does not use MFC).</TD></TR>
+  <TR vAlign=top>
+    <TD bgColor=#eeeeee>main</TD>
+    <TD bgColor=#eeeeee>Contains the DLL entry points.</TD></TR>
+  <TR vAlign=top>
+    <TD bgColor=#eeeeee>comutil</TD>
+    <TD bgColor=#eeeeee>Contains some helper functions for converting from 
+      ASCII to BSTR and back.</TD></TR>
+  <TR vAlign=top>
+    <TD bgColor=#eeeeee>hashtable</TD>
+    <TD bgColor=#eeeeee>A simple hashtable class with string key and 
+      <B>IUnknown</B> object.</TD></TR>
+  <TR vAlign=top>
+    <TD bgColor=#eeeeee>xslcache</TD>
+    <TD bgColor=#eeeeee>A cache of XSL documents built using hashtable and 
+      implementing the LRU cleanup algorithm.</TD></TR>
+  <TR vAlign=top>
+    <TD bgColor=#eeeeee>xmlhttpstream</TD>
+    <TD bgColor=#eeeeee>A special <B>IStream</B> wrapper on the 
+      EXTENSION_CONTROL_BLOCK.</TD></TR>
+  <TR vAlign=top>
+    <TD bgColor=#eeeeee>xslisapi</TD>
+    <TD bgColor=#eeeeee>The implementation of the CXmlIsapiExtension used by 
+      the DLL entry points. It handles loading of the configuration file, 
+      determining whether to do server-side processing, parsing of the 
+      &lt;xml-stylesheet&gt; processing tags, and the actual XSL transformation 
+      based on XSL documents returned from the cache.</TD></TR>
+  <TR vAlign=top>
+    <TD bgColor=#eeeeee>xslisapi.def </TD>
+    <TD bgColor=#eeeeee>Defines DLL entry points required by ISAPI 
+    extensions.</TD></TR>
+  <TR vAlign=top>
+    <TD bgColor=#eeeeee>xslisapi.dsp </TD>
+    <TD bgColor=#eeeeee>The Visual C++ 6.0 project file for building the 
+    DLL.</TD></TR>
+  <TR vAlign=top>
+    <TD bgColor=#eeeeee>xslisapi.rc </TD>
+    <TD bgColor=#eeeeee>Contains resources—mostly just version 
+  information.</TD></TR>
+  <TR vAlign=top>
+    <TD bgColor=#eeeeee>errors.xml</TD>
+    <TD bgColor=#eeeeee>Sample error XML format that errors.xsl is 
+    expecting.</TD></TR>
+  <TR vAlign=top>
+    <TD bgColor=#eeeeee>errors.xsl </TD>
+    <TD bgColor=#eeeeee>The built-in XSL style sheet for formatting errors 
+      (compiled as a custom resource).</TD></TR></TABLE>
+
+<!--CONTENT END-->
+
+
+<p>&nbsp;</p>
+        </td>
+        <td valign="top" width="15">&nbsp;</td>
+    </tr>
+
+
+
+     
+    
+    <tr>
+        <td valign="top">&nbsp;</td>
+        <td valign="top">
+        <font face="Verdana, Arial, Helvetica"
+        size="1">&#169; 2000 Microsoft
+        Corporation. All rights reserved. Terms of Use.</font> 
+            <p></p>
+        </td>
+        <td valign="top">&nbsp;</td>
+    </tr>
+</table>
+</body>
+</html>

@@ -1,0 +1,158 @@
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+<meta name="MS.LOCALE" content="EN-US">
+<title>Microsoft Windows DNA XML Resource Kit Volume 2: XSL to XSLT Converter 1.0</title>
+<link rel=stylesheet type="text/css" href="../../css/ie4.css">
+</head>
+
+<body bgcolor="#FFFFFF" text="#000000" leftmargin=0 topmargin=0>
+
+<table width="100%" border="0" cellspacing="0" cellpadding="0" valign="TOP">
+    <tr>
+        <td valign="top" width="23">
+		<img alt="" border=0 height="1" width="23" src="../../images/ts.gif" ></td>
+	<td>
+<h1>XSL to XSLT Converter 1.0</h1>
+<p>&nbsp;</p>
+<!--CONTENT START-->
+
+<p>January 26, 2000</p>
+<p>The xsl-xslt-converter.xslt style sheet updates Microsoft Internet Explorer 5 
+XSL style sheets to XSLT-compliant style sheets.</p>
+<p><a 
+href="xsltconv.exe"><img 
+alt=download border=0 height=16 hspace=5 
+src="../../images/icodownl.gif" width=16> 
+Download the XSL to XSLT Converter 1.0 (35K)</a>. 
+<blockquote><b>Note</b>&nbsp;&nbsp;&nbsp;The following information is included 
+  as a readme in the download file.</blockquote>
+<h2>Why Update?</h2>
+<p>The Microsoft XML Technology Preview Parser maintains backward compatibility 
+with Internet Explorer 5, and existing Internet Explorer 5 XSL style sheets will 
+continue to work. However, these style sheets are not compliant with the final 
+World Wide Web Consortium (W3C) XSLT Recommendation, starting with the fact that 
+XSLT uses a newer namespace. XSLT introduced a significant number of new 
+features subsequent to the release of Internet Explorer 5, and style sheets must 
+be updated to XSLT conformance before these features can be added.</p>
+<h2>How to Update a Style Sheet</h2>
+<p>The xsl-xslt-converter.xslt style sheet performs a number of changes: 
+<ul type=disc>
+  <li>Changes XSL and related namespaces 
+  <li>Adds required attributes and previously defaulted attribute values 
+  <li>Converts nested templates to modes 
+  <li>Converts &lt;xsl:eval&gt; and &lt;xsl:script&gt; blocks to an 
+  XSLT-conformant extension mechanism 
+  <li>Adds JScript implementations of XTLRuntime functions where necessary 
+  <li>Converts XSL Pattern syntax to XPath </li></ul>
+<p>The resulting style sheet will conform to the subset of the XSLT and XPath 
+recommendations implemented in the Microsoft XML Technology Preview Parser&nbsp; 
+but might also contain &lt;msxsl:script&gt; elements that will not be processed 
+by XSLT processors from other vendors. Vendor-specific implementations of 
+extension functions will need to be added for full interoperability.</p>
+<h2>How to Convert a Style Sheet</h2>
+<p>These instructions assume that the Microsoft XML Technology Preview Parser 
+has been installed.</p>
+<h3>Step 1</h3>
+<p>Download the style sheet and the convert.js script file: 
+<ul type=disc>
+  <li>xsl-xslt-converter.xslt (XSLT-compatible) 
+  <li>convert.js 
+  <li>xsl-xslt-converter.zip (contains xsl-xslt-converter.xslt and convert.js) 
+  </li></ul>
+<p>Run xsl-xslt-converter.xslt on your Internet Explorer 5 XSL style sheet.</p>
+<p>Convert.js is a Windows Scripting Host file that can be used to run 
+xsl-xslt-converter.xslt from an MS-DOS command line:</p><pre><code>WScript convert.js xsl-stylesheet [output-stylesheet]</code></pre>
+<p>If the <i>output-stylesheet</i><b> </b>parameter is omitted, a "t" is 
+appended to the <i>xsl-stylesheet</i> parameter. For example, <code>WScript 
+convert.js style.xsl</code> would create a new file named "style.xslt."</p>
+<h3>Step 2</h3>
+<p>While most style-sheet transformations will be complete at this time, a 
+number of constructs require manual intervention. The presence of these 
+constructs will be noted in a comment at the start of the XSLT file. Update 
+these constructs as follows: 
+<ul type=disc>
+  <li><b>ancestor</b> method—rewrite the expression to use the XPath ancestor 
+  axis. 
+  <li><b>context(</b>n<b>)</b> other than <b>context()</b> and 
+  <b>context(</b>-1<b>)</b>—rewrite the style sheet to declare an XSLT variable, 
+  and refer to it in the expression in place of <b>context(</b>n<b>).</b> 
+  <li>method invocation (!)—rewrite the expression to use XPath functional 
+  syntax. 
+  <li><b>value</b> method—rewrite the expression to use <b>number, string,</b> 
+  <b>boolean,</b> and so on. 
+  <li><b>date</b> method—rewrite the style sheet to treat dates as strings. 
+  <li>$not$—rewrite the expression to use the <b>not</b> function. 
+  <li>$all$—rewrite the expression as an "any" expression (the default). For 
+  example, <code>$all$ areacode = 202</code> becomes <code>not(areacode != 
+  202)</code>. 
+  <li>$ieq$, $ine$, $igt$, $ige$, $ilt$, $ile$—rewrite the expression to use the 
+  <b>translate</b> function to fold case before comparisons. 
+  <li>script functions relying on the <b>this</b> object implicitly (for 
+  example, <b>text</b> instead of <b>this.text</b>)—update the script to make 
+  explicit reference to the <b>this</b> object, or rewrite the script function 
+  completely. </li></ul>
+<h3>Step 3</h3>
+<p>You might want to optimize the resulting XSLT, reducing its size and 
+increasing its performance, and improving its readability and maintainability. 
+Consider: 
+<ul type=disc>
+  <li>Removing comments generated by xsl-xslt-converter.xslt. These are marked 
+  with the text [XSL-XSLT]. 
+  <li>Using attribute value templates instead of &lt;xsl:attribute&gt; tags 
+  where appropriate. This might improve the readability of the style sheet, but 
+  it has no functional consequence. 
+  <li>Reducing the number of calls to script by rewriting expressions to use 
+  XSLT variables and XPath built-in features and functions wherever possible. 
+  Keeping script calls to a minimum improves performance dramatically. 
+  <li>Removing unnecessary functions from the script implementation and 
+  eliminating redundant extension function declarations. This can reduce the 
+  size of the style sheet and improve compile times. 
+  <li>Replacing automatically generated mode names and extension function names 
+  with more readable names. </li></ul>
+<h2>Known Bugs</h2>
+<p>Version 1.0: 
+<ul type=disc>
+  <li>Style sheets containing VBScript are not supported. Any script in the 
+  original file will need to be manually updated. Mixing JScript and VBScript in 
+  a single style sheet is not supported, so calls to the XTLRuntime JScript 
+  functions will not work. 
+  <li>Style sheets starting with a literal result element are not supported. 
+  Convert the style sheet to use &lt;xsl:stylesheet&gt; before running the 
+  transformation. 
+  <li>Some of the more esoteric format strings supplied to 
+  <b>local:formatNumber</b> might not work correctly. The 
+  <b>local:formatNumber</b> JScript implementation is intended to balance the 
+  need for handling common cases with the size and complexity needed for 
+  comprehensive compatibility. It is recommended that you update style sheets to 
+  use the XSLT <b>formatNumber</b> function if problems arise. </li></ul>
+<h2>Future Plans</h2>
+<p>Future releases of this style sheet are expected to reduce the number of 
+constructs requiring manual intervention. </p>
+
+
+<!--CONTENT END-->
+
+
+<p>&nbsp;</p>
+        </td>
+        <td valign="top" width="15">&nbsp;</td>
+    </tr>
+
+
+
+     
+    
+    <tr>
+        <td valign="top">&nbsp;</td>
+        <td valign="top">
+        <font face="Verdana, Arial, Helvetica"
+        size="1">&#169; 2000 Microsoft
+        Corporation. All rights reserved. Terms of Use.</font> 
+            <p></p>
+        </td>
+        <td valign="top">&nbsp;</td>
+    </tr>
+</table>
+</body>
+</html>

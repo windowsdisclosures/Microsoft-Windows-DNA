@@ -1,0 +1,609 @@
+<HTML>
+<HEAD>
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso-8859-1">
+<META NAME="MS.LOCALE" CONTENT="EN-US">
+<TITLE>Microsoft Windows DNA XML Resource Kit Volume 2: Windows DNA Technical Articles</TITLE>
+<LINK REL=STYLESHEET TYPE="text/css" HREF="../../css/ie4.css">
+</HEAD>
+
+<BODY BGCOLOR="#FFFFFF" TEXT="#000000" LEFTMARGIN=0 TOPMARGIN=0>
+
+<TABLE WIDTH="100%" BORDER="0" CELLSPACING="0" CELLPADDING="0" VALIGN="TOP">
+    <TR>
+        <TD VALIGN="top" WIDTH="23">
+		<IMG ALT="" BORDER=0 HEIGHT=1 SRC="../../images/ts.gif" WIDTH=23></TD>
+	<TD>
+<H1><A NAME="windnadesign_step3"></A>Step 3: Define the Business Operations</H1>
+<P>&nbsp;</P>
+<!--CONTENT START-->
+
+
+
+
+
+<P>Defining an application's business operations involves:
+
+<UL type=disc>
+	<LI>Identifying the operations that reflect the business processes the application is being designed to automate.<BR><BR></LI>
+
+	<LI>Defining and publishing the syntax for each business operation request.</LI>
+</UL>
+
+<H2>Identify Operations that Reflect Business Processes</H2>
+
+<P>The DNA PurchaseOrder application defines business operations that reflect the process of selling books. These operations can be organized into four groups:
+
+<UL type=disc>
+	<LI>Account operations<BR><BR></LI>
+
+	<LI>Inventory operations<BR><BR></LI>
+
+	<LI>Line item operations<BR><BR></LI>
+
+	<LI>Purchase order operations</LI>
+</UL>
+
+<P>Tables 6-9 describe each of the operations defined by the DNA PurchaseOrder application.</P>
+
+<P class=label><B>Table 6. Account Operations Defined by the DNA PurchaseOrder Application</B></P>
+
+<TABLE border=1 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<td class=label width=24%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2"><B>Operation</B></FONT></TD>
+<td class=label width=76%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2"><B>Description</B></FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=24%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Create</FONT></TD>
+<td width=76%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Creates a new account in the underlying Accounts database table. This operation is only available to application "Administrators."</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=24%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">CreateRecordset</FONT></TD>
+<td width=76%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Creates a recordset containing detailed account information based on user-supplied selection criteria.</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=24%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">DecrementBalance</FONT></TD>
+<td width=76%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Decrements the balance of an account by a user-defined amount.</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=24%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Destroy</FONT></TD>
+<td width=76%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Deletes an account from the underlying Accounts database table. This operation is only available to application "Administrators."</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=24%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">IncrementBalance</FONT></TD>
+<td width=76%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Increments the balance of an account by a user-defined amount.</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=24%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Modify</FONT></TD>
+<td width=76%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Changes an existing account in the underlying Accounts database table. This operation is only available to application "Administrators."</FONT></TD>
+</TR>
+</TABLE><BR>
+
+<P class=label><B>Table 7. Inventory Operations Defined by the DNA PurchaseOrder Application</B></P>
+
+<TABLE border=1 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<td class=label width=22%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2"><B>Operation</B></FONT></TD>
+<td class=label width=78%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2"><B>Description</B></FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=22%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Create</FONT></TD>
+<td width=78%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Creates a new inventory item in the underlying Inventory database table. This operation is only available to application "Administrators."</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=22%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">CreateRecordset</FONT></TD>
+<td width=78%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Creates a recordset containing detailed inventory item information based on user-supplied selection criteria.</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=22%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">DecrementQOH</FONT></TD>
+<td width=78%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Decrements the quantities on hand of an inventory item by a user-defined number.</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=22%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Destroy</FONT></TD>
+<td width=78%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Deletes an inventory item from the underlying Inventory database table. This operation is only available to application "Administrators."</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=22%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">IncrementQOH</FONT></TD>
+<td width=78%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Increments the quantities on hand of an inventory item by a user-defined number.</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=22%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Modify</FONT></TD>
+<td width=78%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Changes an existing inventory item in the underlying Inventory database table. This operation is only available to application "Administrators."</FONT></TD>
+</TR>
+</TABLE><BR>
+
+<P class=label><B>Table 8. LineItem Operations Defined by the DNA PurchaseOrder Application</B></P>
+
+<TABLE border=1 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<td class=label width=31%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2"><B>Operation</B></FONT></TD>
+<td class=label width=69%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2"><B>Description</B></FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=31%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Create</FONT></TD>
+<td width=69%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Creates a new line item in the underlying LineItems database table.</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=31%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">CreateRecordset</FONT></TD>
+<td width=69%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Creates a recordset containing detailed line item information based on user-supplied selection criteria.</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=31%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Destroy</FONT></TD>
+<td width=69%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Deletes a line item from the underlying LineItems database table.</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=31%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">DestroyByPurchaseOrder</FONT></TD>
+<td width=69%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Deletes all of the line items associated with a particular purchase order.</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=31%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Modify</FONT></TD>
+<td width=69%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Changes an existing line item in the underlying LineItems database table.</FONT></TD>
+</TR>
+</TABLE><BR>
+
+<P class=label><B>Table 9. PurchaseOrder Operations Defined by the DNA PurchaseOrder Application</B></P>
+
+<TABLE border=1 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<td class=label width=22%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2"><B>Operation</B></FONT></TD>
+<td class=label width=78%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2"><B>Description</B></FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=22%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Cancel</FONT></TD>
+<td width=78%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Reverses the effects of creating a purchase order.</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=22%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Create</FONT></TD>
+<td width=78%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Creates a new purchase order in the underlying PurchaseOrders database table.</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=22%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">CreateRecordset</FONT></TD>
+<td width=78%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Creates a recordset containing detailed purchase order information based on user-supplied selection criteria.</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=22%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Destroy</FONT></TD>
+<td width=78%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Deletes a purchase order from the underlying PurchaseOrders database table.</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=22%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Modify</FONT></TD>
+<td width=78%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Changes an existing purchase order in the underlying PurchaseOrders database table.</FONT></TD>
+</TR>
+</TABLE><BR>
+
+<H2>Define and Publish the Syntax for Each Business Operation Request</H2>
+
+<P>Once the various business operations have been identified, request syntaxes for each must be defined and published, so perspective clients will know how to properly format requests for service. Developers are free to define and publish their business operation request syntaxes however they see fit (for example, COM interfaces, XML-encoded MSMQ messages, and so on). The request syntaxes for the DNA PurchaseOrder application are defined using Component Object Model (COM) interfaces, and published using a COM type library, which contains all the information perspective clients need to issue properly formatted requests.</P>
+
+<P>When defining request syntaxes for business operations, developers must take special care to ensure all of the data required to perform each individual business operation can be delivered with minimal trips across the network. Typically this involves supplying the required data as individual function arguments, or supplying the required data using a single ActiveX Data Objects (ADO) disconnected recordset, variant array, or persistable object. The DNA PurchaseOrder application uses the persistable object approach, in which "special" objects are used to represent the data required by individual business operations. When a business operation request is issued, the operation's corresponding special object marshals its internal state information to a byte stream, which is somehow transmitted across the network, where it is unmarshaled and used to initialize a local instance of the special object. The DNA PurchaseOrder application defines four COM interfaces that describe the data required to perform its various business operations:
+
+<UL type=disc>
+	<LI>IAccount—Used to marshal the data required to perform account operations.<BR><BR></LI>
+
+	<LI>IInventory—Used to marshal the data required to perform inventory operations.<BR><BR></LI>
+
+	<LI>ILineItem—Used to marshal the data required to perform line item operations.<BR><BR></LI>
+
+	<LI>IPurchaseOrder—Used to marshal the data required to perform purchase order operations.</LI>
+</UL>
+
+<P class=label><B>Table 10. The IAccount Interface Is Used to Marshal the Data Required to Perform Account Operations.</B></P>
+
+<TABLE border=1 cellpadding=5 cols=3 frame=below rules=rows>
+
+<TR VALIGN="top">
+<td class=label width=33%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2"><B>Property/method</B></FONT></TD>
+<td class=label width=15%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2"><B>Data type</B></FONT></TD>
+<td class=label width=52%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2"><B>Description</B></FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=33%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">(P) ID</FONT></TD>
+<td width=15%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Long</FONT></TD>
+<td width=52%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Uniquely identifies each account.</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=33%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">(P) FirstName</FONT></TD>
+<td width=15%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">String</FONT></TD>
+<td width=52%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">The first name of the account owner.</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=33%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">(P) LastName</FONT></TD>
+<td width=15%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">String</FONT></TD>
+<td width=52%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">The last name of the account owner.</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=33%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">(P) AddressLine1</FONT></TD>
+<td width=15%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">String</FONT></TD>
+<td width=52%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">The address of the account owner.</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=33%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">(P) AddressLine2</FONT></TD>
+<td width=15%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">String</FONT></TD>
+<td width=52%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">The address of the account owner.</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=33%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">(P) City</FONT></TD>
+<td width=15%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">String</FONT></TD>
+<td width=52%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">The city of the account owner.</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=33%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">(P) State</FONT></TD>
+<td width=15%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">String</FONT></TD>
+<td width=52%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">The state of the account owner.</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=33%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">(P) Phone</FONT></TD>
+<td width=15%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">String</FONT></TD>
+<td width=52%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">The phone number of the account owner.</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=33%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">(P) Email</FONT></TD>
+<td width=15%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">String</FONT></TD>
+<td width=52%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">The e-mail address of the account owner.</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=33%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">(P) Balance</FONT></TD>
+<td width=15%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Currency</FONT></TD>
+<td width=52%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">The balance of the account.</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=33%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">(P) Limit</FONT></TD>
+<td width=15%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Currency</FONT></TD>
+<td width=52%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">The credit limit of the account.</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=33%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">(M) MarshalToPropertyBag</FONT></TD>
+<td width=15%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Byte()</FONT></TD>
+<td width=52%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Marshals the object into a property bag and returns the bag's contents as an array of bytes.</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=33%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">(P) Valid</FONT></TD>
+<td width=15%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Boolean</FONT></TD>
+<td width=52%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Reflects whether the object has any invalid properties.</FONT></TD>
+</TR>
+</TABLE><BR>
+
+<P class=label><B>Table 11. The IInventory Interface Is Used to Marshal the Data Required to Perform Inventory Operations.</B></P>
+
+<TABLE border=1 cellpadding=5 cols=3 frame=below rules=rows>
+
+<TR VALIGN="top">
+<td class=label width=33%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2"><B>Property/method</B></FONT></TD>
+<td class=label width=15%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2"><B>Data type</B></FONT></TD>
+<td class=label width=52%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2"><B>Description</B></FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=33%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">(P) ID</FONT></TD>
+<td width=15%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Long</FONT></TD>
+<td width=52%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Uniquely identifies each inventory item.</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=33%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">(P) Description</FONT></TD>
+<td width=15%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">String</FONT></TD>
+<td width=52%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">A description of the item.</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=33%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">(P) Price</FONT></TD>
+<td width=15%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Currency</FONT></TD>
+<td width=52%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">The price of the item.</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=33%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">(P) QOH</FONT></TD>
+<td width=15%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Long</FONT></TD>
+<td width=52%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">The quantity on hand.</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=33%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">(M) MarshalToPropertyBag</FONT></TD>
+<td width=15%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Byte()</FONT></TD>
+<td width=52%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Marshals the object into a property bag and returns the bag's contents as an array of bytes.</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=33%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">(P) Valid</FONT></TD>
+<td width=15%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Boolean</FONT></TD>
+<td width=52%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Reflects whether the object has any invalid properties.</FONT></TD>
+</TR>
+</TABLE><BR>
+
+<P class=label><B>Table 12. The ILineItem Interface Is Used to Marshal the Data Required to Perform Line Item Operations.</B></P>
+
+<TABLE border=1 cellpadding=5 cols=3 frame=below rules=rows>
+
+<TR VALIGN="top">
+<td class=label width=33%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2"><B>Property/method</B></FONT></TD>
+<td class=label width=15%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2"><B>Data type</B></FONT></TD>
+<td class=label width=52%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2"><B>Description</B></FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=33%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">(P) ID</FONT></TD>
+<td width=15%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Long</FONT></TD>
+<td width=52%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Uniquely identifies each line item.</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=33%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">(P) PurchaseOrderID</FONT></TD>
+<td width=15%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Long</FONT></TD>
+<td width=52%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">The unique identifier of the purchase order to which the line item belongs.</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=33%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">(P) Item</FONT></TD>
+<td width=15%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">IInventory</FONT></TD>
+<td width=52%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">The inventory item being purchased.</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=33%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">(P) Price</FONT></TD>
+<td width=15%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Currency</FONT></TD>
+<td width=52%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">The price for which the inventory item is being sold.</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=33%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">(P) Quantity</FONT></TD>
+<td width=15%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Long</FONT></TD>
+<td width=52%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">The number of inventory items being purchased.</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=33%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">(M) MarshalToPropertyBag</FONT></TD>
+<td width=15%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Byte()</FONT></TD>
+<td width=52%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Marshals the object into a property bag and returns the bag's contents as an array of bytes.</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=33%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">(P) Valid</FONT></TD>
+<td width=15%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Boolean</FONT></TD>
+<td width=52%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Reflects whether the object has any invalid properties.</FONT></TD>
+</TR>
+</TABLE><BR>
+
+<P class=label><B>Table 13. The IPurchaseOrder Interface Is Used to Marshal the Data Required to Perform Purchase Order Operations.</B></P>
+
+<TABLE border=1 cellpadding=5 cols=3 frame=below rules=rows>
+
+<TR VALIGN="top">
+<td class=label width=33%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2"><B>Property/method</B></FONT></TD>
+<td class=label width=16%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2"><B>Data type</B></FONT></TD>
+<td class=label width=51%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2"><B>Description</B></FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=33%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">(P) ID</FONT></TD>
+<td width=16%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Long</FONT></TD>
+<td width=51%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Uniquely identifies each purchase order.</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=33%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">(P) AccountID</FONT></TD>
+<td width=16%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Long</FONT></TD>
+<td width=51%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">The account to which the order should be charged.</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=33%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">(P) OrderDate</FONT></TD>
+<td width=16%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Date</FONT></TD>
+<td width=51%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">The data the purchase was made.</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=33%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">(P) SubTotal</FONT></TD>
+<td width=16%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Currency</FONT></TD>
+<td width=51%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">The sum of (the quantity of each line item x the price of each line item) the purchases.</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=33%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">(P) ShippingHandling</FONT></TD>
+<td width=16%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Currency</FONT></TD>
+<td width=51%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">The cost to ship the order.</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=33%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">(P) TaxRate</FONT></TD>
+<td width=16%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Double</FONT></TD>
+<td width=51%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">The percentage of tax to be levied.</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=33%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">(P) Tax</FONT></TD>
+<td width=16%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Currency</FONT></TD>
+<td width=51%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">The sum of (SubTotal + ShippingHandling) x TaxRate.</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=33%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">(P) Total</FONT></TD>
+<td width=16%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Currency</FONT></TD>
+<td width=51%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">The sum of (SubTotal + ShippingHandling + Tax).</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=33%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">(P) ShipToFirstName</FONT></TD>
+<td width=16%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">String</FONT></TD>
+<td width=51%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">The first name of the order recipient.</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=33%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">(P) ShipToLastName</FONT></TD>
+<td width=16%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">String</FONT></TD>
+<td width=51%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">The last name of the order recipient.</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=33%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">(P) ShipToAddressLine1</FONT></TD>
+<td width=16%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">String</FONT></TD>
+<td width=51%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">The address of the order recipient.</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=33%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">(P) ShipToAddressLine2</FONT></TD>
+<td width=16%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">String</FONT></TD>
+<td width=51%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">The address of the order recipient.</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=33%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">(P) ShipToCity</FONT></TD>
+<td width=16%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">String</FONT></TD>
+<td width=51%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">The city of the order recipient.</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=33%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">(P) ShipToState</FONT></TD>
+<td width=16%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">String</FONT></TD>
+<td width=51%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">The state of the order recipient.</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=33%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">(P) ShipToPhone</FONT></TD>
+<td width=16%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">String</FONT></TD>
+<td width=51%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">The phone number of the order recipient.</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=33%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">(P) ShipToEmail</FONT></TD>
+<td width=16%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">String</FONT></TD>
+<td width=51%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">The e-mail address of the order recipient.</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=33%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">(P) LineItems</FONT></TD>
+<td width=16%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">ILineItems</FONT></TD>
+<td width=51%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">The ILineItems of the object that manages the purchase order's individual line items.</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=33%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">(M) MarshalToPropertyBag</FONT></TD>
+<td width=16%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Byte()</FONT></TD>
+<td width=51%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Marshals the object into a property bag and returns the bag's contents as an array of bytes.</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=33%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">(P) Valid</FONT></TD>
+<td width=16%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Boolean</FONT></TD>
+<td width=51%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Reflects whether the object has any invalid properties.</FONT></TD>
+</TR>
+</TABLE><BR>
+
+<P>The DNA PurchaseOrder application also defines the ILineItems interface, which provides an easy way to manage the various individual line items associated with a particular purchase order.</P>
+
+<P class=label><B>Table 14. The ILineItems Interface Is Used to Manage the Various Individual Line Items Associated with a Particular Purchase Order.</B></P>
+
+<TABLE border=1 cellpadding=5 cols=3 frame=below rules=rows>
+
+<TR VALIGN="top">
+<td class=label width=33%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2"><B>Property/method</B></FONT></TD>
+<td class=label width=16%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2"><B>Data type</B></FONT></TD>
+<td class=label width=51%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2"><B>Description</B></FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=33%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">(M) Add</FONT></TD>
+<td width=16%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Boolean</FONT></TD>
+<td width=51%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Adds a line item to the purchase order.</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=33%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">(P) Count</FONT></TD>
+<td width=16%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Long</FONT></TD>
+<td width=51%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Returns the number of line items associated with the purchase order.</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=33%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">(P) Item</FONT></TD>
+<td width=16%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">ILineItem</FONT></TD>
+<td width=51%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Returns line item #n from the purchase order.</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=33%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">(M) Remove</FONT></TD>
+<td width=16%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Boolean</FONT></TD>
+<td width=51%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Removes line item #n from the purchase order.</FONT></TD>
+</TR>
+</TABLE><BR>
+
+<P class=label><B>To define the COM interfaces that clients will use to request the business operations defined by the DNA PurchaseOrder application</B>
+
+<OL>
+	<LI>Start Visual Basic if it's not already running.<BR><BR></LI>
+
+	<LI>From the <B>File </B>menu, select <B>New Project</B>.<BR><BR></LI>
+
+	<LI>Select <B>ActiveX DLL </B>from the <B>New Project </B>window and click <B>OK</B>.<BR><BR></LI>
+
+	<LI>From the <B>Project </B>menu, select <B>Project1 Properties</B>, type <I>POInterfaces</I> in the <B>Project Name</B> text box, and click <B>OK</B>.<BR><BR></LI>
+
+	<LI>From the <B>Project</B> menu, select <B>References</B>, place a check mark next to <B>Microsoft ActiveX Data Access Objects 2.1 Library</B> in the <B>Available References</B> list box, and click <B>OK</B>.<BR><BR></LI>
+
+	<LI>Create eight additional class modules (for a total of nine) to contain the interface definitions, and name them <B>IAccount</B>, <B>IAccountExec</B>, <B>IInventory</B>, <B>IInventoryExec</B>, <B>ILineItem</B>, <B>ILineItemExec</B>, <B>ILineItems</B>, <B>IPurchaseOrder</B>, and <B>IPurchaseOrderExec </B>interface definitions.<BR><BR></LI>
+
+	<LI>Define each interface using the code in <A HREF="windnadesign_listings.htm#windnadesign_topic6">Listings 6-14</A>.</LI>
+</OL>
+
+<P>Once all of the interfaces have been defined, save your work, and compile the ActiveX DLL into POInterfaces.dll. POInterfaces.dll will contain all the request syntaxes for the various business operations defined by the DNA PurchaseOrder application.</P>
+
+<!--CONTENT END-->
+
+
+<P>&nbsp;</P>
+        </TD>
+        <TD VALIGN="top" WIDTH="15">&nbsp;</TD>
+    </TR>
+
+
+
+     
+    
+    <TR>
+        <TD VALIGN="top">&nbsp;</TD>
+        <TD VALIGN="top">
+        <FONT FACE="Verdana, Arial, Helvetica"
+        SIZE="1">&#169; 2000 Microsoft
+        Corporation. All rights reserved. Terms of Use.</FONT> 
+            <P></P>
+        </TD>
+        <TD VALIGN="top">&nbsp;</TD>
+    </TR>
+</TABLE>
+</BODY>
+</HTML>

@@ -1,0 +1,513 @@
+<HTML>
+<HEAD>
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso-8859-1">
+<META NAME="MS.LOCALE" CONTENT="EN-US">
+<TITLE>Microsoft Windows DNA XML Resource Kit Volume 2: Duwamish Books Sample Application</TITLE>
+<LINK REL=STYLESHEET TYPE="text/css" HREF="../../css/ie4.css">
+</HEAD>
+
+<BODY BGCOLOR="#FFFFFF" TEXT="#000000" LEFTMARGIN=0 TOPMARGIN=0>
+
+<TABLE WIDTH="100%" BORDER="0" CELLSPACING="0" CELLPADDING="0" VALIGN="TOP">
+    <TR>
+        <TD VALIGN="top" WIDTH="23">
+		<IMG ALT="" BORDER=0 HEIGHT=1 SRC="../../images/ts.gif" WIDTH=23></TD>
+	<TD>
+	<!--THIRD LEVEL NAVIGATION START-->
+	<TABLE ALIGN=RIGHT WIDTH=150 CELLPADDING=0 CELLSPACING=0 BORDER=0 BORDERCOLOR="#FFFFFF" BGCOLOR="#ffffff">
+<TR><TD>
+<TABLE ALIGN=RIGHT CELLPADDING="0" CELLSPACING="0" WIDTH="100%" BORDER="0">
+
+<TR>
+<TD BGCOLOR="#3366CC" WIDTH=10 VALIGN="top"><IMG SRC="../../images/tab-leftoff.gif" WIDTH=10 HEIGHT=17 BORDER=0 ALT=""></TD>
+<TD BGCOLOR="#3366CC" COLSPAN="1" CLASS="clsCategory"><FONT COLOR="#FFFFFF">&nbsp;</FONT></TD>
+		</TR>
+		
+<TR>
+<TD HEIGHT="1" COLSPAN="2" VALIGN="top" BGCOLOR="#FFFFFF">&nbsp;
+</TD>
+</TR>
+<TR>
+<TD BGCOLOR="#FFFFFF" VALIGN=TOP><FONT SIZE=1>
+<SPAN CLASS="clsLeftNavDot">&nbsp;&#149;&nbsp;</SPAN></FONT></TD>
+<TD BGCOLOR="#FFFFFF"><FONT SIZE=1><a href="dw1intro.htm">An Introduction to the Duwamish Books Sample Application</a></FONT>
+</TD>
+</TR>
+
+
+
+<TR>
+<TD HEIGHT="7" COLSPAN="2" VALIGN="top" BGCOLOR="#FFFFFF"></TD>
+</TR>
+
+<TR>
+<TD BGCOLOR="#FFFFFF" VALIGN=TOP><SPAN CLASS="clsLeftNavDot">&nbsp;&#149;&nbsp;</SPAN></TD>
+<TD BGCOLOR="#FFFFFF"><FONT SIZE="1">
+<a href="sampleapp.htm">Duwamish Books, Phase 4: Welcome to the Web</a></FONT>
+</TD>
+</TR>
+
+<TR>
+<TD HEIGHT="7" COLSPAN="2" VALIGN="top" BGCOLOR="#FFFFFF"></TD>
+</TR>
+
+<TR>
+<TD BGCOLOR="#FFFFFF" VALIGN=TOP><SPAN CLASS="clsLeftNavDot">&nbsp;&#149;&nbsp;</SPAN></TD>
+<TD BGCOLOR="#FFFFFF"><FONT SIZE="1"><a href="d4wflapi.htm">The Duwamish Books, Phase 4 Workflow API Reference</a></FONT>
+</TD>
+</TR>
+
+<TR>
+<TD HEIGHT="7" COLSPAN="2" VALIGN="top" BGCOLOR="#FFFFFF"></TD>
+</TR>
+<TR>
+<TD BGCOLOR="#FFFFFF" VALIGN=TOP><SPAN CLASS="clsLeftNavDot">&nbsp;&#149;&nbsp;</SPAN></TD>
+<TD BGCOLOR="#FFFFFF"><FONT SIZE="1"><a href="d4appcmp.htm"><b>Three Approaches for Three Client Types</b></a></FONT>
+</TD>
+</TR>
+
+<TR>
+<TD HEIGHT="7" COLSPAN="2" VALIGN="top" BGCOLOR="#FFFFFF"></TD>
+</TR>
+
+
+<TR>
+<TD HEIGHT="7" COLSPAN="2" VALIGN="top" BGCOLOR="#FFFFFF"></TD>
+</TR>
+<TR>
+<TD BGCOLOR="#FFFFFF" VALIGN=TOP><SPAN CLASS="clsLeftNavDot">&nbsp;&#149;&nbsp;</SPAN></TD>
+<TD BGCOLOR="#FFFFFF"><FONT SIZE="1"><a href="d4wfldes.htm">Workflow Design for a Web Commerce Application</a></FONT>
+</TD>
+</TR>
+
+<TR>
+<TD HEIGHT="7" COLSPAN="2" VALIGN="top" BGCOLOR="#FFFFFF"></TD>
+</TR>
+<TR>
+<TD BGCOLOR="#FFFFFF" VALIGN=TOP><SPAN CLASS="clsLeftNavDot">&nbsp;&#149;&nbsp;</SPAN></TD>
+<TD BGCOLOR="#FFFFFF"><FONT SIZE="1"><a href="d4setup.htm">Installing Duwamish Books, Phase 4</a></FONT>
+</TD>
+</TR>
+
+<TR>
+<TD HEIGHT="7" COLSPAN="2" VALIGN="top" BGCOLOR="#FFFFFF"></TD>
+</TR>
+
+</TABLE>
+</TD></TR>
+</TABLE>
+
+<!--THIRD LEVEL NAVIGATION END-->
+<H1><A NAME="d4appcmp"></A>Three Approaches for Three Client Types</H1>
+<P>&nbsp;</P>
+<!--CONTENT START-->
+
+
+
+
+<H3>Duwamish Books, Phase 4</H3>
+
+<P>Paul Johns<BR>
+Microsoft Developer Network</P>
+
+<P>August 1999</P>
+
+<P><B>Summary:</B> Discusses the new Web-based client strategy employed in Phase 4 of the Duwamish Books sample application. (12 printed pages)</P>
+
+<H2><A NAME="d4appcmp_topic1"></A>Introduction</H2>
+
+<P>In this article, we'll talk about the new Web-based client strategy for the MSDN Duwamish Books sample application. This strategy includes implementing three different client types to make our application available to as many browsers as possible while also taking advantage of the latest browser technologies. We'll discuss how the architecture to serve those three client types works and why certain design decisions were made.</P>
+
+<H3>Moving Duwamish Books to the Web</H3>
+
+<P>There are a lot of changes to the Duwamish Books sample application from phase to phase, but Phase 4 is by far the most exciting. This is where the application enables Duwamish Books to go into a fundamentally new business: selling books over the Web. The previous phases of the sample application have supported Duwamish Books as its business grew from one small store to a chain of stores, but this phase enables a <I>new</I> business that simply wouldn't be possible without this technology. In other words, this is the phase that should <I>really</I> help Duwamish Books make it big.</P>
+
+<P>There are more than just client changes that have to be made—we made many changes designed to ensure that Duwamish Books would scale up to whatever customer demands we might have. To get an overview of all the changes and enhancements, see <A HREF="sampleapp.htm">"Duwamish Books, Phase 4: Welcome to the Web."</A></P>
+
+<H3>Not Just Visual Basic Anymore</H3>
+
+<P>In previous phases of the Duwamish Books sample application, the clients have always been Microsoft® Visual Basic® clients and the users always employees of Duwamish Books connected via private network to Duwamish Books servers. That's all well and good—but what if you want to allow your customers to connect directly to you via the Internet? Are you going to require them to download and run a Visual Basic application so they can buy from you? If you do, how many customers will you have, and how soon will you be out of business? Clearly, if you're going to do business over the Internet, you'll need to support Web browser clients.</P>
+
+<H3>A Browsing We Will Go…</H3>
+
+<P>So, the most salient change between Phase 3.5 and Phase 4 is in the client layer: Instead of clients written in Visual Basic, Phase 4 uses Web browser clients connected to Duwamish Books via the Internet.</P>
+
+<P>If we were still using the Duwamish Books sample application only inside the company, we could limit the number of client types we support to one (or perhaps two). But because customers will be using a variety of browsing technologies, Duwamish Books supports three different client types:
+
+<UL type=disc>
+	<LI>Microsoft Internet Explorer 5.0 using XML and XSL<BR><BR></LI>
+
+	<LI>Internet Explorer 4.0 using data binding (where a data source object—either a Microsoft ActiveX® Control or Java applet that provides data via a standard interface—is connected to an HTML table)<BR><BR></LI>
+
+	<LI>Older HTML 3.2 clients (without scripting)</LI>
+</UL>
+
+<P>Customers using any browsing technology have access to the same set of functionality, although the technology for expressing, formatting, and sending the data is vastly different. The three clients provide the same functionality—using different methods and somewhat different user interfaces—to their users. However, the Internet Explorer clients have better performance (both on the client and server sides). The techniques developed in this phase can be used to support other types of clients, such as clients that support dynamic HTML (DHTML) but not data source objects, earlier versions of HTML, or HTML and/or XML on handheld devices. You can even support Visual Basic clients if you want!</P>
+
+<H3>Layered Architecture: Making It Possible to Reuse Code</H3>
+
+<P>Regular readers will recall that Duwamish Books is comprised of several layers, including the data source and data access layers, business Logic and workflow layers, formatting layers, and presentation layers (see Figure 1). Although Duwamish Books supports three types of clients (and could support more!), most of the layers do not change regardless of the client being used. That means the internal data format is the same regardless of client type: Data is stored in a relational database, accessed and manipulated with COM objects running under Microsoft Transaction Server (MTS), and converted into a canonical XML format for use by the clients. By "canonical XML," we mean that there is one common XML format for representing the data in the Workflow layer regardless of what client type will eventually receive the data.</P>
+
+<P><TABLE WIDTH="100%" BORDER="0" CELLSPACING="2" CELLPADDING="5">
+<TR VALIGN="top">
+<TH WIDTH=33% BGCOLOR="#C0C5DE"><CENTER><font FACE="VERDANA" size="2" COLOR="#006633"><B><A style="color:#006633;" HREF="d4appcmp.htm#d4appcmp_type1">Client 1</A><BR>for<BR>HTML 3.2 Browsers</B></FONT>
+</CENTER></TH>
+<TH WIDTH=33% BGCOLOR="#C0C5DE"><CENTER><font FACE="VERDANA" size="2" COLOR="#660000"><B><A style="color:#660000;" HREF="d4appcmp.htm#d4appcmp_type2">Client 2</A><BR>for<BR>Internet Explorer 4.0</B></FONT>
+</CENTER></TH>
+<TH WIDTH=34% BGCOLOR="#C0C5DE"><CENTER><font FACE="VERDANA" size="2" COLOR="#000033"><B><A style="color:#000033;" HREF="d4appcmp.htm#d4appcmp_type3">Client 3</A><BR>for<BR>Internet Explorer 5</B></FONT>
+</CENTER></TH>
+</TR>
+<TR VALIGN="top">
+<td WIDTH=33% BGCOLOR="#C0C5DE"><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">&nbsp;</FONT></TD>
+<td WIDTH=33% BGCOLOR="#E9E99E"><FONT FACE="Verdana, Arial, Helvetica" SIZE="2"><font FACE="VERDANA" size="2" COLOR="#660000"><CENTER><A style="color:#666600" HREF="d4appcmp.htm#d4appcmp_dso">Data source object (DSO)</A>: data binding and client-side XML data cache</CENTER></FONT></FONT></TD>
+<td WIDTH=34% BGCOLOR="#E9E99E"><FONT FACE="Verdana, Arial, Helvetica" SIZE="2"><font FACE="VERDANA" size="2" COLOR="#000033"><CENTER>Formatting: XML+XSL=HTML</CENTER></FONT></FONT></TD>
+</TR>
+</TABLE>
+<BR>
+<CENTER><img src="d4intro_internet.gif" WIDTH=450 HEIGHT=70 BORDER=0 ALT=""></CENTER>
+<BR>
+<TABLE CELLPADDING=4 CELLSPACING=0 WIDTH="100%" BORDER=0>
+<TR VALIGN="top">
+<td WIDTH=100% BGCOLOR="#E9E99E" COLSPAN=3><FONT FACE="Verdana, Arial, Helvetica" SIZE="2"><CENTER><A style="color:#666600" HREF="d4wfldes.htm"><B>ASP Scripting</B></A></CENTER></font></td>
+</TR>
+<TR VALIGN="top">
+<td WIDTH=33% BGCOLOR="#E9E99E"><FONT FACE="Verdana, Arial, Helvetica" SIZE="2"><font FACE="VERDANA" size="2" COLOR="#006633"><CENTER><A style="color:#006633" HREF="d4appcmp.htm#d4appcmp_html1">Stores HTML data</A> in <A style="color:#006633" HREF="http://msdn.microsoft.com/library/techart/d4cache.htm" target="_blank">Cache</A></CENTER></FONT></FONT></TD>
+<td WIDTH=33% BGCOLOR="#E9E99E"><FONT FACE="Verdana, Arial, Helvetica" SIZE="2"><font FACE="VERDANA" size="2" COLOR="#660000"><CENTER><A style="color:#660000" HREF="d4appcmp.htm#d4appcmp_xml">Stores XML</A> and HTML data in <A style="color:#660000" HREF="http://msdn.microsoft.com/library/techart/d4cache.htm" target="_blank">Cache</A></CENTER></FONT></FONT></TD>
+<td WIDTH=34% BGCOLOR="#E9E99E"><FONT FACE="Verdana, Arial, Helvetica" SIZE="2"><font FACE="VERDANA" size="2" COLOR="#000033"><CENTER>Stores XML data in <A style="color:#000033" HREF="http://msdn.microsoft.com/library/techart/d4cache.htm" target="_blank">Cache</A></CENTER></FONT></FONT></TD>
+</TR>
+<TR VALIGN="top">
+<td WIDTH=33% BGCOLOR="#E9E99E"><FONT FACE="Verdana, Arial, Helvetica" SIZE="2"><font FACE="VERDANA" size="2" COLOR="#006633"><CENTER>Formatting: XML+XSL=HTML</CENTER></FONT></FONT></TD>
+<td WIDTH=33% BGCOLOR="#E9E99E"><FONT FACE="Verdana, Arial, Helvetica" SIZE="2"><font FACE="VERDANA" size="2" COLOR="#660000"><CENTER>&nbsp;</CENTER></FONT></FONT></TD>
+<td WIDTH=34% BGCOLOR="#E9E99E"><FONT FACE="Verdana, Arial, Helvetica" SIZE="2"><font FACE="VERDANA" size="2" COLOR="#000033"><CENTER>&nbsp;</CENTER></FONT></FONT></TD>
+</TR>
+</TABLE>
+<TABLE CELLPADDING=5 CELLSPACING=2 WIDTH="100%" BORDER=0>
+<TR VALIGN="top">
+<td WIDTH=100% BGCOLOR="#FFFFFF" COLSPAN=3><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">
+</FONT></TD>
+</TR>
+<TR VALIGN="top">
+<td WIDTH=100% BGCOLOR="#E9E99E" COLSPAN=3><FONT FACE="Verdana, Arial, Helvetica" SIZE="2"><CENTER><A style="color:#666600" HREF="d4wfldes.htm"><B>Workflow Component</B></A></CENTER>
+</FONT></TD>
+</TR>
+<TR VALIGN="top">
+<td WIDTH=100% BGCOLOR="#F0C5BF" COLSPAN=3><FONT FACE="Verdana, Arial, Helvetica" SIZE="2"><CENTER><A style="color:#990000" HREF="http://msdn.microsoft.com/isapi/msdnlib.idc?theURL=/library/techart/d4bllmig.htm" target="_blank"><B>BLL Component</B></A></CENTER>
+</FONT></TD>
+</TR>
+<TR VALIGN="top">
+<td WIDTH=100% BGCOLOR="#9ED371" COLSPAN=3><FONT FACE="Verdana, Arial, Helvetica" SIZE="2"><CENTER><A style="color:#006600" HREF="http://msdn.microsoft.com/library/techart/d35dal.htm" target="_blank"><B>DAL Component</B></A></CENTER>
+</FONT></TD>
+</TR>
+<TR>
+<td width=33% VALIGN="top"><CENTER>
+<!--LEGEND-->
+<TABLE CELLPADDING=5 CELLSPACING=0 WIDTH="80%" BORDER=1>
+<TR VALIGN="top">
+<TH COLSPAN=2><FONT SIZE=2><B>Legend</B></FONT></TH></TR>
+<TR VALIGN="top">
+<td WIDTH="10%" BGCOLOR="#C0C5DE"><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">&nbsp;</FONT></TD>
+<td><FONT FACE="Verdana, Arial, Helvetica" SIZE="2"><FONT SIZE=1>Presentation Layer</FONT></FONT></TD></TR>
+<TR VALIGN="top">
+<td WIDTH="10%" BGCOLOR="#E9E99E"><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">&nbsp;</FONT></TD>
+<td><FONT FACE="Verdana, Arial, Helvetica" SIZE="2"><FONT FACE="Verdana, Arial, Helvetica" SIZE="2"><FONT SIZE=1>Workflow Layer</FONT></FONT></FONT></TD></TR>
+<TR VALIGN="top">
+<td WIDTH="10%" BGCOLOR="#F0C5BF"><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">&nbsp;</FONT></TD>
+<td><FONT FACE="Verdana, Arial, Helvetica" SIZE="2"><FONT FACE="Verdana, Arial, Helvetica" SIZE="2"><FONT SIZE=1>Business Logic Layer</FONT></FONT></FONT></TD></TR>
+<TR VALIGN="top">
+<td WIDTH="10%" BGCOLOR="#9ED371"><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">&nbsp;</FONT></TD>
+<td><FONT FACE="Verdana, Arial, Helvetica" SIZE="2"><FONT FACE="Verdana, Arial, Helvetica" SIZE="2"><FONT SIZE=1>Data Layer</FONT></FONT></FONT></TD></TR>
+</TABLE>
+</CENTER></TD>
+
+<td width=33% VALIGN="top"><FONT FACE="Verdana, Arial, Helvetica" SIZE="2"><CENTER><A HREF="http://msdn.microsoft.com/library/techart/d4schema.htm" target="_blank"><img src="d4intro_db.gif" WIDTH=77 HEIGHT=99 BORDER=0 ALT=""></A></CENTER></FONT></TD>
+
+<td width=34% VALIGN="top"><FONT FACE="Verdana, Arial, Helvetica" SIZE="2"></FONT></TD>
+</TR>
+</TABLE>
+<B>Figure 1. The application layers of the Duwamish Books sample application, Phase 4 (click a link for more information)</B></P>
+
+<P>It's only at the layers closer to the client (such as Formatting and Presentation) after the conversion to our canonical XML that there are differences in the architecture that depend on the client type. Because Internet Explorer 5.0 has built-in support for XML, we send the canonical XML itself over the wire to the client and let Internet Explorer worry about the formatting. (We help by providing Internet Explorer with an XSL style sheet.) Other browsers need their data "pre-digested" into HTML, so we do the appropriate conversions on the server using the canonical XML data and an XSL style sheet. With both Internet Explorer 4.0 and 5.0 we take advantage of the browser's ability to cache data to give users a more satisfying user experience and better performance—and to reduce the round-trip burden on the servers, allowing Duwamish Books to serve more customers with less hardware.</P>
+
+<H2><A NAME="d4appcmp_topic2"></A>N-tier Architecture</H2>
+
+<P>As you can see from Figure 1, the three client types are similar in that they use the same database and the same Business Logic, Data Access, and Workflow layers. However, they differ radically in the Workflow and Presentation layers. (See <A HREF="http://msdn.microsoft.com/library/techart/dwlayeriss.htm" target="_blank">"Layered Architecture Issues"</A> <img src="../../images/leave-site.gif" width=17 height=11 alt="" border="0"> for links to discussions on this architecture in all phases of the Duwamish Books sample application.</P>
+
+<P>Figure 1 shows the three client types with emphasis on the differences in the Workflow and Presentation layers. Note how some processing, such as formatting the XML output of the Workflow layer, is done on the server for some client types and on the client for one. Note also that the data being displayed is sent in XML format in the two Internet Explorer client types. Finally, note that there is extensive caching being done on the server side for all three client types to improve performance. There's more information on the Cache component and strategy in Robert Coleridge's article <A HREF="http://msdn.microsoft.com/library/techart/d4cache.htm" target="_blank">"Creating a Page Cache Object."</A> <img src="../../images/leave-site.gif" width=17 height=11 alt="" border="0"></P>
+
+<H2><A NAME="d4appcmp_topic3"></A>Client-Type Details</H2>
+
+<P>So without further ado, let's talk about the three types of clients Duwamish Books, Phase 4 supports: plain old HTML 3.2; Internet Explorer 4.0 using an ActiveX object as a data source for data that's sent in XML; and the all-singing, all-dancing Internet Explorer 5.0 XML/XSL approach.</P>
+
+<H3><A NAME="d4appcmp_type1"></A>Client Type 1: HTML 3.2—It's Simple!</H3>
+
+<P>From a client perspective, the first approach is simplest. This approach assumes only that the browser can render HTML 3.2—It doesn't even need to be able to handle client-side script! Any browser from Netscape Navigator 3.0 and Internet Explorer 3.0 to current browsers can run client type 1. In addition, many devices such as Microsoft WebTV® and Microsoft Windows® CE devices can handle HTML 3.2, although their screens may be too small to work well with the amount of data Duwamish Books displays.</P>
+
+<H4>Simple clients mean more work for servers</H4>
+
+<P>However, less complication on the client means more complication on the server. Because we're using "canonical XML" as our data representation in the Workflow layer, we'll have to translate this XML into HTML on the server before we send it to the client. This extra step means that server performance won't be as good as it would be with an Internet Explorer 5.0 client.</P>
+
+<H4>… and more round trips, worse performance</H4>
+
+<P>In addition, although browsers usually cache Web-page data, HTML 3.2 doesn't have any facilities for storing (or caching) data that the user can't see. Using HTML, we only have a visual representation of the data, not something we can manipulate by sorting or displaying only part of the data. For instance, if the user wants to sort a set of books by author rather than title, the server will have to generate the new HTML page from scratch. Similarly, the server will have to generate a new page when the user wants to see the next 20 items in their search results (once Duwamish Books has chunked results added to the API). Both of these situations involve a round trip across the Internet—that's much slower for the client (because it has to wait for the server to respond) and wasteful for the server (because the time it's spending filling these requests could be used for other customers). With the Internet Explorer solutions, which allow caching of data on the client, many round trips are eliminated, providing better performance on both sides of the wire.</P>
+
+<H4>Caches help performance</H4>
+
+<P>As you can see in Figure 1, we cache HTML pages as they're generated. This saves time on the server for frequently requested URLs—they can be generated once, and then served up out of the cache. The specific savings come in three areas: fewer database queries, fewer conversions of database results to XML, and fewer transformations from XML to HTML for rendering.</P>
+
+<H4><A NAME="d4appcmp_html1"></A>Generating HTML: how it works</H4>
+
+<P>The generation of the HTML from the canonical XML on the server side is easy. It's done in the ASP page by the XML DOM object. These snippets are from the ASP code in det.asp, which handles requests for item detail pages.</P>
+
+<P>First, we see if the HTML page is in the cache we've created. If it is, we can just send it out.</P>
+
+<PRE><CODE>' DetKey is the cache key for this particular URL
+' Attempt to retrieve HTML from cache
+  DetHTML = Application("Cache")(DetKey)
+' If HTML was not cached, generate HTML and add to cache
+  If DetHTML = "" Then
+   ' generate HTML from XML storing in DetHTML; shown next
+   ' ...
+  End If ' this section will be repeated below
+' Write HTML detail to client
+  Response.BinaryWrite(DetHTML)
+</CODE></PRE>
+
+<P>We use Response.BinaryWrite rather than just Response.Write because the text, stored in DetHTML, is in UTF-8 character format, which allows us to use extended character sets (as for Asian languages). If we used Response.Write, the results would be mangled because it would be assumed that the results where ANSI.</P>
+
+<P>The code to generate the HTML from XML, if it's not already in the cache, is relatively simple. (The following four code snippets go inside the <B>if</B> statement in the preceding code example.)</P>
+
+<P>First, we create objects to hold the XML and XSL documents.</P>
+
+<PRE><CODE>   '   Instantiate XMLDOM objects for XML and XSL  
+       Set XMLDoc = Server.CreateObject("Microsoft.XMLDOM")
+       Set XSLDoc = Server.CreateObject("Microsoft.XMLDOM")
+</CODE></PRE>
+
+<P>Next, we create a Workflow object and use it to obtain the XML data. We get the XSL style sheet directly from the server.</P>
+
+<PRE><CODE>   '   Instantiate Workflow component
+       Set WFL = Server.CreateObject("d4Wflow.cWorkflow")
+   '   Load XMLDoc with XML representation of item from workflow
+       XMLDoc.async = false
+       XMLDoc.loadXML(WFL.GetItemByItemId(DetId))
+   '   Load XSLDoc with style sheet
+       XSLDoc.async = false
+       XSLDoc.load(Server.MapPath("det.xsl"))
+</CODE></PRE>
+
+<P>Next, we call the magical <B>transformNode</B> method to cause the object containing the XML data to use the XSL style sheet to generate HTML. And, having generated this HTML, we add it to the cache so we won't have to generate it again.</P>
+
+<PRE><CODE>   '   Generate HTML from XML and XSL 
+       DetHTML = XMLDoc.documentElement.transformNode(
+                  XSLDoc.documentElement)
+   '   Add HTML to cache
+       Application("Cache").Add DetKey, DetHTML
+</CODE></PRE>
+
+<P>Finally, we rejoin the other fork of the <B>if</B> statement (we showed this before) and write the HTML code we generated into the document that will be sent to the client.</P>
+
+<PRE><CODE>     End If ' this section is a repeat of the code above
+   ' Write HTML detail to client
+     Response.BinaryWrite(DetHTML)
+</CODE></PRE>
+
+<H4>Why didn't we use client-side script for the HTML 3.2 client?</H4>
+
+<P>You can get a little more sophisticated with version 3 browsers (although Duwamish Books' HTML 3.2 client doesn't) by using script on the client (JScript®/JavaScript or VBScript). The reason that Duwamish Books' HTML 3.2 client doesn't use client-side script is that there's little advantage to doing so: In version 3 browsers, the capabilities of script are relatively limited. (Doing client-side input validation via script is reasonable, but left as an exercise for the reader.) In addition, if we used script, browsers that are HTML 3.2-compliant but don't support script would fail, or at least have reduced functionality.</P>
+
+<H3><A NAME="d4appcmp_type2"></A>Client Type 2: Internet Explorer 4.0 with Data Binding</H3>
+
+<P>So, we've got a client type that will run on most any browser, but it has some problems. Because it uses only relatively simple HTML, it generates a lot of round trips to the server. That's slow for the user and expensive for Duwamish Books (when multiplied by thousands of users). And we had to convert our XML to HTML on the server—added processing time and expense there as well.</P>
+
+<H4>Data binding for improved performance</H4>
+
+<P>The major help for improving performance comes from another feature of Internet Explorer and DHTML: data binding.</P>
+
+<P>Data binding allows us to create a data source object (DSO) that we can connect to various elements of the DHTML document, such as a table. In this way, the table can display the contents of the DSO. The DHTML table can even handle scrolling and sorting without needing a trip to the server.</P>
+
+<P>This is a powerful feature of Duwamish Books, so we'll take advantage of it—despite one unpopular requirement: Data binding requires that a COM component (which is usually not visible on the page) be downloaded and installed on the user's machine. (It is possible to use a Java applet, but doing so exchanges a dependence on a COM component for a dependence on a Java applet and doesn't increase portability much because the data-binding feature is currently only implemented in Internet Explorer.)</P>
+
+<H4><A NAME="d4appcmp_dso"></A>Our DSO</H4>
+
+<P>Our client-side data source object (DSO) component, written in Microsoft Visual Basic, fetches XML from the server and parses the XML into internal arrays. We'll use this DSO to store categories, keyword searches, and natural-language search results. The DSO exposes the internal arrays via the DHTML data-binding interfaces, so search results can be displayed in an HTML table entity because the table is bound to the DSO.</P>
+
+<H4>More data than meets the eye</H4>
+
+<P>In addition to the invisible data source object, we also have a number of other invisible elements on these DHTML pages.</P>
+
+<P>First, we use DHTML's ability to hide and show objects so we can send down on many pages more data than is initially shown. As the user clicks, we use script to hide the current data and show other data—all without any additional interaction with the server. This requires that more data be sent for the page originally, but because it eliminates round trips, overall performance is better. Duwamish currently does this only to allow users to quickly switch between category and advanced searches very quickly, but you could use these techniques in other areas of the application as well.</P>
+
+<P>Lastly, the XML data is retrieved via a standard HTTP request into an invisible inline frame (IFrame). Some script is also written to this frame, which connects to the DSO object and sends the XML to it to be parsed.</P>
+
+<H4>Data binding: how it works</H4>
+
+<P>Recall that we have an HTML page that contains a table bound to an invisible DSO and an invisible IFrame that contains the XML data (and a little script) for the DSO. The DSO reads the XML, parses it into internal arrays, and then makes the results available via the data-binding interfaces to the data-bound table for display.</P>
+
+<P>Here is the HTML code from default.htm that creates the DSO and binds it to a table (also shown). Note that the table is bound to the DSO using the "datascr="#DSC1" attribute and the spans within the table cells are bound using the "DATAFLD="field_name" attribute. Also note that there's only one table row listed here: When the page is displayed, the table rows will repeat as often as necessary.</P>
+
+<PRE><CODE>  &lt;object ID="DSC1"
+    CLASSID="CLSID:D77AEE63-1D9B-11D3-84CC-0080C78E8D9D"
+    CODEBASE="app2dso.CAB#version=1,1,0,0"&gt;
+  &lt;/object&gt;
+  &lt;table ID=Table1 border=1 datasrc="#DSC1" width=100%&gt;
+    &lt;tbody&gt; 
+      &lt;tr ID=trTemplate width=100%&gt;
+         &lt;td width=25%&gt;
+            &lt;SPAN DATAFLD="CategoryName" DATAFORMATAS="HTML" &gt;&lt;/SPAN&gt;
+         &lt;/td&gt;
+         &lt;td width=25%&gt;
+           &lt;SPAN DATAFLD="Title" DATAFORMATAS="HTML" &gt;&lt;/SPAN&gt;
+         &lt;/td&gt;
+      &lt;/tr&gt;
+    &lt;/tbody&gt;
+  &lt;/table&gt;
+</CODE></PRE>
+
+<P>When the user clicks in the table, this client-side VBScript code from default.htm is called. When the user selects a category, the table1 event handler executes the <B>ListResultsCategory</B> method we wrote when we wrote the DSO.</P>
+
+<PRE><CODE>Sub Table1_OnClick()
+...
+'   Retrieve the DSO data record associated
+'      with the data bound table element 
+    DSC1.Recordset.absoluteposition = 
+         window.event.srcElement.recordNumber
+...
+'   If user selected a Category
+    CategoryId = DSC1.Recordset("CategoryId")
+...
+    If CategoryId &lt;&gt; "" Then
+'     Invoke DSO method to display selected category
+      DSC1.ListResultsCategory CategoryId
+...
+    End If
+End Sub
+</CODE></PRE>
+
+<P><A NAME="d4appcmp_xml"></A>If the DSO does not have the selected category in its cache, it raises an event that is handled by the following script code (from default.htm), which fetches an XML representation of the requested category into an IFrame. The URL is something like "xmlcat.asp?CategoryId=N".</P>
+
+<PRE><CODE>Sub DSC1_FetchData(URL)  ' URL something like "xmlcat.asp?CategoryId=N"
+  iframe2.location.href = URL  ' navigate invisible frame to new URL
+End Sub
+</CODE></PRE>
+
+<P>When this code executes on the client, the following code (from xmlcat.asp on the server) serves up an XML representation of the category. (This code is similar to the code that generated the HTML page in the HTML 3.2 client, with the addition of some extra code at the end of the response written to the client. The following code connects with the DSO and tells it to load up the XML we just received:</P>
+
+<PRE><CODE>'Get PKId of category from query string
+  CatId = Clng(request.QueryString("CategoryId"))
+'Convert PKId to a key as used by the cache 
+  CatKey = IdToCatKey(CatId)
+'Attempt to retrieve XML from cache
+  CatXML = Application("Cache")(CatKey)
+' If XML was not cached, get it and add to cache
+  If CatXML = "" Then
+' Instantiate Workflow component
+    Set WFL = Server.CreateObject("d4Wflow.cWorkflow")
+' Get XML representation of category from workflow 
+    CatXML = (WFL.GetCategory(CatId))
+' Add XML to cache
+    Application("Cache").Add CatKey, CatXML
+  End If
+' Add   client-side script to data that will send XML to DSO
+  CatPak = "&lt;comment id=DuwamishXML&gt;" &amp; scCR
+  CatPak = CatPak &amp; "&lt;FetchSequence&gt;" &amp; FetchSeq &amp; "&lt;/FetchSequence&gt;"
+  CatPak = CatPak &amp; CatXML &amp; scCR&amp; "&lt;/comment&gt; " &amp; scCR
+  CatPak = CatPak &amp; "&lt;script language=vbscript&gt;" &amp; scCR
+  CatPak = CatPak &amp; "Sub document_OnReadyStateChange() " &amp; scCR
+  CatPak = CatPak &amp; "window.parent.document.all(""DSC1"").Results = " &amp;
+                     "DuwamishXML.innerhtml" &amp; scCR
+  CatPak = CatPak &amp; "End Sub " &amp; scCR
+  CatPak = CatPak &amp; "&lt;/script&gt;" &amp; scCR
+' Write XML to client
+  Response.BinaryWrite(Chrw(&amp;HFEFF) &amp; CatPak)
+</CODE></PRE>
+
+<P>We mentioned already why we did the binary write—so that our UTF-8 code would be preserved. In this case, we also have to add some special bytes to the beginning of the stream to indicate to the receiving computer which byte ordering was used when the stream was written. If the receiving computer reads &amp;HFEFF, the byte ordering of the stream is the same as that computer uses. If it reads &amp;HFFFE, the byte ordering is swapped and the computer has to switch the order of every pair of bytes.</P>
+
+<P>Once the XML is loaded into the invisible IFrame, the <B>Results</B> property in the DSO is set to point to the XML code and the property handler transforms the XML representation of the category to internal arrays. (We had to write this ourselves: Because this client type is not built for Internet Explorer 5.0, the XML DOM object isn't available.) For more detailed information, including some code examples, see Steve Kirk's article, <A HREF="d4wfldes.htm">"Workflow Design for a Web Commerce Application."</A></P>
+
+<P>After that, the data is automatically passed to the table to be displayed, and life is good.</P>
+
+<H4>Why didn’t we use DHTML’s fancy display capabilities?</H4>
+
+<P>Dynamic HTML adds additional capabilities. Because the entire document is accessible through the document object model (DOM), you can do some incredible things, including moving elements, hiding and showing elements, changing sizes and colors, and so forth.</P>
+
+<P>Doing some of these things can add some sizzle to the Duwamish Books Web site, but they won't help us improve performance. So, while many developers use DHTML and even cross-browser DHTML to spice things up, we didn't spend any time on the eye candy—we leave that as an exercise for you. </P>
+
+<H3><A NAME="d4appcmp_type3"></A>Client Type 3: Internet Explorer 5.0 using XML</H3>
+
+<P>Our final client type is Internet Explorer 5.0. For these clients, we take advantage of DHTML features, client-side scripting, and the groundbreaking built-in XML support in the browser. This gives roughly the same performance as the Internet Explorer 4.0 solution, but the programming is considerably simpler.</P>
+
+<H4>XML direct to your browser</H4>
+
+<P>As a result of Internet Explorer 5.0 providing built-in XML support, we're able to reduce the server-side processing considerably. In the HTML 3.2 approach, the server was responsible for converting the XML into HTML. In the Internet Explorer 4.0 approach, much of the data was passed as XML (into the invisible IFrame), but we still had to deal with HTML on the server side for the pages that are sent.</P>
+
+<P>For Internet Explorer 5.0 clients, the browser fetches data from the server into non-visible HTML elements, such as a DIV element or an XML data island. (An XML data island is an HTML element that contains XML data.) From there, with the help of the XSL style sheet, it's reformatted into HTML by the browser. As you see in the architecture diagram, this makes life easier for the server by moving the XML-to-HTML conversion to the browser. As a result, the server scales better without causing significant slowdowns on the client side. And because, as with the Internet Explorer 4.0 approach, we can send data that's not displayed, we can reduce round trips and improve both client and server performance.</P>
+
+<H4><A NAME="d4appcmp_html3"></A>XML on the browser: how it works</H4>
+
+<P>The following code examples are from default.htm. The first two show the fetch of XML data into an XML data island. The third (and last) shows the client-side transformation into HTML using XML DOM and an XSL style sheet. Note that because we use a style sheet, it's easy to change how the data looks.</P>
+
+<P>First, code to fetch XML from the server and stuff it into an HTML DIV element.</P>
+
+<PRE><CODE>Sub DisplayCategory(ByVal CategoryId)
+   ' ...
+  LoadCategoryXML(CategoryId)
+  CategoryHTML = GetCategoryHTML()
+   ' ...
+  divResLst.innerHTML = CategoryHTML
+End Sub
+</CODE></PRE>
+
+<P>This almost couldn't be simpler. Next, the following code shows how we fetch the XML representation of Category into an XML data island. We set the <B>XMLCatSchDoc.async</B> property to false, so we'll wait for the XML to be loaded before going on.</P>
+
+<PRE><CODE>Sub LoadCategoryXML(ByVal CategoryId)
+  XMLCatSchDoc.async = false
+  XMLCatSchDoc.load("xmlcat.asp?" &amp; CategoryId)
+End Sub
+</CODE></PRE>
+
+<P>Now that we've got the XML, we need to format it into HTML. Here's a code example showing client-side formatting of XML into HTML using XML DOM. Again, this is about as easy as it gets.</P>
+
+<PRE><CODE>Function GetCategoryHTML()
+  XSLDoc.async = false
+  XSLDoc.load("cat.xsl")
+  GetCategoryHTML = XMLCatSchDoc.documentElement.transformNode
+                     (XSLDoc.documentElement)
+End Function
+</CODE></PRE>
+
+<H2><A NAME="d4appcmp_topic4"></A>Conclusion</H2>
+
+<P>We've talked a bit about how Duwamish Books, Phase 4 differs from previous phases. The major difference is that clients have shifted from Visual Basic clients used only within Duwamish Books to Web-based clients used by customers anywhere in the world. This fundamental shift opens vast new business opportunities for Duwamish Books—and, if it were publicly traded, would do great things for its stock price.</P>
+
+<P>Next, we looked at the architecture of this phase, which supports three different client types. Among the most interesting parts of the architecture are that the code required to support multiple client types is isolated into as few layers as possible and that this phase makes extensive use of caching to reduce database and server activity. Also notable is that the "canonical form" for data just before it's sent to the client is XML, with XML eventually rendered as HTML either on the server or client, depending on client type.</P>
+
+<P>Finally, we looked at how the different client types work. Duwamish Books supports very simple HTML 3.2 clients, but doing so is expensive for the servers and slow for the users due to the very limited capabilities of HTML 3.2. So, it also supports caching some data on the client using a data source object in Internet Explorer 4.0 and using XML inserted in various HTML elements in Internet Explorer 5.0. This caching improves the user experience by reducing the need for round trips to the server. The caching also improves server performance by reducing the amount of work on the part of the server.</P>
+
+
+
+<!--CONTENT END-->
+
+
+<P>&nbsp;</P>
+        </TD>
+        <TD VALIGN="top" WIDTH="15">&nbsp;</TD>
+    </TR>
+
+
+
+     
+    
+    <TR>
+        <TD VALIGN="top">&nbsp;</TD>
+        <TD VALIGN="top">
+        <FONT FACE="Verdana, Arial, Helvetica"
+        SIZE="1">&#169; 2000 Microsoft
+        Corporation. All rights reserved. Terms of Use.</FONT> 
+            <P></P>
+        </TD>
+        <TD VALIGN="top">&nbsp;</TD>
+    </TR>
+</TABLE>
+</BODY>
+</HTML>

@@ -1,0 +1,79 @@
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+<meta name="MS.LOCALE" content="EN-US">
+<title>Microsoft Windows DNA XML Resource Kit Volume 2: SOAP Frequently Asked Questions</title>
+<link rel=stylesheet type="text/css" href="../../css/ie4.css">
+</head>
+
+<body bgcolor="#FFFFFF" text="#000000" leftmargin=0 topmargin=0>
+
+<table width="100%" border="0" cellspacing="0" cellpadding="0" valign="TOP">
+    <tr>
+        <td valign="top" width="23">
+		<img alt="" border=0 height="1" width="23" src="../../images/ts.gif" ></td>
+	<td>
+<H1>Frequently Asked Questions</H1>
+<p>&nbsp;</p>
+<!--CONTENT START-->
+
+
+<P>Updated April 28, 2000 </P><p>&nbsp;</p>
+
+<H3>Q: What is SOAP?</H3>
+
+<P><B>A:</B> The Simple Object Access Protocol (SOAP) enables applications to communicate with each other in a rich way over the Web's infrastructure. Today, the bulk of Web traffic consists of browsers connecting to servers and retrieving HTML pages for the human user to view. With SOAP, the Web can be more than that: SOAP enables applications to communicate with other applications, and it provides a framework for connecting Web sites and applications to create <I>Web services.</I> </P>
+
+<P>Web services link sites and applications together to perform functions that the individual components alone don't. For example, imagine an application that links together directions you get from an online mapping site with real-time traffic data from a Department of Transportation site and with information about when you're supposed to be at your destination retrieved from your calendar. The result could be an application that reminds you to leave 15 minutes early to get to your destination, and re-routes you around a traffic accident.</P>
+
+<P>SOAP provides an underlying mechanism for each of these services to expose its features and communicate with other services. With SOAP, you can link the services together as components and build this kind of application very quickly. SOAP enables homogenous or heterogeneous components to communicate over the Internet as well as coarse-grained, service-to-service communication and component-to-service communication.</P>
+
+<P>On a technical level, SOAP defines a message format in the Extensible Markup Language (XML) that travels over the Hypertext Transfer Protocol (HTTP). By using standard HTTP, SOAP runs over existing Internet infrastructure (e.g., firewalls and routers). By using standard XML, SOAP creates messages that are "self-describing" – in other words, each SOAP message carries with it enough information for an application receiving it to know what to do with it.</P>
+
+<P>There are other advantages of using HTTP and XML. For one, SOAP is not tied to any operating system, programming language, or object model. For example, it enables CORBA applications to talk to DCOM applications running on any operating system. Another advantage is that SOAP is relatively simple to implement. Starting with the published SOAP specification, you can implement a working SOAP application in a few days. </P>
+
+<H3>Q: What's different about SOAP 1.1?</H3>
+
+<P><B>A:</B> Version 1.1 of SOAP makes some key advances that enable SOAP to better deliver on Microsoft's Web Services vision. These advances center around enabling the loosely-coupled, message-based communication that enables true application-to-application and business-to-business interoperability.</P>
+
+<P>At a technical level, this version makes SOAP more extensible, decoupling the concepts of header, protocol binding, and encoding rules. It adds clear rules for adding support for new transport protocols such as SMTP or FTP, making SOAP a general-purpose XML messaging protocol. It also adds a new concept, that of intermediaries&#151;way stations between a SOAP caller and what it is calling. This is useful because it enables messaging systems to provide instruction to intermediaries (for example, routing information) without affecting the contents of the SOAP message.</P>
+
+<P>With SOAP 1.1, IBM and Lotus join DevelopMentor, Microsoft and UserLand Software as authors, and a host of partners are voicing support for it, including: ActiveState Tool Corp., Ariba Inc., BORN Information Services Inc., Commerce One Inc., Compaq Computer Corp., DevelopMentor Inc., Extensibility Inc., IBM, IONA Technologies PLC, Intel Corp., Lotus Development Corp., ObjectSpace Inc., Rogue Wave Software Inc., Scriptics Corp., Secret Labs AB, UserLand Software and Zveno Pty. Ltd.</P>
+
+<H3>Q: How is this different from what happens today?</H3>
+
+<P><B>A:</B> Today, you might invoke remote objects using some kind of binary protocol such as DCOM, RMI, or CORBA IIOP. This means that client applications are designed to communicate with specific server applications. It also means that if you want to run applications that are outside your firewall, you need to "punch holes" in your firewall in order for a client and server to talk to each other. SOAP fixes both of these problems, enabling applications to more easily discover each other's capabilities and to run seamlessly over the Web.</P>
+
+<H3>Q: How does SOAP relate to DCOM?</H3>
+
+<P><B>A:</B> SOAP allows object model independent access to Web-based services and can be used as a way of exposing COM/DCOM-based services across the Web in a platform-neutral fashion. DCOM is an extensible, distributed object model that provides some features that SOAP doesn't, such as distributed garbage collection. In other words, you can program to COM today, using DCOM on your intranets, and in the future, your investment can be leveraged onto the Internet as support for protocols such as SOAP is added. </P>
+
+<H3>Q: How does SOAP relate to BizTalk?</H3>
+
+<P><B>A:</B> At its heart, SOAP is a message protocol that happens to also pre-define one type of message pattern (i.e., <I>request-response</I>) that, for all purposes, behaves like a remote procedure call. (SOAP also enables other message patterns such as <I>fire-and-forget</I>, a one-way method.) Inside a SOAP message are places for binding it to HTTP (though it could also be bound to other protocols), for defining SOAP envelope headers, and for encoding the SOAP payload. This is functionally equivalent to how BizTalk works and, in fact, BizTalk builds on the SOAP protocol by adding routing and QoS headers.</P>
+
+<!--CONTENT END-->
+
+
+<p>&nbsp;</p>
+        </td>
+        <td valign="top" width="15">&nbsp;</td>
+    </tr>
+
+
+
+     
+    
+    <tr>
+        <td valign="top">&nbsp;</td>
+        <td valign="top">
+        <font face="Verdana, Arial, Helvetica"
+        size="1">&#169; 2000 Microsoft
+        Corporation. All rights reserved. Terms of Use.</font> 
+            <p></p>
+        </td>
+        <td valign="top">&nbsp;</td>
+    </tr>
+</table>
+</body>
+</html>

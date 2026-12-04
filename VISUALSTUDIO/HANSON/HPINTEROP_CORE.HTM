@@ -1,0 +1,567 @@
+<HTML>
+<HEAD>
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso-8859-1">
+<META NAME="MS.LOCALE" CONTENT="EN-US">
+<TITLE>Microsoft Windows DNA XML Resource Kit Volume 2: Hanson Brothers Sample Application</TITLE>
+<LINK REL=STYLESHEET TYPE="text/css" HREF="../../css/ie4.css">
+</HEAD>
+
+<BODY BGCOLOR="#FFFFFF" TEXT="#000000" LEFTMARGIN=0 TOPMARGIN=0>
+
+<TABLE WIDTH="100%" BORDER="0" CELLSPACING="0" CELLPADDING="0" VALIGN="TOP">
+    <TR>
+        <TD VALIGN="top" WIDTH="23">
+		<IMG ALT="" BORDER=0 HEIGHT=1 SRC="../../images/ts.gif" WIDTH=23></TD>
+	<TD>
+<!--THIRD LEVEL NAVIGATION START-->
+	<TABLE ALIGN=RIGHT WIDTH=150 CELLPADDING=0 CELLSPACING=0 BORDER=0 BORDERCOLOR="#FFFFFF" BGCOLOR="#ffffff">
+<TR><TD>
+<TABLE ALIGN=RIGHT CELLPADDING="0" CELLSPACING="0" WIDTH="100%" BORDER="0">
+
+<TR>
+<TD BGCOLOR="#3366CC" WIDTH=10 VALIGN="top"><IMG SRC="../../images/tab-leftoff.gif" WIDTH=10 HEIGHT=17 BORDER=0 ALT=""></TD>
+<TD BGCOLOR="#3366CC" COLSPAN="1" CLASS="clsCategory"><FONT COLOR="#FFFFFF">&nbsp;</FONT></TD>
+		</TR>
+		
+<TR>
+<TD HEIGHT="1" COLSPAN="2" VALIGN="top" BGCOLOR="#FFFFFF">&nbsp;
+</TD>
+</TR>
+<TR>
+<TD BGCOLOR="#FFFFFF" VALIGN=TOP><FONT SIZE=1>
+<SPAN CLASS="clsLeftNavDot">&nbsp;&#149;&nbsp;</SPAN></FONT></TD>
+<TD BGCOLOR="#FFFFFF"><FONT SIZE=1><a href="hpinterop_core.htm"><b>Hanson Brothers Interoperability Sample: Overview</b></a></FONT>
+</TD>
+</TR>
+
+
+
+<TR>
+<TD HEIGHT="7" COLSPAN="2" VALIGN="top" BGCOLOR="#FFFFFF"></TD>
+</TR>
+
+<TR>
+<TD BGCOLOR="#FFFFFF" VALIGN=TOP><SPAN CLASS="clsLeftNavDot">&nbsp;&#149;&nbsp;</SPAN></TD>
+<TD BGCOLOR="#FFFFFF"><FONT SIZE="1">
+<a href="hpinterop_setup.htm">Hanson Brothers Interoperability Sample: Setup</a></FONT>
+</TD>
+</TR>
+
+
+<TR>
+<TD HEIGHT="7" COLSPAN="2" VALIGN="top" BGCOLOR="#FFFFFF"></TD>
+</TR>
+
+</TABLE>
+</TD></TR>
+</TABLE>
+
+<!--THIRD LEVEL NAVIGATION END-->
+<H1><A NAME="hbinterop_core"></A>Hanson Brothers Interoperability Sample: Overview</H1>
+
+<P>&nbsp;</P>
+<!--CONTENT START-->
+
+<P>Clarity Consulting, Inc.<br>
+May 2000</P>
+
+<P><B>Summary:</B> Demonstrates the SOAP Toolkit for Visual Studio 6.0 and how it can be used to interact with a Web Service. This sample displays interaction between two Web Services: one that resides on a Windows 2000 server and a second that resides on a Sun Solaris server.</P>
+
+<P><A href="HBInterop.exe"><IMG ALT="Download sample code" BORDER=0 HEIGHT=16 WIDTH=16 src="../../images/icodownl.gif"></A> <A HREF="HBInterop.exe" TITLE="Download the sample code">Download the sample code for this article</A></P>
+
+<H4>Contents</H4>
+
+<P><A HREF="#hbinterop_business">Hanson Brothers Business Scenario</A><BR>
+<A HREF="#hbinterop_goals">HBInterop Goals</A><BR>
+<A HREF="#hbinterop_architecture">HBInterop Architecture</A><BR>
+<A HREF="#hbinterop_calling">Calling a Web Service</A><BR>
+<A HREF="#hbinterop_listening">Listening for SOAP Requests</A><BR>
+<A HREF="#hbinterop_preserving">Preserving the Markup</A><BR>
+<A HREF="#hbinterop_converting">Converting XML Data to an ADO Recordset</A><BR>
+<A HREF="#hbinterop_creating">Creating a COM+ Web Service</A><BR>
+<A HREF="#hbinterop_calling2">Calling the COM+ Web Service</A><BR>
+<A HREF="#hbinterop_additional">Additional Resources</A><BR>
+<A HREF="#hbinterop_installation">HBInterop Installation</A><BR>
+<A HREF="#hbinterop_appendix">Appendix A XSL for Converting to ADO Recordset</A></P>
+
+<H2><A NAME="hbinterop_business"></A>Hanson Brothers Business Scenario</H2>
+
+<P>Hanson Brothers is an online retailer who recently expanded their product offerings through the acquisition of a sporting goods company. They wanted to integrate their e-commerce site with an operational system from the recently acquired sporting goods company.</P>
+
+<P>The sporting goods company's inventory management system runs on a Sun Solaris server. The company's product and inventory information is maintained in an Oracle database and the data is accessed through Common Object Request Broker Architecture (CORBA) components. Hanson Brothers' e-commerce and order management systems are based on the Windows DNA application architecture and run on Microsoft&reg; Windows 2000&reg; servers. Rather than rewrite the sporting goods inventory management system, the Hanson Brothers IT department decided to integrate the systems using the Simple Object Access Protocol (SOAP) Toolkit for Visual Studio&reg; 6.</P>
+
+<P>In addition to reusing existing systems, Hanson Brothers wanted to provide systems to support its business partners. Hanson Brothers created an additional Web Service to allow partners to browse their catalog and add orders. </P>
+
+<H2><A NAME="hbinterop_goals"></A>HBInterop Goals</H2>
+
+<P>In writing the HBInterop sample, our first goal was to provide a demonstration of how COM+ and components could be integrated using SOAP. Next, we wanted to demonstrate how SOAP could be used to integrate components on distinct platforms such as Windows 2000 and UNIX. Finally, we thought this sample provided a great opportunity to demonstrate the use of the SOAP Toolkit for Visual Studio 6.0 and how it simplifies the process of calling and implementing a Web Service.</P>
+
+<P>To meet these goals we:
+
+<UL type=disc>
+	<LI>Used the SOAP Toolkit for Visual Studio 6.0 to verify and manage inventory that is maintained in an Oracle database on the Solaris server.<BR><BR></LI>
+
+	<LI>Created a component that uses the SOAP Toolkit for Visual Studio 6.0 to make calls to CORBA components on a Solaris server.<BR><BR></LI>
+
+	<LI>Provided a Web Service so remote business partners can reuse our COM+ component to browse the catalog or place orders.</LI>
+</UL>
+
+<P>The resulting sample demonstrates not only the reuse of COM+ components by remote users, but how COM+ and CORBA components residing on distinct platforms can be integrated using SOAP. </P>
+
+<H2><A NAME="hbinterop_architecture"></A>HBInterop Architecture</H2>
+
+<P>The core elements of the HBInterop sample include:
+
+<UL type=disc>
+	<LI><B>HBRetail Web.</B> A retail Web site that is used by Hanson Brothers' customers to places orders. The site contains Active Server Pages (ASP) and uses the HBInterop dynamic-link library (DLL) to retrieve data and process orders (see Figure 1).<BR><BR></LI>
+
+	<LI><B>HBInterop database.</B> A SQL Server&#153; database on Windows 2000 that contains session, customer, shopping cart, and order information.<BR><BR></LI>
+
+	<LI><B>Prodinv database.</B> An Oracle database on Solaris that contains product and inventory information.<BR><BR></LI>
+
+	<LI><B>HBInterop dll.</B> A COM+ component that contains business objects, such as session, shopping cart, and order, which interact with the SQL Server database. It also has a product class that wraps the HBProduct dll.<BR><BR></LI>
+
+	<LI><B>HBProduct dll.</B> A COM+ component that uses the SOAP Toolkit for Visual Studio 6.0 to make calls to the HBInterop Server, a CORBA component that resides on Solaris (see Figure 2).<BR><BR></LI>
+
+	<LI><B>HBInterop Listener.</B> A listener written in Java and hosted on Solaris. It listens for SOAP requests and calls the CORBA objects needed to service the request (see Figure 2).<BR><BR></LI>
+
+	<LI><B>HBInterop Server.</B> A C++ component that handles interactions with the Oracle database (see Figure 2).<BR><BR></LI>
+
+	<LI><B>HBInterop Web.</B> A Web Service that is used by business partners. The Web Service processes requests for product information and saves orders. <BR><BR></LI>
+
+	<LI><B>InteropDemo.exe.</B> A Visual Basic&reg; client application that demonstrates how partners can call the HBInterop Web Service.<p>&nbsp;</p>
+<P><IMG SRC="../../images/hbinterop_core1.gif" ALT="HB retail site architecture" BORDER=0 width=416 height=188></P></LI>
+</UL>
+
+<P class=label><B>Figure 1. HB retail site architecture. Note that the business logic resides in the HBInterop dll. The Product data class makes calls to the Web Service wrapper represented in Figure 2 below.</B></P>
+<p>&nbsp;</p>
+<P><IMG SRC="../../images/hbinterop_core2.gif" ALT="Product Web Service interoperability" BORDER=0 width=530 height=188></P>
+<P class=label><B>Figure 2. Product Web Service interoperability. HBProduct resides on a Windows 2000 server and wraps calls to the Product Web Service on the Sun Solaris server. As HBProduct processes a request for product information, the proxy object is invoked and a SOAP request is generated. Next, the Product Web Service on Sun Solaris receives a SOAP request, which is parsed by the Listener and the related CORBA object is called.</B></P>
+<p>&nbsp;</p>
+<P><IMG SRC="../../images/hpinterop_core3.gif" ALT="HB Interop Web Service" BORDER=0 width=530 height=224></P>
+<P class=label><B>Figure 3. HB Interop Web Service. This Web Service, which provides business partners with the ability to browse products and save orders, exposes methods of the HBProduct and HBInterop components.</B></P>
+<p>&nbsp;</p>
+
+<H2><A NAME="hbinterop_calling"></A>Calling a Web Service</H2>
+
+<P>The <B>BrowseByCategory</B> method of HBProduct uses the Remote Object Proxy Engine (ROPE) from the SOAP Toolkit for Visual Studio 6.0 to generate SOAP requests. ROPE includes the infrastructure needed to build a client that consumes Web Services, as well as to build a "SOAP listener" that can receive, parse, and dispatch SOAP messages sent to a URL.</P>
+
+<P>Before the ROPE proxy object can call the Product Web Service, the Service Description Language (SDL) needs to be loaded so the proxy knows how to structure calls. SDL is an Extensible Markup Language (XML) format a Web server can use to describe the messages it supports, and the protocols that are supported for receiving those messages.</P>
+
+<P>The SDL file performs a function for a Web Service that is similar to the function a type library performs for a COM+ component. This SDL file contains the information necessary to properly format calls to a Web Service and parse the responses. </P>
+
+<P>To download or get information on the SOAP Toolkit for Visual Studio 6.0, please visit the <A HREF="http://msdn.microsoft.com/xml/default.asp" target="_blank">MSDN XML Developer Center</A> <img src="../../images/leave-site.gif" width=17 height=11 alt="" border="0">. </P>
+
+<P>Here is an example of how SDL is obtained from the Product Web Service:</P>
+
+<PRE CLASS="clsCode">Set objProxy = New ROPE.Proxy
+   
+objProxy.LoadServicesDescription(icURI,     "http://192.168.1.1/Inventory.xml")
+</PRE>
+
+<P>Once the SDL is loaded, the proxy object can be used to call a method on the Product Web Service and generate a SOAP request. Here is an example of how the <B>BrowseCategoryID</B> method of the Web Service is called:</P>
+
+<PRE CLASS="clsCode">intCategoryID = 1
+strReturn = objProxy.BrowseByCategoryID(intCategoryID)
+</PRE>
+
+<P>In this case, the Product Web Service receives a request indicating that the <B>BrowseByCategoryID</B> method needs to be executed. The Web Service executes the method and then replies with a SOAP message containing the <I>response </I>parameter. The response parameter contains products that match the category ID and the product information is marked up as XML. </P>
+
+<H2><A NAME="hbinterop_listening"></A>Listening for SOAP Requests</H2>
+
+<P>The Web Service listener that resides on the Solaris server is written in Java. The SOAP request is initially processed by the <B>start</B> function of the HTTPThread class. The request is then passed to the <B>processPostRequest</B> function where the following lines invoke the SOAP parser:</P>
+
+<PRE CLASS="clsCode">ProductSoapConverter sc = new _
+ProductSoapConverter(request.getBody().getBytes());
+</PRE>
+
+<P>The SOAPConverter uses an XML SAX parser, which provides an event driven API for decomposing documents. Here is how a SOAP request for the <B>BrowseByCategoryID</B> method would be processed.</P>
+
+<P>As the request is parsed the startElement event of the <B>SoapHandler</B> class fires each time a new element is encountered. In this event, we have logic to check for certain elements (or tags). Once we hit the bodySection tag, we begin checking for elements that contain a reference to a supported method. When we encounter such a method tag, we create an instance of the related class. In this case, the <B>inventoryBrowseByCategoryIDMethod</B> is encountered, and an instance of the <B>InventoryBrowseByCategoryID</B> class is created. As we encounter elements with parameter values, we will set corresponding properties so all the information we need to execute the request is maintained by <B>InventoryBrowseByCategoryID</B> when we are done parsing the request. Below is a subset of the code in the <B>startElement</B> event. Note that some of the names have been abbreviated and are different from what you will see the Listen.java file.</P>
+
+<PRE CLASS="clsCode">if(name.equals(inventoryCommit.Method))
+ {
+ currentMethod = name;
+ ic = new InventoryCommit();
+ }
+else if (name.equals(categoryBrowseAll.Method))
+ {
+ currentMethod = name;
+ cba = new CategoryBrowseAll();
+ }
+else if (name.equals(inventoryBrowseByCategoryID.Method) )
+ {
+ currentMethod = name;
+ ibc = new InventoryBrowseByCategoryID();
+ }</PRE>
+
+<P>Because we haven't hit the end tag yet, the <B>startElement</B> event continues to fire and we now begin checking for arguments. When we hit an argument tag, we set the <B>currentArgument</B> variable to the name of the current argument. We will use this information in a parsing event that fires immediately after the <B>startElement</B> event. Here is a subset of the code related to parsing the names of arguments.</P>
+
+<PRE CLASS="clsCode">else if (currentMethod.equals(inventoryCommit.Method))
+{
+ if(name.equals(inventoryCommit.skuVar)
+ {
+ currentArgument = name;
+ }
+ else if(name.equals(inventoryCommit.desQtyVar)
+ {
+ currentArgument = name;
+ }
+}
+else if (currentMethod.equals(inventoryBrowseByCategoryID.Method))
+{
+ if (name.equals(inventoryBrowseByCategoryID.catIdVar)
+ {
+ currentArgument = name;
+ }
+}
+</PRE>
+
+<P>Next the <B>characters </B>event fires whenever an element has characters between its begin and end tags. As we continue to parse our SOAP request, we will use this event to capture the value of the <I>id </I>argument and assign it to the <B>ID</B> property on the <B>InventoryBrowseByCategoryID</B> object. Here is a subset of the code related to parsing an arguments value.</P>
+
+<PRE CLASS="clsCode">else if (currentMethod.equals(inventoryBrowseByCategoryID.Method))
+{
+if (currentArgument.equals(idArgument))
+ {
+ ibc.SetID(Integer.parseInt(value));
+ }
+}
+</PRE>
+
+<P>The <B>endElement</B> event fires when the closing element is encountered. We used this event to kick-off the <B>execute</B> method on the <B>InventoryBrowseByCategoryID</B> object. In the <B>execute</B> method, we make our call to the CORBA object and prepare the SOAP response. Here is the line where the CORBA object is called:</P>
+
+<PRE CLASS="clsCode">Product.InventoryPackage.Item[] invList =
+    getBinding().browseByCategoryId(getId());
+</PRE>
+
+<P>An array is returned from the call and the execute method understands how to transform the array contents into XML. The XML is wrapped in CDATA tags and is incorporated into the SOAP response. The response is stored in the <B>Response</B> property of the <B>InventoryBrowseByCategoryID</B> object and is available in the <B>processPostRequest</B> function where the following lines send the response back to the client.</P>
+
+<PRE CLASS="clsCode">sendText(outStream,   
+request.wrapResponse(sh.getInventoryBroseByCategoryID().getResponse() )):
+</PRE>
+
+<H2><A NAME="hbinterop_preserving"></A>Preserving the Markup</H2>
+
+<P>The return type of <B>BrowseByCategoryID</B> in the Product Web Service is defined as a string. The string is marked up as XML to preserve the complexity of the data, which contains columns and rows from a database query. Though this makes sense, there is an issue because SOAP itself is XML and the SOAP parser doesn't know where to stop parsing. To solve this problem, we use the CDATA data tag, which tells the parser not to process the data between these tags. Here is an example of the contents of the results string prior to parsing:</P>
+
+<PRE CLASS="clsCode">&lt;![CDATA[
+&lt;Inventory&gt;
+ &lt;Item&gt;
+ &lt;SKU&gt;501&lt;/SKU&gt;
+ &lt;Description&gt;Mid Weight Hiking Boot&lt;/Description&gt;
+ &lt;Price&gt;80&lt;/Price&gt;
+ &lt;AvailableQuantity&gt;50&lt;/AvailableQuantity&gt;
+ &lt;/Item&gt;
+&lt;/Iventory&gt;
+]]&gt;
+</PRE>
+
+<P>The SOAP parser only strips off the CDATA tags so the remainder of the XML is preserved. The relative meaning of the information is preserved and it can be made available to other COM+ users.</P>
+
+<P>Inside the HBProduct dll, we set the return of the <B>BrowseProductByCategory</B> function equal to the string that was returned from the Product Web Service. Since we intend to expose the <B>BrowseProductByCategory</B> method on our HBInterop Web Service, we need to re-add the CDATA tags so the XML is preserved. In the call below, we wrap the results of our Product Web Service call with CDATA:</P>
+
+<PRE CLASS="clsCode">BrowseByCategory = "&lt;![CDATA[" &amp; objProxy.BrowseByCategoryID(CategoryID) &amp; "]]&gt;"
+</PRE>
+
+<H2><A NAME="hbinterop_converting"></A>Converting XML Data to an ADO Recordset</H2>
+
+<P>The HBInterop component returns ActiveX&reg; Data Objects (ADO) recordsets to its consumers and the product data class, ProductDC, obtains product information from HBProduct as XML. In order to maintain consistency in the <B>HBInterop</B> interface, we need to get the XML data supplied by HBProduct into an ADO recordset. We accomplish this by using Extensible Stylesheet Language (XSL) to transform the XML into an attribute rich XML document that can be used to open an ADO recordset.</P>
+
+<P>The string returned by HBProduct begins with CDATA, which is not well-formed XML and the Document Object Model (DOM) will not process it. Before we can load the XML into the DOM, we use the simple string functions below to remove the CDATA tags.</P>
+
+<PRE CLASS="clsCode">strResponse = objProduct.BrowseByCategory(CategoryID)
+strResponse = Right(strResponse, (Len(strResponse) - 9))
+strResponse = Left(strResponse, (Len(strResponse) - 3))
+</PRE>
+
+<P>Once CDATA has been removed, we load the resulting string into an instance of the DOM so we can prepare to transform it into an attribute rich XML document.</P>
+
+<PRE CLASS="clsCode">domSource.async = False
+Call domSource.loadXML(strResponse)
+</PRE>
+
+<P>Then we load XSL into another instance of the DOM by calling the <B>GetInventorytoRSxsl</B> function and supplying its results to the <B>loadXML</B> method.</P>
+
+<PRE CLASS="clsCode">domStyle.async = False
+Call domStyle.loadXML(GetInventoryToRSxsl)
+</PRE>
+
+<P>The XSL returned by <B>GetInventoryToRSxsl</B> contains the rules for transforming the element rich markup that was returned by HBProduct into the attribute rich markup that ADO expects. For each <B>Item</B> element in the original XML document, a <B>z:row</B> tag is added. Then the value of the <B>SKU</B>, <B>Description</B>, <B>Price</B>, and <B>Inventory</B> elements are added to <B>z:row</B> attributes of the same name.</P>
+
+<PRE CLASS="clsCode">&lt;rs:data&gt;
+&lt;xsl:for-each select="Item"&gt;
+&lt;z:row&gt;
+ &lt;xsl:attribute name="SKU"&gt;
+ &lt;xsl:value-of select="SKU" /&gt;
+ &lt;/xsl:attribute&gt;
+ &lt;xsl:attribute name="Name"&gt;
+ &lt;xsl:value-of select="Description" /&gt;
+ &lt;/xsl:attribute&gt;
+ &lt;xsl:attribute name="Price"&gt;
+ &lt;xsl:value-of select="Price" /&gt;
+ &lt;/xsl:attribute&gt;
+ &lt;xsl:attribute name="Inventory"&gt;
+ &lt;xsl:value-of select="AvailableQuantity" /&gt;
+ &lt;/xsl:attribute&gt;
+&lt;/z:row&gt;
+&lt;/xsl:for-each&gt;
+&lt;/rs:data&gt;
+</PRE>
+
+<P>In addition to transforming the XML, the XSL template adds the schema information that ADO expects. The full XSL used for the transformation is available in Appendix A of this document.</P>
+
+<P>The transformation occurs when <B>domStyle</B>, the instance of the DOM containing the XSL, is passed to the <B>transformNode</B> method on <B>domSource</B>, which contains the response string. The ADO compliant XML that is returned is stored in the <B>strResults</B> variable.</P>
+
+<PRE CLASS="clsCode">strResults = domSource.transformNode(domStyle)
+</PRE>
+
+<P>Prior to the transformation, an individual product was marked up like this:</P>
+
+<PRE CLASS="clsCode">&lt;Item&gt;
+ &lt;SKU&gt;501&lt;/SKU&gt;
+ &lt;Description&gt;Mid Weight Hiking Boot&lt;/Description&gt;
+ &lt;Price&gt;80&lt;/Price&gt;
+ &lt;AvailableQuantity&gt;50&lt;/AvailableQuantity&gt;
+&lt;/Item&gt;
+</PRE>
+
+<P>After the transformation, a product is marked up like this:</P>
+
+<PRE CLASS="clsCode">&lt;z:row SKU="501" Name=" Mid Weight Hiking Boot" Price="80" Inventory="50" /&gt;
+</PRE>
+
+<P>Now that we have XML that ADO understands, we can open a recordset. We do this by reloading the ADO compliant XML into an instance of the DOM and passing the DOM to the <B>Open</B> method of the recordset:</P>
+
+<PRE CLASS="clsCode">Call domSource.loadXML(strResults)
+Call rs.Open(domSource)
+</PRE>
+
+<H2><A NAME="hbinterop_changing"></A>Changing the Configuration Information at Runtime</H2>
+
+<P>In the past, developers have used the registry to store configuration information, which often changes after an application has been compiled. Sometimes problems arise because special permissions might have to be set on the registry so the information can be read. To avoid these issues, we use the constructor string that was introduced with COM+. To do this we implement the <B>IObjectConstruct</B> interface in our classes and then a string can be passed to components when they are created by Component Services.</P>
+
+<P>The constructor string we are using contains name value pairs, allowing us to pass multiple parameters. Inside the <B>IObjectConstruct_Construct</B> function, we parse the string and store the values in module level variables. Here is an example of how we parse a constructor string:</P>
+
+<PRE CLASS="clsCode">Private Sub IObjectConstruct_Construct(ByVal objCtor As Object)
+
+arrParams = Split(strConstructor, ",")
+ or intCount = LBound(arrParams) To UBound(arrParams)
+ Select Case UCase(GetKey(arrParams(intCount)))
+ Case UCase("ConnectionString")
+ m_strConnection = GetValue(arrParams(intCount))
+ Case UCase("CORBA_ServiceURI")
+ m_strCORBA_ServiceURI = GetValue(arrParams(intCount))
+ Case UCase("CORBA_TimeOut")
+ m_strCORBA_TimeOut = GetValue(arrParams(intCount))
+ End Select
+ Next<B> </B>
+End Sub
+</PRE>
+
+<P>A constructor string is supported in both the HBInterop and the HBProduct components. In the HBInterop component, the constructor string is used to pass a custom database connection string. In HBProduct component, the constructor string is used to pass a TIMEOUT value for the Web Service and the URI for the Web Service listener. Read the installation guide for specific information about how to configure these constructor strings.</P>
+
+<H2><A NAME="hbinterop_creating"></A>Creating a COM+ Web Service</H2>
+
+<P>The HBInterop Web Service was established so that business partners could reuse existing Hanson Brothers systems. In particular, Hanson Brothers wanted to provide access to their catalog and give partners the ability to place orders over the Web. The Web Service supports these needs by exposing methods of the HBProduct and HBInterop DLLs.</P>
+
+<P>To provide partners with access to their catalog, we exposed two methods on HBProduct: <B>BrowseCategories</B> and <B>BrowseByCategory</B>. To add these methods to the Web Service, we ran the SDL Wizard that ships with the SOAP Toolkit for Visual Studio 6.0 and selected the option to use the SOAPISAPI filter. The wizard generated the Product.xml file, which contains the SDL. The wizard also generated the Product.sod file, which is what consumers of the Web Service request and it is used by the SOAPISAPI filter to located the SDL file.</P>
+
+<P>We also wanted to exposed the <B>Save</B> method of the order class in the HBInterop component. Because the input parameter on the <B>Save</B> method is an ADO recordset, and since SOAP doesn't understand how to process a recordset, we could not directly expose this method. Instead, we created an ASP Listener page that wraps the calls to the <B>Save</B> method.</P>
+
+<P>The ASP listener page that wraps the <B>Save</B> method is called Order.asp. It takes a string of XML that contains the order information and converts that XML into an ADO recordset. The recordset is then passed to the <B>Save</B> method of the HBInterop component's <B>Order</B> class.</P>
+
+<P>To implement this, we created a SDL file called Order.xml. The SDL defines the input and out parameters of the function call. The first XML fragment below describes the <B>Save</B> method, which expects an input named <B>OrderDetail</B>, defined as a string. The second XML fragment describes the response that has a return parameter called <I>return</I>, defined as <I>long</I>.</P>
+
+<PRE CLASS="clsCode"> &lt;element name='Save'&gt;
+ &lt;type&gt;
+ &lt;element name='OrderDetail' type='dt:string'/&gt;
+ &lt;/type&gt;
+ &lt;/element&gt;
+
+ &lt;element name='SaveResponse'&gt;
+ &lt;type&gt;
+ &lt;element name='return' type='dt:long'/&gt;
+ &lt;/type&gt;
+ &lt;/element&gt;
+</PRE>
+
+<P>After creating the SDL, we created the Order.asp page to process SOAP requests. At the beginning of our Order.asp page we include Listener.asp, which is the generic ASP listener that ships with the SOAP Toolkit for Visual Studio 6.0.</P>
+
+<PRE CLASS="clsCode">&lt;!--#include file="listener.asp"--&gt;
+</PRE>
+
+<P>Below we define a <B>Save</B> function. The Listener.asp adds logic to call script functions that match the definition contained in the SDL. In this case, our SDL defined a function named <B>Save</B> with a string input parameter, so the listener created a corresponding function in our ASP. Note that because Visual Basic script only supports variants we could not strongly type the parameters.</P>
+
+<PRE CLASS="clsCode">Public Function Save (ByVal Order)</PRE>
+
+<P>Then we began adding logic to the function. The first couple of lines create an instance of the <B>HBInterop Order</B> object, and call the <B>Create</B> method to obtain an empty recordset.</P>
+
+<PRE CLASS="clsCode">Set obj = Server.CreateObject("HBInterop.Order")
+Set rs = obj.Create(lngSessionID)
+</PRE>
+
+<P>Next we added lines to load the <B>Order </B>string argument , which is expected as XML, into an instance of the DOM.</P>
+
+<PRE CLASS="clsCode">blnReturn = dom.loadXML(Order)
+</PRE>
+
+<P>Then we needed to add logic for reading data out of the DOM and add it to the recordset. We used XPath syntax and the <B>selectSingleNode</B> method on the DOM to locate specific elements, and then we assigned the node text to the value of the corresponding field.</P>
+
+<PRE CLASS="clsCode">Set node = dom.documentElement.selectSingleNode("//CONTACTNAME")
+rs.Fields("ShipAttention").Value = node.Text
+</PRE>
+
+<P>After adding the main order information to the recordset, we needed to process the order line items. Because the <B>ORDERLINE</B> element wraps each line item, we used the <B>getElementsByTagName</B> method to obtain access to the collection of <B>ORRDERLINE</B> elements. We set the <B>objNodeList</B> equal to the return of the <B>getElementsByTagName</B> call and then used the <B>length</B> property of <B>objNodelist</B> to determine how many <B>ORDERLINE</B> tags have been supplied.</P>
+
+<P>The recordset returned by the <B>Create</B> method is hierarchical and contains a child recordset for order items. To obtain a reference to the child recordset we set <B>rsItems</B> equal to the <B>OrderItems</B> field. Once this reference is established, we can loop through all the <B>ORDERLINE</B> elements and read data into the <B>rsItems</B> recordset.</P>
+
+<PRE CLASS="clsCode">Set objNodeList = dom.documentElement.getElementsByTagName("ORDERLINE")
+ Set rsItems = rs.Fields("OrderItems").Value
+ 
+ For intCount = 0 To (objNodeList.length - 1)
+ 
+ rsItems.AddNew
+ Set node = objNodeList.Item(intCount)
+ rsItems.Fields("OrderNumber").Value = 0 
+ 
+ Set node = node.selectSingleNode("//DESCRIPTION")
+ rsItems.Fields("Name").Value = node.Text 
+ 
+ objNodeList.nextNode
+ Next
+</PRE>
+
+<P>After we add all the order information to the recordset, we need to call the <B>Save</B> method of the HBInterop Order class. We make this call by passing in a previously established session ID, which insures that we have established credentials and the populated recordset.</P>
+
+<PRE CLASS="clsCode">Call obj.Save(lngSessionID, rs)
+</PRE>
+
+<P>Finally, we need to set the ASP function return equal to the <B>OrderNumber</B> field of the recordset. After the <B>Save</B> method successfully executes, the <B>OrderNumber</B> field is populated with the order number returned by SQL Server.</P>
+
+<PRE CLASS="clsCode">Save = rs.Fields("OrderNumber").Value 
+</PRE>
+
+<H2><A NAME="hbinterop_calling2"></A>Calling the COM+ Web Service</H2>
+
+<P>InteropDemo is a Visual Basic project that ships with the HBInterop sample. This sample demonstrates how Hanson Brothers business partners can call the HBInterop Web Service. In all cases, they begin by creating an instance of the proxy object included in the SOAP Toolkit for Visual Studio 6.0 and then they load the SDL.</P>
+
+<PRE CLASS="clsCode">Set objProxy = New ROPE.Proxy
+objProxy.LoadServicesDescription icURI,
+ 'http://www.HansonBrothers/HBInterop/Order.xml'
+</PRE>
+
+<P>If they want to call the <B>Order Save</B> method they wrap their order returned by the <B>GetOrderXML</B> function with CDATA and then call the <B>Save</B> method.</P>
+
+<PRE CLASS="clsCode">strReturn = "&lt;![CDATA[" &amp; GetOrderXML &amp; "]]&gt;"
+strResponse = objProxy.Save(strReturn)</PRE>
+
+<H2><A NAME="hbinterop_additional"></A>Additional Resources</H2>
+
+<P>For an overview of the SOAP protocol, read Don Box's <I>MSDN Magazine</I> article <A HREF="../../soap/articles/soap_interop.htm">A Young Person's Guide to The Simple Object Access Protocol</A>. </P>
+
+<P>Documentation for the <A HREF="../../soap/articles/toolkit_intro.htm">Microsoft SOAP Toolkit for Visual Studio 6.0</a> is available on this CD. </P>
+
+<P>Information on the <A HREF="http://msdn.microsoft.com/xml/general/soapspec.asp" target="_blank">SOAP specification</A> <img src="../../images/leave-site.gif" width=17 height=11 alt="" border="0"> can be found in the MSDN Online XML Developer Center.</P>
+
+<P>Additional information on SOAP can be found on the <A HREF="http://www.develop.com/soap/ "target="_blank">DevelopMentor Web site</A> <img src="../../images/leave-site.gif" width=17 height=11 alt="" border="0">.</P>
+
+<H2><A NAME="hbinterop_installation"></A>HBInterop Installation</H2>
+
+<P>For detailed information on instructions for installing and configuring the HBInterop sample application please read <A HREF="hpinterop_setup.htm">Hanson Brothers Interoperability Sample: Setup</A>.</P>
+
+<H2><A NAME="hbinterop_appendix"></A>Appendix A XSL for Converting to ADO Recordset</H2>
+
+<P>The following XSL is for transforming XML from an element rich markup to the attribute rich markup expected by ADO:</P>
+
+<PRE CLASS="clsCode">&lt;?xml version="1.0"?&gt;
+&lt;xsl:stylesheet xmlns:xsl="http://www.w3.org/TR/WD-xsl"&gt;
+&lt;xsl:template match="/"&gt;
+&lt;xsl:apply-templates select="//Inventory" /&gt;
+&lt;/xsl:template&gt;
+&lt;xsl:template match="//Inventory"&gt;
+&lt;xml xmlns:s="uuid:BDC6E3F0-6DA3-11d1-A2A3-00AA00C14882"
+ xmlns:dt="uuid:C2F41010-65B3-11d1-A29F-00AA00C14882"
+ xmlns:rs="urn:schemas-microsoft-com:rowset"
+ xmlns:z="#RowsetSchema"&gt;
+&lt;s:Schema id="RowsetSchema"&gt;
+ &lt;s:ElementType name="row" content="eltOnly" rs:CommandTimeout="30"
+ rs:updatable="true" rs:ReshapeName="DSRowset1"&gt;
+ &lt;s:AttributeType name="SKU" rs:number="1" rs:nullable="false" 
+ rs:writeunknown="true" rs:basecatalog="msinterop"
+ rs:basetable="Product" rs:basecolumn="ID"&gt;
+ &lt;s:datatype dt:type="string" rs:dbtype="str" dt:maxLength="20"
+ rs:maybenull="false" /&gt; 
+ &lt;/s:AttributeType&gt;
+ &lt;s:AttributeType name="Name" rs:number="2" rs:nullable="false"
+ rs:writeunknown="true" rs:basecatalog="msinterop"
+ rs:basetable="Product" rs:basecolumn="Name"&gt;
+ &lt;s:datatype dt:type="string" rs:dbtype="str" dt:maxLength="50" 
+ rs:maybenull="false" /&gt; 
+ &lt;/s:AttributeType&gt;
+ &lt;s:AttributeType name="Price" rs:number="3" rs:nullable="true"
+ rs:writeunknown="true" rs:basecatalog="msinterop"
+ rs:basetable="Product" rs:basecolumn="Price"&gt;
+ &lt;s:datatype dt:type="i8" rs:dbtype="currency" dt:maxLength="8"
+ rs:precision="19" rs:fixedlength="true" /&gt; 
+ &lt;/s:AttributeType&gt;
+ &lt;s:AttributeType name="Inventory" rs:number="4" rs:nullable="true"
+ rs:writeunknown="true" rs:basecatalog="msinterop"
+ rs:basetable="Product" rs:basecolumn="Inventory"&gt;
+ &lt;s:datatype dt:type="int" dt:maxLength="4" rs:precision="10"
+ rs:fixedlength="true" rs:maybenull="false" /&gt; 
+ &lt;/s:AttributeType&gt; 
+ &lt;s:extends type="rs:rowbase" /&gt; 
+ &lt;/s:ElementType&gt;
+&lt;/s:Schema&gt;
+&lt;rs:data&gt;
+&lt;xsl:for-each select="Item"&gt;
+ &lt;z:row&gt;
+ &lt;xsl:attribute name="SKU"&gt;
+ &lt;xsl:value-of select="SKU" /&gt;
+ &lt;/xsl:attribute&gt;
+ &lt;xsl:attribute name="Name"&gt;
+ &lt;xsl:value-of select="Description" /&gt;
+ &lt;/xsl:attribute&gt;
+ &lt;xsl:attribute name="Price"&gt;
+ &lt;xsl:value-of select="Price" /&gt;
+ &lt;/xsl:attribute&gt;
+ &lt;xsl:attribute name="Inventory"&gt;
+ &lt;xsl:value-of select="AvailableQuantity"&gt;
+ &lt;/xsl:attribute&gt;
+ &lt;/z:row&gt;
+&lt;/xsl:for-each&gt;
+&lt;/rs:data&gt;
+&lt;/xml&gt;
+&lt;/xsl:template&gt;
+&lt;/xsl:stylesheet&gt;
+
+</PRE>
+
+
+ 
+
+<!--CONTENT END-->
+
+
+<P>&nbsp;</P>
+        </TD>
+        <TD VALIGN="top" WIDTH="15">&nbsp;</TD>
+    </TR>
+
+
+
+     
+    
+    <TR>
+        <TD VALIGN="top">&nbsp;</TD>
+        <TD VALIGN="top">
+        <FONT FACE="Verdana, Arial, Helvetica"
+        SIZE="1">&#169; 2000 Microsoft
+        Corporation. All rights reserved. Terms of Use.</FONT> 
+            <P></P>
+        </TD>
+        <TD VALIGN="top">&nbsp;</TD>
+    </TR>
+</TABLE>
+</BODY>
+</HTML>

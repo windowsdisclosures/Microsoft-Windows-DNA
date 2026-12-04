@@ -1,0 +1,650 @@
+<HTML>
+<HEAD>
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso-8859-1">
+<META NAME="MS.LOCALE" CONTENT="EN-US">
+<TITLE>Microsoft Windows DNA XML Resource Kit Volume 2: Duwamish Books Sample Application</TITLE>
+<LINK REL=STYLESHEET TYPE="text/css" HREF="../../css/ie4.css">
+</HEAD>
+
+<BODY BGCOLOR="#FFFFFF" TEXT="#000000" LEFTMARGIN=0 TOPMARGIN=0>
+
+<TABLE WIDTH="100%" BORDER="0" CELLSPACING="0" CELLPADDING="0" VALIGN="TOP">
+    <TR>
+        <TD VALIGN="top" WIDTH="23">
+		<IMG ALT="" BORDER=0 HEIGHT=1 SRC="../../images/ts.gif" WIDTH=23></TD>
+	<TD>
+	<!--THIRD LEVEL NAVIGATION START-->
+	<TABLE ALIGN=RIGHT WIDTH=150 CELLPADDING=0 CELLSPACING=0 BORDER=0 BORDERCOLOR="#FFFFFF" BGCOLOR="#ffffff">
+<TR><TD>
+<TABLE ALIGN=RIGHT CELLPADDING="0" CELLSPACING="0" WIDTH="100%" BORDER="0">
+
+<TR>
+<TD BGCOLOR="#3366CC" WIDTH=10 VALIGN="top"><IMG SRC="../../images/tab-leftoff.gif" WIDTH=10 HEIGHT=17 BORDER=0 ALT=""></TD>
+<TD BGCOLOR="#3366CC" COLSPAN="1" CLASS="clsCategory"><FONT COLOR="#FFFFFF">&nbsp;</FONT></TD>
+		</TR>
+		
+<TR>
+<TD HEIGHT="1" COLSPAN="2" VALIGN="top" BGCOLOR="#FFFFFF">&nbsp;
+</TD>
+</TR>
+<TR>
+<TD BGCOLOR="#FFFFFF" VALIGN=TOP><FONT SIZE=1>
+<SPAN CLASS="clsLeftNavDot">&nbsp;&#149;&nbsp;</SPAN></FONT></TD>
+<TD BGCOLOR="#FFFFFF"><FONT SIZE=1><a href="dw1intro.htm">An Introduction to the Duwamish Books Sample Application</a></FONT>
+</TD>
+</TR>
+
+
+
+<TR>
+<TD HEIGHT="7" COLSPAN="2" VALIGN="top" BGCOLOR="#FFFFFF"></TD>
+</TR>
+
+<TR>
+<TD BGCOLOR="#FFFFFF" VALIGN=TOP><SPAN CLASS="clsLeftNavDot">&nbsp;&#149;&nbsp;</SPAN></TD>
+<TD BGCOLOR="#FFFFFF"><FONT SIZE="1">
+<a href="sampleapp.htm">Duwamish Books, Phase 4: Welcome to the Web</a></FONT>
+</TD>
+</TR>
+
+<TR>
+<TD HEIGHT="7" COLSPAN="2" VALIGN="top" BGCOLOR="#FFFFFF"></TD>
+</TR>
+
+<TR>
+<TD BGCOLOR="#FFFFFF" VALIGN=TOP><SPAN CLASS="clsLeftNavDot">&nbsp;&#149;&nbsp;</SPAN></TD>
+<TD BGCOLOR="#FFFFFF"><FONT SIZE="1"><a href="d4wflapi.htm">The Duwamish Books, Phase 4 Workflow API Reference</a></FONT>
+</TD>
+</TR>
+
+<TR>
+<TD HEIGHT="7" COLSPAN="2" VALIGN="top" BGCOLOR="#FFFFFF"></TD>
+</TR>
+<TR>
+<TD BGCOLOR="#FFFFFF" VALIGN=TOP><SPAN CLASS="clsLeftNavDot">&nbsp;&#149;&nbsp;</SPAN></TD>
+<TD BGCOLOR="#FFFFFF"><FONT SIZE="1"><a href="d4appcmp.htm">Three Approaches for Three Client Types</a></FONT>
+</TD>
+</TR>
+
+<TR>
+<TD HEIGHT="7" COLSPAN="2" VALIGN="top" BGCOLOR="#FFFFFF"></TD>
+</TR>
+
+
+<TR>
+<TD HEIGHT="7" COLSPAN="2" VALIGN="top" BGCOLOR="#FFFFFF"></TD>
+</TR>
+<TR>
+<TD BGCOLOR="#FFFFFF" VALIGN=TOP><SPAN CLASS="clsLeftNavDot">&nbsp;&#149;&nbsp;</SPAN></TD>
+<TD BGCOLOR="#FFFFFF"><FONT SIZE="1"><a href="d4wfldes.htm">Workflow Design for a Web Commerce Application</a></FONT>
+</TD>
+</TR>
+
+<TR>
+<TD HEIGHT="7" COLSPAN="2" VALIGN="top" BGCOLOR="#FFFFFF"></TD>
+</TR>
+
+<TR>
+<TD BGCOLOR="#FFFFFF" VALIGN=TOP><SPAN CLASS="clsLeftNavDot">&nbsp;&#149;&nbsp;</SPAN></TD>
+<TD BGCOLOR="#FFFFFF"><FONT SIZE="1"><a href="d4setup.htm"><b>Installing Duwamish Books, Phase 4</b></a></FONT>
+</TD>
+</TR>
+
+<TR>
+<TD HEIGHT="7" COLSPAN="2" VALIGN="top" BGCOLOR="#FFFFFF"></TD>
+</TR>
+
+
+</TABLE>
+</TD></TR>
+</TABLE>
+
+<!--THIRD LEVEL NAVIGATION END-->
+<H1><A NAME="d4setup"></A>Installing Duwamish Books, Phase 4</H1>
+<P>&nbsp;</P>
+<!--CONTENT START-->
+
+
+
+ 
+
+
+
+<P>Brad Deputy<BR>
+Microsoft Developer Network</P>
+
+<P>August 1999</P>
+
+<P><B>Summary:</B> Provides instructions for setting up Phase 4 of the Duwamish Books sample application. (18 printed pages) Covers:</P>
+
+<P><A HREF="#d4setup_topic1">Introduction</A><BR>
+<A HREF="#d4setup_topic2">Preparing SQL Server 7.0 Installation</A><BR>
+<A HREF="#d4setup_topic2a">Installing English Query</A><BR>
+<A HREF="#d4setup_topic3">Before Starting the Setup Application</A><BR>
+<A HREF="#d4setup_topic4">Installing the Database Layer</A><BR>
+<A HREF="#d4setup_topic5">Installing the Data Access Layer</A><BR>
+<A HREF="#d4setup_topic6">Installing the Business Logic Layer</A><BR>
+<A HREF="#d4setup_topic7">Installing the Workflow Layer</A><BR>
+<A HREF="#d4setup_topic8">"Smoke Testing" the Installation of Duwamish Books, Phase 4</A><BR>
+<A HREF="#d4setup_topic9">Summary</A></P>
+
+<P class=indent><B>Note</B>&nbsp;&nbsp;&nbsp;See <A HREF="d4samp.htm">"Duwamish Books, Phase 4 Setup and Source Code"</A>  to download the Setup files for Phase 4.</P>
+
+ 
+
+<H2><A NAME="d4setup_topic1"></A>Introduction</H2>
+
+<P>This article describes the requirements and procedures for installing Duwamish Books, Phase 4 onto one or more servers.</P>
+
+<P>As in Phase 3.5, Duwamish Books, Phase 4 middle-tier components are distributed using the Distributed Component Object Model (DCOM) and Microsoft® Transaction Server (MTS) technologies, enabling the distribution of components and transactions across multiple servers.</P>
+
+<P>The Setup program installs and configures the following four component layers on up to four target servers (one server per layer):
+
+<UL type=disc>
+	<LI>Workflow Layer (WFL)<BR><BR></LI>
+
+	<LI>Business Logic Layer (BLL)<BR><BR></LI>
+
+	<LI>Data Access Layer (DAL)<BR><BR></LI>
+
+	<LI>Database Layer</LI>
+</UL>
+
+<H3>System Requirements</H3>
+
+<P>Several prerequisites exist for the servers that host Duwamish Books, Phase 4.</P>
+
+<P>The BLL and DAL servers require the following software:
+
+<UL type=disc>
+	<LI>Microsoft Windows NT® 4.0 Server with Service Pack 4<BR><BR></LI>
+
+	<LI>Windows NT 4.0 Option Pack 4, Typical installation (in particular, the BLL and DAL require Microsoft Transaction Server 2.0—the Option Pack is available as a free download at <A HREF="http://www.microsoft.com/ntserver/nts/downloads/recommended/NT4OptPk/default.asp" target="_blank">http://www.microsoft.com/ntserver/nts/downloads/recommended/NT4OptPk/</A> <img src="../../images/leave-site.gif" width=17 height=11 border=0 alt="">and is also included with MSDN Universal subscriptions)<BR><BR></LI>
+
+	<LI>Microsoft Data Access Components (MDAC) 2.1 (included in this Setup)<BR><BR></LI>
+
+	<LI>Microsoft English Query, Typical installation (optional for natural-language searches)</LI>
+</UL>
+
+<P>The WFL requires the components just listed, plus:
+
+<UL type=disc>
+	<LI>The <a href="../../xml/tools/xmlparser.htm">Microsoft XML Parser</a> (version included with Microsoft Internet Explorer 5; also available as a redistributable download). </LI>
+</UL>
+
+<P>The Database Layer only needs:
+
+<UL type=disc>
+	<LI>Microsoft SQL Server™ 7.0, Custom installation</LI>
+</UL>
+
+<P><B>Note</B>&nbsp;&nbsp;&nbsp;We successfully installed Duwamish Books, Phase 4 on both Windows® 2000 Server Beta 3 and RC1 and on Windows NT 4.0 Server with Service Pack 5, but neither installation has been a focus of our testing.</P>
+
+ 
+
+<H2><A NAME="d4setup_topic2"></A>Preparing SQL Server 7.0 Installation</H2>
+
+<P>If you plan to use an existing SQL Server 7.0 installation, you can use SQL Server's default character set, sort order, and Unicode collation settings to run Duwamish—it's not necessary to reconfigure SQL server for the custom settings. (If you are interested in reconfiguring the default character set, sort order, and Unicode collation settings for an existing installation, see <A HREF="http://msdn.microsoft.com/library/psdk/sql/2_002_5.htm" target="_blank">http://msdn.microsoft.com/library/sdkdoc/sql/2_002_5.htm</A> <img src="../../images/leave-site.gif" width=17 height=11 alt="" border="0">).</P>
+
+<H4>To configure your custom settings in a new SQL Server 7.0 installation</H4>
+
+<P>If you are performing a new SQL Server installation, you can configure the custom settings from the SQL Server 7.0 Setup application, using the <B>Character Set/Sort Order/Unicode Collation</B> dialog box (as shown in Figure 1, and described next).</P>
+
+<P><img src="d4setup01.gif" ALT="" BORDER=0 width=359 height=269></P>
+
+<P class=label><B>Figure 1. SQL Server 7.0 Character Set/Sort Order/Unicode Collation dialog box</B>
+
+<OL>
+	<LI>Click <B>850 Multilingual</B> in the <B>Character Set</B> list. This will enable SQL Server to encode and decode Unicode characters displayed throughout Duwamish Books, Phase 4. If the server is operating with a code page that differs from the code pages used by the client programs, there will be code page translation issues. For more information on code pages and sort orders in SQL Server 7.0, see <A HREF="http://msdn.microsoft.com/library/psdk/sql/8_ar_da_10.htm" target="_blank">http://msdn.microsoft.com/library/psdk/sql/8_ar_da_10.htm</A> <img src="../../images/leave-site.gif" width=17 height=11 alt="" border="0">.<BR><BR></LI>
+
+	<LI>Click <B>Dictionary order, case-sensitive</B> in the <B>Sort Order</B> list.</LI>
+</OL>
+
+<H4>SQL Server Client Access License issue</H4>
+
+<P>Another SQL Server consideration regards the licensing agreement utilized for the Duwamish Books, Phase 4 Web site. The easiest way to deal with this is by purchasing an Internet Connector License for each processor on the Database layer server (which will provide an unlimited number of concurrent connections). However, the Internet Connector License is not available for intranet deployment. The next easiest licensing model available for intranet deployment is per-server licensing. Unfortunately, per-server licensing is illegal for Web applications that employ database connection pooling (which Duwamish Books does courtesy of ADO). This means that per-seat licensing is the only licensing model available for intranet deployment. The easiest way to ensure you do not exceed the number of CAL purchased for your per-seat SQL Server installation in the Database layer is by limiting the maximum number of IIS connections on the Workflow Layer server. To do this, follow these steps:
+
+<OL>
+	<LI>From the <B>Start</B> menu, select <B>Programs</B>. Select <B>Windows NT 4.0 Option Pack</B>, select <B>Microsoft Internet Information Server</B>, and then click <B>Internet Service Manager</B>. Open the <B>Internet Information Server</B> tree in the left-pane.
+<P class=atl><B><B>Note&nbsp;&nbsp;&nbsp;</B></B>The location may vary if you do not accept<B><B> </B></B>Windows NT 4.0 Option Pack as the default during installation.</p></LI>
+
+	<LI>Right-Click <B>Default Web Site</B>, click <B>Properties</B>, and then click the <B>Web Site</B> tab.<BR><BR></LI>
+
+	<LI>On the <B>Web Site</B> tab, enter the number of CAL available into the <B>Connections, Limited to:</B> field.</LI>
+</OL>
+
+<P class=indent><B><B>Note&nbsp;&nbsp;&nbsp;</B></B>We ran into a recurring problem during performance testing, wherein warning messages would pop up in the middle of the long-running tests, destroying the test results and indicating the need to create additional CAL. We recommend that you confront this problem early, so as to save yourself time and effort later on.</P>
+
+ 
+
+<H2><A NAME="d4setup_topic2a"></A>Installing English Query</H2>
+
+<P>To install English Query, run the autorun.exe program from your SQL Server 7.0 install disc. Select <B>Install SQL Server 7.0 Components</B> and then select <B>English Query</B>.</P>
+
+ 
+
+<H2><A NAME="d4setup_topic3"></A>Before Starting the Setup Application</H2>
+
+<P>Before beginning Setup you need to decide whether Duwamish Books, Phase 4 will be configured for one server or multiple servers. Installation onto a single server makes sense for the purpose of exploring the capabilities and general functionality of the application. On the other hand, for enhanced performance and scalability, the components can be installed onto many different servers. If you are interested in reproducing our scalability results, refer to <A HREF="http://msdn.microsoft.com/library/techart/d4perftest.htm" target="_blank">"Performance Testing a Scalable Application"</A> <img src="../../images/leave-ms.gif" width=33 height=11 alt="" border="0"> for setup details on the two-server configuration we used in our performance testing.</P>
+
+<P>In order to facilitate installing each layer on a different server, the Setup application must run separately for each layer. For example, in order to install all the Duwamish Books, Phase 4 layers onto a single server, the Setup application is run once per layer.</P>
+
+<P>Before beginning, the Duwamish Books, Phase 4 Setup files (see <A HREF="d4samp.htm">"Duwamish Books, Phase 4 Setup and Source Code"</A>) should be downloaded into a local "setup folder." Where the following instructions refer to running the Setup application, it is assumed the setup folder containing the Setup application is either physically located on each target server, or is available through a shared network location.</P>
+
+<P class=indent><B><B>Note&nbsp;&nbsp;&nbsp;</B></B>You must rerun the Duwamish Setup application for each phase of the installation.</P>
+
+ 
+
+<H2><A NAME="d4setup_topic4"></A>Installing the Database Layer</H2>
+
+<P>Choose the server where the Database layer will be installed and apply the following procedures on that server to install the Database layer.</P>
+
+<H3>Installing the Database Scripts</H3>
+
+<P>Run the Setup application to start the database script installation process. Setup begins by copying several temporary files. When the introductory dialog box appears, click <B>OK</B> and read the license agreement. You must "Agree" before continuing. Next, click the <B>Setup</B> button to start the main Setup dialog box (Figure 2).</P>
+
+<P><img src="d4setup02.gif" ALT="" BORDER=0 width=422 height=310></P>
+
+<P class=label><B>Figure 2. Duwamish Books, Phase 4 main Setup dialog box (Install Database Scripts tab)</B></P>
+
+<P>Click the <B>Install Database Scripts </B>button to copy the SQL scripts and the MS-DOS batch file that is used to populate the database.</P>
+
+<H3>Creating the Database</H3>
+
+<P>The SQL Server 7.0 Enterprise Manager application is used to create the Duwamish Books, Phase 4 database.
+
+<OL>
+	<LI>From the <B>Start</B> menu, select <B>Programs</B>. Select <B>Microsoft SQL Server 7.0</B>, and then click <B>Enterprise Manager</B>.
+<P class=atl><B><B>Note&nbsp;&nbsp;&nbsp;</B></B>The location may vary if you do not accept Microsoft SQL Server 7.0 as the default location during the SQL Server 7.0 installation.</p></LI>
+
+	<LI>Right-click the Databases folder and then click <B>New Databases...</B><BR><BR></LI>
+
+	<LI>Create a new database called "DbP4Data" (note the database name is case sensitive) and accept the default values.</LI>
+</OL>
+
+<H3>Populating the Database</H3>
+
+<P>This step populates the DbP4Data database with the various tables utilized by Duwamish Books, Phase 4. Refer to <A HREF="http://msdn.microsoft.com/library/techart/d4schema.htm" target="_blank">"Duwamish Books, Phase 4 Database Schema"</A> <img src="../../images/leave-ms.gif" width=33 height=11 alt="" border="0"> for more information about the Duwamish Books, Phase 4 database structure.</P>
+
+<P>An MS-DOS Command Prompt window should be started to run the MS-DOS format batch file that is provided with the database scripts.
+
+<OL>
+	<LI>From the <B>Start </B>menu, click <B>Run</B>. Type "cmd" in the <B>Open</B> field of the <B>Run</B> dialog box to start a Command Prompt window.<BR><BR></LI>
+
+	<LI>In the Command Prompt window, change to the Duwamish Books, Phase 4 directory that contains the database script files. (If you accepted the default installation directory for Duwamish Books, Phase 4 the script files will be located in the "C:\Program Files\Duwamish\phase4.0\database\scripts" folder, as shown in Figure 3.)</LI>
+</OL>
+
+<P><img src="d4setup03.gif" ALT="" BORDER=0 width=454 height=230></P>
+
+<P class=label><B>Figure 3. Command Prompt window showing Duwamish Books, Phase 4 database scripts default location</B>
+
+<OL start=3>
+	<LI>In the Command Prompt window, type "build DbP4Data" (note the database name is case sensitive) and press ENTER to begin populating the Duwamish Books, Phase 4 database. This may take several minutes, depending on the speed and available memory of the Database layer server. When the scripts are finished executing (indicated by the blinking cursor on a new command prompt line), type "exit" in the Command Prompt window and press ENTER to close the window.</LI>
+</OL>
+
+<H3>Setting Services to Automatic Startup</H3>
+
+<P>The Microsoft Distributed Transaction Coordinator (MSDTC) and Remote Procedure Call (RPC) Locator services must be configured to start automatically. These services may already be set to automatic startup. If so, you can ignore the following procedure.</P>
+
+<P class=label><B>To set the MSDTC and RPC Locater to automatic startup</B>
+
+<OL>
+	<LI>Click the <B>Services</B> icon in Control Panel to display the <B>Services</B> dialog box, and select <B>MSDTC</B> from the drop-down list.<BR><BR></LI>
+
+	<LI>Click the <B>Startup</B> button, and then click <B>Automatic </B>to<B> </B>set the MSDTC service to start up automatically every time the server is restarted.<BR><BR></LI>
+
+	<LI>Repeat steps 1 and 2 for the RPC Locator service.<BR><BR></LI>
+
+	<LI>Restart the server(s) to start the MSDTC and RPC Locator services.</LI>
+</OL>
+
+ 
+
+<H2><A NAME="d4setup_topic5"></A>Installing the Data Access Layer</H2>
+
+<P>Choose the server where the DAL will be installed and apply the following steps on that server:
+
+<OL>
+	<LI>From the main Setup dialog box (see Figure 2), click the <B>Install Middle-Tier Components</B> tab.<BR><BR></LI>
+
+	<LI>Enter the name of the server that contains the Database layer in the <B>Database Server Name</B> field. (If Duwamish Books, Phase 4 is being installed onto a single server configuration, this field can be left blank.) If the default database name was used when installing the Database layer, the <B>Database Name</B> field may be left to its default value, "DbP4Data," otherwise use the Duwamish Books, Phase 4 database name created for the Database layer.<BR><BR></LI>
+
+	<LI>Click the <B>Install/Configure Data Access Layer </B>button to install the files for the DAL.</LI>
+</OL>
+
+ 
+
+<H2><A NAME="d4setup_topic6"></A>Installing the Business Logic Layer</H2>
+
+<P>Choose the server where the BLL will be installed and apply the following steps on that server:
+
+<OL>
+	<LI>From the main Setup dialog box (see Figure 2), click the <B>Install Middle-Tier Components</B> tab.<BR><BR></LI>
+
+	<LI>Enter the name of the server where the DAL (<I>not</I> the BLL) was installed in the <B>DAL Server Name</B> field. (If Duwamish Books, Phase 4 is being installed onto a single server configuration, this field should be left blank.)<BR><BR></LI>
+
+	<LI>Click the <B>Install/Configure Business Logic Layer</B> button to install the files for the BLL.</LI>
+</OL>
+
+ 
+
+<H2><A NAME="d4setup_topic7"></A>Installing the Workflow Layer</H2>
+
+<P>The Workflow Layer consists of the Workflow component and the Web components. Choose the server where the Workflow component and Web components will be installed and apply the following procedures on that server. This server will host the Duwamish Books, Phase 4 Web site.</P>
+
+<H3>Installing the Workflow Component</H3>
+
+<OL>
+	<LI>From the main Setup dialog box (see Figure 2), click the <B>Install Middle-Tier Components</B> tab.<BR><BR></LI>
+
+	<LI>Enter the name of the server where the BLL (<I>not</I> the WFL) was installed into the <B>BLL Server Name</B> field. (If Duwamish Books, Phase 4 is being installed onto a single server configuration, this field should be left blank.)<BR><BR></LI>
+
+	<LI>Click the <B>Install/Configure Workflow Layer </B>button to start the install procedure.</LI>
+</OL>
+
+<H3>Installing the Web Components</H3>
+
+<P>The Web components must be installed on the same server where the Workflow component was just installed.
+
+<OL>
+	<LI>From the main Setup dialog box, click the <B>Install Auxiliary Files</B> tab (see Figure 4).</LI>
+</OL>
+
+<P><img src="d4setup04.gif" ALT="" BORDER=0 width=485 height=356></P>
+
+<P class=label><B>Figure 4. Install Auxiliary Files tab of Duwamish Books, Phase 4 main Setup dialog box</B>
+
+<OL start=2>
+	<LI>Click the <B>Install Web Components</B> button to begin installing the Web and Cache component files. Due to the large number of files being installed, this step may take several minutes to complete.</LI>
+</OL>
+
+<H3>Modifying the IIS Configuration of the Web Server</H3>
+
+<P>The following instructions should be applied on the Web server where the Workflow component and Web components were installed. The first part of this step (applying the security settings) is optional, whereas the second part (creating the virtual directories) is required.</P>
+
+<H4><A NAME="d4setup_security"></A>Applying security settings to the Duwamish Books, Phase 4 Web pages</H4>
+
+<P>In order for the Duwamish Books, Phase 4 Web pages to function correctly when a user is not currently logged on to the Web server, the default security settings for the Duwamish Books, Phase 4 Web pages must be modified. The easiest way to accomplish this is by modifying the security settings for all the default Web pages, as described next. If it is preferable to apply these settings only to the Duwamish Web pages, skip directly to the section on <A HREF="#d4setup_virtualdirects">"Creating the Duwamish Books, Phase 4 virtual directories,"</A> and then apply the security settings to each Duwamish Books, Phase 4 virtual directory.</P>
+
+<P>To be clear, if a user with sufficient security credentials will always be logged on to the Duwamish Web server, it is not necessary to apply these security settings. The decision made at this juncture will determine whether the steps described later in the section <A HREF="#d4setup_mts">"Optional Microsoft Transaction Server (MTS) settings"</A> should also be applied.
+
+<OL>
+	<LI>From the <B>Start</B> menu, select <B>Windows NT 4.0 Option Pack </B>(the default location offered during installation). Select <B>Microsoft Internet Information Server</B>, and then click <B>Internet Service Manager</B>. Open the <B>Internet Information Server</B> tree in the left-pane.<BR><BR></LI>
+
+	<LI>Right-click <B>Default Web Site</B> and then click <B>Properties</B>.<BR><BR></LI>
+
+	<LI>Click the <B>Directory Security</B> tab.<BR><BR></LI>
+
+	<LI>Click the <B>Edit</B> button located under the "Anonymous Access and Authentication Control" heading to open the <B>Authentication Methods</B> dialog box.<BR><BR></LI>
+
+	<LI>In the <B>Authentication Methods</B> dialog box, click the <B>Edit</B> button adjacent to the <B>Allow Anonymous Access</B> check box to open the <B>Anonymous User Account</B> dialog box.<BR><BR></LI>
+
+	<LI>In the <B>Anonymous User Account</B> dialog box, enter a user name with sufficient privileges in the <B>Username</B> field, with DOMAIN first. For example, "brian" in the "COMPANY" domain must appear as "COMPANY\brian" (note these names are case sensitive). The privileges required of this user account include the ability to log on locally to the Web server, read-access permission to all files and folders in the Duwamish Books, Phase 4 Web pages, and the ability to execute files and scripts. (These permissions are included by default for all users included in the "Windows Guests user group.") For additional information, refer to the "About Authentication" topic in the IIS documentation (navigate to http://localhost/iishelp/ on the Web server).<BR><BR></LI>
+
+	<LI>In the <B>Anonymous User Account</B> dialog box, enter the password for the indicated user name in the <B>Password</B> field and click <B>OK</B>. This action will open a <B>Confirm Password</B> dialog box. (Note that the <B>Enable Automatic Password Synchronization</B> check box should be cleared.)<BR><BR></LI>
+
+	<LI>In the <B>Confirm Password</B> dialog box, reenter the password indicated in the <B>Password</B> field of the <B>Anonymous User Account</B> dialog box and click <B>OK</B> to return to the <B>Authentication Methods</B> dialog box.<BR><BR></LI>
+
+	<LI>Click <B>OK</B> in the <B>Authentication Methods</B> dialog box to return to the <B>Default Web Site Properties</B> dialog box.<BR><BR></LI>
+
+	<LI>Click <B>OK</B> in the <B>Default Web Site Properties</B> dialog box to return to Internet Information Manager.</LI>
+</OL>
+
+<H4><A NAME="d4setup_virtualdirects"></A>Creating the Duwamish Books, Phase 4 virtual directories</H4>
+
+<OL>
+	<LI>In the Internet Information Server, right-click <B>Default Web Site</B>, click <B>New</B>, and then click <B>Virtual Directory</B> to start the <B>New Virtual Directory Wizard</B>.<BR><BR></LI>
+
+	<LI>Referring to the <B>Alias</B> and <B>Directory</B> values indicated in Table 1, use the <B>New Virtual Directory Wizard</B> to create each of the seven virtual directories in Duwamish Books, Phase 4. For each virtual directory, when asked to supply access permissions for these directories, check the <B>Allow Execute Access</B> check box (this check box will be cleared by default).
+<P class=label><B>Table 1. Duwamish Books, Phase 4 Virtual Directories</B>
+
+<table width="500" border="1" cellpadding="5" valign="2" frame="below" rules="rows">
+
+<TR VALIGN="top">
+<td class=label width=20%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2"><B>Alias</B></FONT></TD>
+<td class=label width=80%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2"><B>Directory (using default Web components location)</B></FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=20%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">D4_1</FONT></TD>
+<td width=80%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">C:\Program Files\Duwamish\phase4.0\clients\web\app1</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=20%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">D4_2</FONT></TD>
+<td width=80%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">C:\Program Files\Duwamish\phase4.0\clients\web\app2</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=20%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">D4_3</FONT></TD>
+<td width=80%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">C:\Program Files\Duwamish\phase4.0\clients\web\app3</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=20%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">D4_Graphics</FONT></TD>
+<td width=80%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">C:\Program Files\Duwamish\phase4.0\clients\web\graphics</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=20%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">D4_Common</FONT></TD>
+<td width=80%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">C:\Program Files\Duwamish\phase4.0\clients\web\common</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=20%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">D4_Payment</FONT></TD>
+<td width=80%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">C:\Program Files\Duwamish\phase4.0\clients\web\payment</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=20%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">D4_Entry</FONT></TD>
+<td width=80%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">C:\Program Files\Duwamish\phase4.0\clients\web\entry</FONT></TD>
+</TR>
+</TABLE>
+</LI>
+</OL>
+
+<H3><A NAME="d4setup_mts"></A>Optional Microsoft Transaction Server (MTS) Settings</H3>
+
+<P>Setup initializes the Duwamish Books, Phase 4 MTS packages for access by the "interactive user." This means a user with sufficient privileges must be logged on to the Duwamish Books, Phase 4 Web server in order for the MTS transactions, and therefore Duwamish Books, Phase 4 itself, to function properly.</P>
+
+<P>If it is not desirable to require that an authorized user be logged on to the Duwamish Web server at all times, the steps described earlier in the section <A HREF="#d4setup_security">"Applying security settings to the Duwamish Books, Phase 4 Webs site"</A> should be taken, followed by the steps to reconfigure the MTS packages for access by the security credentials of the indicated user, listed next.</P>
+
+<H4>Reconfiguring the MTS packages for security credentials</H4>
+
+<P>If you choose to reconfigure the MTS packages, you are required to do so on the WFL, BLL and DAL server(s). The following steps will modify the BLL package on the BLL server. These same steps should be applied for the "D4VbWFL" package on the WFL server and the "D4VbDAL" package on the DAL server.
+
+<OL>
+	<LI>From the <B>Start</B> menu, select <B>Programs</B>. Select <B>Windows NT 4.0 Option Pack </B>(the default location offered during installation), select <B>Microsoft Transaction Server</B>, and then click <B>Transaction Server Explorer</B>. This will open the Microsoft Management Console.<BR><BR></LI>
+
+	<LI>From the <B>Console Root</B> tree, open the <B>Microsoft Transaction Server</B> tree, then the <B>Computers</B> tree, and finally the <B>Packages Installed</B> tree.<BR><BR></LI>
+
+	<LI>Right-click the "D4VbBLL" package and then click <B>Properties</B>.<BR><BR></LI>
+
+	<LI>On the <B>Identity</B> tab, click the <B>This user:</B> option button and enter the same user account (excluding the DOMAIN) and password used in the procedure for applying the security settings discussed earlier.<BR><BR></LI>
+
+	<LI>Restart the BLL server for the new settings. (If multiple layers are installed on a single server you can successfully change all the packages on that server before restarting.)</LI>
+</OL>
+
+ 
+
+<H2><A NAME="d4setup_topic8"></A>"Smoke Testing" the Installation of Duwamish Books, Phase 4</H2>
+
+<P>Here are some quick tests that can determine whether Duwamish Books, Phase 4 has been successfully installed.</P>
+
+<H3>Testing the BLL, DAL, and Database Layer</H3>
+
+<P>The "D4test.exe" smoke test application, located in the setup folder, can be used to test the DAL and BLL of Duwamish Books, Phase 4. A successful outcome of D4test.exe indicates the BLL and DAL have been installed correctly, and may be expected to function as required by the WFL.</P>
+
+<P>Duwamish Books, Phase 4 is designed using a layered Windows DNA paradigm (see the introduction to the article <A HREF="d4wfldes.htm">"Workflow Design for a Web Commerce Application"</A> for a discussion on this), where the successful functioning of each application layer is dependent on the successful operation of any lower layers. Thus, the WFL cannot be expected to function correctly if the BLL is not functioning. Likewise, the BLL cannot be expected to function correctly if the DAL is not installed correctly. And, of course, the DAL cannot be expected to function correctly if the Database layer is not functioning correctly.</P>
+
+<P>Follow these steps to run the D4test.exe application:
+
+<OL>
+	<LI>Start the D4test.exe application.
+<P class=tl>Referring to Figure 5, note the two list fields and the two buttons below the fields labeled <B>Test the Business Logic Layer</B> and <B>Test the Data Access Layer</B>. Both list fields should initially be empty.</P></LI>
+</OL>
+
+<P><B><img src="d4setup05.gif" ALT="" BORDER=0 width=394 height=168></B></P>
+
+<P class=label><B><B>Figure 5. D4test.exe (indicating a successful BLL and DAL installation)</B></B>
+
+<OL start=2>
+	<LI>Click the button labeled <B>Test the Data Access Layer</B> and verify the list field located above the button becomes populated (as indicated in Figure 5). If an error message appears, or the list field remains empty, either the DAL or the Database layer has not been installed correctly. (Note that it may take several seconds for this test to complete.)
+<P class=tl>If the DAL test was successful, proceed to the BLL test (step 3).</P></LI>
+
+	<LI>Click the button labeled <B>Test the Business Logic Layer</B> and verify the list field above the button becomes populated (as indicated in Figure 5). If an error message appears, or the list field is not populated, the BLL has not been installed correctly.</LI>
+</OL>
+
+<H3>Testing the WFL</H3>
+
+<P>Once the BLL, DAL, and Database layer have passed muster, it is time to test the WFL for successful installation. The WFL is accessed by the Duwamish Books, Phase 4 Web components, thus the methodology used to smoke the WFL installation is simply to visit a representative range of Duwamish Books, Phase 4 Web pages.</P>
+
+<P>The following steps should be applied on each of the three client approaches, using a range of browsers as necessary. In this article I describe testing client approach 3 using Internet Explorer 5. For a complete smoke test, these steps should also be followed using Internet Explorer 4.<I>x</I> for client approach 2, as well as the full set of client browsers required for client approach 1. Refer to the article <A HREF="d4appcmp.htm">"Three Approaches for Three Client Types"</A> for more information about the three client approaches used in Duwamish Books, Phase 4. The screen shots representing the third client approach should look similar for all client approaches.</P>
+
+<P class=label><B>To test client approach 3 with Internet Explorer 5</B>
+
+<OL>
+	<LI>Open an Internet Explorer 5 window and navigate to http://localhost/D4_3 (where "localhost" indicates the name of the Web server where the WFL and Web components are installed). Verify the page looks similar to Figure 6.</LI>
+</OL>
+
+<P><B><img src="d4setup06.gif" ALT="" BORDER=0 width=480 height=410></B></P>
+
+<P class=label><B><B>Figure 6. Default page</B></B>
+
+<OL start=2>
+	<LI>Click <B>Categories</B> in the navigation bar at the top of the page and verify the root Categories page appears (see Figure 7). The first time the Categories page is navigated will take several seconds due to the startup time needed to instantiate the Cache component. The Chinese, Korean, and Japanese Unicode characters will only display correctly if the computer hosting the Internet Explorer 5 window has installed these character sets. For information on downloading available language packs, refer to <A HREF="http://www.microsoft.com/Windows/ie/intlhome.htm" target="_blank">http://www.microsoft.com/Windows/ie/intlhome.htm</A> <img src="../../images/leave-ms.gif" width=33 height=11 alt="" border="0">.</LI>
+</OL>
+
+<P><B><img src="d4setup07.gif" ALT="" BORDER=0 width=479 height=304></B></P>
+
+<P class=label><B><B>Figure 7. Categories page</B></B>
+
+<OL start=3>
+	<LI>Click the "English" category, verify there is a single "Books" item available for selection under the "Category: English" title, and then click <B>Books</B>.<BR><BR></LI>
+
+	<LI>Verify the following items are available for selection under the "Category: Books" title, and then click <B>Anthropology</B>.
+<P class=tl>Anthropology </P>
+<P class=tl>Art </P>
+<P class=tl>Biography </P>
+<P class=tl>Business </P>
+<P class=tl>Computers </P>
+<P class=tl>Cookbooks </P>
+<P class=tl>Essays </P>
+<P class=tl>Fiction </P>
+<P class=tl>History </P>
+<P class=tl>Literature Critiques </P>
+<P class=tl>Mythology </P>
+<P class=tl>Philosophy </P>
+<P class=tl>Poetry &amp; Plays </P>
+<P class=tl>Psychology </P>
+<P class=tl>Reference </P>
+<P class=tl>Science </P>
+<P class=tl>Sports </P>
+<P class=tl>Travel </P>
+<P class=tl>Dewey Decimal Category </P></LI>
+
+	<LI>Verify the following items are available for selection under the title "Category: Anthropology."
+<P class=tl>Cannibals and Kings </P>
+<P class=tl>African Genesis </P>
+<P class=tl>Forest People, The </P>
+<P class=tl>Beyond Freedom and Dignity</P></LI>
+
+	<LI>Click <B>Cannibals and Kings</B> and verify the resulting page looks similar to Figure 8.</LI>
+</OL>
+
+<P><B><img src="d4setup08.gif" ALT="" BORDER=0 width=479 height=385></B></P>
+
+<P class=label><B><B>Figure 8. Cannibals and Kings Book (identical in all three approaches)</B></B>
+
+<OL start=7>
+	<LI>Click <B>Add to Shopping Cart</B> and verify the resulting page looks similar to Figure 9.</LI>
+</OL>
+
+<P><B><img src="d4setup09.gif" ALT="" BORDER=0 width=479 height=258></B></P>
+
+<P class=label><B><B>Figure 9. Cannibals and Kings Book added to shopping cart</B></B>
+
+<OL start=8>
+	<LI>Click <B>Advanced Search</B> in the navigation bar at the top of the page and verify the resulting page looks similar to Figure 10.</LI>
+</OL>
+
+<P><B><img src="d4setup10.gif" ALT="" BORDER=0 width=479 height=435></B></P>
+
+<P class=label><B><B>Figure 10. Advanced Search page</B></B>
+
+<OL start=9>
+	<LI>Enter "Tom" in the <B>Author Keyword Search</B> field and click the <B>Go</B> button located immediately to the right.<BR><BR></LI>
+
+	<LI>Verify the following items are available for selection under the title "Search Text: Tom", and click <B>Hunt for Red October, The</B>.
+<P class=tl>Hunt for Red October, The </P>
+<P class=tl>Another Roadside Attraction </P>
+<P class=tl>Rosencrantz and Guildenstern are Dead </P>
+<P class=tl>Canada </P>
+<P class=tl>Painted Word, The </P></LI>
+
+	<LI>Verify the "Hunt for Red October, The" book record is displayed and add it to the shopping cart.<BR><BR></LI>
+
+	<LI>Verify both the "Cannibals and Kings" and "Hunt for Red October, The" books are included in the shopping cart.<BR><BR></LI>
+
+	<LI>Return to the Advanced Search page, enter "What books are on France" in the <B>Natural Language Search</B> field and click the adjacent <B>Go</B> button. (Note that this search can take several seconds to complete due to the performance of English Query.)<BR><BR></LI>
+
+	<LI>Verify the following items are available for selection under the title "Search Text: What books are on France", and click <B>Napoleon</B>.
+<P class=tl>Old Regime and the French Revolution, The </P>
+<P class=tl>Napoleon </P></LI>
+
+	<LI>Verify the "Napoleon" book record is displayed, and add it to the shopping cart.<BR><BR></LI>
+
+	<LI>Verify the "Cannibals and Kings", "Hunt for Red October, The", and "Napoleon" books are all included in the shopping cart.<BR><BR></LI>
+
+	<LI>Click <B>Proceed to Checkout</B> and verify the resulting page looks similar to Figure 11.</LI>
+</OL>
+
+<P><B><img src="d4setup11.gif" ALT="" BORDER=0 width=550 height=484></B></P>
+
+<P class=label><B><B>Figure 11. Checkout page with three items in Order Summary</B></B>
+
+<OL start=18>
+	<LI>At this point you will either click <B>Select an existing customer account</B> if you have not already created a customer account, or click<B> Create a new customer account</B> and enter new account information into the subsequent pages.<BR><BR></LI>
+
+	<LI>After creating a new customer account, or selecting an existing one, verify the "Shipping" and "Order Summary" information is correct, and click <B>Continue to Payments Site</B>.<BR><BR></LI>
+
+	<LI>Enter the indicated billing information and click the <B>Submit</B> button.<BR><BR></LI>
+
+	<LI>Verify the "Order," "Shipping," and "Order Summary" information matches previous pages.</LI>
+</OL>
+
+ 
+
+<H2><A NAME="d4setup_topic9"></A>Summary</H2>
+
+<P>This article provided detailed information necessary to install the Duwamish Books, Phase 4 components on the server configuration of your choice. Additional information was included to help ensure the installation was successful.</P>
+
+<P>While we cannot promise to answer every query, if installation problems are encountered during or after Duwamish Books, Phase 4 Setup, please e-mail us at <A HREF="mailto:duwamish@microsoft.com">duwamish@microsoft.com</A> with a detailed description of the problems you encountered, including any error information provided as well as the server configuration selected.</P>
+
+
+
+<!--CONTENT END-->
+
+
+<P>&nbsp;</P>
+        </TD>
+        <TD VALIGN="top" WIDTH="15">&nbsp;</TD>
+    </TR>
+
+
+
+     
+    
+    <TR>
+        <TD VALIGN="top">&nbsp;</TD>
+        <TD VALIGN="top">
+        <FONT FACE="Verdana, Arial, Helvetica"
+        SIZE="1">&#169; 2000 Microsoft
+        Corporation. All rights reserved. Terms of Use.</FONT> 
+            <P></P>
+        </TD>
+        <TD VALIGN="top">&nbsp;</TD>
+    </TR>
+</TABLE>
+</BODY>
+</HTML>

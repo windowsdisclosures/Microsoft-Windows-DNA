@@ -1,0 +1,286 @@
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+<meta name="MS.LOCALE" content="EN-US">
+<title>Microsoft Windows DNA XML Resource Kit Volume 2: Web Services and the Simple Object Access Protocol</title>
+<link rel=stylesheet type="text/css" href="../../css/ie4.css">
+</head>
+
+<body bgcolor="#FFFFFF" text="#000000" leftmargin=0 topmargin=0>
+
+<table width="100%" border="0" cellspacing="0" cellpadding="0" valign="TOP">
+    <tr>
+        <td valign="top" width="23">
+		<img alt="" border=0 height="1" width="23" src="../../images/ts.gif" ></td>
+	<td>
+<h1>Web Services and the Simple Object Access Protocol</h1>
+<p>&nbsp;</p>
+<!--CONTENT START-->
+
+
+<p>
+Pete Loshin<br>
+December 10, 1999</p>
+<p>&nbsp;</p>
+<h2>Summary</h2>
+<p>The Simple Object Access Protocol (SOAP) improves Internet interoperability 
+with an XML-based, platform-agnostic approach to programming the Web.</p>
+<h2>Introduction</h2>
+<p>The Internet is fundamentally changing computing—and consequently, it's 
+fundamentally changing the way business is done. The shift to e-commerce is 
+causing an immense ripple effect through corporate computing systems. Web sites 
+are "growing backwards" as companies integrate their customer management and 
+order fulfillment systems with their online sales systems. The next step is to 
+extend that integration to business partners such as suppliers and 
+distributors.</p>
+<p>In addition to integrating various business systems across the Internet, 
+there are several other service-related phenomena driving Web development. For 
+example, customers are demanding richer, deeper, more personalized and more 
+proactive services that add more value to their work or personal lives—services 
+that work on their behalf while saving them time, money, and hassles. </p>
+<p>As a result, the Web is evolving from Web sites that simply serve up Web 
+pages into dynamic Web services that interactively perform tasks involving 
+multiple steps executed on a user's behalf. These tasks may require one Web 
+service to call on other Web services, coordinating the steps much like a 
+traditional software program executes commands. The problem today is that 
+integrating with other services and touching different devices remains 
+difficult, because tools and common conventions for interconnection are lacking. 
+</p>
+<p>What the Web needs is a common way to tie all these services together. For 
+services to work together seamlessly, it must be easy to coordinate steps 
+between services over the Internet and simple to create new and customized 
+services. Developers must be able to integrate more than just services. They 
+need to be able to assemble solutions from any combination of software 
+components, applications, business processes, devices, or any other intellectual 
+property. What's needed is a common perspective that lets developers harness 
+together pieces from anywhere on the Internet—new application model that 
+provides core programming services for distributed components to connect 
+distributed services and components in a quick, reliable manner.</p>
+<p>Historically, the solution for creating this kind of rich 
+application-to-application communication has been to employ an object model such 
+as Microsoft's DCOM or the Object Management Group's Internet Inter-ORB Protocol 
+(IIOP) or Common Object Request Broker Architecture (CORBA). But these 
+technologies have some limitations when it comes to creating Web services. In 
+particular, DCOM and IIOP/CORBA are rich environments, which means that 
+implementations and applications that use them tend to be complex and 
+symmetrical. In other words, to build a distributed application using them, you 
+typically need the same distributed object model running at both ends of the 
+connection. But, the Internet doesn't guarantee what specific kind of client or 
+server software is running at the other end of your connection, just that it 
+speaks HTTP. Also, it is often politically or technically impractical to get 
+everyone to run either IIOP or DCOM .</p>
+<p>One response to this challenge is to use existing Internet standards: HTTP 
+and XML.</p>
+<p>More than any other application protocol, the Hypertext Transfer Protocol 
+(HTTP) connects the world. Millions of Web sites and browsers speak it already. 
+If you don't have an e-mail client, you can still use e-mail through a Website; 
+if you want to use anything other than HTTP to connect over the Internet, you'll 
+find that most other application protocols are tolerated at best and usually 
+blocked out by firewalls.</p>
+<p>The problem with HTTP alone is that it is mainly a mechanism for passing 
+files from server to client. To create more ambitious Web services, you need to 
+extend HTTP. SOAP does exactly that: it adds a set of HTTP headers and a rich 
+XML payload to enable complex application-to-application communication over the 
+Internet. </p><br>
+<h2>What SOAP does and doesn't do</h2>
+<p>The SOAP messaging protocol uses HTTP to carry messages that are formatted 
+with XML. The stated goal of the SOAP specification is two-fold: 
+<ul type=disc>
+  <li>Provide a standard object invocation protocol built on Internet standards, 
+  using HTTP as the transport and XML for data encoding.<br><br>
+  <li>Create an extensible protocol and payload format that can evolve over 
+  time. </li></ul>
+<p>The authors of the specification explicitly exclude the more involved aspects 
+of building an object model, as well as anything that's already been built. They 
+specify that they do not want to "define all aspects of a distributed object 
+system." That means no distributed garbage collection, type safety or 
+versioning, no bi-directional HTTP communications, no message boxcarring or 
+pipeline processing, no object-by-reference, and no object activation. SOAP is 
+meant to be simple—something that could be implemented by a developer in a 
+couple of days using any programming language on any operating system.</p>
+<p>While these may not be goals for SOAP itself, they could be implemented 
+within a SOAP environment—just not with SOAP. You would need to build them 
+yourself using whatever tools you have available.</p><br>
+<h2>SOAP, defined</h2>
+<p>SOAP defines a mechanism to pass commands and parameters between HTTP clients 
+and servers. SOAP doesn't care what operating system, programming language, or 
+object model is being used on either the server side or the client side: it is 
+utterly agnostic, except that it needs HTTP as a transport.</p>
+<p>SOAP is simple. The client sends a request to a server to invoke an object, 
+and the server sends back the results. The messages themselves are formatted in 
+XML, and encapsulated in HTTP protocol messages.</p>
+<p>SOAP works with existing Internet infrastructure. You don't need to make any 
+special accommodations on any of your routers, firewalls, or proxy servers for 
+SOAP to work.</p>
+<p>SOAP client requests are encapsulated within an HTTP POST (or M-POST) packet. 
+The following example is taken from the Internet-draft specification:</p><pre class=clscode>POST /StockQuote HTTP/1.1
+Host: www.stockquoteserver.com
+Content-Type: text/xml
+Content-Length: nnnn
+SOAPMethodName: Some-Namespace-URI#GetLastTradePrice
+
+&lt;SOAP:Envelope xmlns:SOAP="urn:schemas-xmlsoap-org:soap.v1"&gt;
+    &lt;SOAP:Body&gt;
+        &lt;m:GetLastTradePrice 
+            xmlns:m="Some-Namespace-URI"&gt;
+                &lt;symbol&gt;DIS&lt;/symbol&gt;
+        &lt;/m:GetLastTradePrice&gt;
+    &lt;/SOAP:Body&gt;
+&lt;/SOAP:Envelope&gt;
+</pre>
+<p>The first four lines here are standard HTTP: POST is the HTTP verb, and the 
+host is required for all HTTP messages. The Content-Type and Content-Length 
+fields are required for all HTTP messages that contain a payload. The 
+Content-Type "text/xml" indicates that the payload is an XML message to the 
+server (or a firewall capable of scanning application headers).</p>
+<p>The XML code is straightforward, as well: the elements Envelope and Body 
+provide a generic payload packaging mechanism; the element 
+&lt;GetLastTradePrice&gt; contains an element called &lt;symbol&gt;, which 
+contains a stock ticker symbol. The purpose of this request is obvious: get the 
+last trading price for a specific stock -- in this case Disney (DIS).</p>
+<p>The program that sends this message needs to understand only how to format a 
+SOAP request: the HTTP header formation, and the XML formats needed to frame the 
+request. In this case, the program knows this is the way to format a request for 
+a stock price. The HTTP server receiving this message knows that it is a SOAP 
+message because it recognizes the HTTP header SOAPMethodName; it then does 
+something to deliver or process the message appropriately.</p><br>
+<h2>The SOAP specification</h2>
+<p>SOAP defines two types of messages, Call and Response, to allow clients to 
+request a remote procedure and to allow servers to respond to such requests. The 
+previous example is an example of a Call; the following example of a Response is 
+in answer to that Call:</p><pre class=clscode>HTTP/1.1 200 OK
+Content-Type: text/xml
+Content-Length: nnnn
+
+&lt;SOAP:Envelope xmlns:SOAP="urn:schemas-xmlsoap-org:soap.v1"&gt;
+    &lt;SOAP:Body&gt;
+        &lt;m:GetLastTradePriceResponse xmlns:m="Some-Namespace-URI"&gt;
+            &lt;return&gt;34.5&lt;/return&gt;
+        &lt;/m:GetLastTradePriceResponse&gt;
+    &lt;/SOAP:Body&gt;
+&lt;/SOAP:Envelope&gt;
+</pre>
+<p>The first three lines are, again, standard HTTP: the first line indicates a 
+response code to the previous POST request, the second and third lines indicate 
+content type and length.</p>
+<p>XML headers enclose the actual SOAP payload. The XML element, 
+&lt;GetLastTradePriceResponse&gt;, contains a response to the request for a 
+trading price; its child element is &lt;return&gt;, which indicates the value to 
+return to the request.</p>
+<p>The key elements of the SOAP specification are its use of the HTTP verbs POST 
+and M-POST, the use of additional HTTP headers, and the need for XML namespaces 
+to avoid confusing SOAP keywords that may be duplicated across environments. The 
+specification also details how methods are called with SOAP, and how data typing 
+is done in SOAP.</p>
+<p>In case you're wondering, the M-POST verb comes from the HTTP Extension 
+Framework Internet Draft. That draft defines how new, "mandatory," HTTP verbs 
+can be created based on existing verbs by appending the characters "M-". Servers 
+receiving requests containing those verbs must respond in a particular way, 
+depending on the verb. If a POST operation fails (for example, if it's blocked 
+by a firewall), the SOAP specification recommends that you to retry with M-POST. 
+This gives SOAP a secure fallback position, but doesn't require firewalls to 
+implement any extensions. </p><br>
+<h2>SOAP and object models</h2>
+<p>SOAP requires no object model, nor does it require one or another of the 
+communicating entities to use an object model. By eschewing an object model, 
+SOAP is able to leave most object functions (such as instantiating code and 
+garbage collection) to the infrastructures within which the clients and servers 
+work, while other functions (such as marshalling) can be left to the 
+implementations of SOAP and integration with existing applications and 
+infrastructures.</p>
+<p>SOAP can be implemented in any language, as long as the client sends a valid 
+SOAP request (that is, passing along the appropriate parameters to an actual 
+remote endpoint on the server). SOAP has no object model, but rather binds 
+applications running under any object model.</p>
+<p>Early implementations of SOAP include Java, Perl, and Windows versions. As 
+long as each implementation translates parameters and responses to and from a 
+format comprehensible to a SOAP entity (for example, data contained in an XML 
+element, encapsulated in an HTTP message), then it will be able to interoperate 
+with other SOAP implementations.</p><br>
+<h2>Programming with SOAP</h2>
+<p>There are actually two different ways in which you can program with SOAP, 
+depending on whether SOAP is already present in your infrastructure (for 
+example, implemented by your CORBA product or built into your operating system) 
+or whether you're building the SOAP infrastructure yourself. </p>
+<h3>Building infrastructures for SOAP</h3>
+<p>You don't really need to build a distributed object architecture to use with 
+SOAP; after all, SOAP itself was designed to send messages from one object to 
+another across the Internet, without any reference to what kind of object the 
+message is coming from or going to.</p>
+<p>In theory, that means you could build a SOAP interface between systems by 
+determining what kind of data is coming in to a server (requests from clients) 
+and what kind of data needs to come out (responses to requests).</p>
+<p>As a simple example, consider a SOAP-enabled thermometer: it accepts only one 
+message, &lt;GetCurrentTemp&gt; and returns only one value &lt;CurrentTemp&gt;. 
+Any other messages are ignored. Now consider a thermostat: You can use the 
+&lt;GetCurrentTemp&gt; call, as well as &lt;GetCurrentSetting&gt;, which returns 
+the value at which the thermostat is currently set. Add a &lt;SetTemp&gt; 
+function, and you've got a very useful application.</p>
+<p>Whether the application is relatively simple like the SOAP-enabled thermostat 
+or quite complicated (for example, an extranet application linking a large 
+aerospace firm's engineering, marketing, and inventory systems with all its 
+suppliers), infrastructure support is needed so everyone can send, receive, and 
+understand relevant SOAP messages.</p>
+<p>Enterprise applications built for specific purposes can benefit from SOAP, 
+but the possibility of using SOAP to build generic solutions is even more 
+interesting. Service providers can offer "faceless" building blocks to customers 
+who need specific services. As an example, consider the problem of customer 
+authentication and keeping track of credit card and delivery information for 
+customers: building this function securely, reliably, and correctly is a 
+non-trivial task, especially for smaller businesses.</p>
+<p>An application service provider (ASP) can build, with SOAP, a generic 
+solution for customer authentication, payment, and delivery, and then sell or 
+give away that service. Such a service could be packaged for any platform, and 
+allow the ASP customer to simply drag and drop an icon onto a Website to enable 
+that site for e-commerce.</p>
+<p>The ASP's customer would answer some questions to initialize the service (or, 
+those questions could be answered automatically if the customer's system is 
+already set up to communicate with ASP entities). Once set up, the service sits 
+on the ASP customer's Website, and appears to be part of that site. When a 
+consumer clicks the buy button on that Website, the service goes to work: it 
+gets whatever information is needed from the customer, sends it to the ASP for 
+processing, and notifies the service user's systems that a transaction has been 
+approved.</p>
+<p>SOAP makes it possible for all the players in this interaction (the end-user 
+consumer making a purchase, the Web retailer making the sale, and the ASP 
+providing the "hidden" service of consumer authentication) to interoperate 
+smoothly, regardless of what platforms they each are using. The retailer may 
+have some code from the ASP running on its Website; that code will likely call 
+another procedure running locally at the ASP when a transaction is initiated by 
+the consumer.</p><br>
+<h2>Conclusions</h2>
+<p>Despite years of battling between DCOM partisans and CORBA supporters over 
+which object architecture should be the standard for desktop, mainframe, and 
+Internet, little has been accomplished beyond each side pointing out the other's 
+shortcomings. SOAP represents an opportunity for each side to reconcile: 
+everyone can stick with the model they like best and still interoperate with 
+everyone else. To that end, the SOAP specification has been submitted to the 
+IETF as an Internet-Draft. Because SOAP is a simple protocol, the cost of 
+implementing SOAP will be a small price to pay for universal 
+interoperability.</p>
+
+<!--CONTENT END-->
+
+
+<p>&nbsp;</p>
+        </td>
+        <td valign="top" width="15">&nbsp;</td>
+    </tr>
+
+
+
+     
+    
+    <tr>
+        <td valign="top">&nbsp;</td>
+        <td valign="top">
+        <font face="Verdana, Arial, Helvetica"
+        size="1">&#169; 2000 Microsoft
+        Corporation. All rights reserved. Terms of Use.</font> 
+            <p></p>
+        </td>
+        <td valign="top">&nbsp;</td>
+    </tr>
+</table>
+</body>
+</html>

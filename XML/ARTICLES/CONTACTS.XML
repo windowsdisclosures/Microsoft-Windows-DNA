@@ -1,0 +1,69 @@
+<?xml:stylesheet type="text/xsl" href="ado2.xsl"?>
+
+<xml xmlns:s='uuid:schemas-microsoft-com:schemas'
+	xmlns:dt='uuid:schemas-microsoft-com:datatypes'
+	xmlns:rs='urn:schemas-microsoft-com:rowset'
+	xmlns:z='#RowsetSchema'>
+<s:Schema id='RowsetSchema'>
+	<s:ElementType name='row' content='eltOnly' rs:updatable='true'>
+		<s:attribute type='id'/>
+		<s:attribute type='lname'/>
+		<s:attribute type='fname'/>
+		<s:attribute type='address'/>
+		<s:attribute type='city'/>
+		<s:attribute type='zip'/>
+		<s:attribute type='state'/>
+		<s:attribute type='country'/>
+		<s:attribute type='phone'/>
+		<s:extends type='rs:rowbase'/>
+	</s:ElementType>
+	<s:AttributeType name='id' rs:number='1' rs:maydefer='true'
+		 rs:writeunknown='true' rs:basetable='Contacts' rs:basecolumn='ID' rs:keycolumn='true' rs:autoincrement='true'>
+		<s:datatype dt:type='int' dt:maxLength='4' rs:precision='10' rs:fixedlength='true'/>
+	</s:AttributeType>
+	<s:AttributeType name='lname' rs:number='2' rs:nullable='true' rs:maydefer='true' rs:writeunknown='true'
+		 rs:basetable='Contacts' rs:basecolumn='name'>
+		<s:datatype dt:type='string' dt:maxLength='50'/>
+	</s:AttributeType>
+	<s:AttributeType name='fname' rs:number='2' rs:nullable='true' rs:maydefer='true' rs:writeunknown='true'
+		 rs:basetable='Contacts' rs:basecolumn='name'>
+		<s:datatype dt:type='string' dt:maxLength='50'/>
+	</s:AttributeType>
+	<s:AttributeType name='address' rs:number='3' rs:nullable='true' rs:maydefer='true' rs:writeunknown='true'
+		 rs:basetable='Contacts' rs:basecolumn='street'>
+		<s:datatype dt:type='string' dt:maxLength='50'/>
+	</s:AttributeType>
+	<s:AttributeType name='city' rs:number='4' rs:nullable='true' rs:maydefer='true' rs:writeunknown='true'
+		 rs:basetable='Contacts' rs:basecolumn='city'>
+		<s:datatype dt:type='string' dt:maxLength='50'/>
+	</s:AttributeType>
+	<s:AttributeType name='zip' rs:number='5' rs:nullable='true' rs:maydefer='true' rs:writeunknown='true'
+		 rs:basetable='Contacts' rs:basecolumn='zip'>
+		<s:datatype dt:type='int' dt:maxLength='4' rs:precision='10' rs:fixedlength='true'/>
+	</s:AttributeType>
+	<s:AttributeType name='state' rs:number='6' rs:nullable='true' rs:maydefer='true' rs:writeunknown='true'
+		 rs:basetable='Contacts' rs:basecolumn='state'>
+		<s:datatype dt:type='string' dt:maxLength='50'/>
+	</s:AttributeType>
+	<s:AttributeType name='country' rs:number='7' rs:nullable='true' rs:maydefer='true' rs:writeunknown='true'
+		 rs:basetable='Contacts' rs:basecolumn='country'>
+		<s:datatype dt:type='string' dt:maxLength='50'/>
+	</s:AttributeType>
+	<s:AttributeType name='phone' rs:number='8' rs:nullable='true' rs:maydefer='true' rs:writeunknown='true'
+		 rs:basetable='Contacts' rs:basecolumn='phone'>
+		<s:datatype dt:type='string' dt:maxLength='50'/>
+	</s:AttributeType>
+</s:Schema>
+<rs:data>
+	<z:row id='213-46-8915' lname='Green' fname='Marjorie' phone='415 986-7020' address='309 63rd St. #411'
+		 city='Oakland' state='CA' zip='94618' contract='1' country='USA'/>
+	<z:row id='238-95-7766' lname='Carson' fname='Cheryl' phone='415 548-7723' address='589 Darwin Ln.'
+		 city='Berkeley' state='CA' zip='94705' country='USA'/>
+	<z:row id='267-41-2394' lname='O&#x27;Leary' fname='Michael' phone='408 286-2428' address='22 Cleveland Av. #14'
+		 city='San Jose' state='CA' zip='95128' country='USA'/>
+	<z:row id='274-80-9391' lname='Straight' fname='Dean' phone='415 834-2919' address='5420 College Av.'
+		 city='Oakland' state='CA' zip='94609' country='USA'/>
+	<z:row id='341-22-1782' lname='Smith' fname='Meander' phone='913 843-0462' address='10 Mississippi Dr.'
+		 city='Lawrence' state='KS' zip='66044' country='USA'/>
+</rs:data>
+</xml>

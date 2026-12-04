@@ -1,0 +1,362 @@
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+<meta name="MS.LOCALE" content="EN-US">
+<title>Microsoft Windows DNA XML Resource Kit Volume 2: SOAP -- The Simple Object Access Protocol</title>
+<link rel=stylesheet type="text/css" href="../../css/ie4.css">
+</head>
+
+<body bgcolor="#FFFFFF" text="#000000" leftmargin=0 topmargin=0>
+
+<table width="100%" border="0" cellspacing="0" cellpadding="0" valign="TOP">
+    <tr>
+        <td valign="top" width="23">
+		<img alt="" border=0 height="1" width="23" src="../../images/ts.gif" ></td>
+	<td>
+<h1>SOAP: The Simple Object Access Protocol</h1>
+<p>&nbsp;</p>
+<!--CONTENT START-->
+
+<h2><span class="clsFigure">
+<a name="fig2">Figure 2 </a>
+</span>
+<span class="clsCap">ORPC Requests</span></h2>
+<br>
+<p>
+<table>
+<tr>
+<td bgcolor="#ffffff">
+<img src="../../images/soapfig02.gif" width="340" height="324" alt="Figure 2 ORPC Requests" border="0">
+</td></tr>
+</table>
+<p>
+
+<FORM action="">
+<input type="button" value="Back to Article" onClick="history.back()">
+</form><hr color=6699cc align=left width=500>
+<h2>
+<span class="clsFigure">
+<a name="fig3">Figure 3 </a>
+</span>
+<span class="clsCap">ORPC Object References</span></h2>
+<br>
+<p>
+<table>
+<tr>
+<td bgcolor="#ffffff">
+<img src="../../images/soapfig03.gif" width="420" height="371" alt="Figure 3 ORPC Object References" border="0">
+</td></tr>
+</table>
+<p>
+<FORM action="">
+<input type="button" value="Back to Article" onClick="history.back()">
+</form><hr color=6699cc align=left width=500>
+
+<h2><span class="clsFigure">
+<a name="fig4">Figure 4 </a>
+</span>
+<span class="clsCap">Java Reverse String Request</span></h2>
+<br>
+<pre>
+static String http_reverse(String serverAddress, String s) throws Throwable
+{
+    java.net.URL url = new java.net.URL(serverAddress);
+    java.net.HttpURLConnection conn =
+        (java.net.HttpURLConnection)url.openConnection();
+    conn.setRequestMethod(&quot;POST&quot;);
+    conn.setRequestProperty(&quot;Content-Type&quot;, &quot;text/plain&quot;);
+    conn.setDoOutput(true);
+    conn.connect();
+    java.io.OutputStream out = conn.getOutputStream();
+    out.write(s.getBytes());
+    out.close();
+    java.io.InputStream in = conn.getInputStream();
+    byte[] rgb = new byte[1024];
+    int cb = in.read(rgb);
+    in.close();
+    return new String(rgb, 0, cb);
+}
+</pre>
+
+<FORM action="">
+<input type="button" value="Back to Article" onClick="history.back()">
+</form><hr color=6699cc align=left width=500>
+
+
+<h2><span class="clsFigure">
+<a name="fig5">Figure 5 </a>
+</span>
+<span class="clsCap">Servlet to Reverse String</span></h2>
+<br>
+<pre>
+public class ReverseServlet extends javax.servlet.http.HttpServlet
+{
+    public void doPost(javax.servlet.http.HttpServletRequest
+                           request,
+                       javax.servlet.http.HttpServletResponse
+                           response)
+                 throws java.io.IOException
+    {
+        byte[] rgb = new byte[request.getContentLength()];
+        int cb = request.getInputStream().read(rgb);
+        StringBuffer sb = new StringBuffer(new String(rgb, 0,
+                                                      cb));
+        response.getWriter().print(sb.reverse());
+    }
+}
+</pre>
+
+<FORM action="">
+<input type="button" value="Back to Article" onClick="history.back()">
+</form><hr color=6699cc align=left width=500>
+
+<h2>
+<span class="clsFigure">
+<a name="fig8">Figure 8 </a>
+</span>
+<span class="clsCap">Withdrawal Proxy</span></h2>
+<br>
+<pre>
+HRESULT Proxy_withdraw(long account,
+           float *newBalance, float *amount,
+           VARIANT_BOOL *overdrawn)
+{
+// serialize [in] params into a struct
+    withdraw request;
+    request.account = account;
+    request.amount = *amount;
+// send the request message
+    proxy-&gt;Send(&amp;request, sizeof(request));
+// receive the response message
+    withdrawResponse response = { 0 };
+    proxy-&gt;Receive(&amp;response, sizeof(response));
+// deserialize response struct into [out] params
+    *newBalance = response.newBalance;
+    *amount = response.amount;
+    *overdrawn = response.overdrawn;
+    return S_OK; // or fail
+}
+</pre>
+
+<FORM action="">
+<input type="button" value="Back to Article" onClick="history.back()">
+</form><hr color=6699cc align=left width=500>
+
+<h2>
+<span class="clsFigure">
+<a name="fig9">Figure 9 </a>
+</span>
+<span class="clsCap">Using the SOAP Header</span></h2>
+<br>
+<pre>
+&lt;soap:Envelope
+   xmlns:soap=‘urn:schemas-xmlsoap-org:soap.v1’&gt;
+  &lt;soap:Header&gt;
+    &lt;causality xmlns=&quot;http://comstuff.com&quot;&gt;
+      &lt;id&gt;362099cc-aa46-bae2-5110-99aac9823bff&lt;/id&gt;
+    &lt;/causality&gt;
+  &lt;/soap:Header&gt;
+  &lt;soap:Body&gt;
+    &lt;IBank:withdraw xmlns:IBank=
+      ‘urn:uuid:DEADF00D-BEAD-BEAD-BEAD-BAABAABAABAA’&gt;
+      &lt;account&gt;3512&lt;/account&gt;
+      &lt;amount&gt;100&lt;/amount&gt;
+    &lt;/IBank:withdraw&gt;
+  &lt;/soap:Body&gt;
+&lt;/soap:Envelope&gt;
+</pre>
+
+<FORM action="">
+<input type="button" value="Back to Article" onClick="history.back()">
+</form><hr color=6699cc align=left width=500>
+<h2>
+<span class="clsFigure">
+<a name="fig10">Figure 10 </a>
+</span>
+<span class="clsCap">Direct Descendent of the SOAP Body</span></h2>
+<br>
+<pre>
+&lt;soap:Envelope
+  xmlns:soap='urn:schemas-xmlsoap-org:soap.v1'
+  xmlns:t='urn:develop-com:java:com.bofsoap.IBank'&gt;
+  &lt;soap:Body&gt;
+    &lt;t:transfer&gt; &lt;!-- root elem of Body --&gt;
+      &lt;from soap:href='#id1' /&gt;
+      &lt;to   soap:href='#id1' /&gt;
+    &lt;/t:transfer&gt;
+    &lt;t:adjustment soap:id='id1'&gt; &lt;!--ind. Elem--&gt;
+      &lt;account&gt;3514&lt;/account&gt;
+      &lt;amount&gt;-100.0&lt;/amount&gt;
+    &lt;/t:adjustment&gt;
+  &lt;/soap:Body&gt;
+&lt;/soap:Envelope&gt;
+</pre>
+
+<FORM action="">
+<input type="button" value="Back to Article" onClick="history.back()">
+</form><hr color=6699cc align=left width=500>
+
+<h2>
+<span class="clsFigure">
+<a name="fig11">Figure 11 </a>
+</span>
+<span class="clsCap">Using the SOAP Package</span></h2>
+<br>
+<pre>
+&lt;soap:Envelope
+  xmlns:soap='urn:schemas-xmlsoap-org:soap.v1'
+  xmlns:t='urn:develop-com:java:com.bofsoap.IBank'&gt;
+  &lt;soap:Body&gt;
+    &lt;t:transfer soap:Package='true'&gt;
+      &lt;from soap:href='#id1' /&gt;
+      &lt;to   soap:href='#id1' /&gt;
+      &lt;t:adjustment soap:id='id1'&gt; &lt;!--ind. Elem--&gt;
+        &lt;account&gt;3514&lt;/account&gt;
+        &lt;amount&gt;-100.0&lt;/amount&gt;
+      &lt;/t:adjustment&gt;
+    &lt;/t:transfer&gt;
+  &lt;/soap:Body&gt;
+&lt;/soap:Envelope&gt;
+</pre>
+
+<FORM action="">
+<input type="button" value="Back to Article" onClick="history.back()">
+</form><hr color=6699cc align=left width=500>
+
+<h2><span class="clsFigure">
+<a name="fig12">Figure 12 </a>
+</span>
+<span class="clsCap">SOAP Fault Codes</span></h2>
+<br>
+<p>
+<table width="350" border="1" cellpadding="3" cellspacing="0" bgcolor="#336699">
+
+
+     <tr>
+        <td valign="top" bgcolor="#99ccff">
+<span class="clsField">Value<br></span>
+        </td>
+        <td valign="top" bgcolor="#99ccff">
+<span class="clsField">Name<br></span>
+        </td>
+        <td valign="top" bgcolor="#99ccff">
+<span class="clsField">Meaning<br></span>
+        </td>
+
+     </tr>
+     <tr>
+        <td valign="top" bgcolor="#ffffff">
+<span class="clsTable">100<br></span>
+        </td>
+        <td valign="top" bgcolor="#ffffff">
+<span class="clsTable">Version Mismatch<br></span>
+        </td>
+        <td valign="top" bgcolor="#ffffff">
+<span class="clsTable">The call was using an unsupported SOAP version.<br></span>
+        </td>
+
+     </tr>
+
+     <tr>
+        <td valign="top" bgcolor="#ffffff">
+<span class="clsTable">200<br></span>
+        </td>
+        <td valign="top" bgcolor="#ffffff">
+<span class="clsTable">Must Understand<br></span>
+        </td>
+        <td valign="top" bgcolor="#ffffff">
+<span class="clsTable">An XML element was received that contained an element tagged with mustUnderstand=&quot;true&quot; that was not understood by the receiver.<br></span>
+        </td>
+
+     </tr>
+
+
+     <tr>
+        <td valign="top" bgcolor="#ffffff">
+<span class="clsTable">300<br></span>
+        </td>
+        <td valign="top" bgcolor="#ffffff">
+<span class="clsTable">Invalid Request<br></span>
+        </td>
+        <td valign="top" bgcolor="#ffffff">
+<span class="clsTable">The receiving application did not process the request because it was incorrectly formed or not supported by the application.<br></span>
+        </td>
+     </tr>
+
+
+     <tr>
+        <td valign="top" bgcolor="#ffffff">
+<span class="clsTable">400<br></span>
+        </td>
+        <td valign="top" bgcolor="#ffffff">
+<span class="clsTable">Application Faulted<br></span>
+        </td>
+        <td valign="top" bgcolor="#ffffff">
+<span class="clsTable">The receiving application faulted when processing the request. The detail element contains the application-specific fault.<br></span>
+        </td>
+
+     </tr>
+</table>
+<p>
+
+<FORM action="">
+<input type="button" value="Back to Article" onClick="history.back()">
+</form><hr color=6699cc align=left width=500>
+
+<h2>
+<span class="clsFigure">
+<a name="fig13">Figure 13 </a>
+</span>
+<span class="clsCap">Returning an Application-specific Fault</span></h2>
+<br>
+<pre>
+&lt;soap:Envelope
+  xmlns:soap=‘urn:schemas-xmlsoap-org:soap.v1’&gt;
+  &lt;soap:Body&gt;
+    &lt;soap:Fault&gt;
+      &lt;faultcode&gt;400&lt;/faultcode&gt;
+      &lt;faultstring&gt;
+        Divide by zero occurred
+      &lt;/faultstring&gt;
+      &lt;runcode&gt;Maybe&lt;/runcode&gt;
+      &lt;detail&gt;
+        &lt;t:DivideByZeroException xmlns:t=&quot;someURI&quot;&gt;
+           &lt;expression&gt;x = 2 / 0;&lt;expression&gt;
+        &lt;/t:DivideByZeroException&gt;
+      &lt;/detail&gt;
+    &lt;/soap:Fault&gt;
+  &lt;/soap:Body&gt;
+&lt;/soap:Envelope&gt;
+</pre>
+
+<FORM action="">
+<input type="button" value="Back to Article" onClick="history.back()">
+</form>
+			 
+
+
+<!--CONTENT END-->
+
+
+<p>&nbsp;</p>
+        </td>
+        <td valign="top" width="15">&nbsp;</td>
+    </tr>
+
+
+
+     
+    
+    <tr>
+        <td valign="top">&nbsp;</td>
+        <td valign="top">
+        <font face="Verdana, Arial, Helvetica"
+        size="1">&#169; 2000 Microsoft
+        Corporation. All rights reserved. Terms of Use.</font> 
+            <p></p>
+        </td>
+        <td valign="top">&nbsp;</td>
+    </tr>
+</table>
+</body>
+</html>

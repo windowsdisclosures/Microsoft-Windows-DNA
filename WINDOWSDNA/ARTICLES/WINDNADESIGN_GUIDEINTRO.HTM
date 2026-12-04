@@ -1,0 +1,79 @@
+<HTML>
+<HEAD>
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso-8859-1">
+<META NAME="MS.LOCALE" CONTENT="EN-US">
+<TITLE>Microsoft Windows DNA XML Resource Kit Volume 2: Windows DNA Technical Articles</TITLE>
+<LINK REL=STYLESHEET TYPE="text/css" HREF="../../css/ie4.css">
+</HEAD>
+
+<BODY BGCOLOR="#FFFFFF" TEXT="#000000" LEFTMARGIN=0 TOPMARGIN=0>
+
+<TABLE WIDTH="100%" BORDER="0" CELLSPACING="0" CELLPADDING="0" VALIGN="TOP">
+    <TR>
+        <TD VALIGN="top" WIDTH="23">
+		<IMG ALT="" BORDER=0 HEIGHT=1 SRC="../../images/ts.gif" WIDTH=23></TD>
+	<TD>
+<H1><A NAME="windnadesign_guideintro"></A>Introduction</H1>
+<P>&nbsp;</P>
+<!--CONTENT START-->
+
+
+<P>The purpose of this step-by-step guide is to illustrate the <I>process </I>for designing and building Microsoft® Windows® DNA applications using the "Executants and Emissaries" methodology described in <A HREF="windnadesign_intro.htm">"Introduction to Designing and Building Windows DNA Applications."</A> To help developers gain a better understanding of the Windows DNA application design process, and ultimately Windows DNA in general, you're encouraged to follow the various steps outlined in this document to actually build a simple Windows DNA application.</P>
+
+<P>The DNA PurchaseOrder application is a very simple sample that allows users to purchase a variety of books as part of a single purchase order, similar to what you might find at your favorite online bookstore.</P>
+
+<P><img src="windnadesign08.gif" ALT="" BORDER=0 width=580 height=226></P>
+
+<P class=label><B>Figure 8. DNA PurchaseOrder application users can purchase a variety of books from the available "inventory" as part of a single purchase order, similar to the way you might purchase books from your favorite online bookstore (see Figure 9).</B></P>
+
+<P>Users browse the store's inventory of books, adding certain items to their purchase order, and removing others. When the user is ready to checkout, the purchase order is completed by providing a destination shipping address along with a customer account number for billing, and the order is submitted. When the application receives a purchase order request, it checks the quantity on hand of each book being purchased to make sure the entire order can be fulfilled. If not, the entire order is aborted. The application also checks to make sure the customer has enough available credit to facilitate the purchase. If not, the entire order is aborted.</P>
+
+<P><img src="windnadesign09.gif" ALT="" BORDER=0 width=441 height=403></P>
+
+<P class=label><B>Figure 9. DNA PurchaseOrder application users can purchase a variety of books from the available "inventory" as part of a single purchase order, similar to the way you might purchase books from your favorite online bookstore (see Figure 8).</B></P>
+
+<P>Beyond processing purchase orders, the DNA PurchaseOrder application also allows users to do basic purchase order, account, and inventory management functions (for example, <B>create</B>, <B>modify</B>, and <B>destroy</B>), although some of the account and inventory management operations require the user to be an application "Administrator."</P>
+
+<P><img src="windnadesign10.gif" ALT="" BORDER=0 width=405 height=261></P>
+
+<P><B>Figure 10. Purchase order management</B></P>
+
+<P><img src="windnadesign11.gif" ALT="" BORDER=0 width=573 height=225></P>
+
+<P><B>Figure 11. Account management</B></P>
+
+<P><img src="windnadesign12.gif" ALT="" BORDER=0 width=578 height=222></P>
+
+<P><B>Figure 12. Inventory management</B></P>
+
+<P><B>Figures 10</B>, <B>11</B>, and <B>12</B>: The DNA PurchaseOrder application also allows users to perform basic purchase order, account, and inventory management functions (for example, <B>create</B>, <B>modify</B>, and <B>destroy</B>), although some of the account and inventory management operations require the user to be an application "Administrator."</P>
+
+<P class=indent><B><B>Note&nbsp;&nbsp;&nbsp;</B></B>While the DNA PurchaseOrder application illustrates many of the fundamental characteristics of a full-blown, production Windows DNA application, it is important to remember that the DNA PurchaseOrder application is a sample application, and is not designed to serve as a production system. The DNA PurchaseOrder application is designed merely to aid developers in gaining a clearer understanding of the Windows DNA application design and development process.</P>
+
+
+
+<!--CONTENT END-->
+
+
+<P>&nbsp;</P>
+        </TD>
+        <TD VALIGN="top" WIDTH="15">&nbsp;</TD>
+    </TR>
+
+
+
+     
+    
+    <TR>
+        <TD VALIGN="top">&nbsp;</TD>
+        <TD VALIGN="top">
+        <FONT FACE="Verdana, Arial, Helvetica"
+        SIZE="1">&#169; 2000 Microsoft
+        Corporation. All rights reserved. Terms of Use.</FONT> 
+            <P></P>
+        </TD>
+        <TD VALIGN="top">&nbsp;</TD>
+    </TR>
+</TABLE>
+</BODY>
+</HTML>

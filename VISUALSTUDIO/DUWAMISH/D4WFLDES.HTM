@@ -1,0 +1,391 @@
+<HTML>
+<HEAD>
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso-8859-1">
+<META NAME="MS.LOCALE" CONTENT="EN-US">
+<TITLE>Microsoft Windows DNA XML Resource Kit Volume 2: Duwamish Books Sample Application</TITLE>
+<LINK REL=STYLESHEET TYPE="text/css" HREF="../../css/ie4.css">
+</HEAD>
+
+<BODY BGCOLOR="#FFFFFF" TEXT="#000000" LEFTMARGIN=0 TOPMARGIN=0>
+
+<TABLE WIDTH="100%" BORDER="0" CELLSPACING="0" CELLPADDING="0" VALIGN="TOP">
+    <TR>
+        <TD VALIGN="top" WIDTH="23">
+		<IMG ALT="" BORDER=0 HEIGHT=1 SRC="../../images/ts.gif" WIDTH=23></TD>
+	<TD>
+<!--THIRD LEVEL NAVIGATION START-->
+	<TABLE ALIGN=RIGHT WIDTH=150 CELLPADDING=0 CELLSPACING=0 BORDER=0 BORDERCOLOR="#FFFFFF" BGCOLOR="#ffffff">
+<TR><TD>
+<TABLE ALIGN=RIGHT CELLPADDING="0" CELLSPACING="0" WIDTH="100%" BORDER="0">
+
+<TR>
+<TD BGCOLOR="#3366CC" WIDTH=10 VALIGN="top"><IMG SRC="../../images/tab-leftoff.gif" WIDTH=10 HEIGHT=17 BORDER=0 ALT=""></TD>
+<TD BGCOLOR="#3366CC" COLSPAN="1" CLASS="clsCategory"><FONT COLOR="#FFFFFF">&nbsp;</FONT></TD>
+		</TR>
+		
+<TR>
+<TD HEIGHT="1" COLSPAN="2" VALIGN="top" BGCOLOR="#FFFFFF">&nbsp;
+</TD>
+</TR>
+<TR>
+<TD BGCOLOR="#FFFFFF" VALIGN=TOP><FONT SIZE=1>
+<SPAN CLASS="clsLeftNavDot">&nbsp;&#149;&nbsp;</SPAN></FONT></TD>
+<TD BGCOLOR="#FFFFFF"><FONT SIZE=1><a href="dw1intro.htm">An Introduction to the Duwamish Books Sample Application</a></FONT>
+</TD>
+</TR>
+
+
+
+<TR>
+<TD HEIGHT="7" COLSPAN="2" VALIGN="top" BGCOLOR="#FFFFFF"></TD>
+</TR>
+
+<TR>
+<TD BGCOLOR="#FFFFFF" VALIGN=TOP><SPAN CLASS="clsLeftNavDot">&nbsp;&#149;&nbsp;</SPAN></TD>
+<TD BGCOLOR="#FFFFFF"><FONT SIZE="1">
+<a href="sampleapp.htm">Duwamish Books, Phase 4: Welcome to the Web</a></FONT>
+</TD>
+</TR>
+
+<TR>
+<TD HEIGHT="7" COLSPAN="2" VALIGN="top" BGCOLOR="#FFFFFF"></TD>
+</TR>
+
+<TR>
+<TD BGCOLOR="#FFFFFF" VALIGN=TOP><SPAN CLASS="clsLeftNavDot">&nbsp;&#149;&nbsp;</SPAN></TD>
+<TD BGCOLOR="#FFFFFF"><FONT SIZE="1"><a href="d4wflapi.htm">The Duwamish Books, Phase 4 Workflow API Reference</a></FONT>
+</TD>
+</TR>
+
+<TR>
+<TD HEIGHT="7" COLSPAN="2" VALIGN="top" BGCOLOR="#FFFFFF"></TD>
+</TR>
+<TR>
+<TD BGCOLOR="#FFFFFF" VALIGN=TOP><SPAN CLASS="clsLeftNavDot">&nbsp;&#149;&nbsp;</SPAN></TD>
+<TD BGCOLOR="#FFFFFF"><FONT SIZE="1"><a href="d4appcmp.htm">Three Approaches for Three Client Types</a></FONT>
+</TD>
+</TR>
+
+<TR>
+<TD HEIGHT="7" COLSPAN="2" VALIGN="top" BGCOLOR="#FFFFFF"></TD>
+</TR>
+
+
+<TR>
+<TD HEIGHT="7" COLSPAN="2" VALIGN="top" BGCOLOR="#FFFFFF"></TD>
+</TR>
+<TR>
+<TD BGCOLOR="#FFFFFF" VALIGN=TOP><SPAN CLASS="clsLeftNavDot">&nbsp;&#149;&nbsp;</SPAN></TD>
+<TD BGCOLOR="#FFFFFF"><FONT SIZE="1"><a href="d4wfldes.htm"><b>Workflow Design for a Web Commerce Application</b></a></FONT>
+</TD>
+</TR>
+
+<TR>
+<TD HEIGHT="7" COLSPAN="2" VALIGN="top" BGCOLOR="#FFFFFF"></TD>
+</TR>
+<TR>
+<TD BGCOLOR="#FFFFFF" VALIGN=TOP><SPAN CLASS="clsLeftNavDot">&nbsp;&#149;&nbsp;</SPAN></TD>
+<TD BGCOLOR="#FFFFFF"><FONT SIZE="1"><a href="d4setup.htm">Installing Duwamish Books, Phase 4</a></FONT>
+</TD>
+</TR>
+
+<TR>
+<TD HEIGHT="7" COLSPAN="2" VALIGN="top" BGCOLOR="#FFFFFF"></TD>
+</TR>
+
+</TABLE>
+</TD></TR>
+</TABLE>
+
+<!--THIRD LEVEL NAVIGATION END-->
+<H1><A NAME="d4wfldes"></A>Workflow Design for a Web Commerce Application</H1>
+<P>&nbsp;</P>
+<!--CONTENT START-->
+
+
+ 
+
+
+
+<H3>Duwamish Books, Phase 4</H3>
+
+<P>Steve Kirk<BR>
+Microsoft Developer Network</P>
+
+<P>August 1999</P>
+
+<P><B>Summary:</B> Describes the workflow layer used in Phase 4 of the Duwamish Books sample application. (11 printed pages)</P>
+
+<H2>Introduction</H2>
+
+<P>The workflow layer is implemented as a COM component combined with Active Server Pages (ASP) script code to provide a common set of XML interfaces for the three client applications included in Duwamish Books, Phase 4. The Phase 4 client application types include a simple HTML 3.2 client; a Microsoft® Internet Explorer 4.0 client, which uses data binding with a client-side COM data source object; and an Internet Explorer 5 client that consumes XML directly.</P>
+
+<P>This workflow server, based on COM components running under Microsoft Transaction Server (MTS), and exposed to the Internet through ASP pages, can easily scale to serve a high-volume e-commerce business and, because it serves up XML, can work with any presentation technology and easily interoperate with other applications.</P>
+
+<P>For a thorough comparison of the three client types, see 
+<A HREF="d4appcmp.htm">"Three Approaches for Three Client Types."</A>  The XML interfaces exposed by the component are detailed in <A HREF="d4wflapi.htm">"The Duwamish Books, Phase 4 Workflow API Reference."</A></P>
+
+<P>The following discussions assume that you are familiar with the Windows DNA architecture and the layered architectural paradigm discussed in <A HREF="dw1intro.htm">"An Introduction to the Duwamish Books Sample,"</A>  which covers the terms data access layer, business logic layer , workflow layer, and presentation layer. The Duwamish Books, Phase 4 Workflow (WFL) COM component is a client of the Business Logic Layer (BLL) COM component running under MTS. See <A HREF="http://msdn.microsoft.com/isapi/msdnlib.idc?theURL=/library/techart/d4bllapi.htm" target="_blank">"The Duwamish Books, Phase 4 Business Logic Layer API Reference"</A> <img src="../../images/leave-site.gif" width=17 height=11 alt="" border="0"> and <A HREF="http://msdn.microsoft.com/isapi/msdnlib.idc?theURL=/library/techart/d3blldes.htm" target="_blank">"Abstracting Business Transactions"</A> <img src="../../images/leave-site.gif" width=17 height=11 alt="" border="0"> for more information on the BLL component.</P>
+
+<H2><A NAME="d4wfldes_wfldef"></A>So, Exactly What do you Mean by "Workflow"?</H2>
+
+<P>By workflow I mean logic that coordinates smaller pieces of work to accomplish a larger, more complex task. Workflow logic differs from transactional logic in its tolerance for incomplete work. A transaction seeks to be either complete, where all pieces of work become permanent, or completely undone. Workflow logic, in contrast, allows many sessions to remain at an incomplete state for a comparably long period of time without incurring significant overhead. In Duwamish Books, Phase 4, workflow controls the shopping experience for a large number of shopping sessions, even though relatively few will result in completed sales. (See <A HREF="http://msdn.microsoft.com/isapi/msdnlib.idc?theURL=/library/techart/d4perfgoal.htm" target="_blank">"Setting Performance Goals for Duwamish Books, Phase 4"</A> <img src="../../images/leave-site.gif" width=17 height=11 alt="" border="0"> for more on the relationship between searches and purchases in an e-commerce application.)</P>
+
+<P>Figure 1 shows the logical workflow layer with the presentation and business logic application layers. To the client-side of the workflow layer is the presentation layer, which contains logic specific to a presentation technology. To the server-side of the workflow layer is the business logic layer, which simplifies business transactions.</P>
+
+<P><img src="d4wfldes.gif" ALT="" BORDER=0 WIDTH=449 HEIGHT=352></P>
+
+<P class=label><B>Figure 1. Application logic in the Duwamish Books sample</B></P>
+
+<H3>Workflow and the Presentation Layer</H3>
+
+<P>The presentation layer is comprised of the user interface and technology-specific logic that maps the UI to the workflow layer. Presentation layer logic translates user input such as a mouse click or keystroke, into a workflow method such as adding an item to a shopping cart. In the other direction, workflow logic drives the UI through virtual methods exposed by the Presentation layer, such as displaying an item.</P>
+
+<H3><A NAME="d4wfldes_bll"></A>Workflow and the Business Logic Layer</H3>
+
+<P>In Duwamish Books, Phase 4 business rules are divided into two complementary layers: workflow and business logic. The workflow layer is closer to the client and it is stateful, which means that it holds data between method calls. The stateful workflow layer accumulates contextual data (or state) and executes methods on the business logic layer. The business logic layer is the more server-side of the two, and is stateless. The stateless business logic layer design simplifies resource sharing and promotes scalability by allowing a single BLL instance to be shared by multiple WFL instances without restoring context for each instance. BLL servers may employ load balancing or resource pooling to achieve scalability.</P>
+
+<P>A commerce application provides the user with ways to find merchandise, assemble the merchandise with customer and shipping information into an order, and execute a transaction that saves the order. Workflow logic controls assembly of accumulated data into a potential order as the customer shops and selects merchandise. Eventually, after client-side business rules have been applied and the order is ready to be executed, workflow logic executes a single method on the stateless BLL, passing the packaged order data, to execute the transaction.</P>
+
+<P>The stateful workflow layer works with the stateless business logic layer to achieve important scalability and usability advantages. The WFL does its transactional work through the BLL and effectively releases BLL instances between method calls. Because the transactional resources are acquired through the BLL, the number of open transactional resources does not grow directly with the number of simultaneous workflow instances. This decoupling between layers allows the application to use resources effectively.</P>
+
+<P>The BLL simplifies business transactions so that workflow code does not have to be concerned with implementation details. This allows workflow code to execute transactions, like <B>InsertSale,</B> without concern for implementation details beyond the BLL interface. The BLL will either execute the transaction and report success or it will fail and report the reason to the WFL.</P>
+
+<H3><A NAME="d4wfldes_cach"></A>Workflow and Caching</H3>
+
+<P>In Duwamish Books, Phase 4, workflow logic controls use of a cache to enhance application scalability and usability. Use of a cache at the workflow layer eliminates redundant trips to the back-end database to fetch infrequently changing data and eliminates redundant formatting of that data for the presentation layer. Caching enhances usability by shortening the response lag as the user navigates through the application. Plus, data that is cached close to the presentation layer in a format that is understood by the presentation layer can easily provide twenty times the performance of an application that retrieves data from the database and formats that data on each request (see <A HREF="http://msdn.microsoft.com/isapi/msdnlib.idc?theURL=/library/techart/d4perftest.htm" target="_blank">"Performance Testing a Scalable Application."</A>) <img src="../../images/leave-site.gif" width=17 height=11 alt="" border="0">. In a Web commerce application this performance gain is effectively multiplied because it speeds up catalog browsing, which is a statistically large (80 percent, by our estimate) component of total server requests on commerce sites. For more information on estimated request types, see <A HREF="http://msdn.microsoft.com/isapi/msdnlib.idc?theURL=/library/techart/d4perfgoal.htm" target="_blank">"Setting Performance Goals for Duwamish Books, Phase 4."</A> <img src="../../images/leave-site.gif" width=17 height=11 alt="" border="0"></P>
+
+<P>In client type 2 of Phase 4, the local cache is pushed out to the client machine. The next logical step (left to the reader) is to persist the cache on the client machine to enable a disconnected scenario where the user works offline and connects intermittently to add to the local cache or to submit orders as required. Of the many ways available to persist user state, simply writing the XML to a disk file may be the most useful because it follows the widely understood document paradigm.</P>
+
+<P>For more details about the Duwamish Books caching strategy, see the article <A HREF="http://msdn.microsoft.com/isapi/msdnlib.idc?theURL=/library/techart/d4cache.htm" target="_blank">"Creating a Page Cache Object."</A> <img src="../../images/leave-site.gif" width=17 height=11 alt="" border="0"></P>
+
+<H3><A NAME="d4wfldes_usercontext"></A>Workflow and User Context</H3>
+
+<P>User context is the set of data that accumulates as the user works. An example of user context in a commerce application is a shopping cart. When the user selects a merchandise item and retrieves a description of the item, the application provides a way to add the item to the shopping cart. The contents of the shopping cart are a part of the user's contextual data and the <B>AddToShoppingCart </B>method is one of the workflow methods that operate on the user's contextual data. User context may be thought of as a document that can be saved or transmitted, or as a virtual document comprised of data stored in multiple places.</P>
+
+<H4>User context on the client</H4>
+
+<P>One possible location for user context is on the client. Storing user context on the client reduces server load but requires a client capable of holding context (for example, in a cookie) and may require the user to explicitly accept storage of this data. If user context is written to a file or other persistent storage, the user can shut down the computer or disconnect from the network and continue working from the saved data. Another scenario is when the context "document" is sent to another user who can add to or review the first user's work. (This concept is the more widely used meaning of the term "workflow.")</P>
+
+<H4>User context on a middle tier</H4>
+
+<P>Another location for contextual data is on a middle tier. The advantage of storing contextual data away from the client is that it becomes possible for the user to move from one computer to another, reestablish context, and continue with work in progress. However, middle-tier storage of user context means that load-balancing systems have to return the user to the same middle-tier server where the context is stored, obviously reducing the effectiveness of the load balancing.</P>
+
+<H4>User context in the database</H4>
+
+<P>User context can also be stored in the back-end database where it's equally accessible from any middle-tier computer. Back-end context storage has the advantage of not suffering from the server affinity experienced in the middle-tier option.</P>
+
+<P>Disadvantages of back-end context storage are the database resources required and the computing cost of frequently moving the data from client to back end.</P>
+
+<H4>User context in Duwamish Books</H4>
+
+<P>Use of XML for context data in the Duwamish Books, Phase 4 workflow layer simplifies storage and retrieval in an implementation-independent manner. Implementation differences are hidden behind the abstraction of <B>GetContextData</B> and <B>PutContextData</B>, which means that any of the preceding methods for storing user context can be implemented in Duwamish Books by simply modifying these two methods.</P>
+
+<H3>Workflow as Client-Side Business Logic</H3>
+
+<P>Workflow code applies client-side business logic to user input and, by controlling the presentation layer, guides the user toward completion of business transactions. The workflow layer validates user input and applies client-side business rules as part of the process of preparing user work for submission, to the (transactional) business logic layer. Although the transactional or server-side BLL component has the last word on what data will be accepted, client-side input validation increases transactional scalability of the system by reducing the distance the data needs to travel to be validated.</P>
+
+<P>As validation is pushed toward the client it becomes possible to increase the amount of validation being done without incurring objectionable computing costs. This can provide better user feedback including immediate input validation and contextual cues.</P>
+
+<H2>Implementing Workflow in Duwamish Books</H2>
+
+<P>Each of the three client types that comprise Phase 4 requires some workflow code to be implemented as script while common workflow code is implemented in the Workflow (WFL) COM component. Workflow code implemented as server-side script (on an ASP page) in one application is implemented in client-side script in another. A single COM workflow component containing all of the workflow code required by the three applications would not be the best solution because it would require knowledge of specific presentation technologies to be included in the shared code and hinder migration to new presentation technologies.</P>
+
+<P>Code should be located where it makes most sense, and variance between logical function and physical location is often necessary to make best use of technologies. It is important to remember when factoring an application into distinct logical layers that we are not determining a physical location for code. You may remember that we have a similar variance between logical and physical organization in the business logic layer where code in the BLL component calls stored procedures located in the database. The stored procedures implement business logic but provide important performance advantages by being located in the database rather than as code in the BLL component. The Phase 3.5 article <A HREF="http://msdn.microsoft.com/isapi/msdnlib.idc?theURL=/library/techart/d3blldes.htm" target="_blank">"Abstracting Business Transactions"</A> <img src="../../images/leave-site.gif" width=17 height=11 alt="" border="0">is still very relevant to the Phase 4 implementation, especially in its discussion of these stored procedures.</P>
+
+<H3><A NAME="d4wfldes_xml"></A>The Workflow Component and XML Interfaces</H3>
+
+<P>The Workflow Layer (WFL) COM component provides an XML interface as a wrapper around the Business Logic Layer (BLL) component. This allows workflow script, as a client of the WFL component, to iterate through XML instead of ADO Recordsets and simplifies transformation for presentation. The XML format also simplifies caching and state management because XML data, as a string, can be cached and passed anywhere a string can be cached.</P>
+
+<P>The following code excerpt from the WFL component <B>GetItems()</B> method shows how workflow code wraps the BLL component <B>GetItems()</B> method and returns an XML representation of the items. Note that I've omitted parameters from <B>GetItems</B> for clarity:</P>
+
+<PRE><CODE>Public Function GetItems(Optional ByVal PKid As Long) As String
+Dim oRs As ADODB.Recordset
+…
+' Call the BLL GetItems method to populate recordset
+oBll.GetItems oRs, PKid, …
+…
+' Convert resulting recordset to XML
+sItems = XMLOut(oRs, scITEM, icATTRIBUTED)
+…
+' Add opening and closing tags and line breaks to Format the XML
+GetItems = scTAG_ITEMS &amp; vbCr &amp; sItems &amp; scENDTAG_ITEMS
+…
+End Function
+</CODE></PRE>
+
+<P>As you can see, I use a function called <B>XMLOut()</B> to convert data in the ADO Recordset to XML. I wrote this function instead of using the ADO 2.1 <B>Recordset.Save</B> method with the XML option or the Internet Explorer 5 XML Document Object Model (XMLDOM). The ADO <B>Save</B> method doesn't allow the level of control of XML formatting that I wanted. And while the XMLDOM provides near-infinite control, I went with string concatenation because it is a simple solution. The string concatenation I used in <B>XMLOut()</B> is possible because the pieces of XML that I am generating are fairly small. You may want to consider other options when working with larger amounts of data.</P>
+
+<P>The XML returned by <B>GetItems</B> looks like the following:</P>
+
+<PRE><CODE>&lt;Item PKId="789" PublicationYear="1993" ISBN="6-775-47371-6" 
+ ImageFileSpec="TX0167.gif" Title="Craftsman&amp;apos;s Handbook,
+ The" UnitPrice="14.99" ItemType="Remainder" 
+AuthorList="Cennino d&amp;apos;Andrea Cennini" PublisherName="Trees to Mush" 
+SupplierName="Remainders R Left" AlsoPurchasedList=""/&gt;
+</CODE></PRE>
+
+<P>For a the full documentation of the Workflow Layer component interfaces, see <A HREF="d4wflapi.htm">"The Duwamish Books, Phase 4 Workflow API Reference."</A></P>
+
+<H3>Workflow Script and the Presentation Layer</H3>
+
+<P>As I stated earlier, the Workflow Layer manages the conversation between the presentation layer and the workflow Layer.</P>
+
+<P>Although all three client types use the WFL component, workflow methods are not all implemented in the WFL. Workflow methods are implemented in a combination of ASP script, client-side script, and a client-side ActiveX® component depending on the client type. In the user input direction of this conversation, presentation logic translates user input into workflow methods. I've paraphrased client-side presentation script from default.htm in client type 3 to show how a user's click on a book in a list is translated into a workflow method call:</P>
+
+<PRE><CODE>Function divResLst_OnClick()
+…
+' Get the ItemID from the HTML element that was clicked
+ItemId = Window.Event.SrcElement.GetAttribute("ItemId")
+…
+' Prepare XMLDOM objects to hold XML description of Item and XSL
+XMLItemDetDoc.async = false
+XMLItemDetDoc.load("xmldet.asp?" &amp; ItemId)
+XSLDoc.async = false
+XSLDoc.load("det.xsl")
+…
+' Execute a Workflow method to get XML representation of Item
+' load XML into an XMLDOM object
+XMLItemDetDoc.load("xmldet.asp?" &amp; ItemId)
+…
+' use XMLDOM to transform XML into HTML using XSL
+HTMLItem = XMLItemDetDoc.documentElement.transformNode (XSLDoc.documentElement)
+…
+' Display HTML by assigning entity innerHTML property 
+divItemDetail.innerHTML = GetItemHTML(ItemId)
+…
+End Sub</CODE></PRE>
+
+<P>For a comparison of the three Phase 4 client types, including more examples of communication between the workflow and presentation layers, see <A HREF="d4appcmp.htm">"Three Approaches for Three Client Types."</A> </P>
+
+<H3>Implementing the Cache</H3>
+
+<P>All three approaches use a cache in the ASP Application object containing category lists and item details. A basic difference between the three approaches is that we cache HTML in client type 1, XML in client type 3, and a combination in client type 2. Although we may cache XML on the server with one client type and HTML on the server with another, the cache control logic is the same. The following workflow code shows the cache logic in use throughout Phase 4:</P>
+
+<PRE><CODE>&lt;%
+…
+' Translate an ID into a cache key.
+  DetKey = IdToDetKey(DetId)
+' Try to retrieve the data from the cache
+DetXML = Application("Cache")(DetKey)
+…
+' If data was not in cache, get it from the BLL through the WFL
+  If DetXML = "" Then
+' Instantiate WFL component object
+Set WFL = Server.CreateObject("d4Wflow.cWorkflow")
+' Call WFL component method to get XML representation of Item
+    DetXML = WFL.GetItemByItemId(DetId)
+' Add data to cache
+Application("Cache").Add DetKey, DetXML
+End If
+' Write XML data to client as UNICODE
+Response.BinaryWrite(Chrw(&amp;HFEFF) &amp; DetXML)
+' The function that converts an ID to a cache detail key
+Function IdToDetKey(ByVal id)
+  Dim s
+  s = Cstr(Id)
+  IdToDetKey = "Det" &amp; String(9 - len(s), "0") &amp; s
+  End Function
+%&gt;
+</CODE></PRE>
+
+<P>For a complete description of the Cache component (d4cache.dll), see <A HREF="http://msdn.microsoft.com/isapi/msdnlib.idc?theURL=/library/techart/d4cache.htm" target="_blank">"Creating a Page Cache Object."</A> <img src="../../images/leave-site.gif" width=17 height=11 alt="" border="0"></P>
+
+<H3>User Context as an XML Document</H3>
+
+<P>Each shopping session has a body of contextual data that accumulates as the user shops. This user context, or state, can be stored in many places. It's what must be maintained between HTTP requests to the various Web pages that make up the Web site. If this context is stored as an XML document, it can be stored (as a string) wherever makes sense.</P>
+
+<P>The following XML document contains contextual data for a shopping session where the user has added two books to the shopping cart and, at the checkout, established a customer account and entered a shipping address.</P>
+
+<PRE><CODE>&lt;Customer Alias="555-1212" CustomerName="Sear Wellreader" /&gt;
+&lt;Shipping Address="900 Fake Street YourTown, MN 45678" Country="USA " /&gt;
+&lt;ShoppingCart&gt;
+&lt;Item ItemId="953" Title="Cannibals and Kings" UnitPrice="4.99" Qty="1"/&gt;
+&lt;Item ItemId="789" Title="Craftsman's Handbook, The" UnitPrice="14.99" Qty="1"/&gt;
+&lt;/ShoppingCart&gt;
+</CODE></PRE>
+
+<P>Internet Explorer 5 provides the XMLDOM object model for navigating and manipulating an XML document. We use the XMLDOM object model extensively to manipulate XML throughout Duwamish Books, Phase 4. The following code excerpts from <B>AddToShoppingCart()</B> show how an item is added to the shopping cart. The first step (after instantiating the XMLDOM and loading the shopping cart XML) is to determine if the Item is already in the shopping cart and, if so, to increment the quantity:</P>
+
+<PRE><CODE>' Instantiate XMLDOM object and load XML shopping cart.
+Set XMLDoc = Server.CreateObject("Microsoft.XMLDOM")
+XMLDoc.async = False
+XMLDoc.loadXML (XMLShoppingCart)
+
+' Iterate through shopping cart looking for ItemId
+For n = 0 To XMLDoc.documentElement.childNodes.length - 1
+Set XMlElement = XMLDoc.documentElement.childNodes(n)
+' If ItemID is found, increment quantity and exit
+  If XMlElement.getAttribute("ItemId") = ItemId Then
+    XMlElement.setAttribute "Qty", _
+      CStr(Clng(XMlElement.getAttribute("Qty"))+ 1)
+' Return resulting XML representation of shopping cart
+    AddToShoppingCart = XMLDoc.documentElement.xml
+' Clean up and exit
+    Set XMlElement = Nothing
+    Set XMLDoc = Nothing
+    Exit Function
+  End If
+Next
+</CODE></PRE>
+
+<P>The following code executes in cases where the Item is not found in the shopping cart. It calls <B>GetItemXML</B>, which manages a local cache of Item data to retrieve an XML representation of an Item for an ItemId. This XML item is loaded into an XMLDOM instance so that its attributes can be retrieved easily:</P>
+
+<PRE><CODE> ' First get an XML representation of item.
+XMLItem = GetItemXML(ItemId)
+' Instantiate XMLDOM object and load Item XML
+Set XMLItemDoc = Server.CreateObject("Microsoft.XMLDOM")
+XMLItemDoc.async = False
+XMLItemDoc.loadXML (XMLItem)
+</CODE></PRE>
+
+<P>This code creates a new Item in the shopping cart and copies attributes from the Item just retrieved. Finally, the function returns the resulting XML representation of the shopping cart:</P>
+
+<PRE><CODE>Set XMlElement = XMLDoc.createElement("Item")
+' Set the ItemId, Title and UnitPrice attributes
+XMlElement.setAttribute "ItemId", ItemId
+XMlElement.setAttribute "Title", XMLItemDoc.documentElement.getAttribute("Title")
+XMlElement.setAttribute "UnitPrice", 
+  XMLItemDoc.documentElement.getAttribute("UnitPrice")
+XMlElement.setAttribute "Qty", "1"
+' Add the Item to the shopping cart
+XMLDoc.documentElement.appendChild XMlElement
+
+' Return resulting XML representation of shopping cart
+AddToShoppingCart = XMLDoc.documentElement.xml
+</CODE></PRE>
+
+<H2>Conclusion</H2>
+
+<P>Workflow provides both the macro logic that connects a string of essentially atomic pieces of work into a larger task, and it also manages the user state that is necessary to connect the pieces as a whole.</P>
+
+<P>Using XML as the data format for this layer provides several advantages. XML data can be easily cached, it can be easily transformed for presentation on various technologies, and XML data is readily used by other applications allowing standards-based interoperability.</P>
+
+<P>Finally, maintenance of contextual data as an XML document allows context storage to be handled in an implementation-independent manner. Contextual data can be stored as a string of XML on the client, the middle tier, in the back-end database, or in other locations, and the storage implementation can be easily changed without affecting workflow logic if context storage and retrieval is hidden behind an abstract interface.</P>
+
+
+<!--CONTENT END-->
+
+
+<P>&nbsp;</P>
+        </TD>
+        <TD VALIGN="top" WIDTH="15">&nbsp;</TD>
+    </TR>
+
+
+
+     
+    
+    <TR>
+        <TD VALIGN="top">&nbsp;</TD>
+        <TD VALIGN="top">
+        <FONT FACE="Verdana, Arial, Helvetica"
+        SIZE="1">&#169; 2000 Microsoft
+        Corporation. All rights reserved. Terms of Use.</FONT> 
+            <P></P>
+        </TD>
+        <TD VALIGN="top">&nbsp;</TD>
+    </TR>
+</TABLE>
+</BODY>
+</HTML>

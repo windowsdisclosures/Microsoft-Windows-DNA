@@ -1,0 +1,854 @@
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+<meta name="MS.LOCALE" content="EN-US">
+<title>Microsoft Windows DNA XML Resource Kit Volume 2: Inside MSXML Performance</title>
+<link rel=stylesheet type="text/css" href="../../css/ie4.css">
+</head>
+
+<body bgcolor="#FFFFFF" text="#000000" leftmargin=0 topmargin=0>
+
+<table width="100%" border="0" cellspacing="0" cellpadding="0" valign="TOP">
+    <tr>
+        <td valign="top" width="23">
+		<img alt="" border=0 height="1" width="23" src="../../images/ts.gif" ></td>
+	<td>
+<h1>Inside MSXML Performance</h1>
+<p>&nbsp;</p>
+<!--CONTENT START-->
+<p>Chris Lovett <br>Microsoft Corporation<br>
+February 21, 2000</p>
+<p>&nbsp;</p>
+<p><a href="xmlperf.exe"><img 
+alt=download border=0 height=16 
+src="../../images/icodownl.gif" width=16></a> <a 
+href="xmlperf.exe">Download the source 
+code for this article (1.17MB)</a>.</p>
+<p><i>The following article originally appeared in the MSDN Online Voices <a 
+href="http://msdn.microsoft.com/voices/xml.asp" target="_blank">"Extreme XML"</a> <img src="../../images/leave-site.gif" width="17" height="11" alt="Leave CD" border="0">
+column.</i></p>
+<p>I definitely got the message from your online comments that we need more 
+"novice-level" material and some real XML applications. However, this article 
+was already in the pipeline—and is intended for the advanced XML developer. 
+(After all, this column is called "Extreme XML"!) That said, this article 
+assumes you are familiar with XML and the Microsoft XML Parser (MSXML) in 
+particular. See the <a href="http://msdn.microsoft.com/xml/default.asp" TARGET="_BLANK">MSDN XML 
+Developer's Center</a> <img src="../../images/leave-site.gif" width="17" height="11" alt="Leave CD" border="0"> for more information.</p>
+<p>So, you're designing your XML-based Web application and you need to know what 
+kind of performance to expect from your XML server. Obviously, this depends a 
+lot on what processing you plan to do. It is hard to generalize, because there 
+are so many variables -- such as the size of the XML documents, the amount of 
+script code required to process the documents, the amount of output generated, 
+and so on. </p>
+<p>For example, major variables that can affect the performance of MSXML 
+include: </p>
+<ul>
+  <li>The kind of XML data 
+  <li>The ratio of tags to text 
+  <li>The ratio of attributes to elements 
+  <li>The amount of discarded white space</li></ul>
+<p>To illustrate some of these variables, I'll use four sample data files. Shown 
+below is a snippet from each file to show you what each looks like: </p>
+<p><b>Ado.xml</b></p>
+<p>This sample file is a persistently saved ADO <b>Recordset</b> object -- and 
+is extremely attribute heavy. Each attribute value is short, with little wasted 
+white space, making it a data-dense document. </p><p><pre class=clscode>&lt;rsSchema:row au_id='267-41-2394' au_lname='O'Leary' au_fname='Michael'
+&nbsp;&nbsp;&nbsp; phone='408 286-2428' address='22 Cleveland Av. #14' city='San Jose' 
+       state='CA' 
+&nbsp;&nbsp;&nbsp; zip='95128' contract='True' name='systypes' id='4' uid='1' type='S ' 
+       userstat='0' 
+&nbsp;&nbsp;&nbsp; sysstat='113' indexdel='0' schema_ver='1' refdate='1900-01-01T00:00:00' 
+&nbsp;&nbsp;&nbsp; crdate='1996-04-03T03:38:57.387000000' version='0' deltrig='0' instrig='0' 
+&nbsp;&nbsp;&nbsp; updtrig='0' seltrig='0' category='0' cache='0'/&gt;</pre></p>
+<p><b>Hamlet.xml</b></p>
+<p>This sample file consists of Shakespeare's play "Hamlet." The file is a well 
+-balanced combination of text and element markup, with no attributes. </p><p><pre class=clscode>&lt;SCENE&gt;&lt;TITLE&gt;SCENE I.&nbsp; Elsinore. A platform before the castle.&lt;/TITLE&gt;
+&lt;STAGEDIR&gt;FRANCISCO at his post. Enter to him BERNARDO&lt;/STAGEDIR&gt;
+&lt;SPEECH&gt;
+&lt;SPEAKER&gt;BERNARDO&lt;/SPEAKER&gt;
+&lt;LINE&gt;Who's there?&lt;/LINE&gt;
+&lt;/SPEECH&gt;</pre></p>
+<p><b>Ot.xml</b></p>
+<p>This sample file consists of the entire Old Testament. Each tag is only one 
+or two characters, which reduces the tag-to-text ratio. </p><p><pre class=clscode>&lt;book&gt;
+&lt;bktlong&gt;The First Book of Moses, Called GENESIS.&lt;/bktlong&gt;
+&lt;bktshort&gt;Genesis&lt;/bktshort&gt;
+&lt;chapter&gt;&lt;chtitle&gt;Chapter 1&lt;/chtitle&gt;
+&lt;v&gt;&lt;vn&gt;1&lt;/vn&gt;&lt;p&gt;In the beginning God created the heaven and the earth.&lt;/p&gt;&lt;/v&gt;
+...</pre></p>
+<h2>Northwind.xml</h2>
+<p>This sample file contains a portion of the Northwind database that ships with 
+Microsoft Access. It uses elements instead of attributes, and has a high 
+tag-to-text ratio, and has a lot of extra white space. </p><p><pre class=clscode>&lt;OrderIDs&gt;
+&nbsp;&nbsp;&nbsp; &lt;Item&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &lt;OrderID&gt; 10326&lt;/OrderID&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &lt;OrderDate&gt; 11/10/94&lt;/OrderDate&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &lt;ShipAddress&gt; C/ Araquil, 67&lt;/ShipAddress&gt;
+&nbsp;&nbsp;&nbsp; &lt;/Item&gt;
+...</pre></p>
+<p>Another major factor is whether the original file is stored as UCS-2. For 
+most XML documents in English, UTF-8 is half the size of UCS-2 because the Latin 
+characters compress down to a single byte in UTF-8. But this is not true for all 
+languages. For some Asian languages, UTF-8 is actually larger than UCS-2, 
+because it can expand to three bytes per character in the worst case. To be 
+fair, the best format to use for measuring performance is UCS-2 on disk so that 
+the numbers are more globally meaningful. </p>
+<p>The following table shows the UCS-2 file sizes, number of unique names, 
+number of elements and attributes, number of text nodes, and amount of text 
+content (in Unicode characters) for each of our sample files. It also shows a 
+"tagginess factor," which is the ratio of element and attribute name characters 
+to the rest of the file. </p>
+<table border=0 cellpadding=2 cellspacing=2 class=clsref>
+
+  <tr bgcolor=#a6caf0>
+    <th>Sample</th>
+    <th>File size</th>
+    <th>Unique names</th>
+    <th>Elements and attributes</th>
+    <th>Text nodes</th>
+    <th>Text content (characters)</th>
+    <th>Tagginess (percentage)</th></tr>
+  <tr bgcolor=#a6caf0>
+    <td bgcolor=#eeeeee valign=top>Ado.xml </td>
+    <td bgcolor=#eeeeee valign=top>2,171,812 </td>
+    <td bgcolor=#eeeeee valign=top>53 </td>
+    <td bgcolor=#eeeeee valign=top>63,722 </td>
+    <td bgcolor=#eeeeee valign=top>61,462 </td>
+    <td bgcolor=#eeeeee valign=top>3890 </td>
+    <td bgcolor=#eeeeee valign=top>18.7 </td></tr>
+  <tr bgcolor=#a6caf0>
+    <td bgcolor=#eeeeee valign=top>Hamlet.xml </td>
+    <td bgcolor=#eeeeee valign=top>559,260 </td>
+    <td bgcolor=#eeeeee valign=top>17 </td>
+    <td bgcolor=#eeeeee valign=top>6637 </td>
+    <td bgcolor=#eeeeee valign=top>5472 </td>
+    <td bgcolor=#eeeeee valign=top>170,545 </td>
+    <td bgcolor=#eeeeee valign=top>5.9 </td></tr>
+  <tr bgcolor=#a6caf0>
+    <td bgcolor=#eeeeee valign=top>Ot.xml </td>
+    <td bgcolor=#eeeeee valign=top>7,663,624 </td>
+    <td bgcolor=#eeeeee valign=top>12 </td>
+    <td bgcolor=#eeeeee valign=top>71,417 </td>
+    <td bgcolor=#eeeeee valign=top>47,302 </td>
+    <td bgcolor=#eeeeee valign=top>3,236,900 </td>
+    <td bgcolor=#eeeeee valign=top>1.4 </td></tr>
+  <tr bgcolor=#a6caf0>
+    <td bgcolor=#eeeeee valign=top>Northwind.xml </td>
+    <td bgcolor=#eeeeee valign=top>488,140 </td>
+    <td bgcolor=#eeeeee valign=top>12 </td>
+    <td bgcolor=#eeeeee valign=top>3680 </td>
+    <td bgcolor=#eeeeee valign=top>2761 </td>
+    <td bgcolor=#eeeeee valign=top>31,155 </td>
+    <td bgcolor=#eeeeee valign=top>6.0 </td></tr></table>
+<p>The number of unique names is interesting because MSXML "atomizes" element 
+and attribute names, meaning it creates only one string object for each unique 
+name and points to that object from each element or attribute that shares the 
+same name. This is important because the names of elements and attributes are 
+typically highly repetitive. For example, the Ado.xml sample actually contains 
+63,722 element and attribute names, which consume a total of 407,148 bytes of 
+the overall file size. This is a tag-to-file size ratio of over 18 percent! But 
+out of all these names remain only 53 unique names. So instead of using 407 KB 
+of memory to store them, they can be stored in just a few kilobytes. </p>
+<h2>Metrics</h2>
+<p>There are four key performance metrics that most of you are interested in as 
+you develop your XML-based Web application: </p>
+<ul>
+  <li><b>Working set:</b> The peak amount of memory used by MSXML to process 
+  requests. Once the working set exceeds available RAM, performance usually 
+  declines sharply as the operating system starts paging memory out to disk. 
+  <li><b>Megabytes per second:</b> Simply a measure of raw speed for a given 
+  operation, such as the document <b>load</b> method. By itself it is 
+  interesting, but to get the real picture for a production application, you 
+  really need to consider the next two metrics as well. 
+  <li><b>Requests per second: </b>A measure of how many requests the XML parser 
+  can handle per second. An XML parser might have a high megabytes-per-second 
+  rate, but if it is expensive to set up and tear down that parser, it will 
+  still have a low throughput in requests per second. This metric can help you 
+  calculate how many clients your server can handle under a peak load. 
+  Obviously, this depends on how heavily the clients are going to load up your 
+  server. For example, if the clients hit the server at a peak rate of one 
+  request per second, and if the server can do 150 requests per second, the 
+  server can probably handle up to 150 clients. 
+  <li><b>Scaling:</b> A measure of how well your server can process requests in 
+  parallel. If your server is processing 150 client requests in parallel, then 
+  it is doing a lot of multi-threading. Processing 150 threads in parallel is 
+  rather much for one processor, which will spend a lot of time just switching 
+  between these threads. In this scenario, you might add more processors to the 
+  computer to share the load. 
+  <p>For example, a quad-processor server would need to process only 37 threads 
+  per processor -- a more reasonable amount. (Scaling beyond this can be done 
+  with Web farms.) The goal is to scale linearly with the number of processors 
+  you add (for example, a quad-processor server should be four times faster than 
+  a single-processor computer). However, this is rarely achieved because there 
+  is usually some sort of contention for shared resources, such as memory, file 
+  system, registry, and network. Most components also contend for their own 
+  internal shared resources (for example, a global state that is protected by 
+  locks). Typically, when you add processors, scaling problems become a lot more 
+  obvious. For more information on scaling up and scaling out, see the <a 
+  href="http://msdn.microsoft.com/voices/sampleapp02172000.asp" 
+  target="_blank">Duwamish Diary</a> <img src="../../images/leave-site.gif" width="17" height="11" alt="Leave CD" border="0"> column. </p></li></ul>
+<p><b>Disclaimer:</b> I want you to understand that the numbers published here 
+are not official in any way, but are intended to paint the overall picture so 
+that you can get a feel for what kinds of things to expect and be able to make 
+the right design choices while building your XML applications.</p>
+<h2>MSXML Features</h2>
+<p>Next, let's examine some important scenarios associated with the Document 
+Object Model (DOM) -- including loading, saving, walking a DOM tree, and 
+creating a new DOM tree in memory. </p>
+<h3>DOM</h3>
+<p>The MSXML Document Object Model ("Microsoft.XMLDOM," CLSID_DOMDocument, 
+IID_IXMLDOMDocument) is the starting point for all XML processing within the 
+MSXML parser. The fastest way to load an XML document is to use the default 
+"rental" threading model (which means the DOM document can be used by only one 
+thread at a time; it doesn't matter which thread) with <b>validateOnParse</b>, 
+<b>resolveExternals</b>, and <b>preserveWhiteSpace</b> all disabled: </p><p><pre class=clscode>&nbsp;&nbsp;&nbsp; var doc = new ActiveXObject("Microsoft.XMLDOM");
+&nbsp;&nbsp;&nbsp; doc.validateOnParse = false;
+&nbsp;&nbsp;&nbsp; doc.resolveExternals = false;
+&nbsp;&nbsp;&nbsp; doc.preserveWhiteSpace = false;
+&nbsp;&nbsp;&nbsp; doc.load("test.xml");&nbsp;&nbsp;&nbsp; </pre></p>
+<h2>Working Set</h2>
+<p>When using the DOM, the first metric to consider is the working set. Memory 
+is used to load Msxml.dll and the other .dll files on which it depends. Some of 
+these other .dll files are "delay loaded," which means the working set won't be 
+affected until that .dll is used. MSXML is a COM DLL, so you typically use the 
+standard COM APIs (<b>CoInitialize</b> and <b>CoCreateInstance</b>) to create a 
+new XML document object. The minimum working set for a simple Visual C++ 6.0 
+command line application that uses COM is about one megabyte. (This includes the 
+following .dll files: Ntdll.dll, Kernel32.dll, Ole32.dll, Rpcrt4.dll, 
+Advapi32.dll, Gdi.dll, User32.dll, and Oleaut32.dll.) The first call to 
+<b>CoCreateInstance</b> of an <b>IXMLDOMDocument</b> object loads Msxml.dll and 
+Shlwapi.dll, which adds another 745 KB on top of this. Once all the .dll files 
+are loaded, a new <b>IXMLDOMDocument</b> object is only about 8 KB. </p>
+<p>The memory used by the XML data loaded into an XML document is anywhere from 
+one to four times the size of the XML file on disk, depending on the "tagginess" 
+of the data being loaded and whether the file was already in a Unicode format on 
+disk. The following is a very rough formula for estimating the memory required 
+for a given XML document: </p><p><pre class=clscode>ws = 32(n+t) + 12t + 50u + 2w;</pre></p>
+<p>The following table describes the parts of the formula:</p>
+<table border=0 cellpadding=2 cellspacing=2 class=clsref>
+
+  <tr bgcolor=#a6caf0>
+    <th>Part</th>
+    <th>Description</th></tr>
+  <tr>
+    <td bgcolor=#eeeeee valign=top>ws </td>
+    <td bgcolor=#eeeeee valign=top>The working set in bytes. </td></tr>
+  <tr>
+    <td bgcolor=#eeeeee valign=top>n </td>
+    <td bgcolor=#eeeeee valign=top>The number of element and attribute nodes 
+      in the tree. Each element, attribute, attribute value, and text content 
+      has one node (for example, &lt;element attribute = 
+      "value"&gt;text&lt;/element&gt; = four nodes). </td></tr>
+  <tr>
+    <td bgcolor=#eeeeee valign=top>t </td>
+    <td bgcolor=#eeeeee valign=top>The number of text nodes. </td></tr>
+  <tr>
+    <td bgcolor=#eeeeee valign=top>u </td>
+    <td bgcolor=#eeeeee valign=top>The number of unique element and attribute 
+      names. </td></tr>
+  <tr>
+    <td bgcolor=#eeeeee valign=top>w </td>
+    <td bgcolor=#eeeeee valign=top>The number of Unicode characters in text 
+      content (including attribute values). Note that loading single-byte ANSI 
+      text into memory results in twice the number, because all text is stored 
+      as Unicode characters, which are two bytes each. </td></tr></table>
+<p>This assumes you do not set the <b>preserveWhiteSpace</b> flag; when you do, 
+more nodes are created to preserve the white space between elements, using more 
+memory.</p>
+<p>For the sample data above, we see the following working set numbers (not 
+including the initial startup working set): </p>
+<table border=0 cellpadding=2 cellspacing=2 class=clsref>
+
+  <tr bgcolor=#a6caf0>
+    <th>Sample</th>
+    <th>Working set</th>
+    <th>Ratio to file size</th></tr>
+  <tr>
+    <td bgcolor=#eeeeee valign=top>Ado.xml </td>
+    <td bgcolor=#eeeeee valign=top>4,689,920 </td>
+    <td bgcolor=#eeeeee valign=top>2.16 </td></tr>
+  <tr>
+    <td bgcolor=#eeeeee valign=top>Hamlet.xml </td>
+    <td bgcolor=#eeeeee valign=top>704,512 </td>
+    <td bgcolor=#eeeeee valign=top>1.25 </td></tr>
+  <tr>
+    <td bgcolor=#eeeeee valign=top>Ot.xml </td>
+    <td bgcolor=#eeeeee valign=top>10,720,000 </td>
+    <td bgcolor=#eeeeee valign=top>1.39 </td></tr>
+  <tr>
+    <td bgcolor=#eeeeee valign=top>Northwind.xml </td>
+    <td bgcolor=#eeeeee valign=top>249,856 </td>
+    <td bgcolor=#eeeeee valign=top>0.51 </td></tr></table>
+<p>An element-heavy XML document containing a lot of white space between 
+elements and stored in Unicode can actually be smaller in memory than on disk. 
+Files that have a more balanced ratio of elements to text content, such as 
+Hamlet.xml and Ot.xml, end up at about 1.25 to 1.5 the UCS-2 file size when in 
+memory. Files that are very data-dense, such as Ado.xml, end up more than twice 
+the disk-file size when loaded into memory. </p>
+<h2>Megabytes Per Second</h2>
+<p>For the megabytes-per-second metric, I loaded each sample file 10 times in a 
+loop on a Pentium II 450-MHz dual-processor computer running Windows 2000, 
+measured the load times, and averaged the results. </p>
+<table border=0 cellpadding=2 cellspacing=2 class=clsref>
+
+  <tr bgcolor=#a6caf0>
+    <th>Sample</th>
+    <th>Load time (milliseconds)</th>
+    <th>MB/second</th>
+    <th>Nodes/second</th></tr>
+  <tr>
+    <td bgcolor=#eeeeee valign=top>Ado.xml </td>
+    <td bgcolor=#eeeeee valign=top>677 </td>
+    <td bgcolor=#eeeeee valign=top>3.2 </td>
+    <td bgcolor=#eeeeee valign=top>184,909 </td></tr>
+  <tr>
+    <td bgcolor=#eeeeee valign=top>Hamlet.xml </td>
+    <td bgcolor=#eeeeee valign=top>104 </td>
+    <td bgcolor=#eeeeee valign=top>5.3 </td>
+    <td bgcolor=#eeeeee valign=top>116,432 </td></tr>
+  <tr>
+    <td bgcolor=#eeeeee valign=top>Ot.xml </td>
+    <td bgcolor=#eeeeee valign=top>1063 </td>
+    <td bgcolor=#eeeeee valign=top>7.2 </td>
+    <td bgcolor=#eeeeee valign=top>111,682 </td></tr>
+  <tr>
+    <td bgcolor=#eeeeee valign=top>Northwind.xml </td>
+    <td bgcolor=#eeeeee valign=top>62 </td>
+    <td bgcolor=#eeeeee valign=top>7.8 </td>
+    <td bgcolor=#eeeeee valign=top>103,887 </td></tr></table>
+<p>Also shown in this table is a measure of nodes per second. Notice how this 
+correlates with megabytes per second. The more nodes processed per buffer of 
+input data, the slower the absolute throughput. Conversely, the more compact the 
+nodes are (as in Ado.xml), the higher the nodes per second. </p>
+<h2>Attributes vs. Elements</h2>
+<p>You could conclude from this that attribute-heavy formats (such as that of 
+Ado.xml) deliver more data per second than element-heavy formats. But this 
+should not be the reason for you to switch everything to attributes. There are 
+many other factors to consider in the decision to use attributes versus 
+elements.</p>
+<h2>First DOM Walk Working Set Delta</h2>
+<p>Walking the DOM tree for the first time has an impact on the working set 
+metric because some nodes in the tree are created on demand. To illustrate this, 
+I'll show the working set deltas resulting from the first walk over the freshly 
+loaded sample data: </p>
+<table border=0 cellpadding=2 cellspacing=2 class=clsref>
+
+  <tr bgcolor=#a6caf0>
+    <th>Sample</th>
+    <th>Working set delta (percentage)</th></tr>
+  <tr>
+    <td bgcolor=#eeeeee valign=top>Ado.xml </td>
+    <td bgcolor=#eeeeee valign=top>0 </td></tr>
+  <tr>
+    <td bgcolor=#eeeeee valign=top>Hamlet.xml </td>
+    <td bgcolor=#eeeeee valign=top>25 </td></tr>
+  <tr>
+    <td bgcolor=#eeeeee valign=top>Ot.xml </td>
+    <td bgcolor=#eeeeee valign=top>14 </td></tr>
+  <tr>
+    <td bgcolor=#eeeeee valign=top>Northwind.xml </td>
+    <td bgcolor=#eeeeee valign=top>36 </td></tr></table>
+<p>According to these results, it seems that the ADO attribute case doesn't have 
+any nodes created on demand. </p>
+<h2>createNode Overhead</h2>
+<p>Creating a DOM tree from scratch results in a higher peak working set than 
+loading the same document from disk. To illustrate this, I created a DOM 
+document with 10,000 elements looking like this:</p><p><pre class=clscode>&nbsp;&nbsp;&nbsp; &lt;item&gt;this is a test&lt;/item&gt;</pre></p>
+<p>Then I compared the load time, load plus walk time (to force on-demand 
+construction), and create time, showing associated working sets. </p>
+<table border=0 cellpadding=2 cellspacing=2 class=clsref>
+
+  <tr bgcolor=#a6caf0>
+    <th>Function</th>
+    <th>Time (milliseconds)</th>
+    <th>Working set (bytes)</th></tr>
+  <tr>
+    <td bgcolor=#eeeeee valign=top>Load </td>
+    <td bgcolor=#eeeeee valign=top>146 </td>
+    <td bgcolor=#eeeeee valign=top>842,137 </td></tr>
+  <tr>
+    <td bgcolor=#eeeeee valign=top>Load+Walk </td>
+    <td bgcolor=#eeeeee valign=top>148 </td>
+    <td bgcolor=#eeeeee valign=top>1,173,914 </td></tr>
+  <tr>
+    <td bgcolor=#eeeeee valign=top>Create </td>
+    <td bgcolor=#eeeeee valign=top>740 </td>
+    <td bgcolor=#eeeeee valign=top>2,503,066 </td></tr></table>
+<p>These results show that loading a document is roughly five times faster than 
+creating the same document from scratch in memory. The reason is that the 
+process of creating a document requires a lot of DOM calls, which slows things 
+down. Merely loading the document bypasses all this and goes directly to the 
+internal data structures. </p>
+<h2>Walk vs. selectSingleNode</h2>
+<p>The fastest way to walk the tree is to avoid the children collection and any 
+kind of array access. Instead, use <b>firstChild</b> and <b>nextSibling</b>: 
+</p><p><pre class=clscode>function WalkNodes(node)
+{
+&nbsp;&nbsp;&nbsp; var child = node.firstChild;
+&nbsp;&nbsp;&nbsp; while (child != null)
+&nbsp;&nbsp;&nbsp; {
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; WalkNodes(child);
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; child = child.nextSibling;
+&nbsp;&nbsp;&nbsp; }
+}</pre></p>
+<p>The following table shows the results for the sample test files -- walking 
+all elements, attributes, and text nodes:</p>
+<table border=0 cellpadding=2 cellspacing=2 class=clsref>
+
+  <tr bgcolor=#a6caf0>
+    <th>Sample</th>
+    <th>Walk time (milliseconds)</th>
+    <th>Number of nodes</th>
+    <th>Nodes/second</th></tr>
+  <tr>
+    <td bgcolor=#eeeeee valign=top>Ado.xml </td>
+    <td bgcolor=#eeeeee valign=top>243 </td>
+    <td bgcolor=#eeeeee valign=top>63,723 </td>
+    <td bgcolor=#eeeeee valign=top>262,234 </td></tr>
+  <tr>
+    <td bgcolor=#eeeeee valign=top>Hamlet.xml </td>
+    <td bgcolor=#eeeeee valign=top>63 </td>
+    <td bgcolor=#eeeeee valign=top>12,100 </td>
+    <td bgcolor=#eeeeee valign=top>192,063 </td></tr>
+  <tr>
+    <td bgcolor=#eeeeee valign=top>Ot.xml </td>
+    <td bgcolor=#eeeeee valign=top>660 </td>
+    <td bgcolor=#eeeeee valign=top>118,720 </td>
+    <td bgcolor=#eeeeee valign=top>179,878 </td></tr>
+  <tr>
+    <td bgcolor=#eeeeee valign=top>Northwind.xml </td>
+    <td bgcolor=#eeeeee valign=top>33 </td>
+    <td bgcolor=#eeeeee valign=top>6,438 </td>
+    <td bgcolor=#eeeeee valign=top>195,090 </td></tr></table>
+<p>However, if you are looking for something in the tree, a much faster way to 
+find it is to use XPath via the <b>selectSingleNode</b> or <b>selectNodes</b> 
+methods. For example, I entered an XPath expression "//willnotfindanything", 
+which walked the entire tree and got the following results that show the 
+percentage improvement over a brute force tree walk: </p>
+<table border=0 cellpadding=2 cellspacing=2 class=clsref>
+
+  <tr bgcolor=#a6caf0>
+    <th>File</th>
+    <th>selectSingleNode (milliseconds)</th>
+    <th>Improvement (percentage)</th>
+    <th>Nodes/second</th></tr>
+  <tr>
+    <td bgcolor=#eeeeee valign=top>Ado.xml </td>
+    <td bgcolor=#eeeeee valign=top>173 </td>
+    <td bgcolor=#eeeeee valign=top>29 </td>
+    <td bgcolor=#eeeeee valign=top>368,341 </td></tr>
+  <tr>
+    <td bgcolor=#eeeeee valign=top>Hamlet.xml </td>
+    <td bgcolor=#eeeeee valign=top>11 </td>
+    <td bgcolor=#eeeeee valign=top>82 </td>
+    <td bgcolor=#eeeeee valign=top>1,100,000 </td></tr>
+  <tr>
+    <td bgcolor=#eeeeee valign=top>Ot.xml </td>
+    <td bgcolor=#eeeeee valign=top>113 </td>
+    <td bgcolor=#eeeeee valign=top>82 </td>
+    <td bgcolor=#eeeeee valign=top>1,050,619 </td></tr>
+  <tr>
+    <td bgcolor=#eeeeee valign=top>Northwind.xml </td>
+    <td bgcolor=#eeeeee valign=top>5 </td>
+    <td bgcolor=#eeeeee valign=top>84 </td>
+    <td bgcolor=#eeeeee valign=top>1,287,600 </td></tr></table>
+<p><b>selectSingleNode</b> is faster because it avoids the overhead of calling 
+through the COM layer. Instead of thousands of calls to <b>firstChild</b> and 
+<b>nextSibling,</b> it works by one single call. </p>
+<p>Now, this comparison is really not equal: On one hand, 
+<b>selectSingleNode</b> was doing less walking, because it didn't need to look 
+at the text nodes -- it could just skip right over them. On the other hand, 
+<b>selectSingleNode </b>was doing more work, because it was comparing each 
+<b>nodeName</b> with the name specified in the query. But you get the idea. In 
+general, <b>selectSingleNode</b> reduces the amount of DOM code you need to 
+write and gives you a noticeable performance improvement. </p>
+<h2>Save</h2>
+<p>Saving a document is generally slower than loading one. The following table 
+summarizes the differences: </p>
+<table border=0 cellpadding=2 cellspacing=2 class=clsref>
+
+  <tr bgcolor=#a6caf0>
+    <th>Sample</th>
+    <th>Load (milliseconds)</th>
+    <th>Save (milliseconds)</th>
+    <th>Difference (percentage)</th></tr>
+  <tr>
+    <td bgcolor=#eeeeee valign=top>Ado.xml </td>
+    <td bgcolor=#eeeeee valign=top>677 </td>
+    <td bgcolor=#eeeeee valign=top>1,441 </td>
+    <td bgcolor=#eeeeee valign=top>113 </td></tr>
+  <tr>
+    <td bgcolor=#eeeeee valign=top>Hamlet.xml </td>
+    <td bgcolor=#eeeeee valign=top>104 </td>
+    <td bgcolor=#eeeeee valign=top>184 </td>
+    <td bgcolor=#eeeeee valign=top>77 </td></tr>
+  <tr>
+    <td bgcolor=#eeeeee valign=top>Ot.xml </td>
+    <td bgcolor=#eeeeee valign=top>1,063 </td>
+    <td bgcolor=#eeeeee valign=top>1,971 </td>
+    <td bgcolor=#eeeeee valign=top>85 </td></tr>
+  <tr>
+    <td bgcolor=#eeeeee valign=top>Northwind.xml </td>
+    <td bgcolor=#eeeeee valign=top>62 </td>
+    <td bgcolor=#eeeeee valign=top>103 </td>
+    <td bgcolor=#eeeeee valign=top>66 </td></tr></table>
+<p>When saving each sample, the worst case is the attribute-heavy ADO 
+<b>Recordset,</b> which is more than twice as slow as loading it into memory. 
+Given that it seems perfectly reasonable to expect a write operation to be 
+slower than a read operation, these numbers are rather good. But be careful. You 
+can easily strain the file system if you are loading and saving lots of small 
+XML documents, as shown in the section "Free-Threaded Documents." </p>
+<h2>Namespaces</h2>
+<p><a href="http://www.w3.org/TR/REC-xml-names/" target="_blank">XML Namespaces</a> <img src="../../images/leave-site.gif" width="17" height="11" alt="Leave CD" border="0"> also add 
+some overhead in XML parsing time, but not as much as you might think. I have 
+two versions of the Ado.xml example. One uses a namespace prefix "recordset:" on 
+all 2,347 rows, and one does not. The following table shows the difference in 
+load time: </p>
+<table border=0 cellpadding=2 cellspacing=2 class=clsref>
+
+  <tr bgcolor=#a6caf0>
+    <th>Measurement</th>
+    <th>Ado.xml</th>
+    <th>Ado-ns.xml</th>
+    <th>Difference (percentage)</th></tr>
+  <tr>
+    <td bgcolor=#eeeeee valign=top>File size </td>
+    <td bgcolor=#eeeeee valign=top>1,007,214 </td>
+    <td bgcolor=#eeeeee valign=top>1,030,651 </td>
+    <td bgcolor=#eeeeee valign=top>2.3 </td></tr>
+  <tr>
+    <td bgcolor=#eeeeee valign=top>Load time (milliseconds) </td>
+    <td bgcolor=#eeeeee valign=top>662 </td>
+    <td bgcolor=#eeeeee valign=top>680 </td>
+    <td bgcolor=#eeeeee valign=top>2.7 </td></tr></table>
+<p>Most of the difference in load time can be explained by the increase in file 
+size. </p>
+<h2>Free-Threaded Documents</h2>
+<p>A "free-threaded" DOM document (CLSID_DOMFreeThreadedDocument, 
+"Microsoft.FreeThreadedXMLDOM") exposes the same interface as the "rental" 
+threaded document (IID_IXMLDOMDocument). This object can be safely shared across 
+any thread in the same process.</p>
+<p>Free-threaded documents are generally slower than rental documents because of 
+the extra thread safety work they do. You use them when you want to share a 
+document among multiple threads at the same time, avoiding the need for each of 
+those threads to load up their own copy. In some scenarios, this can result in a 
+big win that outweighs the cost of the extra thread safety work.</p>
+<p>For example, suppose you have a 2-KB XML file on your Web server, and you 
+have a simple ASP page that loads that file, increments an attribute inside the 
+file, and saves the file again. </p><p><pre class=clscode>&lt;%@ LANGUAGE=JSCRIPT %&gt;
+&lt;%
+Response.Expires = -1;
+var filename = Server.MapPath("simple.xml");
+Application.Lock();
+var doc = Server.CreateObject("Microsoft.XMLDOM");
+doc.async = false;
+doc.load(filename);
+var c = parseInt(doc.documentElement.getAttribute("count"))+1;
+doc.documentElement.setAttribute("count",c);
+doc.save(filename);
+Application.UnLock();
+%&gt;
+&lt;%=c%&gt;</pre></p>
+<p>This ASP code will be completely disk I/O bound. On my Pentium II 450-MHz 
+dual-processor computer, I was not able to get any more than 50 percent CPU 
+utilization. The disk was making a lot of noise. </p>
+<p>However, we could bring the file into shared-application state using a 
+free-threaded DOM document, as follows: </p><p><pre class=clscode>&lt;%@ LANGUAGE=JSCRIPT %&gt;
+&lt;%
+Response.Expires = -1;
+var doc = Application("shared");
+if (doc == null)
+{
+&nbsp;&nbsp;&nbsp; doc = Server.CreateObject("Microsoft.FreeThreadedXMLDOM");
+&nbsp;&nbsp;&nbsp; doc.async = false;
+&nbsp;&nbsp;&nbsp; doc.load(Server.MapPath("simple.xml"));
+&nbsp;&nbsp;&nbsp; Application("shared") = doc;
+}
+Application.Lock();
+var c = parseInt(doc.documentElement.getAttribute("count"))+1;
+doc.documentElement.setAttribute("count",c);
+Application.UnLock();
+
+%&gt;
+&lt;%=c%&gt;</pre></p>
+<p>Then we would see the throughput jump dramatically: </p>
+<table border=0 cellpadding=2 cellspacing=2 class=clsref>
+
+  <tr bgcolor=#a6caf0>
+    <th>Method</th>
+    <th>Requests/second</th></tr>
+  <tr>
+    <td bgcolor=#eeeeee valign=top>Load/Save </td>
+    <td bgcolor=#eeeeee valign=top>34 </td></tr>
+  <tr>
+    <td bgcolor=#eeeeee valign=top>Shared </td>
+    <td bgcolor=#eeeeee valign=top>250 </td></tr></table>
+<p>In other words, this second approach using the free-threaded DOM document is 
+seven times faster than the other! </p>
+<h2>Delayed Memory Cleanup</h2>
+<p>The one downside to the free-threaded model is that it exhibits more latency 
+in how it cleans up unused memory, affecting the performance of subsequent 
+operations. (Some people report this as a memory leak when in fact it is just 
+delayed cleanup.) The larger the XML document, the more pronounced the latency. 
+The following table shows the increase in load time and working set when using 
+the free-threaded document as opposed to the rental document: </p>
+<table border=0 cellpadding=2 cellspacing=2 class=clsref>
+
+  <tr bgcolor=#a6caf0>
+    <th>Sample</th>
+    <th>Load time (percentage increase)</th>
+    <th>Working set (percentage increase)</th></tr>
+  <tr>
+    <td bgcolor=#eeeeee valign=top>Ado.xml </td>
+    <td bgcolor=#eeeeee valign=top>4 </td>
+    <td bgcolor=#eeeeee valign=top>137 </td></tr>
+  <tr>
+    <td bgcolor=#eeeeee valign=top>Hamlet.xml </td>
+    <td bgcolor=#eeeeee valign=top>23 </td>
+    <td bgcolor=#eeeeee valign=top>83 </td></tr>
+  <tr>
+    <td bgcolor=#eeeeee valign=top>Ot.xml </td>
+    <td bgcolor=#eeeeee valign=top>1 </td>
+    <td bgcolor=#eeeeee valign=top>53 </td></tr>
+  <tr>
+    <td bgcolor=#eeeeee valign=top>Northwind.xml </td>
+    <td bgcolor=#eeeeee valign=top>2 </td>
+    <td bgcolor=#eeeeee valign=top>42 </td></tr></table>
+<p>These results show that the worst case is when you have many nodes (as in 
+Ado.xml), which makes sense because this generates more memory for the memory 
+manager to clean up. Note that the benefits of being able to share the same 
+document object across threads, as shown above, still outweigh the downside of 
+slower load time and a larger working set.</p>
+<h2>Virtual Memory</h2>
+<p>In the free-threaded model, the working set can spike if you generate 
+enormous amounts of memory for the memory manager to clean up -- which can 
+happen when performing XSL transformations on large documents. In this case, you 
+will use up all available memory and strain the virtual memory manager, causing 
+the performance to dramatically decrease. Watch the peak working set of your 
+application under a heavy load to make sure this doesn't happen. If it does, 
+redesign your application by breaking the XML down into smaller chunks. This 
+situation has been improved somewhat in the MSXML January 2000 Web Release. In 
+fact, we got the following reader comment on the January 2000 Web Release 
+page:</p>
+<blockquote><b>Faster!</b></blockquote>
+<blockquote>I've done a couple of informal speed trials on server-side 
+  transforms (XML to HTML via XSL), and noticed that there's a big 
+improvement.</blockquote>
+<blockquote><i>- Anonymous 9-Feb-2000</i></blockquote>
+<h2>IDispatch</h2>
+<p>Late-bound scripting languages, such as JScript and VBScript, add a lot of 
+overhead to each method call and property access in the DOM interface. The 
+script engines actually invoke the methods and properties indirectly through the 
+IDispatch interface. First, both script engines call <b>GetIDsOfNames</b> or 
+<b>GetDispID</b>, which will pass in a string name for the method or property 
+and return a DISPID. Then the engines package all the arguments into an array 
+and call <b>Invoke</b> with the DISPID.</p>
+<p>Need I say more? Clearly, this is going to be slower than calling a virtual 
+function in C++ or compiled Visual Basic. Visual Basic is a bit tricky, though, 
+because you can actually do both styles of programming in one application. For 
+example: </p><p><pre class=clscode>&nbsp;&nbsp;&nbsp; Dim doc as Object
+&nbsp;&nbsp;&nbsp; set doc = CreateObject("Microsoft.XMLDOM")
+&nbsp;&nbsp;&nbsp; ...</pre></p>
+<p>This is late-bound and will be as slow as VBScript or JScript. To speed this 
+up, from the <b>Project</b> menu, select <b>References</b> and add a reference 
+to the latest version of the "Microsoft XML" library. Then you can write the 
+following early-bound code: </p><p><pre class=clscode>&nbsp;&nbsp;&nbsp; Dim doc As New MSXML.DOMDocument
+&nbsp;&nbsp;&nbsp; ...</pre></p>
+<p>The other advantage of programming this way is that you'll get all sorts of 
+helpful drop-down lists of available methods and their arguments from Visual 
+Basic. </p>
+<h3>Validation</h3>
+<p>Validation compares the types of elements in an XML document against a 
+Document Type Definition (DTD) or XML Schema. For example, the DTD may say that 
+all "Customer" elements must contain a child "Name" element. Take a look at the 
+DTD for Hamlet.xml (<a 
+href="http://msdn.microsoft.com/xml/articles/hamletdtd.htm" 
+target="_blank">hamletdtd.htm</a> <img src="../../images/leave-site.gif" width="17" height="11" alt="Leave CD" border="0">) and the XML Schema for Hamlet.xml (<a 
+href="http://msdn.microsoft.com/xml/articles/hamletschema.htm" 
+target="_blank">hamletschema.htm</a> <img src="../../images/leave-site.gif" width="17" height="11" alt="Leave CD" border="0">). </p>
+<p>Validation is another huge area for performance analysis, but I only have 
+time for a brief mention today. Validation is expensive for several reasons. 
+First, it involves loading a separate file (the DTD or XML Schema) and compiling 
+it. Second, it requires state machinery for performing the validation itself. 
+Third, when the schema also includes information about data types, any data 
+types also have to be validated. For example, if an XML element or attribute is 
+typed as an integer, that text has to be parsed to see if it is a valid integer. 
+</p>
+<p>The following table shows the difference between loading without validation, 
+with DTD validation, and with XML Schema validation. </p>
+<table border=0 cellpadding=2 cellspacing=2 class=clsref>
+
+  <tr bgcolor=#a6caf0>
+    <th>Sample</th>
+    <th>Load (milliseconds)</th>
+    <th>DTD (milliseconds)</th>
+    <th>Schema (milliseconds)</th>
+    <th>Schema plus datatypes (milliseconds)</th></tr>
+  <tr>
+    <td bgcolor=#eeeeee valign=top>Ado.xml </td>
+    <td bgcolor=#eeeeee valign=top>662 </td>
+    <td bgcolor=#eeeeee valign=top>2,230 </td>
+    <td bgcolor=#eeeeee valign=top>2,167 </td>
+    <td bgcolor=#eeeeee valign=top>3064 </td></tr>
+  <tr>
+    <td bgcolor=#eeeeee valign=top>Hamlet.xml </td>
+    <td bgcolor=#eeeeee valign=top>106 </td>
+    <td bgcolor=#eeeeee valign=top>215 </td>
+    <td bgcolor=#eeeeee valign=top>220 </td>
+    <td bgcolor=#eeeeee valign=top>N/A </td></tr>
+  <tr>
+    <td bgcolor=#eeeeee valign=top>Ot.xml </td>
+    <td bgcolor=#eeeeee valign=top>1,069 </td>
+    <td bgcolor=#eeeeee valign=top>2,168 </td>
+    <td bgcolor=#eeeeee valign=top>2,193 </td>
+    <td bgcolor=#eeeeee valign=top>N/A </td></tr>
+  <tr>
+    <td bgcolor=#eeeeee valign=top>Northwind.xml </td>
+    <td bgcolor=#eeeeee valign=top>64 </td>
+    <td bgcolor=#eeeeee valign=top>123 </td>
+    <td bgcolor=#eeeeee valign=top>127 </td>
+    <td bgcolor=#eeeeee valign=top>N/A </td></tr></table>
+<p>The bottom line is to expect validation to double or triple the time it takes 
+to load your documents. New to MSXML January 2000 Web Release is a 
+<b>SchemaCollection</b> object, which allows you to load the XML Schema once and 
+then share it across your documents for validation. This will be discussed in a 
+future article. </p>
+<h3>XSL</h3>
+<p>XSL can be a big performance win over using DOM code for generating 
+"transformed" reports from an XML document. For example, suppose you wanted to 
+print out all the speeches by Hamlet in the sample Hamlet.xml. You might use 
+<b>selectNodes</b> to find all the speeches by Hamlet, then use another 
+<b>selectNodes</b> call to iterate through the lines of each of those speeches, 
+as follows: </p><p><pre class=clscode>function Method1(doc)
+{
+&nbsp;&nbsp;&nbsp; var speeches = doc.selectNodes("/PLAY/ACT/SCENE/SPEECH[SPEAKER='HAMLET']");
+&nbsp;&nbsp;&nbsp; var s = speeches.nextNode();
+&nbsp;&nbsp;&nbsp; var out = "";
+&nbsp;&nbsp;&nbsp; while (s)
+&nbsp;&nbsp;&nbsp; {
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; var lines = s.selectNodes("LINE");
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; var line = lines.nextNode();
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; while (line)
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; {
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; out += line.text;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; line = lines.nextNode();
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; }
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; out += "&lt;hr&gt;";
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; s = speeches.nextNode();
+&nbsp;&nbsp;&nbsp; }
+&nbsp;&nbsp;&nbsp; return out;
+}</pre></p>
+<p>This works, but it takes about 1,500 milliseconds. A better way to tackle 
+this problem is to use XSL. The following XSL style sheet (or template) does 
+exactly the same thing: </p><p><pre class=clscode>&lt;xsl:template xmlns:xsl="http://www.w3.org/TR/WD-xsl"&gt;
+&nbsp; &lt;xsl:for-each select="/PLAY/ACT/SCENE/SPEECH[SPEAKER='HAMLET']"&gt;
+&nbsp;&nbsp;&nbsp; &lt;xsl:for-each select="LINE"&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &lt;xsl:value-of/&gt;
+&nbsp;&nbsp;&nbsp; &lt;/xsl:for-each&gt;
+&nbsp;&nbsp;&nbsp; &lt;hr/&gt;
+&nbsp; &lt;/xsl:for-each&gt;
+&lt;/xsl:template&gt;</pre></p>
+<p>You can then write the following simpler script code that uses this template: 
+</p><p><pre class=clscode>function Method2(doc)
+{
+&nbsp;&nbsp;&nbsp; var xsl = new ActiveXObject("Microsoft.XMLDOM");
+&nbsp;&nbsp;&nbsp; xsl.async = false;
+&nbsp;&nbsp;&nbsp; xsl.load("hamlet.xsl");
+&nbsp;&nbsp;&nbsp; return doc.transformNode(xsl)
+}</pre></p>
+<p>This takes only 203 milliseconds -- it is more than seven times faster. This 
+is a rather compelling reason to use XSL. In addition, it is easier to update 
+the XSL template than it is to rewrite your code every time you want to get a 
+different report. </p>
+<p>The problem is that XSL is very powerful. You have a lot of rope with which 
+to hang yourself, so to speak. XSL has a rich expression language that can be 
+used to walk all over the document in any order. It is highly recursive, and the 
+MSXML parser includes script support for added extensibility. Using all these 
+features with reckless abandon will result in slow XSL style sheets. The 
+following sections describe a few specific traps to watch out for. </p>
+<h2>Scripting</h2>
+<p>It is convenient to call script from within an XSL style sheet, and it is a 
+great extensibility mechanism. But as always, there is a catch. Script code is 
+slow. For purposes of illustration, imagine that we wrote the following style 
+sheet instead of the one shown previously: </p><p><pre class=clscode>&lt;xsl:template xmlns:xsl="http://www.w3.org/TR/WD-xsl"&gt;
+&nbsp; &lt;xsl:for-each select="/PLAY/ACT/SCENE/SPEECH[SPEAKER='HAMLET']"&gt;
+&nbsp;&nbsp;&nbsp; &lt;xsl:eval&gt;this.text&lt;/xsl:eval&gt;
+&nbsp;&nbsp;&nbsp; &lt;hr/&gt;
+&nbsp; &lt;/xsl:for-each&gt;
+&lt;/xsl:template&gt;</pre></p>
+<p>This produces the same result, but it takes 266 milliseconds instead of 203 
+milliseconds -- a whopping 23 percent slower. The more frequently your xsl:eval 
+statements are executed, the slower the performance becomes. For purposes of 
+illustration only, lets move the xsl:eval inside the inner for-each loop: </p><p><pre class=clscode>&nbsp;&nbsp;&nbsp; &lt;xsl:for-each select="LINE"&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &lt;xsl:eval&gt;this.text&lt;/xsl:eval&gt;
+&nbsp;&nbsp;&nbsp; &lt;/xsl:for-each&gt;&nbsp;&nbsp;&nbsp;
+</pre></p>
+<p>This one takes 516 milliseconds, more than twice as slow. The bottom line is 
+to be careful with script code in XSL. </p>
+<h2>The Dreaded "//" Operator</h2>
+<p>Watch out for the "//" operator. This little operator walks the entire 
+subtree looking for matches. Developers use it more than they should just 
+because they are too lazy to type in the full path. (I catch myself using it all 
+the time, too.) For example, try switching the select statement in the previous 
+example to the following: </p><p><pre class=clscode>&nbsp; &lt;xsl:for-each select="//SPEECH[SPEAKER='HAMLET']"&gt;</pre></p>
+<p>The time it takes to perform the selection jumps from 203 milliseconds to 234 
+milliseconds. My laziness just cost me a 15 percent tax. </p>
+<h2>Prune the Search Tree</h2>
+<p>If there's anything you can do to "prune" the search tree, by all means do 
+it. For example, suppose you were reporting all speeches by Bernardo from 
+Hamlet.xml. All Bernardo's speeches happen to be in Act I. If you already knew 
+this, you could skip the entire search of Act II through Act V. The following 
+shows what the new select statement would look like: </p><p><pre class=clscode>select="/PLAY/ACT[TITLE='ACT I']/SCENE/SPEECH[SPEAKER='BERNARDO']"</pre></p>
+<p>This chops the time down from 141 milliseconds to 125 milliseconds, a healthy 
+11 percent improvement. </p>
+<h2>Cross-Threading Models</h2>
+<p>Before, the <b>transformNode</b> and <b>transformNodeToObject</b> methods 
+required that the threading model of the style sheet and that of the document 
+being transformed be the same. In the MSXML January 2000 Web Release, you can 
+use free-threaded style sheets on rental documents and vice versa. This means 
+you can get the performance benefit of using rental documents at the same time 
+as the performance win of sharing free-threaded style sheets across threads.</p>
+<h2>Conclusion</h2>
+<p>The XML team at Microsoft has done some great work to improve the performance 
+of the MSXML parser over the last three releases. They made a major improvement 
+to the scalability of MSXML for the Windows 2000 release, as described at the 
+end of Charlie Heinemann's article <a 
+href="xml121599.htm">"What's New in XML 
+for Microsoft Windows 2000."</a> They added new interfaces in the MSXML January 
+2000 Web Release that allow caching of schemas and XSL templates. The Web 
+Release also includes some important work to improve the memory management of 
+XSL transformations, so that they scale better on the server. </p>
+<p>I ran out of time in this article to explore the new features. If there's 
+enough interest, perhaps I'll do a follow up article on them. The C++ source 
+code used to get the performance numbers in this article and the same data is 
+included in the <a 
+href="xmlperf.exe"><b>xmlperf.exe</b></a>
+file that accompanies this article.</p>
+<p><i><b>Chris Lovett</b> is a program manager for Microsoft's XML team. 
+</i></p>
+
+<!--CONTENT END-->
+
+
+<p>&nbsp;</p>
+        </td>
+        <td valign="top" width="15">&nbsp;</td>
+    </tr>
+
+
+
+     
+    
+    <tr>
+        <td valign="top">&nbsp;</td>
+        <td valign="top">
+        <font face="Verdana, Arial, Helvetica"
+        size="1">&#169; 2000 Microsoft
+        Corporation. All rights reserved. Terms of Use.</font> 
+            <p></p>
+        </td>
+        <td valign="top">&nbsp;</td>
+    </tr>
+</table>
+</body>
+</html>

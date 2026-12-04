@@ -1,0 +1,279 @@
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+<meta name="MS.LOCALE" content="EN-US">
+<title>Microsoft Windows DNA XML Resource Kit Volume 2: Do You XML? Then You Need to XSL!</title>
+<link rel=stylesheet type="text/css" href="../../css/ie4.css">
+</head>
+
+<body bgcolor="#FFFFFF" text="#000000" leftmargin=0 topmargin=0>
+
+<table width="100%" border="0" cellspacing="0" cellpadding="0" valign="TOP">
+    <tr>
+        <td valign="top" width="23">
+		<img alt="" border=0 height="1" width="23" src="../../images/ts.gif" ></td>
+	<td>
+	
+<p>	<img src="../../images/mitlogo.gif" width=350 height=75 border=0 alt=""></p>
+<h1>Do You XML? Then You Need to XSL!</h1>
+<p>&nbsp;</p>
+<!--CONTENT START-->
+
+<p>Bill Pitzer<br>
+October 1999
+</p>
+<p>&nbsp;</p>
+<p>XML has definitely been the buzz around the Web development world, especially 
+following the release of Internet Explorer 5, with its updated XML parser. But 
+while XML is great for describing structured data, it doesn't actually have a 
+means of displaying the data that it describes. XML was designed this way so 
+that data is kept separate from its presentation. Enter Internet Explorer 5 
+again, which now supports a subset of the Extensible Stylesheet Language, or 
+XSL. XSL <i>transformations</i> turn XML into a grammar and structure suitable 
+for display in a browser. Internet Explorer 5 supports many different types of 
+XSL transformations. A complete listing can be found in the "XSL Developer's 
+Guide" on Microsoft's site at 
+<a 
+href="http://msdn.microsoft.com/xml/XSLGuide/default.asp" 
+target="_blank">msdn.microsoft.com/xml/XSLGuide/default.asp</a> <img src="../../images/leave-site.gif" width="17" height="11" alt="Leave CD" border="0">.
+</p>
+
+<p>In this article, we'll concentrate on applying XSL style sheets to XML 
+documents. This allows direct browsing of the XML data contained in your page. 
+Although Cascading Style Sheets (CSS) can be used for this purpose, they don't 
+provide the flexibility allowed by XSL. 
+<h2>Mike's House of Music</h2>
+<p>Mike has a great collection of music he cherishes so much that he's converted 
+the list into XML format so it can be shared with the world. Unfortunately, even 
+though he has diligently set up the XML, he's discovered that this alone won't 
+enable him to display it in other music lovers' browsers. Then Mike discovers 
+that he can use XSL style sheets to display his data. This will be sure to 
+delight Neil Diamond fans around the world. A portion of Mike's collection, 
+displayed using XSL, is shown in Figure A. </p>
+<p><b>Figure A:</b> We'll use XSL to display Mike's music collection. 
+<br><br><img alt="[ Figure A ]" border=0 height=589 
+src="../../images/mit99a1a.gif" 
+width=470> </p>
+<h2>Defining it with XML</h2>
+<p>Of course, you'll need an XML document to which you want to apply the XSL 
+style sheet. In Listing A, you'll see the XML describing Mike's music 
+collection. This is a simple example of some well-formed XML. Within the 
+MY-COLLECTION root node, you can see Mike has stored a few pieces of information 
+about each piece of music. </p>
+<p><b>Listing A:</b> Mike's XML music collection</p>
+
+<p> <pre class="clscode"><code>&lt;MY-COLLECTION&gt; 
+	&lt;MUSIC&gt;
+		&lt;ARTIST&gt;Billy Joel&lt;/ARTIST&gt;
+		&lt;TITLE&gt;The Entertainer&lt;/TITLE&gt;
+		&lt;FORMAT&gt;LP&lt;/FORMAT&gt;
+		&lt;ESTIMATED_WORTH&gt;Priceless&lt;/ESTIMATED_WORTH&gt;
+	&lt;/MUSIC&gt;
+	&lt;MUSIC&gt;
+		&lt;ARTIST&gt;Weird Al Yankovic&lt;/ARTIST&gt;
+		&lt;TITLE&gt;I Lost on Jeopardy&lt;/TITLE&gt;
+		&lt;FORMAT&gt;Tape&lt;/FORMAT&gt;
+		&lt;ESTIMATED_WORTH&gt;3.40&lt;/ESTIMATED_WORTH&gt;
+	&lt;/MUSIC&gt;
+	&lt;MUSIC&gt;
+		&lt;ARTIST&gt;Neil Diamond&lt;/ARTIST&gt;
+		&lt;TITLE&gt;Forever in Blue Jeans&lt;/TITLE&gt;
+		&lt;FORMAT&gt;CD&lt;/FORMAT&gt;
+		&lt;ESTIMATED_WORTH&gt;Priceless&lt;/ESTIMATED_WORTH&gt;
+	&lt;/MUSIC&gt;
+	&lt;MUSIC&gt;
+		&lt;ARTIST&gt;Little River Band&lt;/ARTIST&gt;
+		&lt;TITLE&gt;Cool Change&lt;/TITLE&gt;
+		&lt;FORMAT&gt;CD&lt;/FORMAT&gt;
+		&lt;ESTIMATED_WORTH&gt;5.60&lt;/ESTIMATED_WORTH&gt;
+	&lt;/MUSIC&gt;
+	&lt;MUSIC&gt;
+		&lt;ARTIST&gt;Englebert Humperdink&lt;/ARTIST&gt;
+		&lt;TITLE&gt;Please Release Me&lt;/TITLE&gt;
+		&lt;FORMAT&gt;Wax Cylinder&lt;/FORMAT&gt;
+		&lt;ESTIMATED_WORTH&gt;1.23&lt;/ESTIMATED_WORTH&gt;
+	&lt;/MUSIC&gt;
+&lt;/MY-COLLECTION&gt;</code></pre></p>
+<h2>Displaying our XML with XLS</h2>
+<p>Now that we have our XML document, how can we display it? This is where XSL 
+and its transformation capabilities come in. The full listing of the XSL source 
+for displaying Mike's XML can be found in Listing B. </p>
+<p><b>Listing B:</b> XSL source code</p><p> <pre class="clscode"><code>&lt;HTML xmlns:xsl="http://www.w3.org/TR/WD-xsl"&gt;
+  &lt;xsl:for-each select="MY-COLLECTION/MUSIC"&gt;
+	&lt;DIV&gt;Artist: &lt;xsl:value-of select="ARTIST"/&gt;&lt;/DIV&gt;
+	&lt;DIV&gt;Title: &lt;xsl:value-of select="TITLE"/&gt;&lt;/DIV&gt;
+	&lt;DIV&gt;Format: &lt;xsl:value-of select="FORMAT"/&gt;&lt;/DIV&gt;
+	&lt;DIV&gt;Estimated Worth: &lt;xsl:value-of 
+	select="ESTIMATED_WORTH"/&gt;&lt;/DIV&gt;
+	&lt;DIV&gt;----------------------------------------------
+	&lt;/DIV&gt;    
+	&lt;/xsl:for-each&gt;
+&lt;/HTML&gt;</code></pre></p>
+<p>
+The first line of the XSL code specifies the 
+namespace, hence the ns in the xmlns: in the first tag. We won't concentrate too 
+much on this one. You can read the complete explanation in the working draft at 
+<a href="http://www.w3.org/TR/REC-xml-names/" 
+target="_blank">www.w3.org/TR/REC-xml-names</a> <img src="../../images/leave-site.gif" width="17" height="11" alt="Leave CD" border="0">.</p>
+
+<p>The prefix xsl: in the second line specifies XSL elements to be handled by 
+the XML processor. </p>
+<p>The next several lines of code are responsible for displaying our XML fields. 
+Note that the XML code in Listing A contains multiple nodes with the same 
+attributes. You can see that every &lt;MUSIC&gt; node contains exactly the same 
+data elements: artist, title, format, and estimated price. We'd like to display 
+all these data fields in the same format for our example. </p>
+<p>The next line of XSL in Listing B,</p><p> <pre class="clscode"><code>&lt;xsl:for-each select =
+	"MY-COLLECTION/MUSIC"&gt; </code></pre></p><p>tells the XML processor to apply the 
+same template to every &lt;MUSIC&gt; node within MY-COLLECTION. Note that you 
+must include this ending tag </p><p><pre class="clscode"><code>&lt;/xsl:for-each&gt;</code></pre></p><p>to define the range that the 
+opening tag applies to. Now that we've indicated what nodes we'd like to 
+process, we have to indicate to the processor what we'd like to do with the data 
+within them. This is accomplished by specifying the following within the XSL: </p><p><pre class="clscode"><code>&lt;xsl:value-of select="ARTIST"/&gt;
+&lt;xsl:value-of select="TITLE"/&gt;
+&lt;xsl:value-of select="FORMAT"/&gt;
+&lt;xsl:value-of select="ESTIMATED_WORTH"/&gt;</code></pre></p><p>The xsl:value-of 
+statement takes a valid XML pattern and returns the value in the node. In our 
+example, by specifying only the node name in the select attribute, we're simply 
+retrieving that node's value in the current context of the xsl:for-each 
+statement. </p>
+<p>After returning all the data elements, we close our xsl:for-each tag. Some 
+extra labels and a divider have also been added so the output is more readable. 
+These are processed just like text in an HTML page. </p>
+<p>The XSL patterns assigned to each select attribute can contain different 
+expressions that affect what data you return. A full discussion of the XSL 
+pattern syntax can be found at <a 
+href="http://msdn.microsoft.com/xml/xslguide/patterns-overview.asp" 
+target="_blank">msdn.microsoft.com/xml/xslguide/patterns-overview.asp</a>  <img src="../../images/leave-site.gif" width="17" height="11" alt="Leave CD" border="0">.</p>
+<h2>XML and XSL meet HTML</h2>
+<p>We now have our XML code and our XSL code, each contained in separate files. 
+Now let's bring these data elements into our HTML page. In Listing C you'll see 
+the HTML code you need. </p>
+<p><b>Listing C:</b> HTML containing XML </p><p><pre class="clscode"><code>&lt;HTML&gt;
+&lt;HEAD&gt;
+&lt;TITLE&gt;Mike's Collection of Music&lt;/TITLE&gt;
+
+&lt;!Script goes here
+
+&lt;/HEAD&gt;
+&lt;!-- Here are the XML tags to define the external --&gt;
+&lt;!-- XML and XSL source files --&gt;
+&lt;XML id="myXML" SRC="mike_data.xml"&gt;&lt;/XML&gt;
+&lt;XML id="myStyle" src="xsl_source.xsl"&gt;&lt;/XML&gt;
+&lt;BODY LANGUAGE=javascript onload="return window_onload()"&gt;
+&lt;P&gt;&lt;FONT face="Rockwell Extra Bold" size=5&gt;
+&lt;STRONG&gt;Mike's Collection of Music&lt;/STRONG&gt;&lt;/FONT&gt;&lt;/P&gt;
+&lt;DIV id="xmlContent"&gt;&lt;/DIV&gt;
+&lt;/BODY&gt;
+&lt;/HTML&gt;</code></pre></p>
+<h2>The XML/HTML connection</h2>
+<p>Let's first look at getting the XML data into our HTML page for display. The 
+HTML code we'll use is in Listing C. Since our XML is in a separate file, rather 
+than embedding it right in the page, we can create a <i>data island</i> in the 
+HTML code that provides a connection to this external XML file. By surrounding 
+an XML block with &lt;XML&gt; tags in our HTML code, we tell the browser to 
+expect XML code within those tags. We can then access an external XML source 
+file by setting the src attribute of the &lt;XML&gt; tag to the name of our XML 
+file. Assuming the file is called mike_data.xml, we do that with the statement:</p><p> <pre class="clscode"><code>&lt;XML id="myXML" src="mike_data.xml"&gt;
+&lt;/XML&gt;</code></pre></p><p>Using this method, the XML document is completely 
+separate from the HTML page surrounding it. Therefore, you can use any method 
+you wish to populate the XML page without having to change the HTML every time. 
+This includes creating the page manually in XML Notepad, or writing an 
+application to construct well-formed XML from another data source. 
+<p>Those zany guys in the "Extreme XML" column at Microsoft featured an example 
+of building such a structure from an Access database at <a 
+href="http://msdn.microsoft.com/xml/articles/xml030998.asp" 
+target="_blank">msdn.microsoft.com/xml/articles/xml030998.asp</a> <img src="../../images/leave-site.gif" width="17" height="11" alt="Leave CD" border="0">.</p>
+
+<p>Since you probably work with data from relational databases already, this 
+could prove to be a very useful technique. </p>
+<h2>XSL gets included, too</h2>
+<p>Much like the data island we created previously, we need to include the XSL 
+file in our HTML code like this:</p><p> <pre class="clscode"><code>&lt;XML id="myStyle" src="xsl_source.xsl"&gt;
+&lt;/XML&gt;</code></pre></p>
+
+<p>Note that we use the same src attribute we used for the 
+XML document to point to the XSL document. Using the transformation capability 
+of the XSL, we're able to convert our XML data island into HTML code that the 
+browser can display. How the HTML is formed depends on the XSL style sheet 
+applied to it. </p>
+<h2>Transforming XML to HTML</h2>
+<p>The code in Listing C sets up the data islands for us, but we still have to 
+transform their contents into HTML so the data will display in the browser. The 
+script we need to add to our HTML code appears in Listing D. </p>
+<p><b>Listing D:</b> Script for transforming XML to HTML</p><p> <pre class="clscode"><code>&lt;SCRIPT ID=clientEventHandlersJS LANGUAGE=javascript&gt;
+&lt;!--
+function window_onload() {
+	xmlContent.innerHTML = 
+	=&gt;myXML.transformNode(myStyle.XMLDocument);
+}
+//--&gt;
+&lt;/SCRIPT&gt;</code></pre></p><p>In the window_onload function, we actually perform 
+the transformation from XML to HTML like this:</p><p> <pre class="clscode"><code>xmlContent.innerHTML = myXML.
+=&gt;transformNode(myStyle.XMLDocument);</code></pre></p><p>This HTML page produces the 
+output you saw in Figure A. The transformNode method on the XML data island 
+we've defined returns the contents in HTML for us. Its only parameter is the 
+node we would like to transform. This data is then assigned to the xmlContent 
+DIV tag contained in the BODY of the page. Once you've defined your XML and XSL 
+files, this one line is all it takes. Since we're using an external XML file, 
+any changes to the data will automatically appear on the screen. </p>
+<h2>Don't stop there</h2>
+<p>So now you know how to display a simple XML file in your HTML page. Once 
+you've defined your XML data island, you can manipulate it like any other XML 
+structure. In the <a href="http://www.zdjournals.com/mit/s_mit/9907/mit9972.htm" 
+target="_blank">July 1999</a> <img src="../../images/leave-site.gif" width="17" height="11" alt="Leave CD" border="0"> issue of <i>Microsoft Web Builder</i>, we showed you 
+how to traverse your XML nodes. In that example, we populated the XML document 
+utilizing script. In this case, utilizing the ID assigned to our XML tags, you 
+can perform the methods needed to navigate the nodes. A reference to the 
+XMLDocument would look like this:</p><p> <pre class="clscode"><code>var xml_document = myXML.XMLDocument;</code></pre></p><p>Microsoft's XML DOM 
+reference can be found on their site at <a 
+href="http://msdn.microsoft.com/xml/reference/xmldom/start.asp" 
+target="_blank">msdn.microsoft.com/xml/reference/xmldom/start.asp</a> <img src="../../images/leave-site.gif" width="17" height="11" alt="Leave CD" border="0">. </p>
+<h2>The beginning of a great thing</h2>
+<p>This simple example barely scratches the surface of what can be done with 
+XML. The language is a very powerful tool for manipulating data. Look more 
+closely at the XSL reference and you'll see how easy it is to change the look of 
+your output. Using this article as a starting point, take our structure and try 
+to tweak it. Some things you could try: sort the records, filter them on certain 
+field criteria, or actually change the data in a node before outputting it. 
+XML's strength will become more apparent as you become more familiar with the 
+language and its application. And, keep in mind that the transformation method 
+we use in this article is a subset of the entire XSL language working draft. 
+Microsoft intends to support XSL in its entirety, based on the final W3C 
+recommendations. You can view the current working draft of XSL at <a 
+href="http://www.w3.org/TR/1998/WD-xsl-19981216.html" 
+target="_blank">www.w3.org/TR/1998/WD-xsl-19981216.html</a> <img src="../../images/leave-site.gif" width="17" height="11" alt="Leave CD" border="0">.</p>
+
+<p>&nbsp;</p>
+<p><font color=gray face="Arial, Helv" size=-2>Copyright © 1999, ZD Inc. All 
+rights reserved. <a href="http://www.zdjournals.com/whoweare.htm" target="_blank">ZD 
+Journals</a>  <img src="../../images/leave-site.gif" width="17" height="11" alt="Leave CD" border="0"> and the ZD Journals logo are trademarks of ZD Inc. Reproduction in 
+whole or in part in any form or medium without express written permission of ZD 
+Inc. is prohibited. All other product names and logos are trademarks or 
+registered trademarks of their respective owners. </font></p>
+
+<!--CONTENT END-->
+
+
+<p>&nbsp;</p>
+        </td>
+        <td valign="top" width="15">&nbsp;</td>
+    </tr>
+
+
+
+     
+    
+    <tr>
+        <td valign="top">&nbsp;</td>
+        <td valign="top">
+        <font face="Verdana, Arial, Helvetica"
+        size="1">&#169; 2000 Microsoft
+        Corporation. All rights reserved. Terms of Use.</font> 
+            <p></p>
+        </td>
+        <td valign="top">&nbsp;</td>
+    </tr>
+</table>
+</body>
+</html>

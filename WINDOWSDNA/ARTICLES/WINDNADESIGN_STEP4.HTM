@@ -1,0 +1,265 @@
+<HTML>
+<HEAD>
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso-8859-1">
+<META NAME="MS.LOCALE" CONTENT="EN-US">
+<TITLE>Microsoft Windows DNA XML Resource Kit Volume 2: Windows DNA Technical Articles</TITLE>
+<LINK REL=STYLESHEET TYPE="text/css" HREF="../../css/ie4.css">
+</HEAD>
+
+<BODY BGCOLOR="#FFFFFF" TEXT="#000000" LEFTMARGIN=0 TOPMARGIN=0>
+
+<TABLE WIDTH="100%" BORDER="0" CELLSPACING="0" CELLPADDING="0" VALIGN="TOP">
+    <TR>
+        <TD VALIGN="top" WIDTH="23">
+		<IMG ALT="" BORDER=0 HEIGHT=1 SRC="../../images/ts.gif" WIDTH=23></TD>
+	<TD>
+<H1><A NAME="windnadesign_step4"></A>Step 4: Create Executants to Perform the Business Operations</H1>
+<P>&nbsp;</P>
+<!--CONTENT START-->
+
+<P>Once a Windows DNA application's business operations and respective request syntaxes have been defined, the next step is to create the executants that will ultimately perform the application's business operations. The DNA PurchaseOrder application relies on the AccountsExec, InventoryExec, LineItemExec, and PurchaseOrderExec executants to perform the business operations defined earlier in Tables 6-9, and relies on the <B>UniqueIDGen</B> and <B>UniqueIDAllocBatch</B> objects to generate the primary key values for each row inserted into the application's underlying database tables. While executants are ultimately responsible for performing business operations, they are free to use whatever means necessary. Some Windows DNA applications issue batches of SQL statements to manipulate and update their underlying data source(s), while others like the DNA PurchaseOrder application rely on the increased performance offered by SQL stored procedures. The SQL stored procedures required to perform the business operations of the DNA PurchaseOrder application are described in the following table.</P>
+
+<P class=label><B>Table 15. The Stored Procedures Required by the DNA PurchaseOrder Application</B></P>
+
+<TABLE border=1 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<td class=label width=46%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2"><B>Stored procedure</B></FONT></TD>
+<td class=label width=54%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2"><B>Description</B></FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=46%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">sp_AllocBatchOfUniqueIDs </FONT></TD>
+<td width=54%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Allocates a batch of 100 unique IDs.</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=46%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">sp_decrementBalance_Accounts </FONT></TD>
+<td width=54%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Decrements the balance of a particular account by a user-defined amount.</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=46%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">sp_decrementQOH_Inventory </FONT></TD>
+<td width=54%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Decrements the quantities on hand of a particular inventory item by a user-defined amount.</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=46%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">sp_delete_Accounts</FONT></TD>
+<td width=54%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Deletes an account from the underlying Accounts database table.</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=46%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">sp_delete_Inventory</FONT></TD>
+<td width=54%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Deletes an inventory item from the underlying Inventory database table.</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=46%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">sp_delete_LineItems</FONT></TD>
+<td width=54%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Deletes a line item from the underlying LineItems database table.</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=46%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">sp_delete_PurchaseOrders</FONT></TD>
+<td width=54%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Deletes a purchase order from the underlying PurchaseOrders database table.</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=46%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">sp_deleteByPurchaseOrder_LineItems</FONT></TD>
+<td width=54%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Deletes all of the line items associated with a particular purchase order from the underlying LineItems database table.</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=46%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">sp_incrementBalance_Accounts</FONT></TD>
+<td width=54%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Increments the balance of a particular account by a user-defined amount.</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=46%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">sp_incrementQOH_Inventory</FONT></TD>
+<td width=54%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Increments the quantities on hand of a particular inventory item by a user-defined amount.</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=46%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">sp_insert_Accounts</FONT></TD>
+<td width=54%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Inserts a new account into the underlying Accounts database table.</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=46%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">sp_insert_Inventory</FONT></TD>
+<td width=54%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Inserts a new inventory item into the underlying Inventory database table.</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=46%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">sp_insert_LineItems</FONT></TD>
+<td width=54%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Inserts a new line item into the underlying LineItems database table.</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=46%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">sp_insert_PurchaseOrders</FONT></TD>
+<td width=54%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Inserts a new purchase order into the underlying PurchaseOrders database table.</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=46%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">sp_update_Accounts</FONT></TD>
+<td width=54%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Modifies an account that already exists in the underlying Accounts database table.</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=46%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">sp_update_Inventory</FONT></TD>
+<td width=54%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Modifies an inventory item that already exists in the underlying Inventory database table.</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=46%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">sp_update_LineItems</FONT></TD>
+<td width=54%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Modifies a line item that already exists in the underlying LineItems database table.</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=46%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">sp_update_PurchaseOrders</FONT></TD>
+<td width=54%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Modifies a purchase order that already exists in the underlying PurchaseOrders database table.</FONT></TD>
+</TR>
+</TABLE><BR>
+
+<P class=label><B>To create the stored procedures required by the DNA PurchaseOrder application</B>
+
+<OL>
+	<LI>Start the SQL Server Enterprise Manager if it's not already running.<BR><BR></LI>
+
+	<LI>From the SQL Server Enterprise Manager<B> Tools </B>menu, select <B>SQL Server Query Analyzer.</B><BR><BR></LI>
+
+	<LI>Select the <B>DNADesign </B>database in the <B>DB </B>drop-down list box.<BR><BR></LI>
+
+	<LI>Execute the SQL scripts in <A HREF="windnadesign_listings.htm#windnadesign_topic15">Listings 15-32</A> sequentially to create the required stored procedures.</LI>
+</OL>
+
+<P>If everything is successful, you should be able to select the <B>Databases\DNADesign\Stored Procedures</B> node in the left-hand pane of the SQL Server Enterprise Manager and see the stored procedures listed in Table 15 in the right-hand pane.</P>
+
+<P>Regardless of whether an application issues batches of SQL statements or executes SQL stored procedures, the business operations performed by Windows DNA application executants should be performed inside MTS transactions. MTS transactions allow developers to concentrate on implementing business operations without having to worry about problems caused by partially completed operations, operations leaving the underlying data source in an unexpected state, concurrently executing operations, or results not surviving system failure. Besides providing transactions, MTS also provides resource pooling, process isolation, and role-based security. The DNA PurchaseOrder executants use MTS's role-based security to ensure sensitive business operations are only accessible by authorized personnel.</P>
+
+<PRE><CODE>' Only Administrators can create accounts
+If Not GetObjectContext.IsCallerInRole("Administrators") Then GoTo ErrorHandler
+</CODE></PRE>
+
+<P class=label><B>To implement the DNA PurchaseOrder executants</B>
+
+<OL>
+	<LI>Start Visual Basic if it's not already running.<BR><BR></LI>
+
+	<LI>From the <B>File </B>menu, select <B>New Project</B>.<BR><BR></LI>
+
+	<LI>Select <B>ActiveX DLL </B>from the <B>New Project </B>window and click <B>OK</B>.<BR><BR></LI>
+
+	<LI>From the <B>Project </B>menu, select <B>Project1 Properties</B>,<B> </B>type <I>POExecutants</I><B> </B>in the <B>Project Name </B>text box, and click <B>OK</B>.<BR><BR></LI>
+
+	<LI>From the <B>Project</B> menu, select <B>References</B>, place check marks next to <B>POInterfaces</B>, <B>Microsoft ActiveX Data Access Objects 2.1 Library</B>, and <B>Microsoft Transaction Server Type Library</B> (c:\winnt\system32\mts\mtxas.dll) in the Available References list box, and click <B>OK</B>.<BR><BR></LI>
+
+	<LI>Create three additional class modules (for a total of four) to contain the executant implementations, and name them <B>AccountExec</B>, <B>InventoryExec</B>, <B>LineItemExec</B>, and <B>PurchaseOrderExec</B>.<BR><BR></LI>
+
+	<LI>Implement each executant using the code in <A HREF="windnadesign_listings.htm#windnadesign_topic33">Listings 33-36</A>.<BR><BR></LI>
+
+	<LI>Create a new module to contain any global variables and name it <I>Global</I>.<BR><BR></LI>
+
+	<LI>Declare a global constant that defines the DSN connection string using the following code:
+<PRE><CODE>Option Explicit
+
+' Use the native SQL OLEDB provider
+Public Const gstrCONNECT = "Provider=SQLOLEDB;Database=DNADesign;UID=sa;PWD="
+</CODE></PRE>
+</LI>
+</OL>
+
+<P>Early-binding clients like those developed using Visual Basic, C/C++, and Java will most likely communicate with the executants using the custom interfaces just defined for performance and type safety reasons. However, the executants must also be accessible from late-binding clients, which includes ActiveX Scripting hosts like Microsoft Internet Explorer and Active Server Pages (ASP). Typically, such late-binding clients have a limited range of supported data types, and are only capable of accessing an object's default Automation interface. Because these late-binding clients will not be able to access the executant through the custom interface, the executant must implement a scriptable default interface. The scriptable default interface implemented by the executant should contain the same properties and methods as those defined by the custom interface, albeit with a few minor adjustments to accommodate the way Microsoft Visual Basic® Scripting Edition (VBScript) handles <B><I>ByRef</I></B> arguments (See Knowledge Base Article ID: Q172214). Implementing the properties and methods that are copied from the custom interface is usually a simple matter of delegating to the custom interface implementation, although occasionally preliminary data type coercion is required.</P>
+
+<PRE><CODE>Public Function Destroy(ByVal lngAccountID As Long) As Boolean
+    ' Delegate the default interface implementation
+    ' to the appropriate interface implementation
+    Destroy = IAccountExec_Destroy(lngAccountID)
+End Function
+</CODE></PRE>
+
+<P class=label><B>To implement a scriptable default interface for each executant</B>
+
+<UL type=disc>
+	<LI>Open the <B>AccountExec</B>, <B>InventoryExec</B>, <B>LineItemExec</B>, and <B>PurchaseOrderExec</B> class modules and enter the code in <A HREF="windnadesign_listings.htm#windnadesign_topic37">Listings 37-40</A>.</LI>
+</UL>
+
+<P>Once the scriptable default interface for each executant has been implemented, the <B>UniqueIDAllocBatch</B> and <B>UniqueIDGen</B> objects that are used to generate unique identifiers for use as primary key values for each row in the Accounts, Inventory, LineItems, and PurchaseOrders tables must be created.</P>
+
+<P class=label><B>To create the UniqueIDAllocBatch and UniqueIDGen objects</B>
+
+<OL>
+	<LI>From the <B>Project </B>menu, select <B>References</B>, place a check mark next to <B>MTS Shared Property Manager Library </B>(c:\winnt\system32\mts\mtxspm.dll) in the <B>Available References </B>list box, and click <B>OK</B>.<BR><BR></LI>
+
+	<LI>Create one additional class module (for a total of two) and name them <B>UniqueIDAllocBatch </B>and <B>UniqueIDGen</B>.<BR><BR></LI>
+
+	<LI>Implement <B>UniqueIDAllocBatch </B>and <B>UniqueIDGen</B> using the code in <A HREF="windnadesign_listings.htm#windnadesign_topic41">Listings 41 and 42</A>.</LI>
+</OL>
+
+<P>Before the DNA PurchaseOrder executants can be compiled, each executant must declare the type of transactional support it requires from MTS. The types of transactional support offered by MTS are described in the following table.</P>
+
+<P class=label><B>Table 16. Transactional Support Offered by MTS</B></P>
+
+<TABLE border=1 cellpadding=5 cols=2 frame=below rules=rows>
+
+<TR VALIGN="top">
+<td class=label width=36%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2"><B>Transactional support</B></FONT></TD>
+<td class=label width=64%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2"><B>Description</B></FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=36%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Requires a transaction</FONT></TD>
+<td width=64%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Objects must execute within the scope of a transaction. When a new object is created, it inherits the transaction from the client. If the client does not have a transaction, MTS automatically creates a new transaction for the object.</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=36%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Requires a new transaction</FONT></TD>
+<td width=64%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Objects must execute within their own transactions. When a new object is created, MTS automatically creates a new transaction for the object, regardless of whether its client has a transaction.</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=36%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Supports transactions</FONT></TD>
+<td width=64%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Objects can execute within the scope of their client's transactions. When a new object is created, it inherits the transaction from the client, if the client has a transaction; otherwise the new object is created without a transaction.</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=36%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Does not support transactions</FONT></TD>
+<td width=64%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Objects do not run within the scope of transactions. When a new object is created, it is created without a transaction, regardless of whether its client has a transaction.</FONT></TD>
+</TR>
+</TABLE><BR>
+
+<P>For the DNA PurchaseOrder application, the <B>AccountExec</B>, <B>InventoryExec</B>, <B>LineItemExec</B>, <B>PurchaseOrderExec</B>, and <B>UniqueIDGen</B> objects all "Require a Transaction," while the <B>UniqueIDAllocBatch</B> object "Requires a New Transaction."</P>
+
+<P class=label><B>To declare the transactional support required by the DNA PurchaseOrder executants</B>
+
+<OL>
+	<LI>Open the <B>AccountExec</B>, <B>InventoryExec</B>, <B>LineItemExec</B>, <B>PurchaseOrderExec</B>, and <B>UniqueIDGen</B> class modules and use the <B>Properties</B> window to set their <B>MTSTransaction</B> mode property to <B>2-RequiresTransaction</B>.<BR><BR></LI>
+
+	<LI>Open the <B>UniqueIDAllocBatch</B> class module and use the <B>Properties</B> window to set its <B>MTSTransaction</B> mode property to <B>4-RequiresNewTransaction</B>.</LI>
+</OL>
+
+<P>Once each executant has been completely implemented, save your work, and compile the ActiveX DLL into POExecutants.dll.</P>
+
+<!--CONTENT END-->
+
+
+<P>&nbsp;</P>
+        </TD>
+        <TD VALIGN="top" WIDTH="15">&nbsp;</TD>
+    </TR>
+
+
+
+     
+    
+    <TR>
+        <TD VALIGN="top">&nbsp;</TD>
+        <TD VALIGN="top">
+        <FONT FACE="Verdana, Arial, Helvetica"
+        SIZE="1">&#169; 2000 Microsoft
+        Corporation. All rights reserved. Terms of Use.</FONT> 
+            <P></P>
+        </TD>
+        <TD VALIGN="top">&nbsp;</TD>
+    </TR>
+</TABLE>
+</BODY>
+</HTML>

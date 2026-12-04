@@ -1,0 +1,275 @@
+<html>
+<head>
+<meta name="ms.locale" content="EN-US">
+<meta http-equiv="Content-Type" content="text/html; charset=iso8859-1">
+<meta name="GENERATOR" content="Microsoft Visual Studio 6.0">
+<title>Microsoft Windows DNA XML Resource Kit Volume 2: XML Tools</title>
+<link rel=stylesheet type="text/css" href="../../css/ie4.css">
+</head>
+
+<body bgcolor="#FFFFFF" text="#000000" leftmargin=0 topmargin=0>
+
+<table width="100%" border="0" cellspacing="0" cellpadding="0" valign="TOP">
+    <tr>
+        <td valign="top" width="23">
+		<img alt="" border=0 height=1 src="../../images/ts.gif" width=23></td>
+	<td>
+	<!--THIRD LEVEL NAVIGATION START--><!--THIRD LEVEL NAVIGATION END-->
+
+	
+<h1>Real-Time XML Editor</h1>
+
+
+<p>&nbsp;</p>
+
+<h2>Multi-Window Editing</h2>
+
+<p>This example shows how to use a single XML DOM object on a page. There are some things you need to think about if you need to edit more than one window on a single page. For one, you need to instantiate a copy of the DOM object for each window.</p>
+
+<p>An example of a multi-window XML editor is shown here:</p>
+
+<br><p><img SRC="XMLEdit-4.gif" WIDTH=550 HEIGHT=449 border=0 alt=""></p>
+
+<p>In such an envronment, you can use index qualifiers on collections of DHTML objects to specify which XML source and error windows you want to use, and multiple copies of the XML DOM object to track your parsing progress.</p>
+
+<p>The multi-window editor defines a couple of global veriables:</p>
+
+<PRE CLASS="clsCode">
+var xmldoc = new Array(3);
+var CurrentXML = 0;
+</pre>
+
+<p>Three different xmldoc variables are defined. These will contain a different instance of the XML DOM object on initialization:</p>
+
+<PRE CLASS="clsCode">
+&lt;BODY ONLOAD='InitializeXML(0);InitializeXML(1);
+InitializeXML(2)'&gt;
+...
+function InitializeXML(WhichXML)
+    {
+    xmldoc[WhichXML] = new ActiveXObject(&quot;Microsoft.XMLDOM&quot;);
+    xmldoc[WhichXML].validateOnParse = true;
+    xmldoc[WhichXML].onreadystatechange = ReadyStateHandler;
+    }
+</pre>
+
+<p>Once the three objects are loaded, we can start the validating process. The error reporting <tt>DIV</tt>s are the same as before, and the <tt>TEXTAREA</tt> element is slightly different. Since there are three different elements, the function must know which source to use. This is done with the <tt>this</tt> identifier, which passes the object containing the XML source to the <tt>Validate</tt> function:</p>
+
+<PRE CLASS="clsCode">
+&lt;TEXTAREA COLS=60 ROWS=6 onKeyup=&quot;Validate(1,this.value);&quot;
+onFocus=&quot;Validate(1,this.value);&quot;&gt;&lt;/TEXTAREA&gt;
+</pre>
+
+<p>Notice that the <tt>Validate</tt> call on the <tt>onKeyup</tt> and <tt>onFocus</tt> events passes two arguments. The first is the index of the <tt>xmldoc</tt> array that contains the XML DOM object for this particular piece of XML text.</p>
+
+<p>The <tt>Validate</tt> function is the same as above, except that it takes into account which XML object to use:</p>
+
+<PRE CLASS="clsCode">
+function Validate(WhichXML, WhichSource)
+    {
+    CurrentXML = WhichXML
+    errormsg[CurrentXML].innerHTML = &quot;&quot;;
+    errorsrc[CurrentXML].innerText = &quot;&quot;;
+    if (WhichSource == &quot;&quot;)
+        {
+        validind[WhichXML].style.backgroundColor = &quot;yellow&quot;;
+        return;
+        }
+    xmldoc[WhichXML].loadXML(WhichSource);
+    }
+</pre>
+
+<p>It's important to set the <tt>CurrentXML</tt> variable here because the ready state handler routine will need it:</p>
+
+<PRE CLASS="clsCode">
+function ReadyStateHandler()
+    {
+    if (xmldoc[CurrentXML].readyState == 4) //READY_STATE_COMPLETED
+        if (xmldoc[CurrentXML].childNodes.length == 0)
+            HandleError();
+        else
+            validind[CurrentXML].style.backgroundColor = &quot;green&quot;;
+    }
+</pre>
+
+<p>The error handler also needs to know which XML object is having an error generated, so it uses the global <tt>CurrentXML</tt> variable to index into the <tt>xmldoc</tt> object.</p>
+
+<PRE CLASS="clsCode">
+function HandleError()
+    {
+    var Error = xmldoc[CurrentXML].parseError;
+    errormsg[CurrentXML].innerHTML = &quot;&lt;DIV&gt;&quot; + 
+        Error.reason  + &quot;&lt;/DIV&gt;&lt;DIV&gt;Line: &quot; + 
+        Error.line + &quot;, Character: &quot; + Error.linepos + 
+        &quot;&lt;/DIV&gt;&quot;;
+    
+    var code = &quot;&quot;;
+    if (Error.linepos &gt; 0 &amp;&amp; Error.srcText != &quot;&quot;)
+        {
+        code = Error.srcText.replace(/\t/g,&quot; &quot;) + &quot;\n&quot;;
+        for (i = 1; i &lt; Error.linepos; i++)
+            code += &quot;-&quot;;
+        code += &quot;^&quot;;
+        }
+    errorsrc[CurrentXML].innerText = code;
+    validind[CurrentXML].style.backgroundColor = &quot;red&quot;;
+    }
+</pre>
+
+<p>The complete source for the multi-window XML editor is shown here:</p>
+
+<PRE CLASS="clsCode">
+&lt;HTML&gt;
+&lt;HEAD&gt;&lt;TITLE&gt;Architag Multi-window Real-time XML Editor&lt;/TITLE&gt;
+
+&lt;STYLE&gt;
+BODY      {font-family:verdana;}
+.errormsg {color:red;font-size:8pt;font-weight:bold;}
+.errorsrc {font-size:8pt;font-family:monospace;
+          margin-top:0;}
+.validind {width:10px;height:10px;
+          background-color:yellow;border:thin solid black}
+&lt;/STYLE&gt;
+
+&lt;SCRIPT&gt;
+var xmldoc = new Array(3);
+var CurrentXML = 0;
+
+function InitializeXML(WhichXML)
+    {
+    xmldoc[WhichXML] = 
+        new ActiveXObject(&quot;Microsoft.XMLDOM&quot;);
+    xmldoc[WhichXML].validateOnParse = true;
+    xmldoc[WhichXML].onreadystatechange = 
+        ReadyStateHandler;
+    }
+
+function Validate(WhichXML, WhichSource)
+    {
+    CurrentXML = WhichXML
+    errormsg[CurrentXML].innerHTML = &quot;&quot;;
+    errorsrc[CurrentXML].innerText = &quot;&quot;;
+    if (WhichSource == &quot;&quot;)
+        {
+        validind[WhichXML].style.backgroundColor = 
+            &quot;yellow&quot;;
+        return;
+        }
+    xmldoc[WhichXML].loadXML(WhichSource);
+    }
+
+function ReadyStateHandler()
+    {
+    if (xmldoc[CurrentXML].readyState == 4)     
+        //READY_STATE_COMPLETED
+        if (xmldoc[CurrentXML].childNodes.length == 0)
+            HandleError();
+        else
+            validind[CurrentXML].style.backgroundColor = 
+                &quot;green&quot;;
+    }
+
+function HandleError()
+    {
+    var Error = xmldoc[CurrentXML].parseError;
+    errormsg[CurrentXML].innerHTML = &quot;&lt;DIV&gt;&quot; + 
+        Error.reason  + &quot;&lt;/DIV&gt;&lt;DIV&gt;Line: &quot; + 
+        Error.line + &quot;, Character: &quot; + 
+        Error.linepos + &quot;&lt;/DIV&gt;&quot;;
+    
+    var code = &quot;&quot;;
+    if (Error.linepos &gt; 0 &amp;&amp; Error.srcText != &quot;&quot;)
+        {
+        code = Error.srcText.replace(/\t/g,&quot; &quot;) + &quot;\n&quot;;
+        for (i = 1; i &lt; Error.linepos; i++)
+            code += &quot;-&quot;;
+        code += &quot;^&quot;;
+        }
+    errorsrc[CurrentXML].innerText = code;
+    validind[CurrentXML].style.backgroundColor = &quot;red&quot;;
+    }
+&lt;/SCRIPT&gt;
+&lt;/HEAD&gt;
+&lt;BODY ONLOAD='InitializeXML(0);
+InitializeXML(1);InitializeXML(2)'&gt;
+
+&lt;H1&gt;Architag Multi-window Real-time XML Editor&lt;/H1&gt;
+
+&lt;TABLE&gt;
+  &lt;COL VALIGN=TOP&gt;
+  &lt;COL VALIGN=TOP&gt;
+  &lt;TR HEIGHT=130&gt;
+    &lt;TD&gt;
+      &lt;TEXTAREA COLS=60 ROWS=6
+      ONKEYUP=&quot;Validate(0,this.value);&quot;
+      onfocus=&quot;Validate(0,this.value);&quot;&gt;&lt;/TEXTAREA&gt;
+    &lt;/TD&gt;
+    &lt;TD&gt;
+      &lt;DIV ID=&quot;validind&quot;
+      CLASS=validind&gt;&nbsp;&nbsp;&nbsp;&lt;/DIV&gt;
+      &lt;DIV ID=&quot;errormsg&quot; CLASS=errormsg&gt;&lt;/DIV&gt;
+      &lt;XMP ID=&quot;errorsrc&quot; CLASS=errorsrc&gt;&lt;/XMP&gt;
+    &lt;/TD&gt;
+  &lt;/TR&gt;
+  &lt;TR HEIGHT=130&gt;
+    &lt;TD&gt;
+      &lt;TEXTAREA COLS=60 ROWS=6 
+      ONKEYUP=&quot;Validate(1,this.value);&quot; 
+      onfocus=&quot;Validate(1,this.value);&quot;&gt;&lt;/TEXTAREA&gt;
+    &lt;/TD&gt;
+    &lt;TD&gt;
+      &lt;DIV ID=&quot;validind&quot; 
+      CLASS=validind&gt;&nbsp;&nbsp;&nbsp;&lt;/DIV&gt;
+      &lt;DIV ID=&quot;errormsg&quot; CLASS=errormsg&gt;&lt;/DIV&gt;
+      &lt;XMP ID=&quot;errorsrc&quot; CLASS=errorsrc&gt;&lt;/XMP&gt;
+    &lt;/TD&gt;
+  &lt;/TR&gt;
+  &lt;TR HEIGHT=130&gt;
+    &lt;TD&gt;
+      &lt;TEXTAREA COLS=60 ROWS=6 
+      ONKEYUP=&quot;Validate(2,this.value);&quot; 
+      onfocus=&quot;Validate(2,this.value);&quot;&gt;&lt;/TEXTAREA&gt;
+    &lt;/TD&gt;
+    &lt;TD&gt;
+      &lt;DIV ID=&quot;validind&quot; 
+      CLASS=validind&gt;&nbsp;&nbsp;&nbsp;&lt;/DIV&gt;
+      &lt;DIV ID=&quot;errormsg&quot; CLASS=errormsg&gt;&lt;/DIV&gt;
+      &lt;XMP ID=&quot;errorsrc&quot; CLASS=errorsrc&gt;&lt;/XMP&gt;
+    &lt;/TD&gt;
+  &lt;/TR&gt;
+&lt;/TABLE&gt;
+&lt;DIV STYLE=&quot;font-style:italic;font-size:8pt;&quot;&gt;
+&lt;A HREF=http://architag.com/copyright.html&gt;Copyright
+&lt;/A&gt; © 1999, &lt;A HREF=http://architag.com&gt;Architag 
+International Corporation&lt;/a&gt;, all rights reserved.
+&lt;/DIV&gt;
+&lt;/HTML&gt;
+</pre>
+
+
+<FONT SIZE=1 COLOR=#9c364b><I>All original material in this site is copyright &#169; 1999 by Architag International Corporation, All rights reserved. No part of this information may be reproduced in any form without express permission from Architag International Corporation. (Page: 1-Jun-1999, Data: 17-Oct-1999)</I></FONT>
+
+
+
+<p>&nbsp;</p>
+        </td>
+        <td valign="top" width="15">&nbsp;</td>
+    </tr>
+
+
+
+     
+    
+    <tr>
+        <td valign="top">&nbsp;</td>
+        <td valign="top">
+        <font face="Verdana, Arial, Helvetica"
+        size="1">&#169; 2000 Microsoft
+        Corporation. All rights reserved. Terms of Use.</font> 
+            <p></p>
+        </td>
+        <td valign="top">&nbsp;</td>
+    </tr>
+</table>
+</body>
+</html>

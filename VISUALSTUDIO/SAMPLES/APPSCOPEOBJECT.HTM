@@ -1,0 +1,120 @@
+<HTML>
+<HEAD>
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso-8859-1">
+<META NAME="MS.LOCALE" CONTENT="EN-US">
+<TITLE>Microsoft Windows DNA XML Resource Kit Volume 2: Visual Studio Code Samples</TITLE>
+<LINK REL=STYLESHEET TYPE="text/css" HREF="../../css/ie4.css">
+</HEAD>
+
+<BODY BGCOLOR="#FFFFFF" TEXT="#000000" LEFTMARGIN=0 TOPMARGIN=0>
+
+<TABLE WIDTH="100%" BORDER="0" CELLSPACING="0" CELLPADDING="0" VALIGN="TOP">
+    <TR>
+        <TD VALIGN="top" WIDTH="23">
+		<IMG ALT="" BORDER=0 HEIGHT=1 SRC="../../images/ts.gif" WIDTH=23></TD>
+	<TD>
+	
+			<!--THIRD LEVEL NAVIGATION START-->
+<!--THIRD LEVEL NAVIGATION END-->
+
+<H1>Application-Scoped Headline Manager</H1>
+<P>&nbsp;</P>
+<!--CONTENT START-->
+
+<p>Aaron Skonnard<br>Developmentor</p>
+
+<p>
+<a href="AppScopeObject.exe"><img src="../../images/icodownl.gif" width=16 height=16 border=0 alt=""></a> 
+<a href="AppScopeObject.exe">Download the sample: AppScopeObject.exe</a></p><br>
+
+
+<h2>Requirements</h2>
+<p>In order to use this sample, you first need to compile the AppHeadlines 
+ActiveX DLL (see the AppHeadlines Visual C++ project for more details). Or you 
+can simply register the AppHeadlines ActiveX DLL that came with the sample. Once 
+the AppHeadlines DLL is registered on your machine, you're ready to use this 
+sample IIS Application for testing.</p>
+<p>After opening this project (AppHeadlinesTest), use 
+Visual InterDev's <em>Copy Web Application</em> feature to copy the project to your master 
+Web server. The sample application is configured to use&nbsp;your machine's local&nbsp;loopback address (http://127.0.0.1) for the master Web server. When you 
+use the <em>Copy Web Application</em>       
+      dialog, make sure the settings look like this:</p>
+<p><IMG height=344 src="copyweb.jpg" width=482 border=0 alt=""></p>
+<p>Once the Web application is successfully copied,&nbsp;you can run the project 
+in both master and local mode.</p>
+<h2>Description</h2>
+<p>This sample demonstrates how to write an ASP 
+application-scoped COM object that can manage global state (such as news 
+headlines) using the Extensible Markup Language (XML). When the Web application 
+starts, the <strong>AppHeadlines.HeadlineMgr </strong>           
+            
+         
+ component is created and the object reference is stored 
+within the ASP Application object (see global.asa). The Web application starts 
+as soon as you click on one of the links below to an ASP page.</p>
+<p>The other ASP pages that make up the application (printall.asp, printbycategory.asp, etc.) simply retrieve the 
+HeadlineMgr object reference from the Application object 
+and call the appropriate methods to retrieve/update the application headlines. For 
+example, printall.asp is as simple as this:</p>
+<p><font face="Lucida Console">set obj =   Application("objHeadlines") </font></p>
+<p><font face="Lucida Console">Response.Write obj.PrintHeadlines&nbsp; 'prints all 
+headlines in HTML </font></p>
+<p>The HeadlineMgr object reference can be stored at 
+application-scope because it aggregates the free-threaded marshaler (FTM). The 
+FTM provides the marshaling necessary to let any IIS thread (ASP page) call into 
+our object without a context switch. If you tried to write the code above with 
+an object that doesn't support the FTM, you would get the following ASP 
+error:</p>
+<div>Error Type:<br>Application object, ASP 0197 (0x80004005)<br><b>Disallowed 
+object use</b><br>Cannot add object with apartment model behavior to the 
+application intrinsic object.<br><b>/AppHeadlinesTest/global.asa, line 
+24</b><br></div>
+<p>ASP only allows apartment neutral objects to live at 
+application and session scope. The HeadlineMgr component is indeed apartment 
+neutral - therefore, any object references that <em>it holds </em>cannot be apartment relative either. Luckily, MSXML offers a 
+DOMDocument coclass that also aggregates the FTM called 
+<strong>DOMFreeThreadedDocument</strong>. By using this coclass, HeadlineMgr 
+doesn't have to worry about using other mechanisms like the global interface 
+table (GIT) to make internal DOM document object references apartment neutral.           
+         
+           
+            
+         
+            
+ </p>
+<p><strong>Note:<em> </em></strong><em>whether or not an 
+object aggregates the FTM is an intimate implementation detail that you 
+shouldn't get in the habit of making assumptions about. Because of this, your 
+usually better off using the GIT for storing apartment neutral objrefs.</em></p>
+<p>   Most   of the HeadlineMgr methods perform a simple XSL transformation 
+on the XML headlines stored in memory and return the resulting HTML. 
+Using this technology, clients never have to hit a database but they can still 
+perform fairly sophisticated queries and filters by leveraging the richness of XML. 
+For more information on the XML &amp; XSL files being used in this example, see 
+headlines.xml, headlines-all.xsl, and headlines-node.xsl.</p>
+
+<!--CONTENT END-->
+
+
+<P>&nbsp;</P>
+        </TD>
+        <TD VALIGN="top" WIDTH="15">&nbsp;</TD>
+    </TR>
+
+
+
+     
+    
+    <TR>
+        <TD VALIGN="top">&nbsp;</TD>
+        <TD VALIGN="top">
+        <FONT FACE="Verdana, Arial, Helvetica"
+        SIZE="1">&#169; 2000 Microsoft
+        Corporation. All rights reserved. Terms of Use.</FONT> 
+            <P></P>
+        </TD>
+        <TD VALIGN="top">&nbsp;</TD>
+    </TR>
+</TABLE>
+</BODY>
+</HTML>

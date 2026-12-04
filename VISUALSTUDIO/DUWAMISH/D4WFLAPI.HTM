@@ -1,0 +1,730 @@
+<HTML>
+<HEAD>
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso-8859-1">
+<META NAME="MS.LOCALE" CONTENT="EN-US">
+<TITLE>Microsoft Windows DNA XML Resource Kit Volume 2: Duwamish Books Sample Application</TITLE>
+<LINK REL=STYLESHEET TYPE="text/css" HREF="../../css/ie4.css">
+</HEAD>
+
+<BODY BGCOLOR="#FFFFFF" TEXT="#000000" LEFTMARGIN=0 TOPMARGIN=0>
+
+<TABLE WIDTH="100%" BORDER="0" CELLSPACING="0" CELLPADDING="0" VALIGN="TOP">
+    <TR>
+        <TD VALIGN="top" WIDTH="23">
+		<IMG ALT="" BORDER=0 HEIGHT=1 SRC="../../images/ts.gif" WIDTH=23></TD>
+	<TD>
+<!--THIRD LEVEL NAVIGATION START-->
+	<TABLE ALIGN=RIGHT WIDTH=150 CELLPADDING=0 CELLSPACING=0 BORDER=0 BORDERCOLOR="#FFFFFF" BGCOLOR="#ffffff">
+<TR><TD>
+<TABLE ALIGN=RIGHT CELLPADDING="0" CELLSPACING="0" WIDTH="100%" BORDER="0">
+
+<TR>
+<TD BGCOLOR="#3366CC" WIDTH=10 VALIGN="top"><IMG SRC="../../images/tab-leftoff.gif" WIDTH=10 HEIGHT=17 BORDER=0 ALT=""></TD>
+<TD BGCOLOR="#3366CC" COLSPAN="1" CLASS="clsCategory"><FONT COLOR="#FFFFFF">&nbsp;</FONT></TD>
+		</TR>
+		
+<TR>
+<TD HEIGHT="1" COLSPAN="2" VALIGN="top" BGCOLOR="#FFFFFF">&nbsp;
+</TD>
+</TR>
+<TR>
+<TD BGCOLOR="#FFFFFF" VALIGN=TOP><FONT SIZE=1>
+<SPAN CLASS="clsLeftNavDot">&nbsp;&#149;&nbsp;</SPAN></FONT></TD>
+<TD BGCOLOR="#FFFFFF"><FONT SIZE=1><a href="dw1intro.htm">An Introduction to the Duwamish Books Sample Application</a></FONT>
+</TD>
+</TR>
+
+
+
+<TR>
+<TD HEIGHT="7" COLSPAN="2" VALIGN="top" BGCOLOR="#FFFFFF"></TD>
+</TR>
+
+<TR>
+<TD BGCOLOR="#FFFFFF" VALIGN=TOP><SPAN CLASS="clsLeftNavDot">&nbsp;&#149;&nbsp;</SPAN></TD>
+<TD BGCOLOR="#FFFFFF"><FONT SIZE="1">
+<a href="sampleapp.htm">Duwamish Books, Phase 4: Welcome to the Web</a></FONT>
+</TD>
+</TR>
+
+<TR>
+<TD HEIGHT="7" COLSPAN="2" VALIGN="top" BGCOLOR="#FFFFFF"></TD>
+</TR>
+
+<TR>
+<TD BGCOLOR="#FFFFFF" VALIGN=TOP><SPAN CLASS="clsLeftNavDot">&nbsp;&#149;&nbsp;</SPAN></TD>
+<TD BGCOLOR="#FFFFFF"><FONT SIZE="1"><a href="d4wflapi.htm"><b>The Duwamish Books, Phase 4 Workflow API Reference</b></a></FONT>
+</TD>
+</TR>
+
+<TR>
+<TD HEIGHT="7" COLSPAN="2" VALIGN="top" BGCOLOR="#FFFFFF"></TD>
+</TR>
+<TR>
+<TD BGCOLOR="#FFFFFF" VALIGN=TOP><SPAN CLASS="clsLeftNavDot">&nbsp;&#149;&nbsp;</SPAN></TD>
+<TD BGCOLOR="#FFFFFF"><FONT SIZE="1"><a href="d4appcmp.htm">Three Approaches for Three Client Types</a></FONT>
+</TD>
+</TR>
+
+<TR>
+<TD HEIGHT="7" COLSPAN="2" VALIGN="top" BGCOLOR="#FFFFFF"></TD>
+</TR>
+
+
+<TR>
+<TD HEIGHT="7" COLSPAN="2" VALIGN="top" BGCOLOR="#FFFFFF"></TD>
+</TR>
+<TR>
+<TD BGCOLOR="#FFFFFF" VALIGN=TOP><SPAN CLASS="clsLeftNavDot">&nbsp;&#149;&nbsp;</SPAN></TD>
+<TD BGCOLOR="#FFFFFF"><FONT SIZE="1"><a href="d4wfldes.htm">Workflow Design for a Web Commerce Application</a></FONT>
+</TD>
+</TR>
+
+<TR>
+<TD HEIGHT="7" COLSPAN="2" VALIGN="top" BGCOLOR="#FFFFFF"></TD>
+</TR>
+
+<TR>
+<TD BGCOLOR="#FFFFFF" VALIGN=TOP><SPAN CLASS="clsLeftNavDot">&nbsp;&#149;&nbsp;</SPAN></TD>
+<TD BGCOLOR="#FFFFFF"><FONT SIZE="1"><a href="d4setup.htm">Installing Duwamish Books, Phase 4</a></FONT>
+</TD>
+</TR>
+
+<TR>
+<TD HEIGHT="7" COLSPAN="2" VALIGN="top" BGCOLOR="#FFFFFF"></TD>
+</TR>
+</TABLE>
+</TD></TR>
+</TABLE>
+
+<!--THIRD LEVEL NAVIGATION END-->
+<H1><A NAME="d4wflapi"></A>The Duwamish Books, Phase 4 Workflow API Reference</H1>
+<P>&nbsp;</P>
+<!--CONTENT START-->
+
+
+
+
+<P>Steve Kirk<BR>
+Microsoft Developer Network<br>August 1999</P>
+
+<H2>Introduction</H2>
+
+<P>The Duwamish Books, Phase 4 Workflow API exposes COM and HTTP interfaces to provide Workflow services that support clients on diverse platforms. The Workflow API is implemented as a COM component, and as Active Server Pages (ASP) script.</P>
+
+<P>The Duwamish Books, Phase 4 Workflow Layer (WFL) component is a COM component written in Microsoft® Visual Basic® that provides an XML wrapper around the Business Logic Layer (BLL) component API.</P>
+
+<P>Server-side ASP scripts use the ASP object model, WFL component, cache component, the XML Document Object Model (XML DOM), and XSL style sheets to implement Workflow methods.</P>
+
+<P>Duwamish Books, Phase 4 Workflow requires the following:
+
+<UL type=disc>
+	<LI>The Duwamish Books, Phase 4 BLL COM component (see <A HREF="http://msdn.microsoft.com/library/techart/d4bllapi.htm" target="_blank">"The Duwamish Books, Phase 4 Business Logic Layer API Reference"</A> <img src="../../images/leave-site.gif" width=17 height=11 alt="" border="0">).<BR><BR></LI>
+
+	<LI>The Duwamish Books, Phase 4 cache component, which is a COM component written in Microsoft Visual C++® with the Active Template Library (ATL) that provides high-performance caching of XML and HTML strings (see <A HREF="http://msdn.microsoft.com/library/techart/d4cacheapi.htm" target="_blank">"The Duwamish Books, Phase 4 Cache Object API Reference"</A> <img src="../../images/leave-site.gif" width=17 height=11 alt="" border="0">).<BR><BR></LI>
+
+	<LI>The Microsoft Internet Explorer 5 XML DOM object model, which provides XML parsing services and transformation services including XML-to-HTML transformation using XSL.</LI>
+</UL>
+
+<H2>The Workflow Layer Component API</H2>
+
+<P>The Workflow Layer (WFL) component wraps the Business Logic Layer (BLL) API with an XML interface. The following methods are implemented.</P>
+
+<H3>GetAuthors(ByVal SearchText)</H3>
+
+<H4>Description</H4>
+
+<P>Returns an XML search results list of Authors for SearchText.</P>
+
+<H4>Returned XML</H4>
+
+<PRE CLASS="clsCode">&lt;Search Type="SearchAuthor" SearchText="SearchText"&gt;
+  &lt;Author PKId="0" Authorname=""/&gt;
+…
+&lt;/Search&gt;
+</PRE>
+
+<H3>GetCategory(Optional ByVal CategoryId)</H3>
+
+<H4>Description</H4>
+
+<P>Returns an XML representation of a Category for CategoryId. If CategoryId is not supplied or if CategoryId &lt; 1, the root category specified by the RootCategory setting in the database Settings table is returned. If specified category is not found, an empty string is returned.</P>
+
+<H4>Returned XML</H4>
+
+<PRE CLASS="clsCode">&lt;CategoryChunk&gt;
+  &lt;Category PKId="0" ParentId="0" Description="" IsLeaf="False" /&gt;
+  &lt;ParentCategory PKId="0" ParentId="0" Description="" IsLeaf="False" /&gt;
+  &lt;SubCategory PKId="0" ParentId="0" Description="" IsLeaf= False /&gt;
+…
+&lt;Item PKId="0" SortOrder="0" ItemTypeId="0" PublisherId="0" SupplierId="0" 
+PublicationYear="" ISBN="" ImageFileSpec="" Title="" Description=""
+ UnitPrice="0.00" UnitCost="0.00" KeywordList="" ItemType="" IsBook="False" 
+AuthorList=" " PublisherName="" SupplierName=""/&gt;
+…
+&lt;/CategoryChunk&gt;
+</PRE>
+
+<H3>GetCustomerByAlias(ByVal Alias)</H3>
+
+<H4>Description</H4>
+
+<P>Returns an XML representation of Customer for Alias.</P>
+
+<H4>Returned XML</H4>
+
+<PRE CLASS="clsCode">&lt;Customer PKId="0" Alias="" Password="" CustomerName="" Email="" 
+Address="" Country="" PhoneNumber="" Fax="" LastSale="01/01/1980"
+TotalSaleYTD="0.00"/&gt;
+</PRE>
+
+<H3>GetItemByItemISBN(ByVal ISBN)</H3>
+
+<H4>Description</H4>
+
+<P>Returns an XML representation of Item for ISBN.</P>
+
+<H4>Returned XML</H4>
+
+<PRE CLASS="clsCode">&lt;Search Type="SearchISBN" SearchText="ISBN"&gt;
+  &lt;Item PKId="0" ItemTypeId="0" PublisherId="0" SupplierId="0" PublicationYear="" 
+<br>
+ISBN="" ImageFileSpec="" Title="" Description="" UnitPrice="0.00"
+UnitCost="0.00" KeywordList="" ItemType=" " IsBook="False" AuthorList="" 
+PublisherName="" 
+SupplierName=""/&gt;
+&lt;/Search&gt;
+</PRE>
+
+<H3>GetItemByItemId(ByVal ItemId)</H3>
+
+<H4>Description</H4>
+
+<P>Returns an XML representation of Item for ItemId.</P>
+
+<H4>Returned XML</H4>
+
+<PRE CLASS="clsCode">&lt;Item PKId="0" ItemTypeId="0" PublisherId="0" SupplierId="0" PublicationYear="" 
+
+<br>ISBN="" ImageFileSpec=" " Title=" " Description="" UnitPrice="0.00" 
+UnitCost="0.00" KeywordList="" ItemType="" IsBook="False"
+AuthorList="" PublisherName="" SupplierName="" AlsoPurchasedList=""/&gt;
+</PRE>
+
+<H3>&nbsp;GetItemsByAuthorKeywords(ByVal AuthorKeywordList)</H3>
+
+<H4>Description</H4>
+
+<P>Returns an XML search results list of Items for AuthorKeywordList.</P>
+
+<H4>Returned XML</H4>
+
+<PRE CLASS="clsCode">&lt;Search Type="SearchAuthorKeyword" SearchText="AuthorKeywordList"&gt;
+  &lt;Item PKId="0" MatchLevel="0" ItemTypeId="0" 
+  PublisherId="0" SupplierId="0" PublicationYear="" 
+ISBN="" ImageFileSpec="" Title="" Description="" 
+UnitPrice="0.00" UnitCost="0.00" KeywordList="" ItemType="" 
+IsBook="False" AuthorList="" PublisherName="" SupplierName=""/&gt;
+…
+&lt;/Search&gt;
+</PRE>
+
+<H3>GetItemsByItemIdList(ByVal ItemIdList)</H3>
+
+<H4>Description</H4>
+
+<P>Returns an XML list of Items for ItemIdList.</P>
+
+<H4>Returned XML</H4>
+
+<PRE CLASS="clsCode">&lt;Items&gt;
+&lt;Item PKId="0" ItemTypeId="0" PublisherId="0" 
+SupplierId="0" PublicationYear="" ISBN="" 
+ImageFileSpec="" Title="" Description="" 
+UnitPrice="0.00" UnitCost="0.00" KeywordList="" ItemType="" 
+IsBook="False" AuthorList="" PublisherName="" SupplierName=""/&gt;
+…
+&lt;/Items&gt;
+</PRE>
+
+<H3>GetItemsByNaturalLanguage(ByVal SearchText)</H3>
+
+<H4>Description</H4>
+
+<P>Returns an XML search results list of Items for SearchText.</P>
+
+<H4>Returned XML</H4>
+
+<PRE CLASS="clsCode">&lt;Search Type="SearchNaturalLanguage" SearchText="SearchText"&gt;
+  &lt;Restated&gt;SearchTextRestated&lt;/Restated&gt;
+  &lt;Item PKId="0" ItemTypeId="0" PublisherId="0" 
+  SupplierId="0" PublicationYear="" ISBN="" 
+ImageFileSpec="" Title="" Description="" 
+UnitPrice="0.00" UnitCost="0.00" KeywordList="" ItemType="" 
+IsBook="False" AuthorList="" PublisherName="" SupplierName=""/&gt;
+...
+&lt;/Search&gt;
+</PRE>
+
+<H3>GetItemsBySubjectKeywords(ByVal SubjectKeywordList)</H3>
+
+<H4>Description</H4>
+
+<P>Returns an XML search results list of Items for SubjectKeywordList.</P>
+
+<H4>Returned XML</H4>
+
+<PRE CLASS="clsCode">&lt;Search Type="SearchSubjectKeyword" SearchText=" SubjectKeywordList"&gt;
+  &lt;Item PKId="0" MatchLevel="" ItemTypeId="0" PublisherId="0" SupplierId="0" 
+PublicationYear="" 
+ISBN="" ImageFileSpec="" Title="" Description="" 
+UnitPrice="0.00" UnitCost="0.00" KeywordList="" ItemType="" 
+IsBook="False" AuthorList="" PublisherName="" SupplierName=""/&gt;
+…
+&lt;/Search&gt;
+</PRE>
+
+<H3>GetItemsByTitle(ByVal Title)</H3>
+
+<H4>Description</H4>
+
+<P>Returns an XML search results list of Items for Title.</P>
+
+<H4>Returned XML</H4>
+
+<PRE CLASS="clsCode">&lt;Search Type="SearchTitle" SearchText="Title"&gt;
+  &lt;Item PKId="0" ItemTypeId="0" PublisherId="0" SupplierId="0" PublicationYear="" 
+ISBN="" 
+ImageFileSpec="" Title="" Description="" UnitPrice="0.00"
+ UnitCost="0.00" KeywordList="" ItemType="" 
+IsBook="False" AuthorList="" PublisherName="" SupplierName=""/&gt;
+
+&lt;/Search&gt;
+</PRE>
+
+<H3>GetItemsByTitleKeywords(ByVal TitleKeywordList)</H3>
+
+<H4>Description</H4>
+
+<P>Returns an XML search results list of Items for TitleKeywordList.</P>
+
+<H4>Returned XML</H4>
+
+<PRE CLASS="clsCode">&lt;Search Type="SearchTitleKeyword" SearchText=" TitleKeywordList"&gt;
+&lt;Item PKId="0" MatchLevel="0" ItemTypeId="0" PublisherId="0"
+ SupplierId="0" PublicationYear="" 
+ISBN="" ImageFileSpec="" Title="" Description="" 
+UnitPrice="0.00" UnitCost="0.00" KeywordList="" ItemType="" 
+IsBook="False" AuthorList="" PublisherName="" SupplierName=""/&gt;
+
+&lt;/Search&gt;
+</PRE>
+
+<H3>GetNewAccount(ByVal Alias)</H3>
+
+<H4>Description</H4>
+
+<P>If supplied alias is unique, GetNewAccount returns an XML representation of a new Customer account for Alias. Returns empty string if Alias is already in use.</P>
+
+<H4>Returned XML</H4>
+
+<PRE CLASS="clsCode">&lt;Customer PKId="0" Alias="" Password="" CustomerName="" Email="" Address="" 
+Country="" PhoneNumber="" Fax="" LastSale="01/01/1980"
+TotalSaleYTD="0.00"/&gt;
+</PRE>
+
+<H3>GetOrders(ByVal CustomerId)</H3>
+
+<H4>Description</H4>
+
+<P>Returns an XML list of Orders for CustomerId.</P>
+
+<H4>Returned XML</H4>
+
+<PRE CLASS="clsCode">&lt;Search Type="SearchCustomerOrders" SearchText="CustomerId"&gt;
+  &lt;Order PKId="0" CustomerId="0" EmployeeId="0" StoreId="0" OrderDate="1/1/1980" 
+SubTotal="0.00" Tax="0.00" PaymentType="" CreditCardNumber="" ExpirationDate="" 
+NameOnCard="" ApprovalCode="" Ship="True" OrderType="0" OrderStatus="0" 
+ShippingHandling="0.00" ShipToName="" Address="" Country=""
+ PhoneNumber="" Fax=""/&gt;
+…
+&lt;/Search&gt;
+</PRE>
+
+<H3>GetPayReq(ByVal XMLSaleContext)</H3>
+
+<H4>Description</H4>
+
+<P>Returns an XML payment request to pass to payment service for XMLSaleContext.</P>
+
+<H4>XML Returned</H4>
+
+<P>XMLSaleContext is an XML representation of a sale prepared for InsertSale as follows:</P>
+
+<PRE CLASS="clsCode">&lt;Sale HasCustomer="True" HasItems="True" HasPayment="False"
+ HasShipping="True" HasSummary="True" &gt;
+
+&lt;Customer PKId="0" Alias="" Password="" 
+CustomerName="" Email="" Address="" Country="" 
+PhoneNumber="" Fax="" LastSale="" TotalSaleYTD="0.00"/&gt;
+
+&lt;Shipping Address="" ChkAddress="" /&gt;
+&lt;Summary SubTotal="0.00" Tax="0.00" Shipping="0.00" Total="0.00" /&gt;
+
+&lt;ShoppingCart&gt;
+  &lt;Item ItemId="0" Title="" UnitPrice="0.00" Qty="0"/&gt;
+…
+&lt;/ShoppingCart&gt;
+&lt;/Sale&gt;
+</PRE>
+
+<P>GetPayReq returns an XML representation of a payment authorization request to be passed to payment services object. The payment authorization request is similar to the following XML:</P>
+
+<PRE CLASS="clsCode">&lt;PaymentAuthorizationRequest MerchantId="" TransactionId="0" 
+TransactionAmount="0.00" TransactionCurrency=""/&gt;"
+</PRE>
+
+<H3>GetSaleByTrackingId(ByVal TrackingId)</H3>
+
+<H4>Description</H4>
+
+<P>Returns an XML representation of a Sale for TrackingId.</P>
+
+<H4>Returned XML</H4>
+
+<PRE CLASS="clsCode">&lt;Sale PKId="0" CustomerId="0" EmployeeId="0" StoreId="0" OrderDate="1/1/1980" 
+SubTotal="0.00" Tax="0.00" PaymentType="" CreditCardNumber="" ExpirationDate="" 
+NameOnCard="" ApprovalCode="" Ship="True"
+ OrderType="0" OrderStatus="0" ShippingHandling="0.00" ShipToName="" Address="" 
+Country="" PhoneNumber="" Fax=""&gt;
+  &lt;Detail PKId="0" OrderId="0" ItemId="0" UnitPrice="0.00"
+   Quantity="0" Qty_Shipped="0" Notes=""/&gt;
+…
+&lt;/Sale&gt;
+</PRE>
+
+<H3>GetSession(Optional ByVal SessionId, _</H3>
+
+<H3>Optional ByVal Alias, _</H3>
+
+<H3>Optional ByVal Session)</H3>
+
+<H4>Description</H4>
+
+<P>Returns data for SessionId and Alias wrapped in an XML representation of a session.</P>
+
+<P>Replaces data for SessionId and Alias<B> </B>with contents of Session parameter if Session parameter &lt;&gt; "".</P>
+
+<P>Creates a new contextual session in the back-end database and returns the SessionId if supplied SessionId and Alias do not match an already establishes contextual </P>
+
+<H4>Returned XML</H4>
+
+<PRE CLASS="clsCode">&lt;Session PKId="SessionId" Alias="Alias" /&gt;
+  Session Data
+…
+&lt;/Session&gt;
+</PRE>
+
+<H3>GetSettings(Optional ByVal Code)</H3>
+
+<H4>Description</H4>
+
+<P>Returns an XML results list of all system Settings. If Code is supplied, GetSettings returns Setting for Code.</P>
+
+<H4>Returned XML</H4>
+
+<PRE CLASS="clsCode">&lt;Settings&gt;
+  &lt;Setting Code="Code" Value="" Description=""/&gt;
+…
+&lt;/Settings&gt;
+</PRE>
+<H3>InsertSale(ByVal XMLWorkingSale)</H3>
+
+<H4>Description</H4>
+
+<P>Inserts Sale for data in XMLWorkingSale. Returns TrackingId.</P>
+
+<H4>Returned XML</H4>
+
+<P>XMLWorkingSale is an XML representation of a sale prepared for InsertSale as follows:</P>
+
+<PRE CLASS="clsCode">&lt;Sale HasCustomer="True" HasItems="True" HasPayment="False" HasShipping="True" 
+    HasSummary="True" &gt;
+
+&lt;Customer PKId="0" Alias="" Password="" CustomerName="" Email="" Address="" 
+    Country="" PhoneNumber="" Fax="" LastSale="" TotalSaleYTD="0.00"/&gt;
+
+&lt;Shipping Address="" ChkAddress="" /&gt;
+&lt;Summary SubTotal="0.00" Tax="0.00" Shipping="0.00" Total="0.00" /&gt;
+
+&lt;ShoppingCart&gt;
+  &lt;Item ItemId="0" Title="" UnitPrice="0.00" Qty="0"/&gt;
+…
+&lt;/ShoppingCart&gt;
+&lt;/Sale&gt;
+</PRE>
+
+<P>Returns:</P>
+
+<PRE CLASS="clsCode">&lt;Sale PKId="0" Amount="0.00"/&gt;
+</PRE>
+
+<H3>LogOnAccount(ByVal Alias, ByVal Password)</H3>
+
+<H4>Description</H4>
+
+<P>Returns an XML representation of Customer for Alias and password.</P>
+
+<H4>Returned XML</H4>
+
+<PRE CLASS="clsCode">&lt;Customer PKId="<B>0</B>" Alias="<B>Alias</B>" Password="<B>Password</B>" CustomerName="" Email="" 
+    Address="" Country="" PhoneNumber="" Fax="<B>" LastSale="1/1/1980" 
+    TotalSaleYTD="0.00"/&gt;</B>
+</PRE>
+
+<H3>UpdateCustomer(ByVal PKid, ByVal Alias, _</H3>
+
+<P>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Optional ByVal Password, _</B></P>
+
+<P><B>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Optional ByVal CustomerName, _</B></P>
+
+<P><B>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Optional ByVal Address, _</B></P>
+
+<P><B>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Optional ByVal Country, _</B></P>
+
+<P><B>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Optional ByVal PhoneNumber, _</B></P>
+
+<P><B>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Optional ByVal Fax, _</B></P>
+
+<P><B>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Optional ByVal Email)</B></P>
+
+<H4>Description</H4>
+
+<P>Updates customer and returns an XML representation of Customer for PKId.</P>
+
+<H4>Returned XML</H4>
+
+<PRE CLASS="clsCode">&lt;Customer PKId="0" Alias="" Password="" CustomerName="" Email="" 
+    Address="" Country="" PhoneNumber="" Fax="" LastSale="1/1/1980"
+    TotalSaleYTD=""/&gt;
+</PRE>
+
+<H3>UpdateSaleApprovalCode(ByVal PKId, ByVal ApprovalCode) As Boolean</H3>
+
+<H4>Description</H4>
+
+<P>Returns true on success and updates Sale ApprovalCode for PkId.</P>
+
+<H2>Workflow API Implemented in Script</H2>
+
+<P>Methods are listed by logical name along with implementation specifics.</P>
+
+<H3>GetSearchResults(SearchType, SearchText)</H3>
+
+<P>Returns advanced search results for SearchType and SearchText.</P>
+
+<P>SearchType="SearchAuthor" calls WFL Component <B>GetAuthors(</B>SearchText<B>)</B></P>
+
+<P>SearchType="SearchISBN" calls WFL Component <B>GetItemByItemISBN (</B>SearchText<B>)</B></P>
+
+<P>SearchType="SearchNaturalLanguage" calls WFL Component <B>GetItemsByNaturalLanguage (</B>SearchText<B>)</B></P>
+
+<P>SearchType="SearchAuthorKeyword" calls WFL Component <B>GetItemsByAuthorKeywords (</B>SearchText<B>)</B></P>
+
+<P>SearchType="SearchSubjectKeyword" calls WFL Component <B>GetItemsBySubjectKeywords (</B>SearchText<B>)</B></P>
+
+<P>SearchType="SearchTitleKeyword" calls WFL Component <B>GetItemsByTitleKeywords (</B>SearchText<B>)</B></P>
+
+<P>SearchType="SearchTitle" calls WFL Component <B>GetItemsByTitle(</B>SearchText<B>)</B></P>
+
+<TABLE border=1 cellpadding=5 cols=1 frame=below rules=rows>
+
+<TR VALIGN="top">
+<td width=100%>
+<PRE CLASS="clsCode">HTTP Post to \app1\sresults.asp</PRE>
+<PRE CLASS="clsCode">SearchType=""
+SearchText=""</PRE>
+
+<P>Returns HTML search results list with toolbar (XML from WFL component transformed using sresults.xsl).</P>
+</PRE>
+</TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=100%>
+<PRE CLASS="clsCode">HTTP Post to \app2\sresults.asp</PRE>
+<PRE CLASS="clsCode">SearchType=""
+SearchText=""</PRE>
+
+<P>Returns XML search results list from WFL component WFL component with script that applies XML to DSO.</P>
+</PRE>
+</TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=100%>
+<PRE CLASS="clsCode">HTTP Get from \app3\xmladvsch.asp?SearchType=SearchAuthor&amp;SearchText=AuthorName
+
+Returns XML search results list from WFL component.
+</PRE>
+</TD>
+</TR>
+</TABLE><BR>
+
+<H3>GetSearchResults (Category, CategoryId)</H3>
+
+<P>Returns category list chunk for CategoryId.</P>
+
+<TABLE border=1 cellpadding=5 cols=1 frame=below rules=rows>
+
+<TR VALIGN="top">
+<td width=100%>
+<PRE CLASS="clsCode">HTTP Get from \app1\cat.asp?CategoryId
+
+Returns HTML category list with toolbar.
+
+Returns HTML from cache. Generates HTML and adds to 
+cache if necessary (XML from WFL component transformed 
+using cat.xsl).
+</PRE>
+</TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=100%>
+<PRE CLASS="clsCode">HTTP Get from \app2\xmlcat.asp? CategoryId
+
+Returns XML category list.
+
+Returns XML from cache. Appends script that applies XML 
+to DSO on load. Fetches XML from WFL component and adds 
+to cache if necessary.
+</PRE>
+</TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=100%>
+<PRE CLASS="clsCode">HTTP Get from \app3\xmlcat.asp? CategoryId
+
+Returns XML category list.
+
+Returns XML from cache. Fetches XML from WFL component 
+and adds to cache if necessary.
+</PRE>
+</TD>
+</TR>
+</TABLE><BR>
+
+<H3>GetItemDetail (ItemId)</H3>
+
+<P>Returns Item Detail for ItemId. Calls WFL component <B>GetItemByItemId(</B>ItemId<B>)</B>.</P>
+
+<TABLE border=1 cellpadding=5 cols=1 frame=below rules=rows>
+
+<TR VALIGN="top">
+<td width=100%>
+<PRE CLASS="clsCode">HTTP Get from \app1\det.asp?ItemId
+
+Returns HTML detail with toolbar.
+
+Returns HTML from cache. Generates HTML and adds t
+o cache if necessary (XML from WFL component 
+transformed using det.xsl).
+</PRE>
+</TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=100%>
+<PRE CLASS="clsCode">HTTP Get from \app2\det.asp?ItemId
+
+Returns HTML detail.
+
+Returns HTML from cache. Generates HTML and adds to cache 
+if necessary (XML from WFL component transformed 
+using det.xsl).
+</PRE>
+</TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=100%>
+<PRE CLASS="clsCode">HTTP Get from \app3\xmldet.asp?ItemId
+
+Returns XML detail.
+
+Returns XML from cache. Fetches XML from WFL component 
+and adds to cache if necessary.
+</PRE>
+</TD>
+</TR>
+</TABLE><BR>
+
+<H3>GetOrder(OrderId)</H3>
+
+<P>Returns Order for OrderId.</P>
+
+<TABLE border=1 cellpadding=5 cols=1 frame=below rules=rows>
+
+<TR VALIGN="top">
+<td width=100%>
+<PRE CLASS="clsCode">HTTP Get from \app1\det.asp?ItemId
+
+Returns HTML detail with toolbar.
+
+Returns HTML from cache. Generates HTML and adds to 
+cache if necessary (XML from WFL component 
+transformed using det.xsl).
+</PRE>
+</TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=100%>
+<PRE CLASS="clsCode">HTTP Get from \app2\det.asp?ItemId
+
+Returns HTML detail.
+
+Returns HTML from cache. Generates HTML and adds to cache
+if necessary (XML from WFL component transformed 
+using det.xsl).
+</PRE>
+</TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=100%>
+<PRE CLASS="clsCode">HTTP Get from \app3\xmldet.asp?ItemId
+
+Returns XML detail.
+
+Returns XML from cache. Fetches XML from WFL component
+and adds to cache if necessary.
+</PRE>
+</TD>
+</TR>
+</TABLE><BR>
+
+<H2>Shopping Cart Methods</H2>
+
+<P>The following methods (from \common\d4wfl1a.asp) operate on the following XML representation of a Shopping Cart:</P>
+
+<PRE CLASS="clsCode">&lt;ShoppingCart&gt;
+  &lt;Item ItemId="0" Title="" UnitPrice="0.00" Qty="0"/&gt;
+…
+&lt;/ShoppingCart&gt;
+</PRE>
+
+<H3>AddToShoppingCart (ByVal ItemId, ByVal XMLShoppingCart)</H3>
+
+<P>Adds Item entity for ItemID to Shopping Cart and returns XML representation of Shopping Cart.</P>
+
+<P>Increments item quantity by 1 if item is already in Shopping Cart.</P>
+
+<H3>UpdateShoppingCart (ByVal ItemId, ByVal Quantity, ByVal XMLShoppingCart)</H3>
+
+<P>Updates Shopping Cart for ItemId and Quantity and returns XML representation of Shopping Cart.</P>
+
+<P>A Quantity of &lt; 1 removes ItemId from Shopping Cart.</P>
+

@@ -1,0 +1,448 @@
+<HTML>
+<HEAD>
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso-8859-1">
+<META NAME="MS.LOCALE" CONTENT="EN-US">
+<TITLE>Microsoft Windows DNA XML Resource Kit Volume 2: Windows DNA Technical Articles</TITLE>
+<LINK REL=STYLESHEET TYPE="text/css" HREF="../../css/ie4.css">
+</HEAD>
+
+<BODY BGCOLOR="#FFFFFF" TEXT="#000000" LEFTMARGIN=0 TOPMARGIN=0>
+
+<TABLE WIDTH="100%" BORDER="0" CELLSPACING="0" CELLPADDING="0" VALIGN="TOP">
+    <TR>
+        <TD VALIGN="top" WIDTH="23">
+		<IMG ALT="" BORDER=0 HEIGHT=1 SRC="../../images/ts.gif" WIDTH=23></TD>
+	<TD>
+<H1><A NAME="windnadesign_step2"></A>Step 2: Create a Data Model</H1>
+<P>&nbsp;</P>
+<!--CONTENT START-->
+
+ 
+
+
+
+<P>A data model is a detailed description of the various pieces of data required by an application. Data modeling is the process of identifying, documenting, and implementing the data required by an application and usually involves:
+
+<UL type=disc>
+	<LI>Identifying each piece of data required to perform the business operations that the application is being designed to automate.<BR><BR></LI>
+
+	<LI>Defining the type, size, and default value of each piece of data.<BR><BR></LI>
+
+	<LI>Defining relationships between the various pieces of data. (For example, the customer ID is used to relate customer orders to customer accounts that are maintained in a separate table.)<BR><BR></LI>
+
+	<LI>Defining the integrity constraints required by each piece of data. (For example, the ZIP code must contain exactly five alpha characters, there can only be one student with an ID value of 12345, and so on.)<BR><BR></LI>
+
+	<LI>Organizing the data to avoid redundancy and inconsistency while maintaining optimal overall performance—a process commonly known as normalization.<BR><BR></LI>
+
+	<LI>Defining the operational processes required to effectively maintain the data (for example, scheduled backups, security audits, and so on).<BR><BR></LI>
+
+	<LI>Choosing a data storage technology to actually implement the model (for example, a Relational Database Management System (RDBMS), a hierarchical database system, an Indexed Sequential Access Method (ISAM) database system, and so on).</LI>
+</UL>
+
+<P>The fundamental design goal of the DNA PurchaseOrder application is to allow users to purchase books by submitting purchase order requests, which means the application must have a detailed description of the various pieces of data that ultimately constitute a single purchase order. The data used to describe each individual purchase order is kept in the PurchaseOrders table (see Table 1).</P>
+
+<P class=label><B>Table 1. The PurchaseOrders Table</B></P>
+
+<TABLE border=1 cellpadding=5 cols=4 frame=below rules=rows>
+
+<TR VALIGN="top">
+<td class=label width=25%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2"><B>Field name</B></FONT></TD>
+<td class=label width=25%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2"><B>Data type</B></FONT></TD>
+<td class=label width=25%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2"><B>Field attributes <BR>
+and relationships</B></FONT></TD>
+<td class=label width=25%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2"><B>Description</B></FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=25%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">IDPK</FONT></TD>
+<td width=25%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Int</FONT></TD>
+<td width=25%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Primary key</FONT></TD>
+<td width=25%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Uniquely identifies each individual purchase order.</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=25%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">AccountsIDFK</FONT></TD>
+<td width=25%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Int</FONT></TD>
+<td width=25%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Foreign key</FONT></TD>
+<td width=25%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">References the account used to pay for the order.</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=25%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">OrderDate</FONT></TD>
+<td width=25%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Datetime</FONT></TD>
+<td width=25%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Default is current date</FONT></TD>
+<td width=25%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Indicates the date and time the order was placed.</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=25%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">ShippingHandling</FONT></TD>
+<td width=25%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Money</FONT></TD>
+<td width=25%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">  </FONT></TD>
+<td width=25%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">The cost required to ship the order.</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=25%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">TaxRate</FONT></TD>
+<td width=25%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Real</FONT></TD>
+<td width=25%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">  </FONT></TD>
+<td width=25%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">The rate at which tax should be applied.</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=25%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Total</FONT></TD>
+<td width=25%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Money</FONT></TD>
+<td width=25%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">  </FONT></TD>
+<td width=25%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">The total cost of the order, including tax and any shipping charge.</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=25%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">ShipToFirstName</FONT></TD>
+<td width=25%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Varchar(20)</FONT></TD>
+<td width=25%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">  </FONT></TD>
+<td width=25%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">The first name of the order recipient.</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=25%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">ShipToLastName</FONT></TD>
+<td width=25%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Varchar(40)</FONT></TD>
+<td width=25%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">  </FONT></TD>
+<td width=25%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">The last name of the order recipient.</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=25%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">ShipToAddressLine1</FONT></TD>
+<td width=25%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Varchar(20)</FONT></TD>
+<td width=25%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">  </FONT></TD>
+<td width=25%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">The address of the order recipient.</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=25%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">ShipToAddressLine2</FONT></TD>
+<td width=25%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Varchar(20)</FONT></TD>
+<td width=25%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">  </FONT></TD>
+<td width=25%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">The address of the order recipient.</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=25%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">ShipToCity</FONT></TD>
+<td width=25%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Varchar(20)</FONT></TD>
+<td width=25%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">  </FONT></TD>
+<td width=25%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">The city of the order recipient.</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=25%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">ShipToState</FONT></TD>
+<td width=25%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Varchar(2)</FONT></TD>
+<td width=25%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">  </FONT></TD>
+<td width=25%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">The state of the order recipient.</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=25%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">ShipToZip</FONT></TD>
+<td width=25%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Varchar(5)</FONT></TD>
+<td width=25%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">  </FONT></TD>
+<td width=25%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">The ZIP code of the order recipient.</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=25%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">ShipToPhone</FONT></TD>
+<td width=25%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Varchar(12)</FONT></TD>
+<td width=25%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">  </FONT></TD>
+<td width=25%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">The phone number of the order recipient.</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=25%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">ShipToEmail</FONT></TD>
+<td width=25%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Varchar(20)</FONT></TD>
+<td width=25%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">  </FONT></TD>
+<td width=25%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">The e-mail address of the order recipient.</FONT></TD>
+</TR>
+</TABLE><BR>
+
+<P>Notice that the PurchaseOrders table (Table 1) doesn't contain a single reference to any line item data, which is data that describes the quantity, description, price, and so on, of each item purchased as part of a particular purchase order. That's because line item data is kept in a separate LineItems table (see Table 2). The line items are related to their respective purchase orders using a one-to-many relationship between the PurchaseOrders table and the LineItems table. This means that for every row in the PurchaseOrders table there may be many rows in the LineItems table. The one-to-many relationship between the PurchaseOrders table and the LineItems table allows each purchase order to accommodate an arbitrarily different number of line items.</P>
+
+<P class=label><B>Table 2. The LineItems Table</B></P>
+
+<TABLE border=1 cellpadding=5 cols=4 frame=below rules=rows>
+
+<TR VALIGN="top">
+<td class=label width=25%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2"><B>Field name</B></FONT></TD>
+<td class=label width=25%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2"><B>Data type</B></FONT></TD>
+<td class=label width=25%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2"><B>Field attributes<BR>
+and relationships</B></FONT></TD>
+<td class=label width=25%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2"><B>Description</B></FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=25%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">IDPK</FONT></TD>
+<td width=25%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Int</FONT></TD>
+<td width=25%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Primary key</FONT></TD>
+<td width=25%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Uniquely identifies each individual line item.</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=25%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">PurchaseOrderIDFK</FONT></TD>
+<td width=25%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Int</FONT></TD>
+<td width=25%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Foreign key</FONT></TD>
+<td width=25%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">References the purchase order to which the line item belongs.</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=25%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">InventoryIDFK</FONT></TD>
+<td width=25%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Int</FONT></TD>
+<td width=25%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Foreign key</FONT></TD>
+<td width=25%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">References the inventory item being purchased.</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=25%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Price</FONT></TD>
+<td width=25%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Money</FONT></TD>
+<td width=25%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">  </FONT></TD>
+<td width=25%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">The price of the item.</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=25%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Quantity</FONT></TD>
+<td width=25%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Int</FONT></TD>
+<td width=25%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">  </FONT></TD>
+<td width=25%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">The number of items being purchased.</FONT></TD>
+</TR>
+</TABLE><BR>
+
+<P>In order for the DNA PurchaseOrder application to achieve its fundamental design goal—to allow users to purchase books by submitting purchase order requests—the application must maintain information regarding the various books that are for sale. The Inventory table (see Table 3) maintains this information. The Inventory table is consulted when the DNA PurchaseOrder application presents its users with the list of books that are available for purchase. The Inventory table is also consulted when the DNA PurchaseOrder application processes purchase orders to ensure that each book being purchased is actually "in stock." If a particular book is not in stock, the entire order is aborted.</P>
+
+<P class=label><B>Table 3. The Inventory Table</B></P>
+
+<TABLE border=1 cellpadding=5 cols=4 frame=below rules=rows>
+
+<TR VALIGN="top">
+<td class=label width=25%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2"><B>Field name</B></FONT></TD>
+<td class=label width=25%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2"><B>Data type</B></FONT></TD>
+<td class=label width=25%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2"><B>Field attributes<BR>
+and relationships</B></FONT></TD>
+<td class=label width=25%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2"><B>Description</B></FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=25%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">IDPK</FONT></TD>
+<td width=25%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Int</FONT></TD>
+<td width=25%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Primary key</FONT></TD>
+<td width=25%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Uniquely identifies each individual inventory item.</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=25%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Description</FONT></TD>
+<td width=25%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Varchar(50)</FONT></TD>
+<td width=25%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">  </FONT></TD>
+<td width=25%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">A brief description of the item.</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=25%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Price</FONT></TD>
+<td width=25%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Money</FONT></TD>
+<td width=25%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">  </FONT></TD>
+<td width=25%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">The price of the item.</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=25%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">QOH</FONT></TD>
+<td width=25%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Int</FONT></TD>
+<td width=25%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">  </FONT></TD>
+<td width=25%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">The current quantity on hand.</FONT></TD>
+</TR>
+</TABLE><BR>
+
+<P>When users purchase books using the DNA PurchaseOrder application, the total sale price (including any tax and shipping charges) is charged against their store account. The Accounts table (see Table 4) maintains information regarding each customer account. The Accounts table is consulted when the DNA PurchaseOrder application processes purchase orders to ensure the customer has enough available credit to facilitate the purchase. If the customer does not, the entire order is aborted.</P>
+
+<P class=label><B>Table 4.</B> <B>The Accounts Table</B></P>
+
+<TABLE border=1 cellpadding=5 cols=4 frame=below rules=rows>
+
+<TR VALIGN="top">
+<td class=label width=25%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2"><B>Field name</B></FONT></TD>
+<td class=label width=25%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2"><B>Data type</B></FONT></TD>
+<td class=label width=25%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2"><B>Field attributes<BR>
+and relationships</B></FONT></TD>
+<td class=label width=25%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2"><B>Description</B></FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=25%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">IDPK</FONT></TD>
+<td width=25%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Int</FONT></TD>
+<td width=25%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Primary key</FONT></TD>
+<td width=25%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Uniquely identifies each individual account.</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=25%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">FirstName</FONT></TD>
+<td width=25%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Varchar(20)</FONT></TD>
+<td width=25%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">  </FONT></TD>
+<td width=25%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">The first name of the account owner.</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=25%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">LastName</FONT></TD>
+<td width=25%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Varchar(40)</FONT></TD>
+<td width=25%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">  </FONT></TD>
+<td width=25%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">The last name of the account owner.</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=25%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">AddressLine1</FONT></TD>
+<td width=25%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Varchar(20)</FONT></TD>
+<td width=25%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">  </FONT></TD>
+<td width=25%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">The address of the account owner.</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=25%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">AddressLine2</FONT></TD>
+<td width=25%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Varchar(20)</FONT></TD>
+<td width=25%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">  </FONT></TD>
+<td width=25%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">The address of the account owner.</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=25%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">City</FONT></TD>
+<td width=25%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Varchar(20)</FONT></TD>
+<td width=25%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">  </FONT></TD>
+<td width=25%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">The city of the account owner.</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=25%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">State</FONT></TD>
+<td width=25%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Varchar(2)</FONT></TD>
+<td width=25%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">  </FONT></TD>
+<td width=25%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">The state of the account owner.</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=25%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Zip</FONT></TD>
+<td width=25%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Varchar(5)</FONT></TD>
+<td width=25%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">  </FONT></TD>
+<td width=25%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">The ZIP code of the account owner.</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=25%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Phone</FONT></TD>
+<td width=25%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Varchar(12)</FONT></TD>
+<td width=25%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">  </FONT></TD>
+<td width=25%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">The phone number of the account owner.</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=25%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Email</FONT></TD>
+<td width=25%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Varchar(20)</FONT></TD>
+<td width=25%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">  </FONT></TD>
+<td width=25%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">The e-mail address of the account owner.</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=25%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Balance</FONT></TD>
+<td width=25%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Money</FONT></TD>
+<td width=25%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">  </FONT></TD>
+<td width=25%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">The amount of money owed by the account owner.</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=25%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Limit</FONT></TD>
+<td width=25%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Money</FONT></TD>
+<td width=25%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">  </FONT></TD>
+<td width=25%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">The total credit line of the account owner.</FONT></TD>
+</TR>
+</TABLE><BR>
+
+<P>Each of the previous tables has a primary key (IDPK). However, none of the primary keys are identity columns. An identity column is a special column containing a unique value that is automatically incremented by the database whenever a row is inserted into the table. To understand why none of the primary keys are identity columns, recall that the purchase order ID is used to relate a purchase order with one or more line items. This means that before a line item can be inserted into the LineItems table, the purchase order to which it belongs must already exist in the PurchaseOrders table. However, part of the process of inserting a purchase order is inserting each of its corresponding line items and, unfortunately, there is no way to obtain the identity column value for a row before the row is actually inserted into the table. Therefore, the primary key values for each row are generated by the application itself. The DNA PurchaseOrder application generates primary key values in batches of 100 by simply incrementing a numeric value that is cached and managed by the Microsoft Transaction Server (MTS) Shared Property Manager (SPM) and ultimately persisted in the UniqueIDs table.</P>
+
+<P class=label><B>Table 5. The UniqueIDs Table</B></P>
+
+<TABLE border=1 cellpadding=5 cols=4 frame=below rules=rows>
+
+<TR VALIGN="top">
+<td class=label width=25%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2"><B>Field name</B></FONT></TD>
+<td class=label width=25%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2"><B>Data type</B></FONT></TD>
+<td class=label width=25%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2"><B>Field attributes<BR>
+and relationships</B></FONT></TD>
+<td class=label width=25%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2"><B>Description</B></FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=25%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">StartingIDofCurrentBatch</FONT></TD>
+<td width=25%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Int</FONT></TD>
+<td width=25%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Primary key</FONT></TD>
+<td width=25%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">The first number in the most recent batch of sequential unique identifiers.</FONT></TD>
+</TR>
+</TABLE><BR>
+
+<P><img src="windnadesign13.gif" ALT="" BORDER=0 width=503 height=281></P>
+
+<P class=label><B>Figure 13. An illustration of the DNA PurchaseOrder application data model</B></P>
+
+<P class=label><B>To implement the data model for the DNA PurchaseOrder application</B>
+
+<OL>
+	<LI>Start the SQL Server Enterprise Manager if it's not already running.<BR><BR></LI>
+
+	<LI>Select the <B>Databases</B> node in the left-hand pane.<BR><BR></LI>
+
+	<LI>To create a new database, right-click the <B>Databases </B>node and select <B>New Database</B>.<BR><BR></LI>
+
+	<LI>Type <I>DNADesign</I><B> </B>for the name of the new database, and click <B>OK</B>.<BR><BR></LI>
+
+	<LI>From the SQL Server Enterprise Manager<B> Tools </B>menu, select <B>SQL Server Query Analyzer</B>.<BR><BR></LI>
+
+	<LI>Select the <B>DNADesign </B>database in the <B>DB </B>drop-down list box.<BR><BR></LI>
+
+	<LI>Execute the SQL scripts in <A HREF="windnadesign_listings.htm#windnadesign_topic1">Listings 1-5</A> sequentially to create the <B>Accounts</B>, <B>Inventory</B>, <B>PurchaseOrders</B>, <B>LineItems</B>, and <B>UniqueIDs </B>tables.</LI>
+</OL>
+
+<P>If everything was successful, you should be able to select the <B>Databases\DNADesign\Tables</B> node in the left-hand pane of the SQL Server Enterprise Manager and see the Accounts, Inventory, PurchaseOrders, LineItems, and UniqueIDs tables in the right-hand pane.</P>
+
+<P>To access the DNADesign database, the DNA PurchaseOrder application must obtain the necessary connection information. One of the easiest ways to provide data source connection information is to create a system data source name (DSN).</P>
+
+<P class=label><B>To create a system DSN</B>
+
+<OL>
+	<LI>From Control Panel, select <B>ODBC Data Sources</B>.<BR><BR></LI>
+
+	<LI>From the <B>System DSN</B> tab, click <B>Add</B> to create a new System DSN.<BR><BR></LI>
+
+	<LI>Select the SQL Server driver and click <B>Finish</B>.<BR><BR></LI>
+
+	<LI>Type <I>DNADesign</I> for the name of the new system DSN, select the (local) SQL Server, and click <B>Next</B>.<BR><BR></LI>
+
+	<LI>Select the <B>SQL Server authentication</B> option (radio) button, provide the appropriate authentication information (Login ID = sa, Password = ), and click <B>Next</B>.<BR><BR></LI>
+
+	<LI>Select <B>DNADesign</B> as the default database and click <B>Next</B>.<BR><BR></LI>
+
+	<LI>Click <B>Finish</B> to accept the defaults for the remaining configuration wizard options.<BR><BR></LI>
+
+	<LI>Click <B>Test Data Source</B> to validate the newly created DNADesign system DSN.</LI>
+</OL>
+
+
+
+<!--CONTENT END-->
+
+
+<P>&nbsp;</P>
+        </TD>
+        <TD VALIGN="top" WIDTH="15">&nbsp;</TD>
+    </TR>
+
+
+
+     
+    
+    <TR>
+        <TD VALIGN="top">&nbsp;</TD>
+        <TD VALIGN="top">
+        <FONT FACE="Verdana, Arial, Helvetica"
+        SIZE="1">&#169; 2000 Microsoft
+        Corporation. All rights reserved. Terms of Use.</FONT> 
+            <P></P>
+        </TD>
+        <TD VALIGN="top">&nbsp;</TD>
+    </TR>
+</TABLE>
+</BODY>
+</HTML>

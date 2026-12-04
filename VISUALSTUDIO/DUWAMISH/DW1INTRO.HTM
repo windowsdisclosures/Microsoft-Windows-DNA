@@ -1,0 +1,229 @@
+<HTML>
+<HEAD>
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso-8859-1">
+<META NAME="MS.LOCALE" CONTENT="EN-US">
+<TITLE>Microsoft Windows DNA XML Resource Kit Volume 2: Duwamish Books Sample Application</TITLE>
+<LINK REL=STYLESHEET TYPE="text/css" HREF="../../css/ie4.css">
+</HEAD>
+
+<BODY BGCOLOR="#FFFFFF" TEXT="#000000" LEFTMARGIN=0 TOPMARGIN=0>
+
+<TABLE WIDTH="100%" BORDER="0" CELLSPACING="0" CELLPADDING="0" VALIGN="TOP">
+    <TR>
+        <TD VALIGN="top" WIDTH="23">
+		<IMG ALT="" BORDER=0 HEIGHT=1 SRC="../../images/ts.gif" WIDTH=23></TD>
+	<TD>
+<!--THIRD LEVEL NAVIGATION START-->
+	<TABLE ALIGN=RIGHT WIDTH=150 CELLPADDING=0 CELLSPACING=0 BORDER=0 BORDERCOLOR="#FFFFFF" BGCOLOR="#ffffff">
+<TR><TD>
+<TABLE ALIGN=RIGHT CELLPADDING="0" CELLSPACING="0" WIDTH="100%" BORDER="0">
+
+<TR>
+<TD BGCOLOR="#3366CC" WIDTH=10 VALIGN="top"><IMG SRC="../../images/tab-leftoff.gif" WIDTH=10 HEIGHT=17 BORDER=0 ALT=""></TD>
+<TD BGCOLOR="#3366CC" COLSPAN="1" CLASS="clsCategory"><FONT COLOR="#FFFFFF">&nbsp;</FONT></TD>
+		</TR>
+		
+<TR>
+<TD HEIGHT="1" COLSPAN="2" VALIGN="top" BGCOLOR="#FFFFFF">&nbsp;
+</TD>
+</TR>
+<TR>
+<TD BGCOLOR="#FFFFFF" VALIGN=TOP><FONT SIZE=1>
+<SPAN CLASS="clsLeftNavDot">&nbsp;&#149;&nbsp;</SPAN></FONT></TD>
+<TD BGCOLOR="#FFFFFF"><FONT SIZE=1><a href="dw1intro.htm"><b>An Introduction to the Duwamish Books Sample Application</b></a></FONT>
+</TD>
+</TR>
+
+
+
+<TR>
+<TD HEIGHT="7" COLSPAN="2" VALIGN="top" BGCOLOR="#FFFFFF"></TD>
+</TR>
+
+<TR>
+<TD BGCOLOR="#FFFFFF" VALIGN=TOP><SPAN CLASS="clsLeftNavDot">&nbsp;&#149;&nbsp;</SPAN></TD>
+<TD BGCOLOR="#FFFFFF"><FONT SIZE="1">
+<a href="sampleapp.htm">Duwamish Books, Phase 4: Welcome to the Web</a></FONT>
+</TD>
+</TR>
+
+<TR>
+<TD HEIGHT="7" COLSPAN="2" VALIGN="top" BGCOLOR="#FFFFFF"></TD>
+</TR>
+
+<TR>
+<TD BGCOLOR="#FFFFFF" VALIGN=TOP><SPAN CLASS="clsLeftNavDot">&nbsp;&#149;&nbsp;</SPAN></TD>
+<TD BGCOLOR="#FFFFFF"><FONT SIZE="1"><a href="d4wflapi.htm">The Duwamish Books, Phase 4 Workflow API Reference</a></FONT>
+</TD>
+</TR>
+
+<TR>
+<TD HEIGHT="7" COLSPAN="2" VALIGN="top" BGCOLOR="#FFFFFF"></TD>
+</TR>
+<TR>
+<TD BGCOLOR="#FFFFFF" VALIGN=TOP><SPAN CLASS="clsLeftNavDot">&nbsp;&#149;&nbsp;</SPAN></TD>
+<TD BGCOLOR="#FFFFFF"><FONT SIZE="1"><a href="d4appcmp.htm">Three Approaches for Three Client Types</a></FONT>
+</TD>
+</TR>
+
+<TR>
+<TD HEIGHT="7" COLSPAN="2" VALIGN="top" BGCOLOR="#FFFFFF"></TD>
+</TR>
+
+
+<TR>
+<TD HEIGHT="7" COLSPAN="2" VALIGN="top" BGCOLOR="#FFFFFF"></TD>
+</TR>
+<TR>
+<TD BGCOLOR="#FFFFFF" VALIGN=TOP><SPAN CLASS="clsLeftNavDot">&nbsp;&#149;&nbsp;</SPAN></TD>
+<TD BGCOLOR="#FFFFFF"><FONT SIZE="1"><a href="d4wfldes.htm">Workflow Design for a Web Commerce Application</a></FONT>
+</TD>
+</TR>
+
+<TR>
+<TD HEIGHT="7" COLSPAN="2" VALIGN="top" BGCOLOR="#FFFFFF"></TD>
+</TR>
+
+<TR>
+<TD BGCOLOR="#FFFFFF" VALIGN=TOP><SPAN CLASS="clsLeftNavDot">&nbsp;&#149;&nbsp;</SPAN></TD>
+<TD BGCOLOR="#FFFFFF"><FONT SIZE="1"><a href="d4setup.htm">Installing Duwamish Books, Phase 4</a></FONT>
+</TD>
+</TR>
+
+<TR>
+<TD HEIGHT="7" COLSPAN="2" VALIGN="top" BGCOLOR="#FFFFFF"></TD>
+</TR>
+</TABLE>
+</TD></TR>
+</TABLE>
+
+<!--THIRD LEVEL NAVIGATION END-->
+<H1><A NAME="dw1intro"></A>An Introduction to the Duwamish Books Sample Application</H1>
+
+<P>&nbsp;</P>
+<!--CONTENT START-->
+
+
+ 
+
+
+<P>Robert Coleridge<BR>
+Microsoft Developer Network<br>Updated September 1999</P>
+
+<P><B>Summary:</B> Outlines the Duwamish Books sample. (4 printed pages) Includes: 
+
+<UL type=disc>
+	<LI>Basic functionality <BR><BR></LI>
+
+	<LI>The migration scenario <BR><BR></LI>
+
+	<LI>The tiered architectural model used for migration </LI>
+</UL>
+
+<H2>Introduction</H2>
+
+<P>Duwamish Books is a sample sales and inventory system. As the fictional Duwamish Books grows from a single store to a Web-based operation, MSDN migrates the sample from a desktop application (classical architecture) to a basic client/server environment (three-tier) and, finally, to a Web-based retail store (distributed three-tier, or <I>n</I>-tier).</P>
+
+<P>The transition is presented in four phases. We give you great reusable code, documentation of the different applications, and discussions of the issues and strategies involved with the design and migration. Through this series we highlight such issues as middle-tier component design, migrating divergent user interfaces to consistent designs, and distributed database access. As such, our goal is not to provide a full-featured retail system, but a subset of a possible system that can be used as a learning tool (or, for the more motivated, as the basis of a development project). We have concentrated on the technologies and features that would best demonstrate the critical issues involved with this type of migration.</P>
+
+<P>Phases 1 and 2 are implemented using Microsoft® Visual Basic® version 5.0 with a Microsoft Access database.</P>
+
+<P>Phases 3 through 4 are implemented using Visual Basic version 6.0.</P>
+
+<P>Phases 3 and 4 use a Microsoft SQL Server™ database so that the applications can take advantage of its advanced feature set and scalability.</P>
+
+ 
+
+<H2><A NAME="dw1intro_migration"></A>The Migration Scenario</H2>
+
+<P>The Duwamish Books story is a simple version of business growth. Initially, a single store comprised the whole business, and a simple desktop application fit all their business needs (Phase 1). However, some success allowed the owners to expand to additional outlets, requiring a centralized database that could be accessed by each store (Phase 2). As this success continued and Duwamish moved into different states and countries, the system had to account for differing business rules, such as changes in tax rates from store to store, requiring further modifications (Phase 3).</P>
+
+<P>Because our Duwamish Books is run by forward-looking and savvy businesspeople, they decided to move their store online. The move to the Web involved not only handling much larger amounts of incoming data, but also a rethinking of the user interfaces (Phase 4).</P>
+
+<P>The Duwamish Books migration, from a simple architecture to a Web-based <I>n</I>-tier architecture, is built around the same basic functionality.
+
+<UL type=disc>
+	<LI><B>Point of Sale (POS):</B> Used by a cashier to enter a sale, print out receipts, and update the inventory.<BR><BR></LI>
+
+	<LI><B>Order Entry:</B> Used to track the various orders for new books and supplies. This application ties into the inventory also.<BR><BR></LI>
+
+	<LI><B>Shipping and Receiving:</B> Handles the shipping of orders to customers and the receiving of orders from suppliers (which originate from the order entry program). This application must do all the inventory management necessary for stock keeping.<BR><BR></LI>
+
+	<LI><B>Catalog:</B> Used to search titles, authors, keywords, International Standard Book Number (ISBN), and so on, and is also used by the other applications for checking stock on hand.</LI>
+</UL>
+
+<P>While not much more is built into Phase 1, subsequent phases see enhancements to this functionality.</P>
+
+<H2><A NAME="dw1intro_layers"></A>The MSDN Sample: Duwamish Books</H2>
+
+<P>Key to this sample is an understanding of the various layers employed by most user interface–based, data processing applications:
+
+<UL type=disc>
+	<LI>A presentation, or user interface, layer with which the user interacts with the application.<BR><BR></LI>
+
+	<LI>A business rules layer that contains the rules of how the user interacts with and manipulates the data via a data access layer. This layer might contain other layers as sublayers.<BR><BR></LI>
+
+	<LI>A data access layer that programmatically allows the business rules access to the stored data.</LI>
+</UL>
+
+<P>With this sample, we demonstrate not only how to write a good desktop (Phase 1) sample, but also how to migrate such an application to other equally valid business scenarios. Phase 2 expands to a two-tier model and Phase 3 to a three-tier application model. Phase 4 (the Web) highlights the issues involved in designing an <I>n</I>-tier distributed application.</P>
+
+<P>Figure 1 illustrates these architectural models.</P>
+
+<P><img src="dw1intro1.jpg" ALT="" BORDER=0 WIDTH=600 HEIGHT=310></P>
+
+<P class=label><B>Figure 1. The migration path</B></P>
+
+<H4><A HREF="http://msdn.microsoft.com/library/techart/d1root.htm" target="_blank">Phase 1</A> <img src="../../images/leave-site.gif" width=17 height=11 alt="" border="0">: Classic </H4>
+
+<P>In the classic model, note how all layers are held within the application itself. This architecture would be very awkward to maintain in a large-scale environment unless extreme care was taken to fully encapsulate or modularize the code. Because Phase 1 of the Duwamish Books sample focuses on a small retail operation, this type of design is perfectly acceptable. It's easy to develop and, in the limited environment of a single retail outlet, easy to maintain.</P>
+
+<P>In Phase 1 we deliver the basic functionality and documentation of the code and design issues.</P>
+
+<H4><A HREF="http://msdn.microsoft.com/library/techart/d2root.htm" target="_blank">Phase 2</A> <img src="../../images/leave-site.gif" width=17 height=11 alt="" border="0">: Two-tier</H4>
+
+<P>Phase 2 moves to a two-tier design, as we break out the data access code into its own layer. By breaking out this layer, we make multiple-user access to the data much easier to work with. The developer does not have to worry about record locking, or shared data, because all data access is encapsulated and controlled within the new tier.</P>
+
+<H4><A HREF="http://msdn.microsoft.com/library/techart/d3root.htm" target="_blank">Phase 3</A> <img src="../../images/leave-site.gif" width=17 height=11 alt="" border="0"> and <A HREF="http://msdn.microsoft.com/library/techart/d35root.htm" target="_blank">Phase 3.5</A> <img src="../../images/leave-site.gif" width=17 height=11 alt="" border="0">: Logical three-tier and physical three-tier </H4>
+
+<P>The business rules layer contains not only rules that determine what to do with data, but also how and when to do it. For an application to become scalable, it is often necessary to split the business rules layer into two separate layers: the client-side business logic, which we call <I>workflow</I>, and the server-side business logic. Although we describe these layers as client and server–side, the actual physical implementations can vary. Generally, workflow rules govern user input and other processes on the client, while business logic controls the manipulation and flow of data on the server.</P>
+
+<P>Phase 3 of the Duwamish Books sample breaks out the business logic into a COM component to create a <I>logical</I> three-tier application. Our second step in creating a three-tier application is to provide a <I>physical</I> implementation of the architecture. To distribute the application across a number of computers, we implement Microsoft Transaction Server in Phase 3.5. The application becomes easier to maintain and distribute, as a change to the business rules affects a smaller component, not the entire application. This involves some fairly lengthy analysis because the business rules in Phase 1 were deliberately not encapsulated.</P>
+
+<H4><A HREF="http://msdn.microsoft.com/library/techart/d4root.htm" target="_blank">Phase 4</A> <img src="../../images/leave-site.gif" width=17 height=11 alt="" border="0">: A Web-based application</H4>
+
+<P>Phase 4 of the Duwamish Books sample is the culmination of the migration from a desktop model to a distributed <I>n</I>-tier model implemented as a Web application. In Phase 4, we offer three client types aimed at different browser types. We also break out the workflow logic from the client application. This logic is now implemented through a combination of ASP script, some client-side processing (depending on the client type), and a COM component. The Workflow component converts ADO Recordsets it receives from the Business Logic Layer component into XML data, which is, in turn, converted into HTML for presentation.</P>
+
+<P>Phase 4 documents the benefits, architecture, and implementation issues relating to the migration of a three-tier application to a Web-based application.</P>
+
+<H2>Conclusion</H2>
+
+<P>Duwamish Books may be a fictitious company but the design, development, and deployment issues raised throughout the four phases of the project are not. We will hopefully expose and clarify these issues for you.</P>
+
+<P>Feel free to send us e-mail with your questions, comments, or feedback to <A HREF="mailto:duwamish@microsoft.com">duwamish@microsoft.com</A>.</P>
+
+<!--CONTENT END-->
+
+
+<P>&nbsp;</P>
+        </TD>
+        <TD VALIGN="top" WIDTH="15">&nbsp;</TD>
+    </TR>
+
+
+
+     
+    
+    <TR>
+        <TD VALIGN="top">&nbsp;</TD>
+        <TD VALIGN="top">
+        <FONT FACE="Verdana, Arial, Helvetica"
+        SIZE="1">&#169; 2000 Microsoft
+        Corporation. All rights reserved. Terms of Use.</FONT> 
+            <P></P>
+        </TD>
+        <TD VALIGN="top">&nbsp;</TD>
+    </TR>
+</TABLE>
+</BODY>
+</HTML>

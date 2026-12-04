@@ -1,0 +1,1521 @@
+<HTML>
+<HEAD>
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso-8859-1">
+<META NAME="MS.LOCALE" CONTENT="EN-US">
+<TITLE>Microsoft Windows DNA XML Resource Kit Volume 2: Windows DNA Technical Articles</TITLE>
+<LINK REL=STYLESHEET TYPE="text/css" HREF="../../css/ie4.css">
+</HEAD>
+
+<BODY BGCOLOR="#FFFFFF" TEXT="#000000" LEFTMARGIN=0 TOPMARGIN=0>
+
+<TABLE WIDTH="100%" BORDER="0" CELLSPACING="0" CELLPADDING="0" VALIGN="TOP">
+    <TR>
+        <TD VALIGN="top" WIDTH="23">
+		<IMG ALT="" BORDER=0 HEIGHT=1 SRC="../../images/ts.gif" WIDTH=23></TD>
+	<TD>
+<H1><A NAME="windnadesign_step6"></A>Step 6: Create the User Interface</H1>
+<P>&nbsp;</P>
+<!--CONTENT START-->
+
+
+
+ 
+
+
+
+<P>The specific details involved in creating the user interface for a DNA application will undoubtedly vary from application to application, depending on the individual application, and how the user interface will ultimately be generated (for example, dynamic HTML, Win32, HTML 3.2, and so on). However, the process typically involves:
+
+<UL type=disc>
+	<LI>Designing each form.<BR><BR></LI>
+
+	<LI>Providing controlled interaction between emissaries and the various form elements.</LI>
+</UL>
+
+<H2>Design Each Form</H2>
+
+<P>Nowadays, users typically interact with applications using a variety of visual elements, including command buttons, text boxes, and option buttons that are part of a single form, although an application may have any number of forms. Developers design forms by adding and positioning the various visual elements that users will use to interact with their application. Because most users view the user interface as the entire application, form design is extremely important.</P>
+
+<P><B>To design the forms used by the DNA PurchaseOrder application</B>
+
+<OL>
+	<LI>Start Visual Basic if it's not already running.<BR><BR></LI>
+
+	<LI>From the <B>File</B> menu, select <B>New Project</B> and choose new <B>Standard EXE</B>.<BR><BR></LI>
+
+	<LI>Rename the project to <B>POVBClient</B> by selecting <B>Project1 Properties</B> from the <B>Project </B>menu, and typing <I>POVBClient</I> in the <B>Project Name</B> text box.<BR><BR></LI>
+
+	<LI>Include a reference to <B>POEmissaries</B> by selecting <B>References</B> from the <B>Project</B> menu, and placing a check mark next to <B>POEmissaries</B> in the <B>Available References</B> list box.<BR><BR></LI>
+
+	<LI>Select <B>Components</B> from the <B>Project</B> menu, and place a check mark next to <B>Microsoft Windows Common Controls 6.0</B> (c:\winnt\system32\mscomctl.ocx) in the list box on the <B>Controls</B> tab. <BR><BR></LI>
+
+	<LI>Create six additional forms (for a total of seven) and name them <B>frmPurchaseOrderManagement</B>,<B> frmPurchaseOrderDetailed</B>,<B> frmInventorySelection</B>,<B> frmInventoryManagement</B>,<B> frmInventoryDetailed</B>,<B> frmAccountDetailed</B>, and <B>frmAccountManagement</B>.<BR><BR></LI>
+
+	<LI>Design each form as follows.</LI>
+</OL>
+
+<H4>frmPurchaseOrderManagement</H4>
+
+<P><img src="windnadesign18.gif" ALT="" BORDER=0 width=405 height=264></P>
+
+<P class=label><B>Figure 18. The design of the frmPurchaseOrderManagement form</B></P>
+
+<P>The frmPurchaseOrderManagement form allows users to perform purchase order management functions, and is configured as shown in Table 19.</P>
+
+<P class=label><B>Table 19. The frmPurchaseOrderManagement Form Configuration</B></P>
+
+<TABLE border=1 cellpadding=5 cols=3 frame=below rules=rows>
+
+<TR VALIGN="top">
+<td class=label width=30%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2"><B>Object</B></FONT></TD>
+<td class=label width=32%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2"><B>Property</B></FONT></TD>
+<td class=label width=38%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2"><B>Setting</B></FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=30%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Form</FONT></TD>
+<td width=32%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">BorderStyle</FONT></TD>
+<td width=38%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">1 – Fixed Single</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=30%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">  </FONT></TD>
+<td width=32%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Caption</FONT></TD>
+<td width=38%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">DNA Purchase Order</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=30%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">  </FONT></TD>
+<td width=32%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">MaxButton</FONT></TD>
+<td width=38%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">0 - False</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=30%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">  </FONT></TD>
+<td width=32%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">StartUpPosition</FONT></TD>
+<td width=38%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">1 – CenterOwner</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=30%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">CommandButton</FONT></TD>
+<td width=32%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Name</FONT></TD>
+<td width=38%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">cmdCancel</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=30%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">  </FONT></TD>
+<td width=32%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Caption</FONT></TD>
+<td width=38%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Cancel Order</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=30%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">  </FONT></TD>
+<td width=32%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Enabled</FONT></TD>
+<td width=38%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">0 - False</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=30%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">CommandButton</FONT></TD>
+<td width=32%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Name</FONT></TD>
+<td width=38%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">cmdCreate</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=30%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">  </FONT></TD>
+<td width=32%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Caption</FONT></TD>
+<td width=38%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Create...</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=30%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">CommandButton</FONT></TD>
+<td width=32%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Name</FONT></TD>
+<td width=38%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">cmdDestroy</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=30%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">  </FONT></TD>
+<td width=32%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Caption</FONT></TD>
+<td width=38%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Destroy</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=30%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">  </FONT></TD>
+<td width=32%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Enabled</FONT></TD>
+<td width=38%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">0 - False</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=30%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">CommandButton</FONT></TD>
+<td width=32%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Name</FONT></TD>
+<td width=38%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">cmdModify</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=30%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">  </FONT></TD>
+<td width=32%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Caption</FONT></TD>
+<td width=38%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Modify</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=30%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">  </FONT></TD>
+<td width=32%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Default</FONT></TD>
+<td width=38%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">-1 - True</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=30%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">  </FONT></TD>
+<td width=32%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Enabled</FONT></TD>
+<td width=38%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">0 - False</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=30%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">ListView</FONT></TD>
+<td width=32%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Name</FONT></TD>
+<td width=38%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">lvInventory</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=30%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">  </FONT></TD>
+<td width=32%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">View</FONT></TD>
+<td width=38%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">3 – lvwReport</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=30%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">  </FONT></TD>
+<td width=32%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">LabelEdit</FONT></TD>
+<td width=38%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">1 – Manual</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=30%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">  </FONT></TD>
+<td width=32%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">FullRowSelect</FONT></TD>
+<td width=38%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">-1 – True</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=30%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">  </FONT></TD>
+<td width=32%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">ColumnHeader(1)</FONT></TD>
+<td width=38%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Order #</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=30%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">  </FONT></TD>
+<td width=32%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">ColumnHeader(2)</FONT></TD>
+<td width=38%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Account #</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=30%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">  </FONT></TD>
+<td width=32%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">ColumnHeader(3)</FONT></TD>
+<td width=38%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Date Ordered</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=30%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Menu</FONT></TD>
+<td width=32%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Name</FONT></TD>
+<td width=38%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">mnuFile</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=30%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">  </FONT></TD>
+<td width=32%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Caption</FONT></TD>
+<td width=38%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">&amp;File</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=30%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Menu</FONT></TD>
+<td width=32%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Name</FONT></TD>
+<td width=38%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">MnuFileExit</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=30%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">  </FONT></TD>
+<td width=32%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Caption</FONT></TD>
+<td width=38%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">E&amp;xit</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=30%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Menu</FONT></TD>
+<td width=32%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Name</FONT></TD>
+<td width=38%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">MnuManage</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=30%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">  </FONT></TD>
+<td width=32%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Caption</FONT></TD>
+<td width=38%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">&amp;Manage</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=30%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Menu</FONT></TD>
+<td width=32%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Name</FONT></TD>
+<td width=38%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">MnuManageAccounts</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=30%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">  </FONT></TD>
+<td width=32%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Caption</FONT></TD>
+<td width=38%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">&amp;Accounts...</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=30%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Menu</FONT></TD>
+<td width=32%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Name</FONT></TD>
+<td width=38%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">MnuManageInventory</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=30%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">  </FONT></TD>
+<td width=32%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Caption</FONT></TD>
+<td width=38%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">&amp;Inventory...</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=30%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Menu</FONT></TD>
+<td width=32%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Name</FONT></TD>
+<td width=38%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">MnuView</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=30%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">  </FONT></TD>
+<td width=32%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Caption</FONT></TD>
+<td width=38%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">&amp;View</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=30%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Menu</FONT></TD>
+<td width=32%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Name</FONT></TD>
+<td width=38%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">MnuViewOptions</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=30%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">  </FONT></TD>
+<td width=32%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Caption</FONT></TD>
+<td width=38%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">&amp;Options...</FONT></TD>
+</TR>
+</TABLE><BR>
+
+<H3>frmPurchaseOrderDetailed</H3>
+
+<P><img src="windnadesign19.gif" ALT="" BORDER=0 width=418 height=381></P>
+
+<P class=label><B>Figure 19. The design of the frmPurchaseOrderDetailed form</B></P>
+
+<P>The frmPurchaseOrderDetailed form allows users to display detailed purchase order information, and is configured as shown in Table 20.</P>
+
+<P class=label><B>Table 20. The frmPurchaseOrderDetailed Form Configuration</B></P>
+
+<TABLE border=1 cellpadding=5 cols=3 frame=below rules=rows>
+
+<TR VALIGN="top">
+<td class=label width=24%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2"><B>Object</B></FONT></TD>
+<td class=label width=26%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2"><B>Property</B></FONT></TD>
+<td class=label width=50%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2"><B>Setting</B></FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=24%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Form</FONT></TD>
+<td width=26%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">BorderStyle</FONT></TD>
+<td width=50%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">3 – Fixed Dialog</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=24%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">  </FONT></TD>
+<td width=26%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Caption</FONT></TD>
+<td width=50%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Detailed Purchase Order Information</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=24%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">  </FONT></TD>
+<td width=26%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">StartUpPosition</FONT></TD>
+<td width=50%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">1 - CenterOwner</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=24%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Frame</FONT></TD>
+<td width=26%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Caption</FONT></TD>
+<td width=50%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Items Ordered</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=24%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Frame</FONT></TD>
+<td width=26%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Caption</FONT></TD>
+<td width=50%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Shipping Information</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=24%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Frame</FONT></TD>
+<td width=26%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Caption</FONT></TD>
+<td width=50%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Payment Information</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=24%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Label</FONT></TD>
+<td width=26%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Name</FONT></TD>
+<td width=50%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Label1</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=24%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">  </FONT></TD>
+<td width=26%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Caption</FONT></TD>
+<td width=50%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Purchase Order</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=24%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">  </FONT></TD>
+<td width=26%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Alignment</FONT></TD>
+<td width=50%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">2 - Center</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=24%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Label</FONT></TD>
+<td width=26%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Caption</FONT></TD>
+<td width=50%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">FirstName</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=24%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Label</FONT></TD>
+<td width=26%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Caption</FONT></TD>
+<td width=50%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">LastName</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=24%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Label</FONT></TD>
+<td width=26%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Caption</FONT></TD>
+<td width=50%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Address</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=24%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Label</FONT></TD>
+<td width=26%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Caption</FONT></TD>
+<td width=50%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">City</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=24%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Label</FONT></TD>
+<td width=26%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Caption</FONT></TD>
+<td width=50%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">State</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=24%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Label</FONT></TD>
+<td width=26%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Caption</FONT></TD>
+<td width=50%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">ZIP</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=24%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Label</FONT></TD>
+<td width=26%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Caption</FONT></TD>
+<td width=50%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Phone</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=24%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Label</FONT></TD>
+<td width=26%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Caption</FONT></TD>
+<td width=50%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">E-mail</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=24%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Label</FONT></TD>
+<td width=26%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Caption</FONT></TD>
+<td width=50%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">SubTotal</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=24%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Label</FONT></TD>
+<td width=26%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Caption</FONT></TD>
+<td width=50%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Shipping</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=24%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Label</FONT></TD>
+<td width=26%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Name</FONT></TD>
+<td width=50%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">lblTaxRate</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=24%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">  </FONT></TD>
+<td width=26%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Caption</FONT></TD>
+<td width=50%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Tax 000.000 %</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=24%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Label</FONT></TD>
+<td width=26%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Caption</FONT></TD>
+<td width=50%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Total</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=24%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Label</FONT></TD>
+<td width=26%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Caption</FONT></TD>
+<td width=50%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Charge Account #</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=24%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Label</FONT></TD>
+<td width=26%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Caption</FONT></TD>
+<td width=50%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">  </FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=24%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">  </FONT></TD>
+<td width=26%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Name</FONT></TD>
+<td width=50%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">lblSubTotal</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=24%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Label</FONT></TD>
+<td width=26%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Caption</FONT></TD>
+<td width=50%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">  </FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=24%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">  </FONT></TD>
+<td width=26%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Name</FONT></TD>
+<td width=50%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">lblShipping</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=24%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Label</FONT></TD>
+<td width=26%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Caption</FONT></TD>
+<td width=50%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">  </FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=24%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">  </FONT></TD>
+<td width=26%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Name</FONT></TD>
+<td width=50%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">lblTax</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=24%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Label</FONT></TD>
+<td width=26%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Caption</FONT></TD>
+<td width=50%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">  </FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=24%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">  </FONT></TD>
+<td width=26%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Name</FONT></TD>
+<td width=50%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">lblTotal</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=24%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">TextBox</FONT></TD>
+<td width=26%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Name</FONT></TD>
+<td width=50%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">txtAddressLine1</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=24%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">TextBox</FONT></TD>
+<td width=26%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Name</FONT></TD>
+<td width=50%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">txtAddressLine2</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=24%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">TextBox</FONT></TD>
+<td width=26%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Name</FONT></TD>
+<td width=50%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">txtCity</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=24%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">TextBox</FONT></TD>
+<td width=26%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Name</FONT></TD>
+<td width=50%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">txtEmail</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=24%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">TextBox</FONT></TD>
+<td width=26%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Name</FONT></TD>
+<td width=50%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">txtFirstName</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=24%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">TextBox</FONT></TD>
+<td width=26%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Name</FONT></TD>
+<td width=50%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">txtLastName</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=24%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">TextBox</FONT></TD>
+<td width=26%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Name</FONT></TD>
+<td width=50%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">txtPhone</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=24%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">TextBox</FONT></TD>
+<td width=26%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Name</FONT></TD>
+<td width=50%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">txtState</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=24%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">TextBox</FONT></TD>
+<td width=26%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Name</FONT></TD>
+<td width=50%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">txtZip</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=24%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">TextBox</FONT></TD>
+<td width=26%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Name</FONT></TD>
+<td width=50%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">txtAccountID</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=24%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">CommandButton</FONT></TD>
+<td width=26%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Name</FONT></TD>
+<td width=50%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">cmdCancel</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=24%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">  </FONT></TD>
+<td width=26%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Caption</FONT></TD>
+<td width=50%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Cancel</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=24%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">  </FONT></TD>
+<td width=26%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">CausesValidation</FONT></TD>
+<td width=50%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">0 - False</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=24%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">  </FONT></TD>
+<td width=26%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Cancel</FONT></TD>
+<td width=50%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">-1 - True</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=24%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">CommandButton</FONT></TD>
+<td width=26%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Name</FONT></TD>
+<td width=50%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">cmdDone</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=24%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">  </FONT></TD>
+<td width=26%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Caption</FONT></TD>
+<td width=50%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Done</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=24%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">  </FONT></TD>
+<td width=26%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">CausesValidation</FONT></TD>
+<td width=50%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">0 - False</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=24%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">CommandButton</FONT></TD>
+<td width=26%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Name</FONT></TD>
+<td width=50%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">cmdAdd</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=24%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">  </FONT></TD>
+<td width=26%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Caption</FONT></TD>
+<td width=50%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Add...</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=24%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">  </FONT></TD>
+<td width=26%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">CausesValidation</FONT></TD>
+<td width=50%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">0 - False</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=24%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">CommandButton</FONT></TD>
+<td width=26%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Name</FONT></TD>
+<td width=50%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">cmdRemove</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=24%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">  </FONT></TD>
+<td width=26%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Caption</FONT></TD>
+<td width=50%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Remove</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=24%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">  </FONT></TD>
+<td width=26%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">CausesValidation</FONT></TD>
+<td width=50%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">0 - False</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=24%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">  </FONT></TD>
+<td width=26%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Enabled</FONT></TD>
+<td width=50%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">0 - False</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=24%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">ListView</FONT></TD>
+<td width=26%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Name</FONT></TD>
+<td width=50%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">lvLineItems</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=24%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">  </FONT></TD>
+<td width=26%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">View</FONT></TD>
+<td width=50%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">3 – lvwReport</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=24%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">  </FONT></TD>
+<td width=26%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">LabelEdit</FONT></TD>
+<td width=50%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">1 – Manual</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=24%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">  </FONT></TD>
+<td width=26%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">FullRowSelect</FONT></TD>
+<td width=50%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">-1 – True</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=24%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">  </FONT></TD>
+<td width=26%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">ColumnHeader(1)</FONT></TD>
+<td width=50%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Quantity</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=24%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">  </FONT></TD>
+<td width=26%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">ColumnHeader(2)</FONT></TD>
+<td width=50%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Title</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=24%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">  </FONT></TD>
+<td width=26%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">ColumnHeader(3)</FONT></TD>
+<td width=50%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Price</FONT></TD>
+</TR>
+</TABLE><BR>
+
+<H3>frmInventorySelection</H3>
+
+<P><img src="windnadesign20.gif" ALT="" BORDER=0 width=576 height=224></P>
+
+<P class=label><B>Figure 20. The design of the frmInventorySelection form</B></P>
+
+<P>The frmInventorySelection form allows users to select inventory items for purchase, and is configured as shown in Table 21.</P>
+
+<P class=label><B>Table 21. The frmInventorySelection Form Configuration</B></P>
+
+<TABLE border=1 cellpadding=5 cols=3 frame=below rules=rows>
+
+<TR VALIGN="top">
+<td class=label width=31%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2"><B>Object</B></FONT></TD>
+<td class=label width=33%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2"><B>Property</B></FONT></TD>
+<td class=label width=36%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2"><B>Setting</B></FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=31%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Form</FONT></TD>
+<td width=33%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">BorderStyle</FONT></TD>
+<td width=36%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">3 – Fixed Dialog</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=31%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">  </FONT></TD>
+<td width=33%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Caption</FONT></TD>
+<td width=36%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Inventory Selection</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=31%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">  </FONT></TD>
+<td width=33%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">StartUpPosition</FONT></TD>
+<td width=36%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">1 – CenterOwner</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=31%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">CommandButton</FONT></TD>
+<td width=33%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Name</FONT></TD>
+<td width=36%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">cmdCancel</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=31%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">  </FONT></TD>
+<td width=33%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Caption</FONT></TD>
+<td width=36%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Cancel</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=31%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">  </FONT></TD>
+<td width=33%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Cancel</FONT></TD>
+<td width=36%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">-1 – True</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=31%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">CommandButton</FONT></TD>
+<td width=33%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Name</FONT></TD>
+<td width=36%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">cmdDone</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=31%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">  </FONT></TD>
+<td width=33%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Caption</FONT></TD>
+<td width=36%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Done</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=31%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">  </FONT></TD>
+<td width=33%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Default</FONT></TD>
+<td width=36%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">-1 – True</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=31%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">ListView</FONT></TD>
+<td width=33%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Name</FONT></TD>
+<td width=36%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">lvInventory</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=31%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">  </FONT></TD>
+<td width=33%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">View</FONT></TD>
+<td width=36%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">3 – lvwReport</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=31%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">  </FONT></TD>
+<td width=33%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">LabelEdit</FONT></TD>
+<td width=36%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">1 – Manual</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=31%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">  </FONT></TD>
+<td width=33%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">FullRowSelect</FONT></TD>
+<td width=36%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">-1 – True</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=31%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">  </FONT></TD>
+<td width=33%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">ColumnHeader(1)</FONT></TD>
+<td width=36%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Inventory #</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=31%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">  </FONT></TD>
+<td width=33%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">ColumnHeader(2)</FONT></TD>
+<td width=36%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Description</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=31%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">  </FONT></TD>
+<td width=33%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">ColumnHeader(3)</FONT></TD>
+<td width=36%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Price</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=31%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">  </FONT></TD>
+<td width=33%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">ColumnHeader(4)</FONT></TD>
+<td width=36%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Quantity on Hand</FONT></TD>
+</TR>
+</TABLE><BR>
+
+<H3>frmInventoryManagement</H3>
+
+<P><img src="windnadesign21.gif" ALT="" BORDER=0 width=577 height=225></P>
+
+<P class=label><B>Figure 21.</B> <B>The design of the frmInventoryManagement form</B></P>
+
+<P>The frmInventoryManagement form allows users to perform inventory management functions, and is configured as shown in Table 22.</P>
+
+<P class=label><B>Table 22. The frmInventoryManagement Form Configuration</B></P>
+
+<TABLE border=1 cellpadding=5 cols=3 frame=below rules=rows>
+
+<TR VALIGN="top">
+<td class=label width=29%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2"><B>Object</B></FONT></TD>
+<td class=label width=31%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2"><B>Property</B></FONT></TD>
+<td class=label width=40%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2"><B>Setting</B></FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=29%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Form</FONT></TD>
+<td width=31%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">BorderStyle</FONT></TD>
+<td width=40%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">3 – Fixed Dialog</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=29%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">  </FONT></TD>
+<td width=31%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Caption</FONT></TD>
+<td width=40%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Inventory Management</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=29%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">  </FONT></TD>
+<td width=31%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">StartUpPosition</FONT></TD>
+<td width=40%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">1 – CenterOwner</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=29%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">CommandButton</FONT></TD>
+<td width=31%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Name</FONT></TD>
+<td width=40%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">cmdClose</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=29%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">  </FONT></TD>
+<td width=31%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Caption</FONT></TD>
+<td width=40%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Cancel</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=29%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">  </FONT></TD>
+<td width=31%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Cancel</FONT></TD>
+<td width=40%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">-1 – True</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=29%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">CommandButton</FONT></TD>
+<td width=31%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Name</FONT></TD>
+<td width=40%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">cmdCreate</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=29%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">  </FONT></TD>
+<td width=31%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Caption</FONT></TD>
+<td width=40%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Create...</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=29%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">CommandButton</FONT></TD>
+<td width=31%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Name</FONT></TD>
+<td width=40%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">cmdDestroy</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=29%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">  </FONT></TD>
+<td width=31%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Caption</FONT></TD>
+<td width=40%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Destroy</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=29%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">  </FONT></TD>
+<td width=31%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Enabled</FONT></TD>
+<td width=40%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">0 – False</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=29%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">CommandButton</FONT></TD>
+<td width=31%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Name</FONT></TD>
+<td width=40%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">cmdModify</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=29%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">  </FONT></TD>
+<td width=31%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Caption</FONT></TD>
+<td width=40%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Modify</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=29%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">  </FONT></TD>
+<td width=31%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Default</FONT></TD>
+<td width=40%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">-1 – True</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=29%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">  </FONT></TD>
+<td width=31%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Enabled</FONT></TD>
+<td width=40%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">0 – False</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=29%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">ListView</FONT></TD>
+<td width=31%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Name</FONT></TD>
+<td width=40%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">lvInventory</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=29%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">  </FONT></TD>
+<td width=31%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">View</FONT></TD>
+<td width=40%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">3 – lvwReport</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=29%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">  </FONT></TD>
+<td width=31%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">LabelEdit</FONT></TD>
+<td width=40%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">1 – Manual</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=29%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">  </FONT></TD>
+<td width=31%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">FullRowSelect</FONT></TD>
+<td width=40%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">-1 – True</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=29%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">  </FONT></TD>
+<td width=31%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">ColumnHeader(1)</FONT></TD>
+<td width=40%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Inventory #</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=29%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">  </FONT></TD>
+<td width=31%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">ColumnHeader(2)</FONT></TD>
+<td width=40%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Description</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=29%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">  </FONT></TD>
+<td width=31%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">ColumnHeader(3)</FONT></TD>
+<td width=40%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Price</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=29%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">  </FONT></TD>
+<td width=31%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">ColumnHeader(4)</FONT></TD>
+<td width=40%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Quantity on Hand</FONT></TD>
+</TR>
+</TABLE><BR>
+
+<H3>frmInventoryDetailed</H3>
+
+<P><img src="windnadesign22.gif" ALT="" BORDER=0 width=484 height=151></P>
+
+<P class=label><B>Figure 22. The design of the frmInventoryDetailed form</B></P>
+
+<P>The frmInventoryDetailed form allows users to display detailed inventory item information, and is configured as shown in Table 23.</P>
+
+<P class=label><B>Table 23. The frmInventoryDetailed Form Configuration</B></P>
+
+<TABLE border=1 cellpadding=5 cols=3 frame=below rules=rows>
+
+<TR VALIGN="top">
+<td class=label width=26%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2"><B>Object</B></FONT></TD>
+<td class=label width=28%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2"><B>Property</B></FONT></TD>
+<td class=label width=46%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2"><B>Setting</B></FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=26%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Form</FONT></TD>
+<td width=28%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">BorderStyle</FONT></TD>
+<td width=46%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">3 – Fixed Dialog</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=26%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">  </FONT></TD>
+<td width=28%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Caption</FONT></TD>
+<td width=46%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Detailed Inventory Information</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=26%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">  </FONT></TD>
+<td width=28%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">StartUpPosition</FONT></TD>
+<td width=46%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">1 – CenterOwner</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=26%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Label</FONT></TD>
+<td width=28%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Name</FONT></TD>
+<td width=46%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Label1</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=26%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">  </FONT></TD>
+<td width=28%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Caption</FONT></TD>
+<td width=46%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Inventory</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=26%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">  </FONT></TD>
+<td width=28%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Alignment</FONT></TD>
+<td width=46%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">2 – Center</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=26%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Label</FONT></TD>
+<td width=28%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Caption</FONT></TD>
+<td width=46%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Description</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=26%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Label</FONT></TD>
+<td width=28%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Caption</FONT></TD>
+<td width=46%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Price</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=26%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Label</FONT></TD>
+<td width=28%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Caption</FONT></TD>
+<td width=46%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Quantity on Hand</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=26%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">TextBox</FONT></TD>
+<td width=28%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Name</FONT></TD>
+<td width=46%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">txtDescription</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=26%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">TextBox</FONT></TD>
+<td width=28%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Name</FONT></TD>
+<td width=46%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">txtPrice</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=26%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">TextBox</FONT></TD>
+<td width=28%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Name</FONT></TD>
+<td width=46%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">txtQOH</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=26%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">CommandButton</FONT></TD>
+<td width=28%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Name</FONT></TD>
+<td width=46%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">cmdCancel</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=26%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">  </FONT></TD>
+<td width=28%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Caption</FONT></TD>
+<td width=46%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Cancel</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=26%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">  </FONT></TD>
+<td width=28%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">CausesValidation</FONT></TD>
+<td width=46%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">0 – False</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=26%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">  </FONT></TD>
+<td width=28%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Cancel</FONT></TD>
+<td width=46%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">-1 – True</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=26%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">CommandButton</FONT></TD>
+<td width=28%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Name</FONT></TD>
+<td width=46%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">cmdDone</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=26%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">  </FONT></TD>
+<td width=28%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Caption</FONT></TD>
+<td width=46%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Done</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=26%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">  </FONT></TD>
+<td width=28%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">CausesValidation</FONT></TD>
+<td width=46%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">0 – False</FONT></TD>
+</TR>
+</TABLE><BR>
+
+<H3>frmAccountManagement</H3>
+
+<P><img src="windnadesign23.gif" ALT="" BORDER=0 width=577 height=225></P>
+
+<P class=label><B>Figure 23. The design of the frmAccountManagement form</B></P>
+
+<P>The frmAccountManagement form allows users to perform account management functions, and is configured as shown in Table 24.</P>
+
+<P class=label><B>Table 24. The frmAccountManagement Form Configuration</B></P>
+
+<TABLE border=1 cellpadding=5 cols=3 frame=below rules=rows>
+
+<TR VALIGN="top">
+<td class=label width=30%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2"><B>Object</B></FONT></TD>
+<td class=label width=32%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2"><B>Property</B></FONT></TD>
+<td class=label width=38%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2"><B>Setting</B></FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=30%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Form</FONT></TD>
+<td width=32%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">BorderStyle</FONT></TD>
+<td width=38%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">3 – Fixed Dialog</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=30%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">  </FONT></TD>
+<td width=32%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Caption</FONT></TD>
+<td width=38%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Account Management</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=30%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">  </FONT></TD>
+<td width=32%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">StartUpPosition</FONT></TD>
+<td width=38%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">1 - CenterOwner</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=30%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">CommandButton</FONT></TD>
+<td width=32%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Name</FONT></TD>
+<td width=38%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">cmdClose</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=30%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">  </FONT></TD>
+<td width=32%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Caption</FONT></TD>
+<td width=38%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Close</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=30%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">  </FONT></TD>
+<td width=32%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Cancel</FONT></TD>
+<td width=38%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">-1 - True</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=30%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">CommandButton</FONT></TD>
+<td width=32%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Name</FONT></TD>
+<td width=38%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">cmdCreate</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=30%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">  </FONT></TD>
+<td width=32%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Caption</FONT></TD>
+<td width=38%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Create...</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=30%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">CommandButton</FONT></TD>
+<td width=32%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Name</FONT></TD>
+<td width=38%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">cmdDestroy</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=30%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">  </FONT></TD>
+<td width=32%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Caption</FONT></TD>
+<td width=38%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Destroy</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=30%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">  </FONT></TD>
+<td width=32%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Enabled</FONT></TD>
+<td width=38%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">0 - False</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=30%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">CommandButton</FONT></TD>
+<td width=32%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Name</FONT></TD>
+<td width=38%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">cmdModify</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=30%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">  </FONT></TD>
+<td width=32%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Caption</FONT></TD>
+<td width=38%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Modify</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=30%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">  </FONT></TD>
+<td width=32%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Default</FONT></TD>
+<td width=38%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">-1 - True</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=30%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">  </FONT></TD>
+<td width=32%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Enabled</FONT></TD>
+<td width=38%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">0 - False</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=30%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">ListView</FONT></TD>
+<td width=32%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Name</FONT></TD>
+<td width=38%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">lvAccounts</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=30%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">  </FONT></TD>
+<td width=32%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">View</FONT></TD>
+<td width=38%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">3 - lvwReport</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=30%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">  </FONT></TD>
+<td width=32%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">LabelEdit</FONT></TD>
+<td width=38%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">1 - Manual</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=30%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">  </FONT></TD>
+<td width=32%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">FullRowSelect</FONT></TD>
+<td width=38%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">-1 - True</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=30%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">  </FONT></TD>
+<td width=32%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">ColumnHeader(1)</FONT></TD>
+<td width=38%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Account #</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=30%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">  </FONT></TD>
+<td width=32%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">ColumnHeader(2)</FONT></TD>
+<td width=38%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Owner</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=30%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">  </FONT></TD>
+<td width=32%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">ColumnHeader(3)</FONT></TD>
+<td width=38%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Balance</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=30%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">  </FONT></TD>
+<td width=32%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">ColumnHeader(4)</FONT></TD>
+<td width=38%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Available Credit</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=30%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">  </FONT></TD>
+<td width=32%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">ColumnHeader(5)</FONT></TD>
+<td width=38%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Credit Limit</FONT></TD>
+</TR>
+</TABLE><BR>
+
+<H3>frmAccountDetailed</H3>
+
+<P><img src="windnadesign24.gif" ALT="" BORDER=0></P>
+
+<P class=label><B>Figure 24. The design of the frmAccountDetailed form</B></P>
+
+<P>The frmAccountDetailed form allows users to display detailed account information, and is configured as shown in Table 25.</P>
+
+<P class=label><B>Table 25. The frmAccountDetailed Form Configuration</B></P>
+
+<TABLE border=1 cellpadding=5 cols=3 frame=below rules=rows>
+
+<TR VALIGN="top">
+<td class=label width=27%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2"><B>Object</B></FONT></TD>
+<td class=label width=28%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2"><B>Property</B></FONT></TD>
+<td class=label width=45%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2"><B>Setting</B></FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=27%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Form</FONT></TD>
+<td width=28%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">BorderStyle</FONT></TD>
+<td width=45%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">3 – Fixed Dialog</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=27%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">  </FONT></TD>
+<td width=28%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Caption</FONT></TD>
+<td width=45%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Detailed Account Information</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=27%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">  </FONT></TD>
+<td width=28%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">StartUpPosition</FONT></TD>
+<td width=45%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">1 - CenterOwner</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=27%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Label</FONT></TD>
+<td width=28%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Name</FONT></TD>
+<td width=45%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Label1</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=27%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">  </FONT></TD>
+<td width=28%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Caption</FONT></TD>
+<td width=45%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Account</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=27%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">  </FONT></TD>
+<td width=28%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Alignment</FONT></TD>
+<td width=45%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">2 - Center</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=27%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Label</FONT></TD>
+<td width=28%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Caption</FONT></TD>
+<td width=45%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">FirstName</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=27%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Label</FONT></TD>
+<td width=28%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Caption</FONT></TD>
+<td width=45%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">LastName</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=27%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Label</FONT></TD>
+<td width=28%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Caption</FONT></TD>
+<td width=45%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Address</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=27%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Label</FONT></TD>
+<td width=28%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Caption</FONT></TD>
+<td width=45%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">City</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=27%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Label</FONT></TD>
+<td width=28%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Caption</FONT></TD>
+<td width=45%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">State</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=27%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Label</FONT></TD>
+<td width=28%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Caption</FONT></TD>
+<td width=45%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">ZIP</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=27%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Label</FONT></TD>
+<td width=28%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Caption</FONT></TD>
+<td width=45%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Phone</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=27%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Label</FONT></TD>
+<td width=28%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Caption</FONT></TD>
+<td width=45%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">E-mail</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=27%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Label</FONT></TD>
+<td width=28%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Caption</FONT></TD>
+<td width=45%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Balance</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=27%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Label</FONT></TD>
+<td width=28%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Caption</FONT></TD>
+<td width=45%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Limit</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=27%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">TextBox</FONT></TD>
+<td width=28%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Name</FONT></TD>
+<td width=45%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">txtAddressLine1</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=27%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">TextBox</FONT></TD>
+<td width=28%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Name</FONT></TD>
+<td width=45%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">txtAddressLine2</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=27%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">TextBox</FONT></TD>
+<td width=28%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Name</FONT></TD>
+<td width=45%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">txtBalance</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=27%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">TextBox</FONT></TD>
+<td width=28%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Name</FONT></TD>
+<td width=45%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">txtCity</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=27%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">TextBox</FONT></TD>
+<td width=28%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Name</FONT></TD>
+<td width=45%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">txtEmail</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=27%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">TextBox</FONT></TD>
+<td width=28%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Name</FONT></TD>
+<td width=45%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">txtFirstName</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=27%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">TextBox</FONT></TD>
+<td width=28%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Name</FONT></TD>
+<td width=45%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">txtLastName</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=27%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">TextBox</FONT></TD>
+<td width=28%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Name</FONT></TD>
+<td width=45%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">txtLimit</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=27%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">TextBox</FONT></TD>
+<td width=28%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Name</FONT></TD>
+<td width=45%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">txtPhone</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=27%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">TextBox</FONT></TD>
+<td width=28%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Name</FONT></TD>
+<td width=45%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">txtState</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=27%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">TextBox</FONT></TD>
+<td width=28%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Name</FONT></TD>
+<td width=45%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">txtZIP</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=27%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">CommandButton</FONT></TD>
+<td width=28%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Name</FONT></TD>
+<td width=45%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">cmdCancel</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=27%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">  </FONT></TD>
+<td width=28%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Caption</FONT></TD>
+<td width=45%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Cancel</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=27%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">  </FONT></TD>
+<td width=28%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">CausesValidation</FONT></TD>
+<td width=45%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">0 - False</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=27%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">  </FONT></TD>
+<td width=28%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Cancel</FONT></TD>
+<td width=45%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">-1 - True</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=27%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">CommandButton</FONT></TD>
+<td width=28%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Name</FONT></TD>
+<td width=45%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">cmdDone</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=27%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">  </FONT></TD>
+<td width=28%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Caption</FONT></TD>
+<td width=45%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">Done</FONT></TD>
+</TR>
+
+<TR VALIGN="top">
+<td width=27%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">  </FONT></TD>
+<td width=28%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">CausesValidation</FONT></TD>
+<td width=45%><FONT FACE="Verdana, Arial, Helvetica" SIZE="2">0 - False</FONT></TD>
+</TR>
+</TABLE><BR>
+
+<H2>Provide Controlled Interaction Between Emissaries and Form Elements</H2>
+
+<P>Once each form has been created, developers must provide the controlled interaction between emissaries and the various visual elements on each form. This is a process that typically involves writing code of some kind, whether it's Visual Basic, VBScript, C, C++, or Java.</P>
+
+<P class=label><B>To provide controlled interaction between the emissaries and the various form elements of the DNA PurchaseOrder application</B>
+
+<UL type=disc>
+	<LI>Open the code view of the <B>frmPurchaseOrderManagement</B>, <B>frmPurchaseOrderDetailed</B>, <B>frmInventorySelection</B>, <B>frmInventoryManagement</B>, <B>frmInventoryDetailed</B>, <B>frmAccountManagement</B>, and <B>frmAccountDetailed</B> forms, and insert the code in <A HREF="windnadesign_listings.htm#windnadesign_topic54">Listings 54-61</A>.</LI>
+</UL>
+
+<P>Once each form has been completely implemented, save your work, identify the startup object for the <B>POVBClient</B> project by choosing <B>POVBClient Properties</B> from the <B>Project</B> menu and selecting <B>frmPurchaseOrderManagement</B> from the <B>Startup Object</B> drop-down list box, and compile the <B>POVBClient</B> project into <B>POVBClient.exe</B>.</P>
+
+<!--CONTENT END-->
+
+
+<P>&nbsp;</P>
+        </TD>
+        <TD VALIGN="top" WIDTH="15">&nbsp;</TD>
+    </TR>
+
+
+
+     
+    
+    <TR>
+        <TD VALIGN="top">&nbsp;</TD>
+        <TD VALIGN="top">
+        <FONT FACE="Verdana, Arial, Helvetica"
+        SIZE="1">&#169; 2000 Microsoft
+        Corporation. All rights reserved. Terms of Use.</FONT> 
+            <P></P>
+        </TD>
+        <TD VALIGN="top">&nbsp;</TD>
+    </TR>
+</TABLE>
+</BODY>
+</HTML>

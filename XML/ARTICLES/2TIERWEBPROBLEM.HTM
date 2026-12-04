@@ -1,0 +1,282 @@
+<HTML>
+<HEAD>
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso-8859-1">
+<META NAME="MS.LOCALE" CONTENT="EN-US">
+<TITLE>Microsoft Windows DNA XML Resource Kit Volume 2: XML Technical Articles</TITLE>
+<LINK REL=STYLESHEET TYPE="text/css" HREF="../../css/ie4.css">
+</HEAD>
+
+<BODY BGCOLOR="#FFFFFF" TEXT="#000000" LEFTMARGIN=0 TOPMARGIN=0>
+
+<TABLE WIDTH="100%" BORDER="0" CELLSPACING="0" CELLPADDING="0" VALIGN="TOP">
+    <TR>
+        <TD VALIGN="top" WIDTH="23">
+		<IMG ALT="" BORDER=0 HEIGHT=1 SRC="../../images/ts.gif" WIDTH=23></TD>
+	<TD>
+	<!--THIRD LEVEL NAVIGATION START-->
+<!--THIRD LEVEL NAVIGATION END-->
+
+
+
+<H1><A NAME="top">The 2-Tier Web Problem</A></H1>
+<P>&nbsp;</P>
+<!--CONTENT START-->
+
+
+
+<P>Jason Masterman<BR>
+DevelopMentor<br>
+September 1999</P>
+<p>&nbsp;</p>
+
+<P><B>Summary:</B> This article discusses how to solve the problem of mixing data access code and presentation layer code when building Web applications. It describes how to use Visual Basic 6.0 WebClasses and components with eXtensible Markup Language (XML) to build a Web application framework. (7 printed pages) </P>
+
+<P><A href="2TierProblem.exe"><IMG ALT="Download sample code" BORDER="0" HEIGHT="16" WIDTH="16" src="images/icodownl.gif"></A> <A HREF="2TierProblem.exe" TITLE="Download the sample code">Download the sample code for this article.</A></P>
+
+<H2>Two-Tier Web Applications</H2>
+
+<P>Developing well-designed, maintainable Web applications requires a tremendous amount of planning and effort. Many Web development tools available today promote rapid development of poorly designed, spaghetti code applications. It's not to say that the tools are bad, or that the tools are the problem. Rather, the tools have made the task so easy that my grandmother could build a Web application with very little effort or training. The problem with this is that it is also easy to build Web applications that don't separate the presentation tier from the data tier. In essence, it is too easy to build a two-tier Web application that won't scale. Active Server Pages (ASP) applications are no exception to this exploding problem. Consider the following code snippet from an ASP page:</P>
+
+<PRE CLASS="ClsCode">
+<font size="1">
+&lt;%@ Language=VBScript %&gt;
+&lt;HTML&gt;&lt;HEAD&gt;&lt;/HEAD&gt;&lt;BODY&gt;
+&lt;%	
+	dim sConn,sText,sTHead,sTClose
+	dim oConn, oRS
+	sConn = "Provider=sqloledb;Server=(local);Database=Pubs;UID=sa;Pwd="
+	set oConn = server.CreateObject("ADODB.Connection")
+	
+	oConn.Open sConn
+	
+	set ors = Server.CreateObject("ADODB.Recordset")
+	oRS.Open "Select au_lname from authors",oConn
+	
+	sTHead = "&lt;Table&gt;"
+	do until oRS.EOF
+		sText = sText & "&lt;TR&gt;&lt;TD>&gt;" & oRS("au_lname") & "&lt;/TD&gt;&lt;/TR&gt;"
+		oRS.MoveNext
+	loop
+	sTClose = "&lt;/Table&gt;"
+	
+	Response.Write sTHead & sText & sTClose
+%>
+&lt;/BODY>&lt;/HTML&gt;
+</font>
+</PRE>
+
+<P>This is not a very complex page and it contains something that many ASP programmers are guilty of. Can you see it? Not only is it an ugly page, but it also has mixed presentation layer code with data access code. This is a very common piece of code found in many ASP applications today and it should be avoided. This coding style really creates a two-tier application.
+</P>
+
+<P>The browser may have requested the page, but the browser will do nothing more than function as a rendering engine for the Hypertext Markup Language (HTML) that is sent back. The ASP page, on the other hand, is really acting as the client tier and middle tier. Since the ASP code opens a connection to the database, submits the query to the back end, and determines the presentation and view to send back to the browser, we are back to our old ways of creating a two-tier application in a three-tier world.</P>
+
+<P>We need a better way to approach building our applications. But before we get into some alternatives, what are all the problems with the above approach? In the first place, we know that mixing presentation layer code with data access code is fundamentally a bad design choice. Doing this limits scalability and makes it harder to separate tasks between programmers (who write the data access code) and designers. Second, the type of programmer that can maintain this code would need skills in both user interface and graphics stuff, which is usually handled by people more graphically inclined. This programmer would also need skills as a database programmer familiar with SQL, objects, ActiveX Data Objects (ADO), and VBScript. Clearly there are two different skill sets required. Granted, some people possess both, but the majority of people I have worked with all agree&#151;graphics people typically are not programmers and vice versa.</P>
+
+<H2>Using Middle-Tier Components</H2>
+
+<P>So, what are the alternatives? Components running in the middle tier are one alternative. Using this approach, we can move the data access code and business logic out of our ASP page and into a component that is invoked from the ASP page. This is the more widely accepted approach today. Once we move our data access code into components separate from the ASP code, we have some choices about which technology we can use. We can do it the manual way, using Visual Basic components that run in the Microsoft® Transaction Server environment and leverage context information provided by Microsoft Transaction Server and ASP. Or we can take a similar approach, one that still leverages context and ASP but doesn't necessarily require Microsoft Transaction Server.</P>
+
+<P>The first approach involves making a reference to the Microsoft Transaction Server and ASP-type libraries in your component, and then utilizing the available context information to get what you need when the component is called from an ASP page. The second approach leverages a framework known as WebClasses that became available in Visual Basic 6.0. One of the major goals of both techniques is to separate data access code from presentation layer code. This helps solve the problem of mixing too much stuff in your ASP page.</P>
+
+<P>Okay then, how do we do it? To leverage my first example, look at the following ASP code:</P>
+
+<PRE CLASS="ClsCode">
+
+&lt;%@ Language=VBScript %&gt;
+&lt;HTML&gt;&lt;HEAD&gt;&lt;/HEAD&gt;
+&lt;BODY&gt;
+&lt;%
+	dim sTable
+	dim oRef
+	set oRef = Server.CreateObject("BusObj.CFoo")
+	oRef.ShowAuthors
+%>
+&lt;/BODY&gt;&lt;/HTML&gt;
+
+</PRE>
+
+<P>This is a very small piece of code and it accomplishes the same task as the original piece of ASP code listed in this article. All we are doing in this ASP code is calling a business object that is running in Microsoft Transaction Server. That component "knows" how to access the database and display the authors in table format. The code in that component is as follows:</P>
+
+<PRE CLASS="ClsCode">
+
+Option Explicit
+
+Public Sub ShowAuthors()
+  Dim ctx As ObjectContext
+  Dim rsp As Response
+  Dim sConn$, sText$, sTHead$, sTClose$
+  Dim oConn As ADODB.Connection
+  Dim oRS As ADODB.Recordset
+    
+  Set ctx = GetObjectContext
+  Set rsp = ctx.Item("Response")
+    
+  sConn = "Provider=sqloledb;Server=(local);Database=Pubs;UID=sa;Pwd="
+  Set oConn = New ADODB.Connection
+    
+  oConn.Open sConn
+  
+  Set oRS = New ADODB.Recordset
+  
+  oRS.Open "Select au_lname from authors", oConn
+  
+  sTHead = "&lt;Table&gt;"
+  Do Until oRS.EOF
+    sText = sText & "&lt;TR&gt;&lt;TD&gt;" & oRS("au_lname") & "&lt;/TD&gt;&lt;/TR&gt;"
+    oRS.MoveNext
+  Loop
+  sTClose = "&lt;/Table&gt;"
+  
+  rsp.Write sTHead & sText & sTClose
+
+End Sub
+
+</PRE>
+
+<P>Note that this code looks very similar to the original ASP code. It does all the data access, but it also has some more interesting pieces to it&#151mainly, the references to <B>ObjectContext</B> and the <B>Response</B> object. The Microsoft Transaction Server run time and the ASP run time provide us with these objects. If you have done any ASP programming, you should be familiar with the <B>Response</B> object and its methods that allow you to write information out to the browser. The <B>ObjectContext</B> in Microsoft Transaction Server gives you, the developer, a way of reaching up into the available context information provided by ASP, and snatching out the <B>Response</B> object. This contextual information is passed along to you when your object is created from the ASP code.</P>
+
+<P>We now have solved the problem of the ASP code acting as the presentation layer and the data access layer. However, there is also a critical flaw with this piece of code&#151;the presentation layer stuff is in it! We managed to do it again&#151;we mixed data access and presentation layer stuff in the same tier. In essence, we have moved the problem. Once our <B>Business</B> object is compiled, we will still have some presentation details locked into our binary that will be impossible to change without recompiling the source. </P>
+
+<P>So, what are all the problems we need to solve? First, we must move the data access code into a business layer set of objects. We have accomplished this much by using the <B>Business</B> object. Second, we need to keep the presentation layer out of any components that perform data access, which means the presentation stuff really belongs back in the ASP code or in some type of template that can be easily modified without having to recompile.</P>
+
+<P>At this point you might think the answer is to have the component return an ADO <B>Recordset</B> to the ASP. The ASP would call the component and then build HTML from the <B>Recordset</B> returned by the component. This does separate the presentation layer from the data access code, but it still requires the Web page designer to know how to call the component. What we are looking for is a solution that separates Web designers from programmers. </P>
+
+<H2>Using WebClasses and XML</H2>
+
+<P>So, here comes the WebClass. A WebClass provides the framework for our Web application. The WebClass object provides the ASP page that our clients request. The ASP in turn serves as the entry point into our WebClass and the <B>Business</B> object. From within the WebClass, we call our <B>Business</B> component to do the data access work. When our <B>Business</B> object is done finding the authors, the data is given to an HTML template for display. The HTML template is responsible for all details relating to how to display the data given from the database. For all of this to work, and to keep from having to place table generation code in the WebClass, the <B>Business</B> object saves the results into an XML format that the HTML template can render as necessary. For more information on building WebClasses see <A HREF="http://msdn.microsoft.com/library/techart/msdn_wbclsprmr.htm" TARGET="_blank">The Web Class Developer's Primer.</A> <img src="../../images/leave-site.gif" width=17 height=11 alt="" border="0">.
+</P>
+
+<P>Let's look at the code in the ASP file generated by the WebClass:</P>
+
+<PRE CLASS="ClsCode"><font size="1">
+
+Let's look at the code in the ASP file generated by the WebClass:
+&lt;%
+Server.ScriptTimeout=600
+Response.Buffer=True
+Response.Expires=0
+If (VarType(Application("~WC~WebClassManager")) = 0) Then
+	Application.Lock
+	If (VarType(Application("~WC~WebClassManager")) = 0) Then
+		Set Application("~WC~WebClassManager") =
+		_Server.CreateObject("WebClassRuntime.WebClassManager")
+	End If
+	Application.UnLock
+End If
+Application("~WC~WebClassManager").ProcessNoStateWebClass "Project1.WebClass1", _
+		Server, _
+		Application, _
+		Session, _
+		Request, _
+		Response
+%&gt;</font>
+
+</PRE>
+
+<P>The first interesting piece of code is the line that creates the <B>WebClassRuntime.WebClassManager</B> object and stores it in the application variable ~WC~WebClassManager:</P>
+
+<PRE CLASS="clscode">
+
+Set Application("~WC~WebClassManager") =
+_Server.CreateObject("WebClassRuntime.WebClassManager")
+
+</PRE>
+
+<P>The <B>WebClassManager</B> lives in a file called Mswcrun.dll. When we create our Internet Information Server (IIS) Application, Visual Basic sets a reference to this library for our application. If you go to the object browser in Visual Basic, you can see the <B>WebClassManager</B> class listed under the <B>WebClassLibrary</B>. Note that you cannot see the WebClassManager class unless you select the Show Hidden Members option in the object browser. The Mswcrun.dll is the run time for our WebClass. The run time serves as an entry point into our WebClass and executes code in our WebClass. The WebClass run time stands behind the Web server and the ASP page that calls it. The next interesting piece of code in the ASP file is the call to the <B>ProcessNoStateWebClass</B> method on the <B>WebClassManager</B>. You can see that the parameters passed into the <B>ProcessNoStateWebClass</B> method call include all the ASP objects, as well as the <B>ProgID</B> (Program ID) for your WebClass component (Project1.WebClass1 in this example). </P>
+
+<P>The only real purpose of the ASP page here is to serve as the entry point into our WebClass. Each WebClass gets its own ASP file. This is the only file a client needs to request to access the WebClass. Next, let's look at the code in the WebClass.</P>
+
+<P>Once the WebClass is running, the WebClass simply sets the <B>NextItem</B> property to the HTML template we wish to write out. This is a template that "knows" exactly how to display the XML data we provide for it. The WebClass does nothing to alter the presentation of the template. Rather, the WebClass simply calls the HTML template's <B>WriteTemplate</B> method, which writes the template out to the browser. But before the <B>WriteTemplate</B> method is called, the WebClass simply calls the <B>Business</B> object, creating the XML data for the template to display. The WebClass code is as follows:</P>
+
+<PRE CLASS="clscode">
+
+Private Sub ShowAuthors_Respond()
+  
+  Dim obj As BusObj.CFoo
+  Set obj = New BusObj.CFoo
+  
+  obj.ShowAuthorsXML
+  
+  ShowAuthors.WriteTemplate
+End Sub
+
+Private Sub WebClass_Start()
+  
+  Set NextItem = ShowAuthors
+  
+End Sub
+
+</PRE>
+
+
+<P>When the <B>obj.ShowAuthorsXML</B> method is called, the following code executes:</P>
+
+<PRE CLASS="clscode">
+
+Public Sub ShowAuthorsXML()
+  Dim sConn As String
+  Dim oConn As ADODB.Connection
+  Dim oRS As ADODB.Recordset
+      
+  sConn = "Provider=sqloledb;Server=(local);Database=Pubs;UID=sa;Pwd="
+  Set oConn = New ADODB.Connection
+  oConn.Open sConn
+  
+  Set oRS = New ADODB.Recordset
+  oRS.Open "Select au_lname from authors", oConn
+ 
+  oRS.Save sLocation, adPersistXML
+End Sub
+
+</PRE>
+
+<P>This code in the <B>Business</B> object creates the <B>Recordset</B> and then saves it in an XML format using the <B>Save</B> method with the adPersistXML format tag. This is a new feature in ADO 2.1. Once this method finishes executing, the WebClass regains control and simply calls <B>ShowAuthors.WriteTemplate</B>. The code below appears in the <B>ShowAuthors template</B>:</P>
+
+<PRE CLASS="clscode"><font size="1">
+
+&lt;HTML&gt;&lt;HEAD&gt;&lt;TITLE&gt;2 Tier Problem&lt;/TITLE&gt;&lt;/HEAD>&lt;BODY&gt;
+&lt;xml id="dsoAuthors" src="authors.xml"&gt;&lt;/xml&gt;
+&lt;table datasrc="#dsoAuthors" datafld="rs:data"&gt;
+	&lt;TR>&lt;TD&gt;
+			&lt;table datasrc="#dsoAuthors" datafld="z:row"&gt;
+			&lt;TR&gt;&lt;TD&gt;
+				&lt;input type="text" datafld="au_lname"&gt;
+			&lt;/TD&gt;&lt;/TR&gt;
+			&lt;/table&gt;
+	&lt;/TD&gt;&lt;/TR&gt;
+&lt;/TABLE&gt;
+&lt;/BODY&gt;
+&lt;/HTML&gt;</font>
+
+</PRE>
+
+<H2>Summary</H2>
+
+<P>At last, we have solved the problem of mixing the data access code with the presentation layer code. We have also provided a framework that allows the HTML template designer the freedom to design a page however he or she sees fit, this includes displaying the data in a table formatted by the template designer as opposed to having one of the other components that retrieved the <B>Resultset</B> create the table. </P>
+
+
+<!--CONTENT END-->
+
+
+<P>&nbsp;</P>
+        </TD>
+        <TD VALIGN="top" WIDTH="15">&nbsp;</TD>
+    </TR>
+
+
+
+     
+    
+    <TR>
+        <TD VALIGN="top">&nbsp;</TD>
+        <TD VALIGN="top">
+        <FONT FACE="Verdana, Arial, Helvetica"
+        SIZE="1">&#169; 2000 Microsoft
+        Corporation. All rights reserved. Terms of Use.</FONT> 
+            <P></P>
+        </TD>
+        <TD VALIGN="top">&nbsp;</TD>
+    </TR>
+</TABLE>
+</BODY>
+</HTML>

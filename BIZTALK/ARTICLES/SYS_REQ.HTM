@@ -1,0 +1,509 @@
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+<meta name="MS.LOCALE" content="EN-US">
+<title>Microsoft Windows DNA XML Resource Kit Volume 2: Microsoft BizTalk Server 
+2000 Installation Guide</title>
+<link rel=stylesheet type="text/css" href="../../css/ie4.css">
+</head>
+
+<body bgcolor="#FFFFFF" text="#000000" leftmargin=0 topmargin=0>
+
+<table width="100%" border="0" cellspacing="0" cellpadding="0" valign="TOP">
+    <tr>
+        <td valign="top" width="23">
+		<img alt="" border=0 height="1" width="23" src="../../images/ts.gif" ></td>
+	<td>
+<h1>Microsoft BizTalk Server 2000 Installation Guide</h1>
+<p>&nbsp;</p>
+<!--CONTENT START-->
+<p>This installation guide is designed for customers who want to install 
+Microsoft® BizTalk&#8482; Server&nbsp;2000. It provides complete instructions for the 
+following installation options: 
+<ul type=disc>
+  <li><b>Server Installation.</b> Enables you to perform a complete installation 
+  of BizTalk Server&nbsp;2000 including the client components.<br><br>
+  <li><b>Client Installation.</b> Enables you to perform a complete installation 
+  of the client components, including the Microsoft BizTalk Mapper, the BizTalk 
+  Editor, and the BizTalk Management Desk. BizTalk Server&nbsp;2000 will not be 
+  installed.<br><br>
+  <li><b>Custom Installation.</b> Enables you to perform a custom client 
+  installation including any combination of BizTalk Server components. </li></ul>
+<p>This guide includes the following topics: 
+<ul type=disc>
+  <li><a 
+  href="#lat_installation_guide_hqji">Minimum 
+  hardware requirements</a><br><br>
+  <li><a 
+  href="#lat_installation_guide_tvft">Recommended 
+  configuration to optimize performance</a><br><br>
+  <li><a 
+  href="#lat_installation_guide_zepy">Software 
+  requirements</a> <br><br>
+  <li><a 
+  href="#lat_installation_guide_strf">Installing 
+  Microsoft Windows&nbsp;2000</a> 
+  <ul type=disc>
+    <li><a 
+    href="#lat_installation_guide_ephs">Windows&nbsp;2000 
+    Server installation</a> </li></ul>
+  <li><a 
+  href="#lat_installation_guide_coet">Installing 
+  Microsoft SQL Server 7.0</a> <br><br>
+  <li><a 
+  href="#lat_installation_guide_paex">Installing 
+  Microsoft BizTalk Server 2000</a> 
+  <ul type=disc>
+    <li><a 
+    href="#lat_installation_guide_ihsy">Server installation</a> <br><br>
+    <li><a 
+    href="#lat_installation_guide_nsoc">Client installation</a> <br><br>
+    <li><a 
+    href="#lat_installation_guide_igaq">Custom installation</a></li></ul>
+  <li><a 
+  href="#lat_installation_guide_ieqw">Removing   BizTalk Server&nbsp;2000</a></li></ul>
+<p class=indent><b><b>Important</b></b>&nbsp;&nbsp;&nbsp;Prior to installing the software, it is strongly recommended that you review the Microsoft BizTalk Server&nbsp;2000 Readme file. The Readme file contains important, late-breaking information about this release of Microsoft BizTalk Server&nbsp;2000.</p>
+<h2><a name=lat_installation_guide_hqji>Minimum hardware requirements</a></h2>
+<p>This section lists the minimum hardware requirements for a basic installation of BizTalk Server 2000.</p>
+<p>The hardware requirements are: 
+<ul type=disc>
+  <li>An Intel® Pentium 300 processor.<br><br>
+  <li>128 megabytes (MB) of RAM.<br><br>
+  <li>A 6-gigabyte (GB) hard disk.<br><br>
+  <li>A CD-ROM drive.<br><br>
+  <li>A network adapter card.<br><br>
+  <li>A VGA or Super VGA monitor. </li></ul>
+<p class=indent><b><b>Important</b></b>&nbsp;&nbsp;&nbsp;To improve the performance of BizTalk Server 2000, it is recommended that you install the Shared Queue (SQ) and BizTalk Management databases on one computer and the Document Tracking and Activity (DTA) database on a separate computer. This improves performance of BizTalk Server 2000.</p>
+<h2><a name=lat_installation_guide_tvft>Recommended configuration to 
+optimize performance</a></h2>
+<p>To achieve optimal performance (10 to 14 documents per second) you must accomplish the following: 
+<ul type=disc>
+  <li>Build either a three- or a four-computer configuration. In a 
+  three-computer configuration, install BizTalk Server 2000 on one computer,  install the DTA database on a second computer, and install the BizTalk   Management and Shared Queue databases on a third computer. In a four-computer   configuration, install the BizTalk Management and Shared Queue databases on  separate computers.<br><br>
+  <li>Install the DTA database on a computer with multiple physical hard disks.  The optimal configuration includes four SCSI II hard disks and a SCSI II controller. The first hard disk should be dedicated to DTA message storage.  The second hard disk should be dedicated to the Windows 2000 system page file. The third hard disk should be dedicated to the DTA transaction log. The fourth hard disk should be dedicated to the Distributed Transaction Coordinator (DTC) log.<br><br>
+  <li>Load balance the documents sent by business applications by creating multiple instances of receive functions that poll multiple receive locations for business documents. Each polling location should be unique, and there should be a separate receive function for each polling location. The sending business application should evenly distribute business documents to all of the polling locations to prevent overloading any individual receive function.<br><br>
+  <li>By appropriately adjusting the number of worker threads, you can improve performance. In the BizTalk Server 2000 administration console, right-click a server in the scope pane, and click <b>Properties</b>. Change the default value in the <b>Maximum number of worker threads allowed</b> box. The default value is 4. It is recommended that you specify a value from 4 to 10, depending on your deployment. </li></ul>
+<h2><a name=lat_installation_guide_zepy>Software requirements</a></h2>
+<p>The Installation Overview table lists the required software that must be installed to run BizTalk Server&nbsp;2000.</p>
+<p class=indent><b><b>Note</b></b>&nbsp;&nbsp;&nbsp;The BizTalk Server 2000 client components can be installed on a computer running one of the following operating systems: Microsoft Windows®&nbsp;98, Microsoft Windows&nbsp;NT® 4.0 Workstation, Microsoft Windows&nbsp;NT 4.0 Server, or any released version of Microsoft Windows&nbsp;2000. However, the server components of BizTalk Server 2000 can only be installed on a computer that is running Microsoft Windows&nbsp;2000 Server or Microsoft Windows&nbsp;2000 Advanced Server.</p>
+<p class=label><b>Installation Overview</b></p>
+<table border=1 cellpadding=5 cols=3 rules=rows bgcolor="#eeeeee">
+ 
+  <tr valign=top>
+    <td class=label width="33%"><b>Server installation (complete)</b></td>
+    <td class=label width="33%"><b>Client installation (complete)</b></td>
+    <td class=label width="34%"><b>Custom installation</b></td></tr>
+  <tr valign=top>
+    <td width="33%">Microsoft Windows&nbsp;2000 Server or Microsoft 
+      Windows&nbsp;2000 Advanced Server with the NTFS file system, Microsoft 
+      Data Access Components (MDAC) 2.5, and Distributed Component Object Model 
+      (DCOM) 1.3</td>
+    <td width="33%">One of the following operating systems: 
+      <ul type=disc>
+        <li>Microsoft Windows&nbsp;98<br><br>
+        <li>Microsoft Windows&nbsp;NT 4.0 Workstation<br><br>
+        <li>Microsoft Windows&nbsp;NT 4.0 Server<br><br>
+        <li>Microsoft Windows&nbsp;2000 Professional with the NTFS file system 
+        and MDAC 2.5<br><br>
+        <li>Microsoft Windows&nbsp;2000 Server or Microsoft Windows&nbsp;2000 
+        Advanced Server with the NTFS file system, MDAC 2.5, and DCOM 1.3 
+      </li></ul></td>
+    <td width="34%">One of the following operating systems: 
+      <ul type=disc>
+        <li>Microsoft Windows&nbsp;98<br><br>
+        <li>Microsoft Windows&nbsp;NT 4.0 Workstation<br><br>
+        <li>Microsoft Windows&nbsp;NT 4.0 Server<br><br>
+        <li>Microsoft Windows&nbsp;2000 Professional with the NTFS file system 
+        and MDAC 2.5<br><br>
+        <li>Microsoft Windows&nbsp;2000 Server or Microsoft Windows&nbsp;2000 
+        Advanced Server with the NTFS file system, MDAC 2.5, and DCOM 1.3 
+      </li></ul></td></tr>
+  <tr valign=top>
+    <td width="33%">Microsoft Internet Explorer 5.0</td>
+    <td width="33%">Microsoft Internet Explorer 5.0 (required for the 
+      following BizTalk Server 2000 components: BizTalk Management Desk, the 
+      Tracking user interface, BizTalk Editor, and BizTalk Mapper)</td>
+    <td width="34%">Microsoft Internet Explorer 5.0 (required for the 
+      following BizTalk Server 2000 components: BizTalk Management Desk, the 
+      Tracking user interface, BizTalk Editor, and BizTalk Mapper)</td></tr>
+  <tr valign=top>
+    <td width="33%">Microsoft SQL Server&#8482; 7.0</td>
+    <td width="33%">&nbsp;</td>
+    <td width="34%">&nbsp;</td></tr>
+  <tr valign=top>
+    <td width="33%">&nbsp;</td>
+    <td width="33%">MSOWC.dll&#8212;a Microsoft Office 2000 dynamic-link library 
+      (required for the Tracking user interface)</td>
+    <td width="34%">MSOWC.dll&#8212;a Microsoft Office 2000 dynamic-link library 
+      (required for the Tracking user interface)</td></tr></table><br>
+<h2><a name=lat_installation_guide_strf></a>Installing Microsoft 
+Windows&nbsp;2000</h2>
+<p>Microsoft Windows 2000 Server is the recommended platform for all BizTalk 
+Server 2000 installations. However, this release of BizTalk Server 2000 supports 
+either Windows 98 or Windows NT 4.0 as the platform for the client components of 
+BizTalk Server 2000. Because BizTalk Server 2000 has been thoroughly tested on 
+Windows 2000 Server, this installation guide includes detailed instructions for 
+installing and configuring Windows 2000 Server. For information about installing 
+Windows 98 or Windows NT 4.0, see the Windows 98 or Windows NT 4.0 
+documentation.</p>
+<h3><a name=lat_installation_guide_ephs></a>Windows 2000 Server 
+Installation</h3>
+<p>A new installation of Microsoft Windows&nbsp;2000 Server is required. Do not 
+upgrade from a previous version of the Windows operating system, including 
+Microsoft Windows&nbsp;NT.</p>
+<h4 class=proclabel><a name=lat_installation_guide_jyid></a>To install Microsoft 
+Windows&nbsp;2000 Server</h4>
+<ol>
+  <li>Insert the Windows&nbsp;2000 Server compact disc into the appropriate 
+  drive.<br><br>
+  <li>Run the Windows&nbsp;2000 Server Setup program, and follow the online 
+  instructions. Observe the following requirements: 
+  <ul type=disc>
+    <li>On the Welcome to the Windows 2000 Setup Wizard page, click <b>Install a 
+    new copy of Windows 2000 (Clean Install)</b>.<br><br>
+    <li>Use only alphanumeric characters in the computer name because SQL Server 
+    supports a limited character set in server computer names.<br><br>
+    <li>Format the partition with the Windows&nbsp;NT File System 
+(NTFS).<br><br>
+    <li>On the Windows 2000 Components page, do not change any default settings. 
+    Click <b>Next</b>.<br><br>
+    <li>On the Network Settings page, click <b>Typical settings</b>. 
+  </li></ul></li></ol>
+<p class=indent>After installing Windows&nbsp;2000 Server, you must add your own 
+Windows&nbsp;2000 user account to the administrator group before you install any 
+software. For additional information, see the following procedure.</p>
+<p class=indent><b><b>Note</b></b>&nbsp;&nbsp;&nbsp;The Windows&nbsp;2000 Server 
+partition must be converted to the most recent version of NTFS. Setup 
+automatically updates the partition to the most recent version of NTFS. If the 
+existing file system is the old version of NTFS, conversion to the most recent 
+version happens automatically. If the existing partition is FAT or FAT32, you 
+are given the option to convert to NTFS. When prompted, choose NTFS.</p>
+<h4 class=proclabel><a name=lat_installation_guide_nyak></a>To add a user account to the administrator group</h4>
+<ol>
+  <li class=indent>Press <b>CRTL+ALT+DELETE</b> to display the <b>Log On to 
+  Windows </b>dialog box.<br><br>
+  <li>In the <b>User Name</b> box, type <b>Administrator</b>. 
+  <p class=tl>Enter the administrator password. In the <b>Domain</b> box, select 
+  the name of the local computer. Click <b>OK</b>.</p>
+  <li>On the <b>Start</b> menu, point to <b>Programs</b>, point to 
+  <b>Administrative Tools</b>, and then click <b>Computer 
+Management</b>.<br><br>
+  <li>In the scope pane of <b>Computer Management (Local)</b>, click the expand 
+  indicator (<b>+</b>) for <b>System Tools</b>, and then click <b>Local Users 
+  and Groups</b>.<br><br>
+  <li>In the result pane, double-click <b>Groups</b>, and then double-click 
+  <b>Administrators</b>.<br><br>
+  <li>In the <b>Administrators Properties</b> dialog box, click 
+  <b>Add</b>.<br><br>
+  <li>In the <b>Look in</b> box, select your computer name.<br><br>
+  <li>In the text box that contains the text, &lt;&lt;Type names separated by 
+  semicolons or choose from list&gt;&gt;, delete the text, and type your domain 
+  and user name in the following format: 
+  <p class=tl><b><i>Domain\username</i></b></p>
+  <p class=tl>Click <b>OK</b>.</p>
+  <li>On the Enter Network Password page enter the following: 
+  <ul type=disc>
+    <li>In the <b>Connect as</b> box, type your domain and user name in the 
+    following format: 
+    <p class=tl><b><i>Domain\user name</i></b></p>
+    <li>In the <b>Password</b> box, type the password associated with your user 
+    name.<br><br>
+    <li>Click <b>OK</b> to close the <b>Administrative Properties</b> dialog 
+    box. </li></ul>
+  <li>Restart the computer, and log on using your domain user account. </li></ol>
+<h4 class=proclabel><a name=lat_installation_guide_sgok></a>To configure IIS 
+Settings for BizTalk Server</h4>
+<p>To avoid problems accessing and saving schemas to the 
+BizTalkServerRepository, you must turn off <b>Enable authoring</b> in IIS. 
+<ol>
+  <li>On the <b>Start</b> menu, point to <b>Programs</b>, point to 
+  <b>Administrative Tools</b>, and then click <b>Internet Services 
+  Manager</b>.<br><br>
+  <li>Click the expand indicator (+) for the <b>local IIS server</b>.<br><br>
+  <li>Right-click <b>Default Web Site</b>, and then select 
+  <b>Properties</b>.<br><br>
+  <li>On the <b>Default Web Site Properties</b> page, click the <b>Server 
+  Extensions</b> tab, and clear the <b>Enable authoring</b> check box. </li></ol>
+<h2><a name=lat_installation_guide_coet></a>Installing Microsoft SQL Server 
+7.0</h2>
+<p>Prior to installing BizTalk Server&nbsp;2000, you must install Microsoft SQL 
+Server. When you install BizTalk Server&nbsp;2000, setup creates three BizTalk 
+Server databases within SQL Server.</p>
+<p>Before you install Microsoft SQL Server, verify that your logon account is a 
+member of the Windows&nbsp;2000 administration group on the computer on which 
+you want to install Microsoft SQL Server. For more information about adding your 
+logon account, see <a 
+href="#lat_installation_guide_nyak">To 
+add your user account to the administrator group</a>.</p>
+<h4 class=proclabel><a name=lat_installation_guide_qzlz></a>To install Microsoft 
+SQL Server 7.0</h4>
+<ol>
+  <li class=indent>Insert the SQL Server compact disc into the appropriate 
+  drive.<br><br>
+  <li>Run the SQL Server Setup program and follow the online instructions. The 
+  setup wizard walks you through the steps necessary to install SQL Server, but 
+  you must observe the following requirements: 
+  <ul type=disc>
+    <li>On the Setup Type page, click <b>Typical</b>.<br><br>
+    <li>On the Services Accounts page, use a Domain User account (if connected 
+    to a network). </li></ul>
+  <li>Restart the computer, and log on using your domain user account. </li></ol>
+<p class=indent><b>Important&nbsp;&nbsp;&nbsp;</b>Do not install a custom setup 
+of SQL Server.</p>
+<h4 class=proclabel><a name=lat_installation_guide_cpny></a>To verify that SQL 
+Server is running</h4>
+<p>Before installing BizTalk Server&nbsp;2000, verify that SQL Server is running 
+on your server. This is necessary because BizTalk Server&nbsp;2000 must create 
+three SQL databases during installation. 
+<ol>
+  <li>In the lower-right hand corner of your screen, double-click the <b>SQL 
+  Server</b> icon.<br><br>
+  <li>In the <b>SQL Service Manager</b> dialog box, verify that the MSSQLServer 
+  service is running. In the <b>Server</b> list, verify that the name of the 
+  server is the name of your computer. If it is not, click the drop-down arrow 
+  to view a list of available servers, and scroll to locate your server.<br><br>
+  <li>In the <b>Services</b> list, click <b>MSSQLServer</b>.<br><br>
+  <li>Verify that the MSSQL Server service is running. The service is running if 
+  the <b>Start/Continue</b> button is grayed out in the dialog box. Also, at the 
+  bottom of the dialog box, there is a message that states that the service is 
+  running. For example, 
+  \\<i>&lt;</i>servername<i>&gt;</i>&#8212;MSSQLServer&#8212;Running.<br><br>
+  <li>If the service is not running, then the <b>Start/Continue</b> button will 
+  be active. Click <b>Start/Continue</b> to start the service. </li></ol>
+<h4 class=proclabel><a name=lat_installation_guide_sdys></a>To enable remote 
+management of SQL Server</h4>
+<p>To manage a SQL Server that resides on a remote computer, you must install 
+the SQL Server Client Network Utility on your local computer. Also, the SQL 
+Server Client Network Utility must use the TCP/IP default, instead of the Named 
+Pipes default network library. 
+<ol>
+  <li>On the <b>Start</b> menu, point to <b>Programs</b>, point to <b>Microsoft 
+  SQL Server 7.0</b>, and then click <b>Client Network Utility</b>.<br><br>
+  <li>On the <b>General</b> tab, in the <b>Default network library</b> list, 
+  click <b>TCP/IP</b>, and then click <b>OK</b>. </li></ol>
+<h2><a name=lat_installation_guide_paex></a>Installing Microsoft BizTalk Server 
+2000</h2>
+<p>When you install and configure Microsoft BizTalk Server 2000, it is 
+recommended that you maintain a record of passwords, user names, and other 
+information for later use. Maintain a record of the following information: 
+<ul type=disc>
+  <li>BizTalk Server group names<br><br>
+  <li>SQL Server names<br><br>
+  <li>User names<br><br>
+  <li>Passwords<br><br>
+  <li>The BizTalk Server Management database name<br><br>
+  <li>The Tracking database name<br><br>
+  <li>The Shared Queue database name<br><br>
+  <li>The WebDAV Repository URL </li></ul>
+<h3><a name=lat_installation_guide_ihsy></a>Server installation</h3>
+<p>Before you run Setup, verify that your logon account is a member of the 
+Windows&nbsp;2000 administrator group for the computer on which you are 
+installing BizTalk Server&nbsp;2000. For more information about joining an 
+administrator group, see <a 
+href="#lat_installation_guide_nyak">To 
+add your user account to the administrator group</a>.</p>
+<p class=indent><b><b>Note</b></b>&nbsp;&nbsp;&nbsp;The Microsoft BizTalk 
+service does not start if a user is not logged on to BizTalk Server. All COM+ 
+packages run under an interactive user account, and not the local system 
+account. This means that the service starts only if a user is logged on to 
+BizTalk Server. For example, if a client application submits documents to 
+BizTalk Server remotely and no user is logged on to BizTalk Server, the service 
+does not start. The user who starts the service must lock the computer and keep 
+the services running in the background.</p>
+<h4 class=proclabel><a name=lat_installation_guide_udmt></a>To perform a 
+complete server installation of BizTalk Server&nbsp;2000</h4>
+<ol>
+  <li>Insert the Microsoft BizTalk Server&nbsp;2000 Setup compact disc into the 
+  appropriate drive. The BizTalk Server&nbsp;2000 Setup program starts. Follow 
+  the on-screen instructions. 
+  <p class=atl><b><b>Important</b></b>&nbsp;&nbsp;&nbsp;The setup wizard will 
+  guide you through the steps necessary to install BizTalk Server&nbsp;2000. You 
+  must observe the requirements listed in the following steps.</p>
+  <li>On the Customer Information page, type your name in the <b>User name</b> 
+  box, type the name of your company in the <b>Organization</b> box, and then 
+  click <b>Anyone who uses this computer</b> <b>(all users)</b>.<br><br>
+  <li>Click <b>Next</b>. When the Destination Folder page appears, click 
+  <b>Next</b>.<br><br>
+  <li>On the Setup Type page, click <b>Server</b> and then click 
+  <b>Next</b>.<br><br>
+  <li>On the Configure BizTalk Server Administrative Access page, in the 
+  <b>Group name</b> box, type the group name that you want to use (or accept the 
+  default, <b>BTSAdmin</b>). Click <b>Next</b>.<br><br>
+  <li>On the Configure "Microsoft BizTalk Server" Service Login Properties page, 
+  verify that <b>Local system account</b> is selected and click 
+  <b>Next</b>.<br><br>
+  <li>On the Configure BizTalk Management Desk Client page, in the <b>Server 
+  name</b> box, type the name of the BizTalk Server that you want to administer 
+  remotely, or accept the default, <b>localhost</b>, if the BizTalk Server is on 
+  your local computer. Click <b>Next</b>.<br><br>
+  <li>The Ready to Install the Program page appears. If you want to make any 
+  changes, click <b>Back</b>. Otherwise, click <b>Install</b>. The BizTalk 
+  Server installation procedure may take a few minutes. When the first part of 
+  this process is complete, the Microsoft BizTalk Server&nbsp;2000 Database 
+  Setup Wizard appears. Click <b>Next</b>.<br><br>
+  <li>On the Configure a BizTalk Management (BTM) database page, click either 
+  the <b>Create a new BTM database</b> option or the <b>Select an existing 
+  database</b> option, and then enter your server and user information in the 
+  following text boxes: 
+  <ul type=disc>
+    <li><b>Server name</b><br><br>
+    <li><b>User name</b><br><br>
+    <li><b>Password</b><br><br>
+    <li><b>Database</b> </li></ul>
+  <p class=tl>You can choose your own name and information or accept the 
+  defaults. Click <b>Next</b>.</p>
+  <li>On the Configure a BizTalk Server group page, click <b>Create a new 
+  BizTalk Server group</b>, and then type the name that you want to use as your 
+  BizTalk Server group, or accept the default (<b>BizTalk Server Group</b>). 
+  Click <b>Next</b>.<br><br>
+  <li>On the Configure a Document Tracking and Activity database page, repeat 
+  the procedure listed in Step 9, and then click <b>Next</b>.<br><br>
+  <li>On the Configure a Shared Queue database page, repeat the procedure in 
+  Step 9, and then click <b>Next</b>.<br><br>
+  <li>On the Configure a BizTalk Web Distributed Authoring and Versioning 
+  Repository page, verify that the URL that you want to use as the location for 
+  your WebDAV repository is correct. Click <b>Next</b>.<br><br>
+  <li>The Verify BizTalk Server group page appears. Verify that the information 
+  is correct, and then click <b>Next</b>.<br><br>
+  <li>On the final page of the Microsoft BizTalk Server&nbsp;2000 Database Setup 
+  Wizard, click <b>Finish</b>.<br><br>
+  <li>On the final page of the Microsoft BizTalk Server&nbsp;2000 Setup wizard, 
+  click <b>View Readme</b> to read important, late-breaking information about 
+  this release of Microsoft BizTalk Server&nbsp;2000.<br><br>
+  <li>To complete the installation process, click <b>Finish</b> on the final 
+  page of the Microsoft BizTalk Server&nbsp;2000 Setup wizard. </li></ol>
+<h3><a name=lat_installation_guide_nsoc></a>Client installation</h3>
+<p>A complete client BizTalk Server 2000 installation enables you to install 
+only Microsoft BizTalk Mapper, BizTalk Editor, BizTalk Management Desk, and the 
+documentation for these components.</p>
+<h4 class=proclabel><a name=lat_installation_guide_zksl></a>To perform a 
+complete client installation of BizTalk Server&nbsp;2000</h4>
+<ol>
+  <li>Insert the Microsoft BizTalk Server&nbsp;2000 Setup compact disc into the 
+  appropriate drive. The BizTalk Server&nbsp;2000 Setup program starts. Follow 
+  the on-screen instructions. 
+  <p class=atl><b><b>Important</b></b>&nbsp;&nbsp;&nbsp;The setup wizard guides 
+  you through the steps necessary to install BizTalk Server&nbsp;2000. Please 
+  note that you must observe the requirements listed in the following steps.</p>
+  <li>On the Customer Information page, type your name in the <b>User name</b> 
+  box, type the name of your company in the <b>Organization</b> box, and then 
+  click <b>Anyone who uses this computer</b> <b>(all users)</b>.<br><br>
+  <li>Click <b>Next</b>. When the Destination Folder page appears, click 
+  <b>Next</b>.<br><br>
+  <li>On the Setup Type page, click <b>Client</b>, and then click 
+  <b>Next</b>.<br><br>
+  <li>On the Configure BizTalk Management Desk Client page, in the <b>Server 
+  name</b> box, type <b>localhost</b> if BizTalk Server is installed on the 
+  local computer. Click <b>Next</b>.<br><br>
+  <li>The Ready to Install the Program page appears. If you want to make any 
+  changes, click <b>Back</b>. Otherwise, click <b>Install</b>. The BizTalk 
+  Server client installation procedure may take a few minutes.<br><br>
+  <li>On the final page of the Microsoft BizTalk Server&nbsp;2000 Setup Wizard, 
+  click <b>View Readme</b> to read important, late-breaking information about 
+  this release of Microsoft BizTalk Server&nbsp;2000.<br><br>
+  <li>To complete the installation process, click <b>Finish</b> on the final 
+  page of the Microsoft BizTalk Server&nbsp;2000 Setup Wizard. </li></ol>
+<h3><a name=lat_installation_guide_igaq></a>Custom installation</h3>
+<p>A custom BizTalk Server 2000 installation enables you to install all of the 
+features of BizTalk Server, or only those features that you want.</p>
+<p class=indent><b><b>Note</b></b>&nbsp;&nbsp;&nbsp;If you want to install the 
+server components of BizTalk Server 2000, you must first install SQL Server.</p>
+<h4 class=proclabel><a name=lat_installation_guide_urhw></a>To perform a custom 
+installation of BizTalk Server&nbsp;2000</h4>
+<ol>
+  <li>Insert the Microsoft BizTalk Server&nbsp;2000 Setup compact disc into the 
+  appropriate drive. The BizTalk Server&nbsp;2000 Setup program starts. Follow 
+  the on-screen instructions. 
+  <p class=atl><b><b>Important</b></b>&nbsp;&nbsp;&nbsp;The setup wizard guides 
+  you through the steps necessary to install BizTalk Server&nbsp;2000. You must 
+  observe the requirements listed in the following steps.</p>
+  <li>On the Customer Information page, type your name in the <b>User name</b> 
+  box, type the name of your company in the <b>Organization</b> box, and then 
+  click <b>Anyone who uses this computer</b> <b>(all users)</b>.<br><br>
+  <li>Click <b>Next</b>. When the Destination Folder page appears, click 
+  <b>Next</b>.<br><br>
+  <li>On the Setup Type page, click <b>Custom</b> and then click 
+  <b>Next</b>.<br><br>
+  <li>The Custom Setup page appears. Follow the on-screen instructions to select 
+  the BizTalk Server 2000 components that you want to install. If you want to 
+  perform a different type of installation, click <b>Back</b>. Otherwise, click 
+  <b>Install</b>. You will be prompted to provide additional information, 
+  depending on the installation components that you have selected.<br><br>
+  <li>The Ready to Install the Program page appears. Click <b>Install</b>. The 
+  BizTalk Server custom installation procedure may take a few minutes.<br><br>
+  <li>On the final page of the Microsoft BizTalk Server&nbsp;2000 Setup wizard, 
+  click <b>View Readme</b> to read important, late-breaking information about 
+  this release of Microsoft BizTalk Server&nbsp;2000.<br><br>
+  <li>To complete the installation process, click <b>Finish</b> on the final 
+  page of the Microsoft BizTalk Server&nbsp;2000 Setup wizard. </li></ol>
+<h2><a name=lat_installation_guide_ieqw></a>Removing BizTalk 
+Server&nbsp;2000</h2>
+<p class=tl>Use the Windows 2000 Add/Remove Programs utility to remove BizTalk 
+Server.</p>
+<h4 class=proclabel><a name=lat_installation_guide_larx></a>To Remove BizTalk 
+Server&nbsp;2000</h4>
+<ol>
+  <li>On the <b>Start</b> menu, point to <b>Settings</b>, and then click 
+  <b>Control Panel</b>.<br><br>
+  <li>In Control Panel, click <b>Add/Remove Programs</b>.<br><br>
+  <li>Click <b>Microsoft BizTalk Server 2000</b>, and click <b>Remove</b>. 
+  <br><br>
+  <li>The <b>Add/Remove Programs</b> dialog box appears. Follow the on-screen 
+  instructions, and click <b>Yes</b> when prompted to remove BizTalk Server. 
+  </li></ol>
+<p class=indent><b><b>Note</b></b>&nbsp;&nbsp;&nbsp;If BizTalk Server 2000 stops 
+responding or if you quit BizTalk Server 2000 in an unusual manner, you may not 
+be able to delete the databases that BizTalk Server 2000 was using. If this 
+happens, quit SQL Server, start SQL Server again, and then delete the BizTalk 
+Server databases.</p>
+<p><br><br>
+<hr size=1>
+<i>This documentation is an early release of the final documentation, which may 
+be changed substantially prior to final commercial release, and is confidential 
+and proprietary information of Microsoft Corporation.&nbsp; It is disclosed 
+pursuant to a non-disclosure agreement between the recipient and Microsoft. This 
+document is provided for informational purposes only and Microsoft makes no 
+warranties, either express or implied, in this document. Information in this 
+document, including URL and other Internet Web site references, is subject to 
+change without notice. The entire risk of the use or the results of the use of 
+this document remains with the user. Unless otherwise noted, the example 
+companies, organizations, products, people and events depicted herein are 
+fictitious and no association with any real company, organization, product, 
+person or event is intended or should be inferred. Complying with all applicable 
+copyright laws is the responsibility of the user. Without limiting the rights 
+under copyright, no part of this document may be reproduced, stored in or 
+introduced into a retrieval system, or transmitted in any form or by any means 
+(electronic, mechanical, photocopying, recording, or otherwise), or for any 
+purpose, without the express written permission of Microsoft Corporation. </i>
+<p></p>
+<p><i>Microsoft may have patents, patent applications, trademarks, copyrights, 
+or other intellectual property rights covering subject matter in this 
+document.&nbsp; Except as expressly provided in any written license agreement 
+from Microsoft, the furnishing of this document does not give you any license to 
+these patents, trademarks, copyrights, or other intellectual property.</i></p>
+
+<!--CONTENT END-->
+
+
+<p>&nbsp;</p>
+        </td>
+        <td valign="top" width="15">&nbsp;</td>
+    </tr>
+
+
+
+     
+    
+    <tr>
+        <td valign="top">&nbsp;</td>
+        <td valign="top">
+        <font face="Verdana, Arial, Helvetica"
+        size="1">&#169; 2000 Microsoft
+        Corporation. All rights reserved. Terms of Use.</font> 
+            <p></p>
+        </td>
+        <td valign="top">&nbsp;</td>
+    </tr>
+</table>
+</body>
+</html>

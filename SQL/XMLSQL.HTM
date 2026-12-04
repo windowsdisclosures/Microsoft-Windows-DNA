@@ -1,0 +1,121 @@
+<HTML>
+<HEAD>
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso-8859-1">
+<META NAME="MS.LOCALE" CONTENT="EN-US">
+<TITLE>Microsoft Windows DNA XML Resource Kit Volume 2: SQL Server XML Technology Preview</TITLE>
+<LINK REL=STYLESHEET TYPE="text/css" HREF="../css/ie4.css">
+</HEAD>
+
+<BODY BGCOLOR="#FFFFFF" TEXT="#000000" LEFTMARGIN=0 TOPMARGIN=0>
+
+<TABLE WIDTH="100%" BORDER="0" CELLSPACING="0" CELLPADDING="0" VALIGN="TOP">
+    <TR>
+        <TD VALIGN="top" WIDTH="23">
+		<IMG ALT="" BORDER=0 HEIGHT=1 SRC="../images/ts.gif" WIDTH=23></TD>
+	<TD>
+	
+	
+<H1><A NAME="top">SQL Server XML Technology Preview</A></H1>
+<P>&nbsp;</P>
+<!--CONTENT START-->
+
+
+<P>September 30, 1999</p>
+
+<p>
+This Microsoft&#174; SQL Server&#153; XML Technology Preview demonstrates XML 
+capabilities using SQL Server and Internet Information Server (IIS). It is an IIS ISAPI extension that 
+provides HTTP access to SQL Server and XML data formatting and updating 
+capabilities. Please take special note that this is a <i>preview</i>  with
+unreleased product code, and as such
+it has not been thoroughly tested in the high load and high stress testing
+conditions that a heavily loaded Web server is likely to generate. Do not expect
+the level of performance of final, generally available Microsoft products.</P>
+<P>With the appropriate configuration, it will allow URL queries like:</P>
+
+<PRE CLASS=clsCode>
+http://IISServer/northwind?sql=SELECT+*+FROM+Customers+FOR+XML+AUTO
+</PRE>
+
+<P>or allow you to store "canned" queries (including stored procedure calls) on 
+your IIS server that can be executed with optional parameters from the URL or 
+POSTed from an HTML form.</P>
+<P>The layout of the XML returned can be specified&nbsp; in many ways (including 
+a useful "Auto" mode) and includes the ability to include schema information 
+either in DTD or XML-Data formats.</P>
+
+<h2><a NAME="server">Support and Updates</a></h2>
+<P>This product is not an official Microsoft product and it is not supported by 
+normal Microsoft Product Support options. However, the Microsoft newsgroup <a href="news://msnews.microsoft.com/microsoft.public.sqlserver.xml">microsoft.public.sqlserver.xml</a> <img src="../images/leave-site.gif" width=17 height=11 alt="" border="0"> is monitored by the group that created this 
+technology demonstration and they will answer questions posted here as time 
+permits. Microsoft is not obligated to make available or provide any support
+or answer any questions concerning this technology preview or any later updates
+or versions.</P>
+<P>This Technology Preview is an ongoing effort and the current plan is to 
+update it several times before the end of 1999. Check the <a href="http://msdn.microsoft.com/workshop/xml/general/DnaXmlRsk.asp." target="_blank">updates page for this CD</a>&nbsp;<img src="../images/leave-site.gif" width=17 height=11 alt="" border="0"> for newer versions of this Technology Preview. </P>
+
+
+
+<h2><a NAME="ADO">Installation Instructions</a></h2>
+
+<P><A href="sqlxmlsetup.exe"><IMG ALT="Install the Technology Preview" BORDER=0 HEIGHT=16 WIDTH=16 src="../images/icodownl.gif"></A> <A HREF="sqlxmlsetup.exe" TITLE="Download the Tech Preview">Install the Technology Preview.</A></P>
+
+<P><B>Note: </B>IIS must be present on the target machine. This will copy the ISAPI dll and create a <b>Start menu</b>  that includes links 
+to the documentation, samples, and online locations for support and updates.</P>
+
+
+<P>After the program is installed, you will need to configure IIS using the 
+provided <B>regxmlss</B> utility menu option (called <B>Registration Tool</B>). Assuming you have a SQL Server installed with the sample 
+database Northwind, a useful starting point is to use the regxmlss defaults and 
+provide a SQL Server userid and password and to turn the URL query option on. 
+Note that the SQL Server does not need to be on the same machine for this 
+configuration to work. You can then use a browser on that machine to try your 
+first query, for example:&nbsp;</P>
+
+<PRE CLASS=clsCode>
+href=http://localhost/Northwind?sql=select+firstname,<br>lastname+from+employees+for+xml+auto
+</PRE>
+<P>With this running successfully, you'll be able to try the more advanced 
+samples and examples from the documentation.</P>
+
+<P>One special point to note: The virtual root name you choose (for example, <i>Northwind)</i> 
+can be used only for accessing your SQL data. Any other Web files (such as .htm 
+or .asp files) will not be accessible from this virtual root. This space is 
+reserved for so-called <I>template</I> files that contain "canned" queries.</P>
+<P>This preview has been tested on Windows NT&#174; 4.0 and Internet Information Server 4.0, as well as Windows&#174; 2000 and Internet Information Server 5.0 with SQL Server 7.0 and SQL Server 6.5 Service Pack 5. Any other combinations are unlikely to work consistently, if at all. In particular, Windows 98 and Personal Web Server will 
+not work. </P>
+
+
+<!-- DOCUMENT CONTENT END -->
+
+
+
+
+
+
+
+<!--CONTENT END-->
+
+
+<P>&nbsp;</P>
+        </TD>
+        <TD VALIGN="top" WIDTH="15">&nbsp;</TD>
+    </TR>
+
+
+
+     
+    
+    <TR>
+        <TD VALIGN="top">&nbsp;</TD>
+        <TD VALIGN="top">
+        <FONT FACE="Verdana, Arial, Helvetica"
+        SIZE="1">&#169; 2000 Microsoft
+        Corporation. All rights reserved. Terms of Use.</FONT> 
+            <P></P>
+        </TD>
+        <TD VALIGN="top">&nbsp;</TD>
+    </TR>
+</TABLE>
+</BODY>
+</HTML>

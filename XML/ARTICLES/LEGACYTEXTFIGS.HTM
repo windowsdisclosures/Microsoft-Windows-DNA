@@ -1,0 +1,573 @@
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+<meta name="MS.LOCALE" content="EN-US">
+<title>Microsoft Windows DNA XML Resource Kit Volume 2: Legacy Figures</title>
+<link rel=stylesheet type="text/css" href="../../css/ie4.css">
+</head>
+
+<body bgcolor="#FFFFFF" text="#000000" leftmargin=0 topmargin=0>
+
+<table width="100%" border="0" cellspacing="0" cellpadding="0" valign="TOP">
+    <tr>
+        <td valign="top" width="23">
+		<img alt="" border=0 height="1" width="23" src="../../images/ts.gif" ></td>
+	<td>
+
+<p>&nbsp;</p>
+<!--CONTENT START-->
+<P>
+
+
+
+
+<h2><a name="fig3">Figure 3 </a>&nbsp;The Customer DTD</h2><p>
+<pre><code>
+&lt;!ELEMENT Customer           (ContactInfo)&gt;
+&lt;!ELEMENT ContactInfo        (Address,FirstName,LastName,email)&gt;
+&lt;!ELEMENT Address            (Street,City,ProvinceOrState,Code,Country)&gt;
+&lt;!ELEMENT FirstName          (#PCDATA) &gt;
+&lt;!ELEMENT LastName           (#PCDATA) &gt;
+&lt;!ELEMENT email              (#PCDATA) &gt;
+&lt;!ELEMENT Street             (#PCDATA) &gt;
+&lt;!ELEMENT City               (#PCDATA) &gt;
+&lt;!ELEMENT ProvinceOrState    (#PCDATA) &gt;
+&lt;!ELEMENT Code               (#PCDATA) &gt;
+&lt;!ELEMENT Country            (#PCDATA) &gt;
+</code></pre>
+
+
+<FORM action="">
+<input type="button" value="Back to Article" onClick="history.back()">
+</form><hr color=6699cc align=left width=500>
+
+<h2><a name="fig4">Figure 4 </a>&nbsp;The Customer XML Schema</h2><p>
+<pre><code>
+&lt;Schema xmlns=&quot;urn:schemas-microsoft-com:xml-data&quot;
+xmlns:dt=&quot;urn:schemas-microsoft-com:datatypes&quot;&gt;
+    &lt;ElementType name='FirstName' content='textOnly'/&gt;
+    &lt;ElementType name='LastName' content='textOnly'/&gt;
+    &lt;ElementType name='Street' content='textOnly'/&gt;
+    &lt;ElementType name='ProvinceOrState' content='textOnly'/&gt;
+    &lt;ElementType name='Code' content='textOnly'/&gt;
+    &lt;ElementType name='Country' content='textOnly'/&gt;
+    &lt;ElementType name='email' content='textOnly'/&gt;
+
+    &lt;ElementType name=&quot;Address&quot;&gt;
+        &lt;element type=&quot;Street&quot;/&gt;
+        &lt;element type=&quot;City&quot;/&gt;
+        &lt;element type=&quot;ProvinceOrState&quot;/&gt;
+        &lt;element type=&quot;Code&quot;/&gt;
+        &lt;element type =&quot;Country&quot;/&gt;
+    &lt;/ElementType&gt;
+
+    &lt;ElementType name='ContactInfo'&gt;
+        &lt;element type='Address'/&gt;
+        &lt;element type='FirstName'/&gt;
+        &lt;element type='LastName' /&gt;
+        &lt;element type='email'/&gt;
+    &lt;/ElementType&gt;
+
+    &lt;ElementType name='Customer'&gt;
+        &lt;element type='ContactInfo'/&gt;
+    &lt;/ElementType&gt;
+
+&lt;/Schema&gt;
+</code></pre>
+
+
+<FORM action="">
+<input type="button" value="Back to Article" onClick="history.back()">
+</form><hr color=6699cc align=left width=500>
+
+<h2><a name="fig5">Figure 5</a>&nbsp;XML Solution Architecture</h2><p>
+
+<table>
+<tr>
+<td bgcolor="#FFFFFF"><img src="../../images/legacyfig05.gif" width=585 height=271 alt="Figure 5: "></td></tr>
+<tr>
+<td>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<font size=1 face="verdana, arial, helv"><b></b>
+
+</FONT></TD>
+</tr>
+</table>
+
+<FORM action="">
+<input type="button" value="Back to Article" onClick="history.back()">
+</form><hr color=6699cc align=left width=500>
+<P>
+
+<h2><a name="fig6">Figure 6 </a>&nbsp;AddressChange.htm</h2><p>
+<pre><code>
+&lt;script language=&quot;VBScript&quot;&gt;&lt;!--
+sub Submit()
+    dim objXML
+    dim strXML
+    document.all.message.innerHTML = &quot;Processing...&quot;
+    set objXML = GenerateXML()
+    SendXML objXML
+end sub
+
+function GenerateXML()
+    dim objXML
+    dim objNode
+    dim objElement
+    set objXML = CreateObject(&quot;Microsoft.XMLDOM&quot;)
+    set objCustomer = AddXMLNode( objXML, objXML, &quot;Customer&quot;, &quot;&quot; )
+    set objContactInfo = AddXMLNode( objXML, objXML.firstChild, _
+                                     &quot;ContactInfo&quot;, &quot;&quot; )
+    set objAddress = AddXMLNode( objXML, objContactInfo, &quot;Address&quot;, &quot;&quot; )
+    AddXMLNode objXML, objAddress, &quot;Street&quot;, document.all.street.value
+    AddXMLNode objXML, objAddress, &quot;City&quot;, document.all.city.value    
+    AddXMLNode objXML, objAddress, &quot;ProvinceOrState&quot;,_
+        document.all.provinceorstate.value    
+    AddXMLNode objXML, objAddress, &quot;Code&quot;, document.all.code.value    
+    AddXMLNode objXML, objAddress, &quot;Country&quot;,_
+        document.all.country.options(document.all.country.selectedindex).value
+    AddXMLNode objXML, objContactInfo, &quot;FirstName&quot;, document.all.fName.value    
+    AddXMLNode objXML, objContactInfo, &quot;LastName&quot;, document.all.lName.value
+    AddXMLNode objXML, objContactInfo, &quot;email&quot;, document.all.email.value
+    objXML.async = false
+    if objXML.parseError.errorCode &lt;&gt; 0 Then
+        MsgBox &quot;There is an error: &quot; &amp; objXML.parseError.reason
+    end if
+    set GenerateXML = objXML
+end function
+
+function AddXMLNode( DOMXML, Parent, Name, Value )
+    dim objNode
+    set objNode = DOMXML.createNode( 1, Name, _
+                              &quot;x-schema:http://sewan/sample/CustomerSchema.xml&quot; )
+    if Len(Value) &lt;&gt; 0 then
+        objNode.text = Value
+    end if
+    Parent.appendChild objNode
+    set AddXMLNode = objNode
+end function
+
+sub SendXML( XML )
+    dim objHttp
+    set objHttp = CreateObject(&quot;Microsoft.XMLHTTP&quot;)
+    objHttp.Open &quot;POST&quot;, &quot;process.asp&quot;, False
+    objHttp.Send XML
+    document.all.message.innerHTML = objHttp.ResponseXML.xml
+end sub
+--&gt;&lt;/script&gt;
+</code></pre>
+
+
+<FORM action="">
+<input type="button" value="Back to Article" onClick="history.back()">
+</form><hr color=6699cc align=left width=500>
+<p>
+<h2><a name="fig8">Figure 8 </a>&nbsp;Process.asp</h2><p>
+<pre><code>
+&lt;%@ Language=VBScript %&gt;
+&lt;%
+Option Explicit
+ProcessRequest()
+
+Public Sub ProcessRequest()
+    dim objXML
+    dim strGUID
+    On Error Resume Next
+    set objXML = Server.CreateObject(&quot;Microsoft.XMLDOM&quot;)
+    Response.ContentType = &quot;text/xml&quot;
+    objXML.async = False
+    objXML.load Request
+    if objXML.parseError.errorCode &lt;&gt; 0 Then
+        Response.Write &quot;&lt;Error&gt;&quot; &amp; objxml.parseerror.reason &amp; &quot;&lt;/Error&gt;&quot;
+    else
+        SendMessage &quot;Address Change @ &quot; &amp; Now(), objXML.xml
+        if Err.number = 0 then 
+            Response.Write &quot;&lt;Success&gt;&quot; &amp; Now() &amp; _
+                &quot; - Your request was received and will be processed within 30_
+                minutes.&quot; &amp; strGUID &amp; &quot;&lt;/Success&gt;&quot;
+        else
+            Response.Write &quot;&lt;Error&gt;&quot; &amp; Err.description  &amp; &quot;&lt;/Error&gt;&quot;
+        end if
+    end if
+End Sub
+
+Public Sub SendMessage(ByVal Label, ByVal Body)
+    Dim msmqInfo
+    Dim msmqQue
+    Dim msmqMsg
+    Dim strDestination
+
+    strDestination = &quot;DIRECT=TCP:192.168.0.1\Distributor&quot;
+    Set msmqInfo = Server.CreateObject(&quot;MSMQ.MSMQQueueInfo&quot;)
+    msmqInfo.FormatName = strDestination
+    Set msmqQue = msmqInfo.Open(MQ_SEND_ACCESS, MQ_DENY_NONE)
+    Set msmqMsg = Server.CreateObject(&quot;MSMQ.MSMQMessage&quot;)
+    msmqMsg.Label = Label
+    msmqMsg.Body = Body
+    msmqMsg.Send msmqQue, MQ_SINGLE_MESSAGE 
+    msmqQue.Close
+End sub
+%&gt;
+</code></pre>
+
+
+<FORM action="">
+<input type="button" value="Back to Article" onClick="history.back()">
+</form><hr color=6699cc align=left width=500>
+
+<p>
+<h2><a name="fig12">Figure 12 </a>&nbsp;Distributor Source</h2><p>
+<pre><code>
+
+Public Sub Distribute(ByVal QueueGUID As String)
+On Error GoTo eh
+    Dim msmqSourceMsg As MSMQMessage
+    Dim msmqSourceQue As MSMQQueue
+    
+    Dim msmqDestMsg As MSMQMessage
+    Dim msmqDestQue As MSMQQueue
+    Dim strDestQueue As String
+    
+    Dim msmqInfo As MSMQQueueInfo
+    Dim objReg As REGTool5.Registry
+    Dim intNumber As Integer
+    Dim bResult As Boolean
+
+    Dim mtsOC As MTxAS.ObjectContext
+    
+    Set mtsOC = GetObjectContext()
+    
+    ' Open the source queue and get the current message
+    ' The queue has to be opened in MTS to be part of the transaction
+    Set msmqInfo = CreateObject(&quot;MSMQ.MSMQQueueInfo&quot;)
+    msmqInfo.FormatName = QueueGUID
+    Set msmqSourceQue = msmqInfo.Open(MQ_RECEIVE_ACCESS, MQ_DENY_NONE)
+    Set msmqSourceMsg = msmqSourceQue.ReceiveCurrent(, MQ_MTS_TRANSACTION)
+      
+    ' create the outgoing message
+    Set msmqDestMsg = CreateObject(&quot;MSMQ.MSMQMessage&quot;)
+    msmqDestMsg.Body = msmqSourceMsg.Body
+    msmqDestMsg.Label = &quot;Distributed: &quot; &amp; Now &amp; &quot; from: &quot; &amp; msmqSourceMsg.Label
+
+    ' Send a message for each DestinationXX in the registry,
+    ' where XX is a number starting at 1
+    intNumber = 1
+    Set msmqInfo = CreateObject(&quot;MSMQ.MSMQQueueInfo&quot;)
+    Set objReg = CreateObject(&quot;REGTool5.Registry&quot;)
+    bResult = objReg.GetKeyValue(REGToolRootTypes.HKEY_LOCAL_MACHINE, _
+                                 &quot;SOFTWARE\Distributor\AddressChange&quot;, _
+                                 &quot;Destination&quot; &amp; intNumber, strDestQueue)
+    While bResult
+        ' Open the destination queue using the formatname from the registry
+        msmqInfo.FormatName = strDestQueue
+        Set msmqDestQue = msmqInfo.Open(MQ_SEND_ACCESS, MQ_DENY_NONE)
+        msmqDestMsg.Send msmqDestQue, MQ_MTS_TRANSACTION
+        msmqDestQue.Close
+        Set msmqDestQue = Nothing
+        
+        ' Read the next destination
+        intNumber = intNumber + 1
+        bResult = objReg.GetKeyValue(REGToolRootTypes.HKEY_LOCAL_MACHINE, _
+                                     &quot;SOFTWARE\Distributor\AddressChange&quot;, _
+                                     &quot;Destination&quot; &amp; intNumber, strDestQueue)
+    Wend
+    
+    msmqSourceQue.Close
+    
+    mtsOC.SetComplete           ' success: complete the transaction
+    Exit Sub
+eh:
+    mtsOC.SetAbort              ' abort the transaction
+    Set msmqDestMsg = Nothing
+    Set msmqInfo = Nothing
+    App.LogEvent &quot;Source: &quot; &amp; Err.Source &amp; &quot;Description: &quot; &amp; Err.Description &amp; _
+                 &quot;Destination Queue: &quot; &amp; strDestQueue, _
+                 vbLogEventTypeError Err.Raise vbObjectError + 500, _
+                 &quot;Distributor.Distribute&quot;, Err.Description
+End Sub
+</code></pre>
+
+
+<FORM action="">
+<input type="button" value="Back to Article" onClick="history.back()">
+</form><hr color=6699cc align=left width=500>
+
+
+<p>
+<h2><a name="fig13">Figure 13 </a>&nbsp;Lines of Code</h2><p>
+<table width=400 border=0 CELLPADDING=3 cellspacing=2 bgcolor="#ffffff">
+<tr>
+<td  bgcolor="#cc9933"><font size=1 face="verdana, arial, helv"><b>Location</b>
+<br>
+</font>
+	</TD>
+			<td  bgcolor="#cc9933"><font size=1 face="verdana, arial, helv"><b>Method</b>
+<br>
+</font>
+		</TD>
+			<td  bgcolor="#cc9933"><font size=1 face="verdana, arial, helv"><b>Lines</b> 
+<br>
+</font>
+	</TD>
+
+		</tr>
+
+		<tr>
+			<td valign=top bgcolor="#ffffcc" rowspan=4>
+			<font size=1 face="verdana, arial, helv">AddressChange.htm
+<br>
+</font>
+	</TD>
+			<td valign=top bgcolor="#ffffcc">
+			<font size=1 face="verdana, arial, helv">Submit
+<br>
+</font>
+			</TD>
+			<td valign=top bgcolor="#ffffcc">
+			<font size=1 face="verdana, arial, helv">3
+<br>
+
+			</FONT></TD>
+
+		</tr>
+		<tr>
+
+			<td valign=top bgcolor="#ffffcc">
+			<font size=1 face="verdana, arial, helv">GenerateXML
+<br>
+</font>
+			</TD>
+			<td valign=top bgcolor="#ffffcc">
+			<font size=1 face="verdana, arial, helv">17
+<br>
+</font>
+			</TD>
+
+		</tr>
+		<tr>
+
+			<td valign=top bgcolor="#ffffcc">
+			<font size=1 face="verdana, arial, helv">AddXMLNode
+<br>
+</font>
+			</TD>
+			<td valign=top bgcolor="#ffffcc">
+			<font size=1 face="verdana, arial, helv">6
+<br>
+</font>
+			</TD>
+
+		</tr>
+		<tr>
+
+			<td valign=top bgcolor="#ffffcc">
+			<font size=1 face="verdana, arial, helv">SendXML
+<br>
+</font>
+			</TD>
+			<td valign=top bgcolor="#ffffcc">
+			<font size=1 face="verdana, arial, helv">4
+<br>
+</font>
+			</TD>
+
+		</tr>
+		<tr>
+			<td valign=top bgcolor="#ffffcc" colspan=2>
+			<font size=1 face="verdana, arial, helv"><b><b>Subtotal</b></b>
+<br>
+</font>
+			</TD>
+
+			<td valign=top bgcolor="#ffffcc">
+			<font size=1 face="verdana, arial, helv"><b>30</b>
+<br>
+</font>
+			</TD>
+
+		</tr>
+		<tr>
+			<td valign=top bgcolor="#ffffcc" rowspan=2>
+			<font size=1 face="verdana, arial, helv">Process.asp
+<br>
+</font>
+		</TD>
+			<td valign=top bgcolor="#ffffcc">
+			<font size=1 face="verdana, arial, helv">ProcessRequest
+<br>
+</font>
+			</TD>
+			<td valign=top bgcolor="#ffffcc">
+			<font size=1 face="verdana, arial, helv">14
+<br>
+</font>
+			</TD>
+
+		</tr>
+		<tr>
+
+			<td valign=top bgcolor="#ffffcc">
+			<font size=1 face="verdana, arial, helv">SendMessage
+<br>
+</font>
+			</TD>
+			<td valign=top bgcolor="#ffffcc">
+			<font size=1 face="verdana, arial, helv">9
+<br>
+</font>
+			</TD>
+
+		</tr>
+		<tr>
+			<td valign=top bgcolor="#ffffcc" colspan=2>
+			<font size=1 face="verdana, arial, helv"><b>Subtotal</b>
+<br>
+</font>
+			</TD>
+
+			<td valign=top bgcolor="#ffffcc">
+			<font size=1 face="verdana, arial, helv"><b>23</b>
+<br>
+</font>
+			</TD>
+
+		</tr>
+		<tr>
+			<td valign=top bgcolor="#ffffcc">
+			<font size=1 face="verdana, arial, helv">Distributor
+<br>
+</font>
+		</TD>
+			<td valign=top bgcolor="#ffffcc">
+			<font size=1 face="verdana, arial, helv">Distribute
+<br>
+</font>
+			</TD>
+			<td valign=top bgcolor="#ffffcc">
+			<font size=1 face="verdana, arial, helv">30
+<br>
+</font>
+			</TD>
+
+		</tr>
+		<tr>
+			<td valign=top bgcolor="#ffffcc" colspan=2>
+			<font size=1 face="verdana, arial, helv"><b>Subtotal</b>
+<br>
+</font>
+		</TD>
+
+			<td valign=top bgcolor="#ffffcc">
+			<font size=1 face="verdana, arial, helv"><b>30</b>
+<br>
+</font>
+			</TD>
+
+		</tr>
+		<tr>
+			<td valign=top bgcolor="#ffffcc" rowspan=2>
+			<font size=1 face="verdana, arial, helv">Listener
+<br>
+</font>
+			</TD>
+			<td valign=top bgcolor="#ffffcc">
+			<font size=1 face="verdana, arial, helv">CmdStartListening_Click
+<br>
+</font>
+		</TD>
+			<td valign=top bgcolor="#ffffcc">
+			<font size=1 face="verdana, arial, helv">12
+<br>
+</font>
+			</TD>
+
+		</tr>
+		<tr>
+
+			<td valign=top bgcolor="#ffffcc">
+			<font size=1 face="verdana, arial, helv">MsmqMsgEvent_Arrived
+<br>
+</font>
+			</TD>
+			<td valign=top bgcolor="#ffffcc">
+			<font size=1 face="verdana, arial, helv">9
+<br>
+</font>
+		</TD>
+
+		</tr>
+		<tr>
+			<td valign=top bgcolor="#ffffcc" colspan=2>
+			<font size=1 face="verdana, arial, helv"><b>Subtotal</b>
+<br>
+</font>
+			</TD>
+
+			<td valign=top bgcolor="#ffffcc">
+			<font size=1 face="verdana, arial, helv"><b>21</b>
+<br>
+</font>
+		</TD>
+
+		</tr>
+		<tr>
+			<td valign=top bgcolor="#ffffcc" colspan=2>
+			<font size=1 color="#008080" face="verdana, arial, helv"><b>Total Lines of Code</b><br>
+</font>
+			</TD>
+
+	<td valign=top bgcolor="#ffffcc">
+			<font size=1 color="#008080" face="verdana, arial, helv"><b>
+104</b><br>
+</font>
+			</TD>
+</tr></table>
+
+
+
+<FORM action="">
+<input type="button" value="Back to Article" onClick="history.back()">
+</form><hr color=6699cc align=left width=500>
+<p>
+<h2><a name="fig14">Figure 14: </a>&nbsp;The Third Generation via BizTalk</h2><p>
+<table>
+<tr>
+<td bgcolor="#ffffff">
+<img src="../../images/legacyfig14.gif" width=560 height=151 alt="Figure 1: The Visual Basic Editor"></TD></tr>
+<tr>
+<td>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<font size=1 face="verdana, arial, helv"><b></b>
+</font>
+</TD>
+</tr>
+</table>
+
+<FORM action="">
+<input type="button" value="Back to Article" onClick="history.back()">
+</form>
+
+
+<!--CONTENT END-->
+
+
+<p>&nbsp;</p>
+        </td>
+        <td valign="top" width="15">&nbsp;</td>
+    </tr>
+
+
+
+     
+    
+    <tr>
+        <td valign="top">&nbsp;</td>
+        <td valign="top">
+        <font face="Verdana, Arial, Helvetica"
+        size="1">&#169; 2000 Microsoft
+        Corporation. All rights reserved. Terms of Use.</font> 
+            <p></p>
+        </td>
+        <td valign="top">&nbsp;</td>
+    </tr>
+</table>
+</body>
+</html>

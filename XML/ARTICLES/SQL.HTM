@@ -1,0 +1,1182 @@
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+<meta name="MS.LOCALE" content="EN-US">
+<title>Microsoft Windows DNA XML Resource Kit Volume 2: SQL Server 2000: New XML Features Streamline Web-centric App Development</title>
+<link rel=stylesheet type="text/css" href="../../css/ie4.css">
+</head>
+
+<body bgcolor="#FFFFFF" text="#000000" leftmargin=0 topmargin=0>
+
+<table width="100%" border="0" cellspacing="0" cellpadding="0" valign="TOP">
+    <tr>
+        <td valign="top" width="23">
+		<img alt="" border=0 height="1" width="23" src="../../images/ts.gif" ></td>
+	<td>
+<h1>SQL Server 2000: New XML Features 
+                  Streamline Web-Centric App Development</h1>
+<p>&nbsp;</p>
+<!--CONTENT START-->
+<p>Microsoft® SQL Server&#8482; 
+                  2000, formerly codenamed Shiloh, is slated to include a number 
+                  of new features that are designed for the power database user. 
+                  One of the most interesting is its XML capability. Three 
+                  features in particular combine to make SQL Server 2000 an 
+                  XML-enabled database server:</p>
+                  <p><UL>
+                    <LI>You can access SQL Server through HTTP by building a 
+                    SQL-compliant URL<BR>
+                    <LI>The SELECT statement has a new FOR XML clause that 
+                    supports the retrieval of results in XML format<BR>
+                    <LI>The data in a database can be updated through an 
+                    XML-based gram<BR></LI></UL>The inclusion of these three 
+                  features will make SQL Server fabulously simple to use when 
+                  building a Web site. In this article, I&#8217;ll discuss these 
+                  features, provide a demo application that puts them to use, 
+                  and give you some tips on this upcoming version that will make 
+                  your life easier.</p>
+				  <p>Even though SQL Server 2000 is not yet a released 
+                  product, you can get an early preview of its features by 
+                  downloading and installing the XML SQL Technology Preview from 
+                  MSDN&#8482; Online (<A 
+                  href="http://msdn.microsoft.com/workshop/xml/articles/xmlsql/sqlxml_prev.asp" 
+                  target="_blank">http://msdn.microsoft.com/workshop/xml/articles/xmlsql/sqlxml_prev.asp</A> <img src="../../images/leave-site.gif" width="17" height="11" alt="Leave CD" border="0">). 
+                  At press time, this preview was tested on Windows NT® 4.0 with 
+                  Internet Information Server (IIS) 4.0 and Windows® 2000 with 
+                  IIS 5.0, running SQL Server 7.0 or SQL Server 6.5 SP5. It does 
+                  not currently work with Windows 98 and Personal Web 
+Server.</p>
+                <h2> Getting Started</h2>
+				 <p>To start using the XML SQL Technology Preview, you 
+                  should download it and follow the installation instructions. 
+                  Make sure the machine is running IIS 4.0 or higher; the 
+                  preview runs as an ISAPI-based DLL.</p>
+				  <p>Once it&#8217;s installed, you can start using the package 
+                  by registering individual directories as virtual roots for a 
+                  particular database. The download includes an MMC snap-in that 
+                  lets you set up vroots the same way as you would with IIS. 
+                  When you create a vroot with this snap-in, you can then 
+                  double-click the new root to get a Properties dialog. This 
+                  dialog lets you indicate general options (like the virtual 
+                  directory&#8217;s name and local path) as well as security options 
+                  (SQL logins, Windows Integrated Authentication, or Basic 
+                  Authentication), the SQL data source, and several settings 
+                  (like whether you can use URL queries on this vroot).</p>
+<p>For instance, if you have a database within SQL 
+                  Server named tiger, you can create a virtual root named tiger 
+                  that connects to the tiger database (see <A                   href="sqlfigs.htm#fig1">Figure 1</A>). Be careful when you do this, 
+                  however&#8212;if a directory is set up as a virtual root for this 
+                  SQL Server XML Technology Preview, it can only handle 
+                  SQL-based queries and can&#8217;t serve as a regular virtual 
+                  root.</p>
+				  <p>That&#8217;s it! You&#8217;re all set to use the SQL Server 
+                  Preview. To make sure it worked, set up a vroot for an 
+                  existing database, like Northwind. You&#8217;re ready for your first 
+                  XML-based SQL command. If you&#8217;ve set up the Northwind database 
+                  with a vroot of Northwind, you can navigate to a URL like 
+                  this:</p> 
+                  
+				  <p><pre class="clscode">
+http://localhost/Northwind?
+sql=SELECT+firstname,lastname+
+FROM+employees+FOR+XML+AUTO
+</PRE>
+<p>ll you need to do is pass the root an argument named 
+                  sql, attaching a SQL statement that&#8217;s valid for the database 
+                  associated with the root. As with any URL, you should replace 
+                  spaces with + signs. Any other questionable characters (like 
+                  &#8216;, &#8217;, or &amp;) can be replaced with escape sequences. When 
+                  you issue the URL listed previously, you should get back some 
+                  XML-based data in your browser: </p>
+                  <p><pre class="clscode">
+&lt;?xml version="1.0" encoding="UTF-8" ?&gt;
+&lt;root&gt;
+&lt;row firstname="Nancy"
+lastname="Davolio" /&gt;
+&lt;row firstname="Andrew"
+lastname="Fuller" /&gt;
+&lt;row firstname="Janet"
+lastname="Leverling" /&gt;
+&lt;row firstname="Margaret"
+lastname="Peacock" /&gt;
+&lt;row firstname="Steven"
+lastname="Buchanan" /&gt;
+&lt;row firstname="Michael"
+lastname="Suyama" /&gt;
+&lt;row firstname="Robert" lastname="King" /&gt;
+&lt;row firstname="Laura" lastname="Callahan" /&gt;
+&lt;row firstname="Anne" lastname="Dodsworth" /&gt;
+&lt;/root&gt;</PRE></p></p>
+<p>It looks like an 
+                  XML file. It smells like an XML file. But there&#8217;s no source 
+                  file! All the data is generated on the fly by SQL Server 
+                  before the ISAPI module returns it in XML format.</p>
+<p>The big problem is that as handy as they are, all 
+                  Northwind and Pubs samples tend to swirl together after a 
+                  while. So I decided to go a different route by creating my own 
+                  database. The U.S. Census Bureau has compiled a digitized 
+                  street map called Tiger/LINE that provides street-by-street 
+                  coordinate data for every county in the United States. This 
+                  massive database is available for purchase by anyone. The data 
+                  itself is free for distribution in any form, making it ideal 
+                  for a demo like my own.</p>
+				  <p>Several years ago, I bought some of the files on 
+                  CD-ROM, but with my then-primitive tools (a 286! Bah!) doing 
+                  anything with the data was difficult and time-consuming. After 
+                  a brief period of trying to import thousands of records into 
+                  Microsoft Access and get them out again to draw lines with 
+                  Visual Basic® primitives, I gave up. I went back to school, 
+                  had kids, and got on with my life.</p>
+				  <p>As it turns out, this data makes a great sample 
+                  database for an XML project like the one I&#8217;ll show you. In 
+                  just a couple of days, I used the features of the SQL Server 
+                  XML Technology Preview to develop a sample that lets you 
+                  display a rudimentary street map in a browser. There are also 
+                  a bunch of other things you can do with this data if you want 
+                  to experiment. I won&#8217;t go into the full details of the data 
+                  dictionary for the files I&#8217;ve used here, but you can peruse 
+                  them at <A 
+                  href="http://www.census.gov/geo/www/tiger/index.html" 
+                  target="_blank">http://www.census.gov/geo/www/tiger/index.html</A> <img src="../../images/leave-site.gif" width="17" height="11" alt="Leave CD" border="0">. 
+                  There are actually up to 17 files for most counties, although 
+                  some are more important than others. <A class=clsFigs 
+                  href="sqlfigs.htm#fig2">Figure 2</A> shows the data dictionary for this 
+                  record type. This is the type I&#8217;ll be using most often in this 
+                  article.</p>
+				  <p>The first challenge was to import the Tiger data into 
+                  a new SQL Server database, which I did in multiple steps. 
+                  First, I created a database named tiger and added two tables: 
+                  States and Counties. The Tiger/LINE files are based on unique 
+                  codes for each state and county, helping users to quickly 
+                  identify data files. For instance, if you&#8217;re looking for 
+                  Suffolk County, New York, you can look in these tables to find 
+                  that New York has a state code of 36, and Suffolk County has a 
+                  county code of 103. I was able to import these tables through 
+                  a bit of simple parsing because they only contain two or three 
+                  columns. However, with over a dozen raw data files for each 
+                  entity and a lengthy data dictionary for each, it can take a 
+                  lot more effort to import individual counties. I used the SQL 
+                  Server bulk copy utility, which I&#8217;ll describe later.</p>
+<p>Based on the naming scheme of state/county, the data 
+                  file containing the street information for Suffolk County is 
+                  named tgr36103.f41. The f41 extension indicates the type of 
+                  file: F4 means the file is from the 1994 version of the files, 
+                  and 1 means that it&#8217;s record type 1, or Complete Chain Basic 
+                  Data Record. This will be important when performing a bulk 
+                  import.</p>
+				  <p>As I mentioned previously, there are up to 17 files 
+                  for each county; these include files with information like 
+                  street addresses by block, Congressional district boundaries, 
+                  and so on. For the sake of completeness (and if you want to 
+                  play around with the data later), I&#8217;ll import all the data for 
+                  each county at once. The source code package for this article 
+                  includes the files for Suffolk County. Importing this data is 
+                  a two-step process: first creating the new database tables, 
+                  and then importing all the data.</p>
+				  
+				  <p>To set up the tables, I created an easily modified 
+                  script based on the data dictionary of the files (see <A 
+                  class=clsFigs 
+                  href="sqlfigs.htm#fig3">Figure 3</A>). Here, you need only change the 
+                  variable @tb to the proper county code you&#8217;ll be using. Load 
+                  the file into SQL Server Query Analyzer and run it. Within 
+                  seconds you&#8217;ll have all your tables defined. Note that it 
+                  doesn&#8217;t drop the tables before creating them, so if you run it 
+                  twice you won&#8217;t accidentally kill your data.</p>
+<p>The next and slightly trickier part is importing the 
+                  data itself. I found that the easiest way to do this was with 
+                  the bulk copy utility, named bcp, that&#8217;s included with SQL 
+                  Server 7.0. bcp is a command-line tool that takes a data file 
+                  and a format file as arguments, and blops all the data into 
+                  the database (assuming the format works properly). <A 
+                  class=clsFigs 
+                  href="sqlfigs.htm#fig4">Figure 4</A> shows the format instructions for a 
+                  Type 1 file. The structure of this file is loosely defined 
+                  since it uses any white space as a delimiter. You give it the 
+                  version of the database (use 6.0 for backward compatibility), 
+                  the number of fields in the import (in this case, 44), and one 
+                  line for each input field. These lines consist of the input 
+                  field number, the data type, the prefix length, the length of 
+                  the field, the delimiter ("" for column-delimited data, "\r\n" 
+                  for an end-of-line), the server column order, and the server 
+                  field name, respectively.</p>
+				  <p>In addition to the source data file and a format 
+                  file, bcp also takes the database table, the database server 
+                  name, and the database user as arguments. To import the map 
+                  data into a table on the server cordelia, run the command line</p> 
+
+                  <TABLE class=clsText>
+                 
+                    <TR>
+                      <TD><p><pre class="clscode">
+bcp tiger..TGR3606101 in
+c:\tiger\tgr36061.f61
+-fc:\tiger\f41.fmt -Scordelia -Usa
+</PRE></p></TD></TR></TABLE><p>and all the data is magically 
+                  imported for you. If it works properly, you&#8217;ll get status 
+                  messages every 1000 lines.</p>
+				 <h2> XML-format Calls</h2>
+				  <p>Now that the database contains some nice sample 
+                  tables, let&#8217;s look at how SQL Server will handle XML-based 
+                  datasets. First of all, note that XML statements are currently 
+                  only available through a URL via HTTP. Take a relatively 
+                  simple SELECT statement:</p> 
+                  <TABLE class=clsText>
+                    
+                    <TR>
+                      <TD><p><pre class="clscode">
+SELECT tlid,fedirs,fename,fetype,zipl,zipr
+FROM tgr3610301 WHERE zipl != zipr
+</PRE></p></TD></TR></TABLE><p>This selects a street or 
+                  feature&#8217;s unique identifier, name, and ZIP code when the ZIP 
+                  code is different on the left and right of the feature. (In 
+                  other words, any feature that&#8217;s a ZIP code boundary.) If you 
+                  run this in SQL Server Query Analyzer, you get standard 
+                  row-based output (see <A class=clsFigs 
+                  href="sqlfigs.htm#fig5">Figure 5</A>).</p>
+				 <p> You can retrieve this data from a browser in XML 
+                  format. First, replace all spaces and other reserved 
+                  characters with the appropriate substitute or escape 
+                  character, and indicate that you want XML output with a FOR 
+                  XML RAW specifier:</p> 
+                  <TABLE class=clsText>
+                
+                    <TR>
+                      <TD><p><pre class="clscode">
+SELECT+tlid,fedirs,fename,fetype,zipl,zipr+
+FROM+tgr3610301+
+WHERE+zipl+!=+zipr+FOR+XML+RAW
+</PRE></p></TD></TR></TABLE><p>Next, navigate to the path 
+                  you&#8217;ve set up as a vroot for this database, using the string 
+                  just mentioned as the sql argument to create a URL like this:</p> 
+                  <TABLE class=clsText>
+                  
+                    <TR>
+                      <TD><p><pre class="clscode">
+http://cordelia/tiger?sql=
+SELECT+tlid,fedirs,fename,fetype,zipl,zipr+
+FROM+tgr3610301+WHERE+zipl+!=+zipr+FOR+XML+RAW
+</PRE></p></TD></TR> </TABLE>If all is well, you should get 
+                  the data in <A class=clsFigs 
+                  href="sqlfigs.htm#fig6">Figure 6</A> back in the browser in XML 
+                  format.
+				  There are three XML formats you can use to retrieve 
+                  your data: XML RAW, XML AUTO, and XML EXPLICIT. If you don&#8217;t 
+                  specify any XML type in a URL-based SELECT statement, one of 
+                  two things can happen. If you select multiple fields, the call 
+                  will fail. If you select a single field, you&#8217;ll get a plain 
+                  text representation of the value of the first record returned 
+                  by the statement. The FOR XML RAW statement returns data like 
+                  that shown in <A class=clsFigs 
+                  href="sqlfigs.htm#fig6">Figure 6</A>. The row attribute is the default 
+                  for all data in raw mode.
+				  <p>If you want additional information in your XML 
+                  output, you can specify auto mode. This will use the database 
+                  table name as an attribute instead of the generic row 
+                  attribute. In this case, navigating to the URL</p> 
+                  <TABLE class=clsText>
+                  
+                    <TR>
+                      <TD><p><pre class="clscode">
+http://cordelia/tiger?sql=
+SELECT+tlid,fename,fetype,zipl,zipr+
+FROM+tgr3610301+WHERE+zipl+!=+zipr+FOR+XML+AUTO
+</PRE></p></TD></TR> </TABLE>produces output like that 
+                  shown in <A class=clsFigs 
+                  href="sqlfigs.htm#fig7">Figure 7</A>.
+				  <p>The third option, XML EXPLICIT, lets you specify 
+                  exactly how the XML tree looks when it&#8217;s returned. It&#8217;s 
+                  significantly more complex than the first two options.</p>
+<p>With FOR XML EXPLICIT, you can shape the way you want 
+                  the XML tree returned to you. However, you also have to write 
+                  queries in a specific format that clearly defines the output 
+                  you want. Since these queries can become quite complex, it&#8217;s 
+                  best to use them in a template file, not within a URL.</p>
+<p>A query is built by generating a universal table. A 
+                  universal table contains all the output data you want, plus 
+                  two additional columns: Tag and Parent. If the Parent tag is 
+                  NULL, the XML is stored directly under the root element. For 
+                  each column you request, you must also note its tag number, 
+                  output attribute name, and an optional directive. The 
+                  directive can specify how the data is returned in the XML 
+                  tree, or how it&#8217;s bracketed (if it contains non-standard 
+                  characters, for instance). A query that looks like this</p> 
+                  <TABLE class=clsText>
+                  
+                    <TR>
+                      <TD><p><pre class="clscode">
+SELECT 1 as Tag, NULL as Parent,
+tgr3610301.tlid as [segment!1!tlid],
+tgr3610301.fename as [segment!1!name!element],
+tgr3610301.fetype as [segment!1!type],
+tgr3610301.zipl as [segment!1!lzip],
+tgr3610301.zipr as [segment!1!rzip]
+FROM tgr3610301 WHERE zipl != zipr
+FOR XML EXPLICIT;
+</PRE></p></TD></TR> </TABLE>produces the following output: 
+
+                  <TABLE class=clsText>
+                  
+                    <TR>
+                      <TD><p><pre class="clscode">
+&#8226;&#8226;&#8226;
+&lt;segment tlid="113953250" type="Road" lzip="11939"
+rzip="0"&gt;
+&lt;name&gt;Rocky Point&lt;/name&gt;
+&lt;/item&gt;
+&lt;segment tlid="113953251" type="Ave" lzip="11939"
+rzip="0"&gt;
+&lt;name&gt;Aquaview&lt;/name&gt;
+&lt;/item&gt;
+&#8226;&#8226;&#8226;
+</PRE></p></TD></TR> </TABLE>
+<p>The output columns are named in the SELECT statement, 
+                  and the fename column is additionally marked to be an element 
+                  of the item tag, rather than an attribute (the default). The 
+                  tags themselves are named segment, the output column specified 
+                  for these fields in the SQL statement.</p>
+				  <p>You can also get a data description of the XML output 
+                  in either DTD or XMLData formats by appending your choice to 
+                  the URL. For example, the URL </p>
+                  <TABLE class=clsText>
+                  
+                    <TR>
+                      <TD><p><pre class="clscode">
+http://cordelia/tiger?sql=SELECT+tlid,fedirs,fename,
+fetype,=zipl,zipr+FROM+tgr3610301+
+WHERE+zipl+!=+zipr+FOR+XML+AUTO,DTD
+</PRE></p></TD></TR> </TABLE><p>produces the DTD at the top of 
+                  the returned data, as shown in <A class=clsFigs 
+                  href="sqlfigs.htm#fig8">Figure 8</A>. Similarly, you can request this 
+                  information in XMLData format. The URL</p> 
+                  <TABLE class=clsText>
+                  
+                    <TR>
+                      <TD><p><pre class="clscode">
+http://cordelia tiger?sql=
+SELECT+tlid,fedirs,fename,fetype,
+zipl,zipr+FROM+tgr3610301+WHERE+
+zipl+!=+zipr+FOR+XML+AUTO,XMLData
+</PRE></p></TD></TR> </TABLE><p>produces the output shown in 
+                  <A class=clsFigs 
+                  href="sqlfigs.htm#fig9">Figure 9</A>.</p>
+				  <p>So now that you have this data, how do you display it 
+                  in a fabulous, eye-catching manner? URL-based SELECT 
+                  statements let you specify an XSL file to use as the filter 
+                  for the XML. The output I just produced is a bit large, so I&#8217;m 
+                  going to try it with a smaller resultset: all features that 
+                  are part of the ZIP code 11786.</p> 
+                  <TABLE class=clsText>
+                  
+                    <TR>
+                      <TD><p><pre class="clscode">
+http://cordelia/tiger?sql=
+SELECT+ tlid,fedirs,fename,fetype,zipl,zipr+
+FROM+tgr3610301+WHERE+zipl=11786+
+OR+zipr=11786
+</PRE></p></TD></TR> </TABLE>
+<p>If I want to take the output of this call and make it 
+                  into a table, I could design an XSL file like the one shown in 
+                  <A class=clsFigs 
+                  href="sqlfigs.htm#fig10">Figure 10</A>, and place it in a virtual root 
+                  called XSLFiles, so that its URL is 
+                  http://cordelia/XSLFiles/tigertable.xsl. This XSL will format 
+                  the incoming data from the SELECT statement into three 
+                  columns. URL-based calls let you specify the XSL file directly 
+                  on the command line with the xsl parameter. To apply this XSL 
+                  to the incoming XML data, you can issue the following URL:</p> 
+                  <TABLE class=clsText>
+                  
+                    <TR>
+                      <TD><p><pre class="clscode">
+http://cordelia/tiger?sql=
+SELECT+tlid, fedirs,fename,fetype,zipl,zipr+
+FROM+tgr3610301+WHERE+zipl=11786+
+OR+zipr=11786+FOR+XML+
+AUTO&amp;xsl=http://cordelia/XSLFiles/tigertable.xsl
+</PRE></p></TD></TR> </TABLE>
+<p>The output of the original URL call is shown in <SPAN 
+                  class=clsfigs>Figure 11</SPAN>; the XSL-processed call is 
+                  shown in <SPAN class=clsfigs>Figure 12</SPAN>.</p>
+                  <TABLE>
+                  
+                    <TR>
+                      <TD bgColor=#ffffff><IMG 
+                        alt="Figure 11 Original URL Call Output" height=437 
+                        src="../../images/sqlfig11.gif" 
+                        width=300> </TD></TR>
+                    <TR>
+                      <TD>
+					  <p><b>Figure 11 Original URL Call Output</b></p> 
+                    </TD></TR> </TABLE>
+                  <TABLE>
+                  
+                    <TR>
+                      <TD bgColor=#ffffff><IMG 
+                        alt="Figure 12 XSL-processed Output" height=437 
+                        src="../../images/sqlfig12.gif" 
+                        width=300> </TD></TR>
+                    <TR>
+                      <TD><b>Figure 12 XSL-processed Output 
+                    </b></TD></TR> </TABLE>
+                 <h2>Using Templates</h2>
+				  <p>You can now pack a SQL query into a URL if you set a 
+                  vroot to allow it. That&#8217;s useful for lots of applications, but 
+                  you obviously have security considerations when trying this 
+                  with a real-world app. Who wants to give a user access to the 
+                  name of the fields in your database tables? You probably don&#8217;t 
+                  want them doing their own queries on your time. There&#8217;s also 
+                  the issue of complex queries. What if you want to generate XML 
+                  data for multiple queries at once? Or use input parameters? Or 
+                  even build complex queries with local variables?</p>
+<p>When you set up the SQL Server XML Preview, you 
+                  indicated a virtual root for a particular database connection. 
+                  This vroot can be used for SQL queries, but the physical 
+                  directory can also be used to hold SQL query template files. 
+                  Unlike a standard vroot in IIS, this directory can&#8217;t hold ASP 
+                  or HTML files&#8212;it can only hold XML templates. A template is a 
+                  simple XML file that includes a SQL query that will be 
+                  executed against the database that&#8217;s related to the directory 
+                  you set up earlier.</p>
+				  <p>Take a simple example from the tiger database. 
+                  Suppose you want to select all the counties in New York State 
+                  (state 36). If you put this query in a URL, it would look like 
+                  this:</p> 
+                  <TABLE class=clsText>
+                  
+                    <TR>
+                      <TD><p><pre class="clscode">
+http://cordelia/tiger?sql=SELECT+*+FROM+counties+
+WHERE+ state=36+FOR+XML+AUTO
+</PRE></p></TD></TR> </TABLE>
+<p>Instead of letting the world know how your database 
+                  is set up, you could set this up in an XML file that looks 
+                  like this: </p>
+                  <TABLE class=clsText>
+                  
+                    <TR>
+                      <TD><p><pre class="clscode">
+&lt;root&gt;
+&lt;sql:query xmlns:sql="urn:schemas-microsoft-com:
+xml-sql"&gt;
+SELECT * FROM counties WHERE state=36 FOR XML AUTO
+&lt;/sql:query&gt;
+&lt;/root&gt;
+</PRE></p></TD></TR> </TABLE><p>The contents of this query are 
+                  contained within a &lt;root&gt; element, which is the root 
+                  node for this XML. The &lt;sql:query&gt; tag is based on a 
+                  namespace defined in that tag itself 
+                  ("urn:schemas-microsoft-com:xml-sql"). In the 
+                  &lt;sql:query&gt; tag, you just insert the query you want to 
+                  execute. If you save this in the appropriate directory, you 
+                  can call it just like you would any XML file:</p> 
+                  <TABLE class=clsText>
+                  
+                    <TR>
+                      <TD><p><pre class="clscode">
+http://cordelia/tiger/nycounties.xml
+</PRE></p></TD></TR> </TABLE><p>Since the SQL in this template 
+                  is identical to the string I put in the previous URL, it will 
+                  return the same XML.</p>
+				  <p>Using a template file has several advantages. If you 
+                  want to specify an XSL file, you can note it at the top of the 
+                  XML file. For instance, you could automatically process the 
+                  outgoing XML with nycounties.xsl by adding one line before the 
+                  &lt;root&gt; tag:</p> 
+                  <TABLE class=clsText>
+                  
+                    <TR>
+                      <TD><p><pre class="clscode">
+&lt;?xml-stylesheet type="text/xsl"
+href="http://cordelia/XSLFiles/nycounties.xsl" ?&gt;
+</PRE></p></TD></TR> </TABLE><p>By specifying the XSL file 
+                  inside a template that the user never sees, they can&#8217;t 
+                  inadvertently get in trouble by indicating the wrong XSL file 
+                  from within the URL query or by leaving it out 
+                  completely.</p>
+				  <p>Templates also let you set up more complex queries 
+                  involving multiple datasets. Suppose you want to get a list of 
+                  all the towns in Suffolk County, New York (county 103), as 
+                  well as all the towns in Nassau County, New York (county 59). 
+                  (For those unfamiliar with the area, this would produce all 
+                  the towns on Long Island.) Table tgr361030c holds place 
+                  information for Suffolk County, including all the towns within 
+                  its borders. Any record where the fips column has a nonzero 
+                  value is a town. (A FIPS code is a unique value assigned to 
+                  any individual governmental entity, such as a town.) To 
+                  generate a list of the town names, you can use this SQL:</p> 
+                  <TABLE class=clsText>
+                  
+                    <TR>
+                      <TD><p><pre class="clscode">
+SELECT name FROM tgr361030c WHERE fips != 0
+</PRE></p></TD></TR> </TABLE><p>Similarly, if you&#8217;ve imported 
+                  Nassau County data, the SQL would be:</p> 
+                  <TABLE class=clsText>
+                  
+                    <TR>
+                      <TD><p><pre class="clscode">
+SELECT name FROM tgr360590c WHERE fips != 0
+</PRE></p></TD></TR> </TABLE>
+<p>You can design a template that selects both sets of 
+                  data at once, and returns it in either a single block or 
+                  segregated by tags. If you want to get the data all at once 
+                  without regard to its original county, your template would 
+                  look like this:</p> 
+                  <TABLE class=clsText>
+                  
+                    <TR>
+                      <TD><p><pre class="clscode">
+&lt;root xmlns:sql="urn:schemas-microsoft-com:xml-sql"&gt;
+&lt;sql:query&gt;
+SELECT name FROM tgr361030c
+WHERE fips != 0 FOR XML RAW
+&lt;/sql:query&gt;
+&lt;sql:query&gt;
+SELECT name FROM tgr360590c
+WHERE fips != 0 FOR XML RAW
+&lt;/sql:query&gt;
+&lt;/root&gt;
+</PRE></p></TD></TR> </TABLE>
+<p>Since this is a template file, you can add your own 
+                  tags to it. If you want to keep your data separate but equal, 
+                  you can add county-specific tags to this file:</p> 
+                  <TABLE class=clsText>
+                  
+                    <TR>
+                      <TD><p><pre class="clscode">
+&lt;root xmlns:sql="urn:schemas-microsoft-com:xml-sql"&gt;
+&lt;Suffolk&gt;
+&lt;sql:query&gt;
+SELECT name FROM tgr361030c WHERE fips != 0
+FOR XML AUTO
+&lt;/sql:query&gt;
+&lt;/Suffolk&gt;
+&lt;Nassau&gt;
+&lt;sql:query&gt;
+SELECT name FROM tgr360590c WHERE fips != 0
+FOR XML AUTO
+&lt;/sql:query&gt;
+&lt;/Nassau&gt;
+&lt;/root&gt;
+</PRE></p></TD></TR> </TABLE><p>Note that I&#8217;ve moved the xmlns 
+                  attribute to the &lt;root&gt; tag in both cases. It can go 
+                  here instead of in the &lt;sql:query&gt; tag, so you don&#8217;t 
+                  have to reuse it in a case where you have more than one 
+                  &lt;sql:query&gt;.</p>
+				  <p>The first query template will produce the following 
+                  XML data</p> 
+                  <TABLE class=clsText>
+                  
+                    <TR>
+                      <TD><p><pre class="clscode">
+&lt;root xmlns:sql="urn:schemas-microsoft-com:xml-sql"&gt;
+&lt;row name="Amityville" /&gt;
+&lt;row name="Aquebogue" /&gt;
+&lt;row name="Asharoken" /&gt;
+&lt;row name="Babylon" /&gt;
+&#8226;&#8226;&#8226;
+&lt;row name="Albertson" /&gt;
+&lt;row name="Atlantic Beach" /&gt;
+&lt;row name="Baldwin" /&gt;
+&lt;row name="Baldwin Harbor" /&gt;
+&#8226;&#8226;&#8226;
+&lt;/root&gt;
+</PRE></p></TD></TR> </TABLE><p>while the second will produce 
+                  this data:</p> 
+                  <TABLE class=clsText>
+                  
+                    <TR>
+                      <TD><p><pre class="clscode">
+&lt;root xmlns:sql="urn:schemas-microsoft-com:xml-sql"&gt;
+&lt;Suffolk&gt;
+&lt;tgr361030c name="Amityville" /&gt;
+&lt;tgr361030c name="Aquebogue" /&gt;
+&lt;tgr361030c name="Asharoken" /&gt;
+&lt;tgr361030c name="Babylon" /&gt;
+&#8226;&#8226;&#8226;
+&lt;/Suffolk&gt;
+&lt;Nassau&gt;
+&lt;tgr360590c name="Albertson" /&gt;
+&lt;tgr360590c name="Atlantic Beach" /&gt;
+&lt;tgr360590c name="Baldwin" /&gt;
+&lt;tgr360590c name="Baldwin Harbor" /&gt;
+&#8226;&#8226;&#8226;
+&lt;/Nassau&gt;
+&lt;/root&gt;
+</PRE></p></TD></TR> </TABLE>
+<p>Of course, you probably want to format this output so 
+                  that you can read it. This is another place where templates 
+                  outstrip URL-based queries. Since the template is treated as 
+                  an XML file (with a SQL namespace extension), you can add a 
+                  line indicating a stylesheet to use to process the outgoing 
+                  data:</p> 
+                  <TABLE class=clsText>
+                  
+                    <TR>
+                      <TD><p><pre class="clscode">
+&lt;?xml-stylesheet type="text/xsl"
+href="http://cordelia/XSLFiles/litowns.xsl" ?&gt;
+</PRE></p></TD></TR> </TABLE><p>This makes the whole process a 
+                  lot neater than indicating the XSL file as a URL parameter.</p> 
+                  
+				  <p>Once you get the XSL connection going, you can do 
+                  some fascinating things with the data you&#8217;re getting from the 
+                  XML template. For instance, I&#8217;ve built a file called 
+                  litowns.xsl that puts each of these town names in a listbox, 
+                  then lets the user select one (see <A class=clsFigs 
+                  href="sqlfigs.htm#fig13">Figure 13</A>). The data produced from the 
+                  county-specific template file is easy to filter in this way if 
+                  you use XSL. First, apply an XSL template on the root nodes. 
+                  This will supply the information for a &lt;select&gt; tag.</p> 
+                  <TABLE class=clsText>
+                  
+                    <TR>
+                      <TD><p><pre class="clscode">
+&lt;select size="8" id="lstTowns" name="lstTowns"
+onchange="lstTowns_onchange()"&gt;
+&lt;xsl:apply-templates select="root" /&gt;
+&lt;/select&gt;
+</PRE></p></TD></TR> </TABLE>
+<p>I&#8217;ve selected all the data in XML RAW format, so each 
+                  row of data will correspond to an XML tag named row. This XSL 
+                  file matches each &lt;row&gt; tag.</p> 
+                  <TABLE class=clsText>
+                  
+                    <TR>
+                      <TD><p><pre class="clscode">
+&lt;xsl:template match="root"&gt;
+&lt;xsl:apply-templates select="//row" /&gt;
+&lt;/xsl:template&gt;
+</PRE></p></TD></TR> </TABLE><p>Then the XSL file creates an 
+                  &lt;option&gt; tag for each of these rows, setting the 
+                  option&#8217;s value to the FIPS code and the option&#8217;s actual text 
+                  to the name of the feature.</p> 
+                  <TABLE class=clsText>
+                  
+                    <TR>
+                      <TD><p><pre class="clscode">
+&lt;xsl:template match="row"&gt;
+&lt;OPTION&gt;
+&lt;xsl:attribute name="value"&gt;
+&lt;xsl:value-of select="@fips"/&gt;
+&lt;/xsl:attribute&gt;
+&lt;xsl:value-of select="@name"/&gt;
+&lt;/OPTION&gt;
+&lt;/xsl:template&gt;
+</PRE></p></TD></TR> </TABLE>
+<p>Just to show that it&#8217;s all working, I&#8217;ve also put a 
+                  pair of &lt;div&gt; blocks on the page, and I set their values 
+                  every time a user changes the selection within the listbox:</p> 
+                  <TABLE class=clsText>
+                  
+                    <TR>
+                      <TD><p><pre class="clscode">
+sub lstTowns_onchange()
+vall = frmTowns.lstTowns.value
+divValue.innerText = vall
+divName.innerText =
+frmTowns.lstTowns.item
+(frmTowns.lstTowns.selectedIndex).text
+end sub
+</PRE></p></TD></TR> </TABLE>
+<p>There&#8217;s no reason to stop here. What if I want to 
+                  retrieve all the segments for any particular town in this 
+                  list? You can match individual line segments in the Type 1 
+                  data file with the town they&#8217;re in by comparing the town&#8217;s 
+                  FIPS code with the feature&#8217;s fpll and fplr columns. (fpll is 
+                  the town on the left of the line, and fplr is the town to the 
+                  right. You can query for all instances where fpll doesn&#8217;t 
+                  match fplr; this would give you a list of all town borders.) I 
+                  could retrieve each item&#8217;s unique identifier, name, and 
+                  location with a SQL statement:</p> 
+                  <TABLE class=clsText>
+                  
+                    <TR>
+                      <TD><p><pre class="clscode">
+SELECT tlid,fedirs,fename,fetype,
+frlat,frlong,tolat,tolong
+FROM tgr3610301 WHERE fpll=(FIPS value)
+OR fplr=(FIPS value)
+</PRE></p></TD></TR> </TABLE>
+<p>Since the FIPS value of the town I select is 
+                  represented in the value of the listbox 
+                  (frmTowns.lstTowns.value), this statement can be represented 
+                  as a URL in code in a string like this: </p>
+                  <TABLE class=clsText>
+                  
+                    <TR>
+                      <TD><p><pre class="clscode">
+"http://cordelia/tiger?sql=
+SELECT+tlid,cfcc,fedirs,fename,
+fetype,fpll,fplr,frlat,frlong,tolat,tolong+
+FROM+tgr3610301+WHERE+fpll=
+" + frmTowns.lstTowns.value + "
++OR+fplr=" +frmTowns.lstTowns.value + "
++FOR+XML+RAW"
+</PRE></p></TD></TR> </TABLE>
+<p>Since this URL-based request returns XML data, it can 
+                  be used in conjunction with the Microsoft XMLDOM object to 
+                  manipulate the incoming XML within scripting code. I&#8217;ve 
+                  created a file named borders.xsl to filter this data (see <A 
+                  class=clsFigs 
+                  href="sqlfigs.htm#fig14">Figure 14</A>). In the page that&#8217;s being 
+                  generated by the code in <A class=clsFigs 
+                  href="sqlfigs.htm#fig13">Figure 13</A>, I&#8217;ve added a div named divSegs 
+                  and a button named btnVal.</p>
+				  <p>I can now create two XMLDom objects (one for the XML 
+                  and one for the XSL):</p> 
+                  <TABLE class=clsText>
+                  
+                    <TR>
+                      <TD><p><pre class="clscode">
+dim xmlDoc, xslDoc
+
+set xmlDoc = CreateObject("microsoft.xmldom")
+set xslDoc = CreateObject("microsoft.xmldom")
+
+xmlDoc.async = false
+xslDoc.async = false
+</PRE></p></TD></TR> </TABLE><p>I can then retrieve the XML 
+                  and the XSL by their URLs:</p> 
+                  <TABLE class=clsText>
+                  
+                    <TR>
+                      <TD><p><pre class="clscode">
+xmlDoc.load("http://cordelia/tiger?sql=SELECT+
+tlid,cfcc,fedirs,fename,fetype,fpll,fplr,frlat,
+frlong,tolat,tolong+FROM+tgr3610301+WHERE+fpll=" +
+frmTowns.lstTowns.value + "+FOR+XML+RAW")
+xslDoc.load("http://cordelia/XSLFiles/borders.xsl")
+</PRE></p></TD></TR> </TABLE><p>Finally, I can transform the 
+                  XML with the XSL file I loaded, then replace the HTML code 
+                  within the divSegs block with the output from this operation:</p> 
+                  <TABLE class=clsText>
+                  
+                    <TR>
+                      <TD><p><pre class="clscode">
+strout = xmlDoc.transformNode(xslDoc)
+divSegs.innerHTML = strout
+</PRE></p></TD></TR> </TABLE>
+<p>The updated version of litowns.xsl is shown in <A 
+                  class=clsFigs 
+                  href="sqlfigs.htm#fig15">Figure 15</A>.</p>
+				  <h2>SQL Update Grams</h2>
+				  <p>There&#8217;s one feature of the SQL Server XML Technology 
+                  Preview that I haven&#8217;t used here, but which should be 
+                  mentioned anyway. XML-based insert, update, and delete 
+                  operations will be supported in the new release.</p>
+<p>If you&#8217;re looking up some street data that was 
+                  fetched through a template and you suddenly realize that the 
+                  data is old and doesn&#8217;t include the new road they&#8217;ve built 
+                  through your favorite neighborhood park, you can add this road 
+                  to the table with an XML-based update gram. This is supported 
+                  with the &lt;sql:sync&gt; element, in conjunction with the 
+                  &lt;sql:before&gt; and &lt;sql:after&gt; elements. You specify 
+                  the before and after data. If you specify only after data, 
+                  it&#8217;s assumed that you&#8217;re doing an insert. If you specify only 
+                  before data, you&#8217;re doing a delete. If you provide both, 
+                  you&#8217;ll perform an update.</p>
+				  <p>This code inserts a new line segment into the table 
+                  tgr3610301:</p> 
+                  <TABLE class=clsText>
+                  
+                    <TR>
+                      <TD><p><pre class="clscode">
+&lt;ROOT xmlns:sql="urn:schemas-microsoft-com:xml-sql"&gt;
+&lt;sql:sync&gt;
+&lt;sql:after&gt;
+&lt;tgr3610301 tlid="34755123" cfcc="A31"
+fename="Goofy" fetype="St"
+frlong="-74010800" frlat="40729400"
+tolong="-74010700" tolat="40730200"/&gt;
+&lt;/sql:after&gt;
+&lt;/sql:sync&gt;
+&lt;sql:query&gt;SELECT * FROM tgr3610301 FOR XML AUTO
+&lt;/sql:query&gt;
+&lt;/ROOT&gt;
+</PRE></p></TD></TR> </TABLE><p>But wait a minute! Goofy 
+                  Street is an obviously made-up road that shouldn&#8217;t be in the 
+                  table at all. Still not a problem; you can remove it through 
+                  another gram. By creating a &lt;sql:sync&gt; block with only a 
+                  &lt;sql:before&gt; element, the corresponding data will be 
+                  removed from the table. In this case I&#8217;ll do it by using tlid, 
+                  which is a unique identifier.</p> 
+                  <TABLE class=clsText>
+                  
+                    <TR>
+                      <TD><p><pre class="clscode">
+&lt;ROOT xmlns:sql='urn:schemas-microsoft-com:xml-sql'&gt;
+&lt;sql:sync&gt;
+&lt;sql:before&gt;
+&lt;tgr3610301 tlid="34755123"/&gt;
+&lt;/sql:before&gt;
+&lt;/sql:sync&gt;
+&lt;sql:query&gt;SELECT * FROM tgr3610301 FOR XML AUTO
+&lt;/sql:query&gt;
+&lt;/ROOT&gt;
+</PRE></p></TD></TR> </TABLE>
+<p>Finally, you can change this record&#8217;s data by 
+                  combining before and after elements. This will change the 
+                  street name in the table from Goofy to Doofy:</p> 
+                  <TABLE class=clsText>
+                  
+                    <TR>
+                      <TD><p><pre class="clscode">
+&lt;ROOT xmlns:sql='urn:schemas-microsoft-com:xml-sql'&gt;
+&lt;sql:sync&gt;
+&lt;sql:before&gt;
+&lt;tgr3610301 tlid="34755123" fename="Goofy"/&gt;
+&lt;/sql:before&gt;
+&lt;sql:after&gt;
+&lt;tgr3610301 tlid="34755123" fename="Doofy"/&gt;
+&lt;/sql:after&gt;
+&lt;/sql:sync&gt;
+&lt;sql:query&gt;SELECT * FROM tgr3610301 FOR XML AUTO
+&lt;/sql:query&gt;
+&lt;/ROOT&gt;
+</PRE></p></TD></TR> </TABLE>
+<h2>The Finishing Touches</h2>
+<p>This is all quite useful, but now I&#8217;m going to go 
+                  where no SQL Server 2000 demo has gone before: the land of 
+                  graphics. After all, the information I&#8217;ve been playing with is 
+                  well suited to street mapping, so why be content with mere 
+                  table listings?</p>
+				  <p>I&#8217;ve developed a sample application with the SQL 
+                  Server XML Technical Preview. It uses a combination of 
+                  templates, XML support, XSL, and Vector Markup Language (VML). 
+                  Since Microsoft Internet Explorer 5.0 is the only place you&#8217;ll 
+                  find support for VML and other technologies I&#8217;ll be using, 
+                  you&#8217;ll need it to complete the demo. The server side has all 
+                  the same requirements as the Technical Preview (IIS 4.0 or 5.0 
+                  and Windows NT 4.0, or Windows 2000 and SQL Server 7.0), and 
+                  won&#8217;t work with Personal Web Server.</p>
+				  <p>For this demo, I&#8217;ve imported the Tiger/LINE data for 
+                  New York County, New York (also known as Manhattan) because it 
+                  looks familiar to most people. Since New York County is county 
+                  61 in state 36, the database tables will be named tgr36061xx. 
+                  I don&#8217;t want every piece of information contained in the line 
+                  segments file&#8212;streets and shorelines will do. So I&#8217;m only 
+                  selecting records where the CFCC file starts with A, B, or H. 
+                  (More information on the meanings of various CFCCs is 
+                  available on the Tiger Web site.) A SQL statement like this 
+                  one will get the relevant records:</p> 
+                  <TABLE class=clsText>
+                  
+                    <TR>
+                      <TD><p><pre class="clscode">
+SELECT cfcc,frlong,frlat,tolong,tolat
+FROM tgr3606101 WHERE (cfcc LIKE 'A%')
+OR (cfcc LIKE 'B%') OR (cfcc LIKE 'H%')
+OR (countyl NOT LIKE countyr)
+ORDER BY frlong, tolong
+</PRE></p></TD></TR> </TABLE>
+<p>Of course, every county has its own bounding box, 
+                  defined by latitude and longitude. New York is bounded by the 
+                  approximate coordinates 73.9076º W to 74.0437º W, and 40.6794º 
+                  N to 40.8788º N. Because of the way measurements are stored in 
+                  the Tiger database&#8212;as integers with six decimal places of 
+                  accuracy&#8212;this translates to values like -74043700 and 
+                  40679400. Instead of going through tedious conversions for 
+                  each line segment that comes through the XSL filter, it&#8217;s a 
+                  lot easier to set VML regions that use these approximate 
+                  boundaries. To get the left, top, width, and height of this 
+                  bounding box, you can use a SQL statement:</p> 
+                  <TABLE class=clsText>
+                  
+                    <TR>
+                      <TD><p><pre class="clscode">
+SELECT min(frlong),max(frlat),
+max(frlong)-min(frlong),
+max(frlat)-min(frlat) FROM tgr3606101
+</PRE></p></TD></TR> </TABLE>
+<p>The two previous statements provide all the data you 
+                  need to start your mappin&#8217;! They can be combined into a single 
+                  XML template like nycmap.xml (see <A class=clsFigs 
+                  href="sqlfigs.htm#fig16">Figure 16</A>).</p>
+				  <p>The next phase is to write the multi.xsl file that 
+                  was referenced in this template. (I called it multi.xsl 
+                  because I&#8217;ve tried to remove all dependencies to individual 
+                  county data; you can use it with any XML template that 
+                  produces output like that of nycmap.xml.)</p>
+				  <p>Since I&#8217;m using VML in this sample, I have to declare 
+                  the VML namespace as soon as possible in the output. </p>
+                  <TABLE class=clsText>
+                  
+                    <TR>
+                      <TD><p><pre class="clscode">
+&lt;HTML xmlns:v="urn:schemas-microsoft-com:vml" &gt;
+</PRE></p></TD></TR> </TABLE><p>VML usually uses some simple 
+                  coordinate set like pixels or inches, but you can redefine the 
+                  coordinate space to something more suitable, like this:</p> 
+                  <TABLE class=clsText>
+                  
+                    <TR>
+                      <TD><p><pre class="clscode">
+&lt;v:group style="position:relative;left:2pt;top:2pt;
+width:3.5in;height:3.5in;"
+coordorigin="aaa,bbb" coordsize="aaa,bbb"&gt;
+(lines of VML instructions)
+&lt;/v:group&gt;
+</PRE></p></TD></TR> </TABLE>
+<p>The coordorigin and coordsize attributes of this 
+                  &lt;v:group&gt; tag can be set with boundary data coming right 
+                  out of the Tiger table. The XML in <A class=clsFigs 
+                  href="sqlfigs.htm#fig16">Figure 16</A> already selects these values as 
+                  part of the &lt;measure&gt; tag. When you create a computed 
+                  column in an XML query, it is returned with the name 
+                  ComputedColumnx, which is numbered starting with zero. So 
+                  taking the values returned from nycmap.xml, you could 
+                  construct XSL code to generate this &lt;v:group&gt; tag:</p> 
+                  <TABLE class=clsText>
+                  
+                    <TR>
+                      <TD><p><pre class="clscode">
+&lt;v:group style="position:relative;left:2pt;top:2pt;
+width:3.5in;height:3.5in;"&gt;
+&lt;xsl:attribute name="coordorigin"&gt;
+&lt;xsl:value-of select='//measure/row/
+@ComputedColumn0' /&gt;,
+&lt;xsl:value-of select='//measure/row/
+@ComputedColumn1' /&gt;
+&lt;/xsl:attribute&gt;
+&lt;xsl:attribute name="coordsize"&gt;
+&lt;xsl:value-of select='//measure/row/
+@ComputedColumn2' /&gt;,
+-&lt;xsl:value-of select='//measure/row/
+@ComputedColumn2' /&gt;
+&lt;/xsl:attribute&gt;
+</PRE></p></TD></TR> </TABLE>At runtime, this will result 
+                  in output HTML that looks like this: 
+                  <TABLE class=clsText>
+                  
+                    <TR>
+                      <TD><p><pre class="clscode">
+&lt;v:group style="position:relative;left:2pt;top:2pt;
+width:3.5in;height:3.5in;"
+coordorigin="-74043700,40878832"
+coordsize="136100,136100"&gt;
+</PRE></p></TD></TR> </TABLE>
+<p>VML allows you to set negative origins on a 
+                  &lt;v:group&gt;, but be careful. I&#8217;ve found that this 
+                  functionality was broken in some beta versions of Windows 
+                  2000. (It worked again as of Release Candidate 3 and in retail 
+                  versions.) There are also some VML objects that don&#8217;t handle 
+                  negative coordinates well, even when mapped against a negative 
+                  coordinate system. The &lt;v:rect&gt; (rectangle) tag is one 
+                  prime example because it doesn&#8217;t accept a negative height 
+                  tag&#8212;a problem if you&#8217;re mapping on a system where the 
+                  measurements go from higher to lower. If you want to draw a 
+                  shape like this on a negative coordinate system, you need to 
+                  draw it from the bottom up, giving it a positive height value 
+                  and drawing from what you would have considered the end 
+                  backwards. Fortunately, the &lt;v:line&gt; element, which 
+                  we&#8217;ll be using here primarily, is cool with negative 
+                  coordinates because it only needs a from and to set of 
+                  numbers.</p>
+				  <p>The primary function of this sample is to draw one 
+                  line for each record returned from XML. Since there&#8217;s no 
+                  coordinate conversion going on, this is a fairly simple 
+                  process. Here&#8217;s all the code you need to draw a line with VML:</p> 
+
+                  <TABLE class=clsText>
+                  
+                    <TR>
+                      <TD><p><pre class="clscode">
+&lt;v:line strokecolor="red"
+from="-73926400,40877700"
+to="-73931655,40869196" /&gt;
+</PRE></p></TD></TR> </TABLE>
+<p>Since this involves packing attributes into the 
+                  &lt;v:line&gt; tag, you&#8217;ll need to declare the line as an 
+                  xsl:element, then insert a few &lt;xsl:attribute&gt; tags. A 
+                  template that matches row tags can generate &lt;v:line&gt; 
+                  elements like the previous sample by implementing the 
+                  following XSL code:</p> 
+                  <TABLE class=clsText>
+                  
+                    <TR>
+                      <TD><p><pre class="clscode">
+&lt;xsl:template match="row"&gt;
+&lt;xsl:element name="v:line"&gt;
+&lt;xsl:attribute name="strokecolor"&gt;
+&lt;xsl:eval&gt;red&lt;/xsl:eval&gt;
+&lt;/xsl:attribute&gt;
+&lt;xsl:attribute name="from"&gt;
+&lt;xsl:value-of
+select="@frlong"/&gt;,
+&lt;xsl:value-of
+select="@frlat"/&gt;
+&lt;/xsl:attribute&gt;
+&lt;xsl:attribute name="to"&gt;
+&lt;xsl:value-of
+select="@tolong"/&gt;,
+&lt;xsl:value-of
+select="@tolat"/&gt;
+&lt;/xsl:attribute&gt;
+&lt;/xsl:element&gt;
+&lt;/xsl:template&gt;
+</PRE></p></TD></TR> </TABLE>
+<p>Put this together with a couple of title lines and 
+                  you&#8217;ll get the file multimono.xsl, shown in <A class=clsFigs 
+                  href="sqlfigs.htm#fig17">Figure 17</A>. When you browse to nycmap.xml 
+                  with Microsoft Internet Explorer 5.0 or better, you&#8217;ll get 
+                  something that looks reasonably like a map (see <SPAN 
+                  class=clsfigs>Figure 18</SPAN>).</p>
+                  <TABLE>
+                  
+                    <TR>
+                      <TD bgColor=#ffffff><IMG alt="Figure 18 The Big Apple" 
+                        height=491 
+                        src="../../images/sqlfig18.gif" 
+                        width=300> </TD></TR>
+                    <TR>
+                      <TD><b>Figure 18 The Big Apple</b> 
+                 </TD></TR> </TABLE>
+				  <p>There&#8217;s one more step I&#8217;d like to introduce here&#8212;the 
+                  selective drawing of line segments based on the feature type 
+                  embedded into the XML. The linesegs data within the XML data 
+                  looks like this:</p> 
+                  <TABLE class=clsText>
+                  
+                    <TR>
+                      <TD><p><pre class="clscode">
+&lt;row cfcc="H01" frlong="-74043700" frlat="40689600"
+tolong="-74043700" tolat="40689600"/&gt;
+&lt;row cfcc="A31" frlong="-74010800" frlat="40729400"
+tolong="-74010700" tolat="40730200"/&gt;
+</PRE></p></TD></TR> </TABLE>
+<p>Obviously, it would be beneficial to draw the line 
+                  segments with different colors depending on whether they 
+                  represented water, a road, train tracks, or what have you. 
+                  Every time a line segment is drawn in the browser, the XSL 
+                  filter can first check to see what type it is. In the 
+                  Microsoft implementation of XSL, you can evaluate expressions 
+                  for inclusion in the output stream with the &lt;xsl:eval&gt; 
+                  element. It&#8217;s helpful to know that the this operator refers to 
+                  the current XML node when you do this.</p>
+				  <p>By replacing the strokecolor attribute with this code</p> 
+
+                  <TABLE class=clsText>
+                  
+                    <TR>
+                      <TD><p><pre class="clscode">
+&lt;xsl:attribute name="strokecolor"&gt;
+&lt;xsl:eval&gt;QCFCC(this)
+&lt;/xsl:eval&gt;&lt;/xsl:attribute&gt;
+</PRE></p></TD></TR> </TABLE><p>you can call the function 
+                  QCFCC to process the current node and return a preferred color 
+                  based on its data. This function itself has only four lines. 
+                  It checks the value of the cfcc attribute of the current node 
+                  (q.attributes.getNamedItem("cfcc").nodeValue). If this value 
+                  starts with the letter A, it means it&#8217;s a road, so it&#8217;s drawn 
+                  in dark green. This can either be indicated with a standard 
+                  DHTML color value like green or with a specific color value 
+                  like #008000. Likewise, all water-based lines (starting with 
+                  an H) are drawn in blue, and all railroad lines (starting with 
+                  a B) are drawn in brown (#A0522D). If the line is none of 
+                  these types (improbable because that&#8217;s all nycmap.xml 
+                  selects), draw it in basic black.</p> 
+                  <TABLE class=clsText>
+                  
+                    <TR>
+                      <TD><p><pre class="clscode">
+&lt;xsl:script&gt;
+&lt;![CDATA[
+function QCFCC(q)
+{
+if ((q.attributes.getNamedItem(
+"cfcc").nodeValue).
+indexOf("A") == 0)
+return "#008000";
+if ((q.attributes.getNamedItem(
+"cfcc").nodeValue).
+indexOf("H") == 0)
+return "#0000FF";
+if ((q.attributes.getNamedItem(
+"cfcc").nodeValue).
+indexOf("B") == 0)
+return "#A0522D";
+return "black";
+}
+]]&gt;
+&lt;/xsl:script&gt;
+</PRE></p></TD></TR> </TABLE>
+<p>The entire function is wrapped in an 
+                  &lt;xsl:script&gt; element, and additionally with a CDATA 
+                  block. This makes sure that any characters that are legal in 
+                  scripts but illegal in XSL aren&#8217;t somehow misinterpreted. The 
+                  final, colorful results can be seen in <SPAN 
+                  class=clsfigs>Figure 19</SPAN>; the new, improved XSL file 
+                  that generates it is shown in <A class=clsFigs 
+                  href="sqlfigs.htm#fig20">Figure 20</A>.</p>
+                  <TABLE>
+                  
+                    <TR>
+                      <TD bgColor=#ffffff><IMG alt="Figure 19 Color-coded Map" 
+                        height=496 
+                        src="../../images/sqlfig19.gif" 
+                        width=300> </TD></TR>
+                    <TR>
+                      <TD><b>Figure 19 Color-coded Map</b>
+                  </TD></TR> </TABLE>
+				  <p>The entire application was made possible by a 
+                  combination of XML and Internet Explorer 5.0, and the XML was 
+                  made possible by the features in Microsoft SQL Server 2000. 
+                  There are all sorts of things you could do to make this sample 
+                  even better&#8212;zooming, street labeling, and so on. The data is 
+                  freely redistributable, so go for 
+            it!</p><BR></P>
+  <HR color=#dddddd>
+       <p>    <B>For related articles see: </B></p>
+	   
+	  <p><A 
+            href="http://msdn.microsoft.com/workshop/xml/articles/xmlsql/sqlxml_prev.asp" 
+            target="_blank">http://msdn.microsoft.com/workshop/xml/articles/xmlsql/sqlxml_prev.asp 
+            </A> <img src="../../images/leave-site.gif" width="17" height="11" alt="Leave CD" border="0"></p>
+
+<p><B>Background information:</B></p>
+<p>
+<A 
+            href="http://msdn.microsoft.com/xml/default.asp" 
+            target="_blank">http://msdn.microsoft.com/xml/default.asp</A> <img src="../../images/leave-site.gif" width="17" height="11" alt="Leave CD" border="0"></p>
+            <HR color=#dddddd>
+            <p><B>Joshua Trupin</B> is a technical editor for 
+            <I>MSDN Magazine </I>. He has written numerous articles for <I>MSJ 
+            </I>and <I>MIND </I>, the predecessors to <I>MSDN Magazine </I>, as 
+            well as a book, Hoop Stats: The Basketball Abstract. He lives on 
+            Long Island with his wife, two children, two dogs, and an estimated 
+            1.4 million dust mites.</p>
+            <HR color=#dddddd>
+
+           <p>From the <A 
+                  href="http://msdn.microsoft.com/msdnmag/issues/0300/default.asp" target="_blank">March 
+                  2000</A> <img src="../../images/leave-site.gif" width="17" height="11" alt="Leave CD" border="0"> issue of <A 
+                  href="http://msdn.microsoft.com/msdnmag/default.asp" 
+                  target="_blank">MSDN Magazine</A> <img src="../../images/leave-site.gif" width="17" height="11" alt="Leave CD" border="0">.
+</p>
+<!--CONTENT END-->
+
+
+<p>&nbsp;</p>
+        </td>
+        <td valign="top" width="15">&nbsp;</td>
+    </tr>
+
+
+
+     
+    
+    <tr>
+        <td valign="top">&nbsp;</td>
+        <td valign="top">
+        <font face="Verdana, Arial, Helvetica"
+        size="1">&#169; 2000 Microsoft
+        Corporation. All rights reserved. Terms of Use.</font> 
+            <p></p>
+        </td>
+        <td valign="top">&nbsp;</td>
+    </tr>
+</table>
+</body>
+</html>

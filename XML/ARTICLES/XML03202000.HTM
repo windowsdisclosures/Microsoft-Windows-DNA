@@ -1,0 +1,263 @@
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+<meta name="MS.LOCALE" content="EN-US">
+<title>Microsoft Windows DNA XML Resource Kit Volume 2: Inside MSXML3 Performance</title>
+<link rel=stylesheet type="text/css" href="../../css/ie4.css">
+</head>
+
+<body bgcolor="#FFFFFF" text="#000000" leftmargin=0 topmargin=0>
+
+<table width="100%" border="0" cellspacing="0" cellpadding="0" valign="TOP">
+    <tr>
+        <td valign="top" width="23">
+		<img alt="" border=0 height="1" width="23" src="../../images/ts.gif" ></td>
+	<td>
+<h1>Inside MSXML3 Performance</h1>
+<p>&nbsp;</p>
+<!--CONTENT START-->
+
+<p>Chris Lovett<br>
+March 20, 2000</p>
+<p>&nbsp;</p>
+<p><a href="msxml3perf.exe"><img 
+alt=download border=0 height=16 
+src="../../images/icodownl.gif" width=16></a> <a 
+href="msxml3perf.exe">Download the source 
+code for this article (63.4K)</a>.</p>
+<p>Thanks for all your awesome comments on my previous column, <a 
+href="xml02212000.htm">"Inside MSXML 
+Performance."</a> It looks like I hit a nerve.&nbsp; Obviously you're not 
+a bunch of XML novices after all, so hold fast, here comes some more Extreme 
+XML!&nbsp; My favorite comment was this one:</p>
+<blockquote><b>msxml</b><br>msxml sux big time...</blockquote>
+<blockquote><i><tt>- Anonymous 8-Mar-2000.</tt></i></blockquote>
+<p>Just kidding.&nbsp; Whoever wrote that, your comment looks a little out of 
+place don't you think?&nbsp; MSXML <i>rocks</i>! I'm glad to see people are 
+seriously thinking about the performance of MSXML.&nbsp; This is a good sign. 
+People are obviously building real applications with it.</p>
+<p>I promised to write more about the new Microsoft® XML Parser (MSXML) 
+features, as several of you requested. This month's column coincides with the 
+March 2000 Microsoft® XML Parser (MSXML) Technology Preview release -- called <a href="../tools/msxml.htm">MSXML3</a>.  
+Naturally, I couldn't resist the temptation to use this newest version of the 
+DLL while writing this article.</p>
+<p>In the last column, I described several performance metrics that interest 
+most of you as you develop your XML-based Web applications. The first two, 
+working set and megabytes per second, were covered in some detail. In this 
+article, we'll discuss a typical business-to-business scenario, and how MSXML3 
+can improve performance in the areas of the third and fourth metrics, requests 
+per second and scaling.</p>
+<p>I'll continue using JScript for the examples because of its brevity, but I'll 
+include some real C++ code in the downloadable zip -- as I did last time. </p>
+<p>All measurements in this article were taken from computers running Microsoft® 
+Windows® 2000. All the charts and numbers below were measured using the C++ 
+program, because that is the best way to get reliable numbers. </p>
+<p>In a scenario where a lot of small XML documents and style sheets are being 
+pumped through a processing pipeline, the raw megabytes per second of the parser 
+can be overshadowed by the setup and tear down costs of creating XML document 
+objects and compiling XSL style sheets. Performance in such a scenario can also 
+be hindered by contention problems on shared resources, which will actually show 
+up as poor scaling on multi-processor computers. The good news is that MSXML3 
+can deliver a lot of performance improvements in this area, especially in 
+multi-threaded scenarios.</p>
+<h2>Improved XSL Transformations</h2>
+<p>The most amazing improvement MSXML3 provides is demonstrated by my little C++ 
+application that pounds <b>transformNode</b> from multiple threads using a 
+shared, pre-loaded, free-threaded XML document and XSL style sheet. In this 
+case, I loaded <a href="contacts.xml">contacts.xml</a> (an ADO-persisted recordset containing five rows 
+of contact information) and a little style sheet called <a 
+href="ADO2.xsl">ado2.xsl</a>, 
+which converts that data into an HTML table. Compare the performance of MSXML 
+and MSXML3 on a Dell PowerEdge 6300 Intel® Pentium® III Xeon® 550-MHz 
+quad-processor computer with 512mb RAM:</p><br><img 
+alt="graph comparing MSXML with MSXML3" border=0 height=336 
+src="../../images/xml0300-1.gif" width=529> 
+<p>In this chart, you see that MSXML3 scales linearly up to four threads on a 
+quad-processor computer. In other words, there is virtually no contention in 
+MSXML3 for this scenario. The same should be true on an eight-processor computer 
+-- with linear scaling up to eight threads.</p>
+<h2>In the Real World</h2>
+<p>In a typical e-commerce scenario, the application doesn't just transform the 
+same loaded document over and over again. It is much more likely that different 
+incoming data is transformed using a set of cached style sheets. For example, 
+you may receive data from a specific business partner on a regular basis, and 
+you've already figured out how you need to transform that data so that your 
+internal system can process it.</p>
+<p>To model this, I chose the <a 
+href="portfolio.xml">portfolio.xml</a> example from the previous article. It turns out 
+that I can use this one example to demonstrate cross-threading, plus new XSLT 
+template caching, XSLT features, and Schema caching. </p>
+<p>First, let's continue our discussion of cross-threading models. As I pointed 
+out in the previous article, when you have a free-threaded style sheet in MSXML 
+2.5, you must also have a free-threaded data document. For example, you might 
+write code like this:</p><p><pre class=clscode>&lt;%@LANGUAGE=JScript%&gt;
+&lt;% 
+&nbsp;&nbsp;&nbsp; var xsl = Application("xsl");
+&nbsp;&nbsp;&nbsp; if (! xsl)
+&nbsp;&nbsp;&nbsp; {
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; xsl = Server.CreateObject("Microsoft.FreeThreadedXMLDOM");
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; xsl.async = false;
+ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;xsl.load(Server.MapPath("../portfolio.xsl"))
+ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Application("xsl") = xsl;
+&nbsp;&nbsp;&nbsp; }
+&nbsp;&nbsp;&nbsp; var doc = Server.CreateObject("Microsoft.FreeThreadedXMLDOM");
+&nbsp;&nbsp;&nbsp; doc.async = false;
+ &nbsp;&nbsp;&nbsp;doc.load(Server.MapPath("../portfolio.xml"))
+ &nbsp;&nbsp;&nbsp;Response.Write(doc.transformNode(xsl));
+%&gt;</pre></p>
+<p>On my fast quad-processor computer (actually, it's not mine; it belongs to 
+the guys in our performance lab), my C++ version of this running MSXML 2.5 can 
+barely squeeze out 28 requests per second. So, the first thing to do is to make 
+use of the fact that MSXML3 allows cross-threading models on 
+<b>transformNode</b> by making the data document rental threaded.</p><p><pre class=clscode>&nbsp;&nbsp;&nbsp; var doc = Server.CreateObject("Microsoft.XMLDOM");</pre></p>
+<p>When I run this using MSXML3, my peak throughput jumps to 37 requests per 
+second, which is a healthy 32 percent improvement.</p>
+<h3>IXSLTemplate</h3>
+<p>The next step is to use the <b>IXSLTemplate</b> interface to cache the actual 
+compiled XSL template; otherwise, MSXML has to re-compile it every time you call 
+<b>transformNode</b>. </p><p><pre class=clscode>&lt;%@LANGUAGE=JScript%&gt;
+&lt;% 
+&nbsp;&nbsp;&nbsp; var template = Application("xsltemplate");
+&nbsp;&nbsp;&nbsp; if (! template)
+&nbsp;&nbsp;&nbsp; {
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; var xsl = Server.CreateObject("Microsoft.FreeThreadedXMLDOM");
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; xsl.async = false;
+ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;xsl.load(Server.MapPath("../portfolio.xsl"));
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; var template = Server.CreateObject("<b>MSXML2.XSLTemplate</b>");
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; template.stylesheet = xsl;
+ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Application("xsltemplate") = template;
+&nbsp;&nbsp;&nbsp; }
+&nbsp;&nbsp;&nbsp; var doc = Server.CreateObject("Microsoft.XMLDOM");
+&nbsp;&nbsp;&nbsp; doc.async = false;
+ &nbsp;&nbsp;&nbsp;doc.load(Server.MapPath("../portfolio.xml"))
+&nbsp;&nbsp;&nbsp; <b>var proc = template.createProcessor();
+&nbsp;&nbsp;&nbsp; proc.input = doc;
+&nbsp;&nbsp;&nbsp; proc.output = Response;
+&nbsp;&nbsp;&nbsp; proc.transform();</b>
+%&gt;</pre></p>
+<p>This yields 46 requests per second, which is another 24 percent improvement, 
+or 64 percent improvement over MSXML 2.5. And we haven't even gotten to the fun 
+stuff yet.</p>
+<h3>Upgrade to new XSLT Syntax</h3>
+<p>The next step to improve performance is more work, but well worth the effort. 
+Here, we convert our old MSXML XSL style sheet to the new <a 
+href="http://www.w3.org/TR/xslt" target="_blank">XSLT standard</a> <img src="../../images/leave-site.gif" width="17" height="11" alt="Leave CD" border="0">. MSXML originally shipped in March 1999, before the W3C XSL Working 
+group finished the official standard. Between March and November, when the 
+recommendation was made, a lot of cool new stuff was added to the language. 
+Taking these changes into consideration, our XSL style sheet upgrade goes 
+something like this:</p>
+<ol>
+  <li>Convert the old XSL namespace URN to http://www.w3.org/1999/XSL/Transform. 
+
+  <li>Add the required version="1.0" to the root &lt;xsl:stylesheet&gt; element. 
+
+  <li>Change the <b>order-by</b> attribute to an &lt;xsl:sort&gt; element and 
+  change the DHTML script code accordingly so that you can re-sort the page 
+  dynamically. 
+  <li>Replace the &lt;<b>xsl:eval&gt;</b> call to the <b>averageChange()</b> 
+  function with a standard XPath expression: <p><pre class=clscode>&lt;xsl:value-of
+select="format-number(sum(/portfolio/stock/percent) 
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; div count(/portfolio/stock),'#.#')"/&gt;</pre></p>
+  <li>Replace the <b>xsl:eval</b> call to <b>totalVolume()</b> with another 
+  standard expression: <p><pre class=clscode>&lt;xsl:value-of select= &nbsp;&nbsp;
+"format-number(sum(/portfolio/stock/volume),'#')"/&gt;</pre></p>
+  <li>Remove the old &lt;xsl:script&gt; block altogether since it is no longer 
+  needed. 
+  <li>Replace all the other &lt;<b>xsl:eval&gt;</b> calls with direct 
+  format-number calls, for example the price and change template now contains: <p><pre class=clscode>&lt;xsl:value-of
+select="format-number(.,'0.00')"/&gt;</pre></p>
+  <li>Change the old &lt;xsl:if <b>expr="..."&gt;</b> to use a new XPath 
+  expression to do the same thing: <p><pre class=clscode>&lt;xsl:if test=". &amp;lt; -5"&gt;</pre></p></li></ol>
+<p>The result is <a href="portfolio3.xsl">portfolio3.xsl</a>.  To use this new style sheet, we simply change 
+the following line:</p><p><pre class=clscode>xsl.load(Server.MapPath("../portfolio3.xsl"));</pre></p>
+<p>Using this style sheet results in a whopping jump to 99 requests per second, 
+a 115 percent improvement over the old XSL style sheet. The total sample's 
+throughput is now 253 percent better than MSXML 2.5. Most of the increase comes 
+from the fact that we successfully removed all invocations of JScript from the 
+style sheet. </p>
+<h3>Schema Collections</h3>
+<p>We're not done yet. The portfolio.xml file loads an external schema (<a 
+href="portfolio-schema.xml">portfolio-schema.xml</a>),  which it uses to type the numeric 
+price, change, percent, and volume elements as decimal integers so that sorting 
+works correctly. MSXML does not automatically cache any external schemas. In our 
+hypothetical e-commerce scenario, let's assume that we can pre-determine which 
+schemas our business partners use and cache those also. Using the 
+<b>IXMLDOMSchemaCollection</b> interface, we can do exactly this.</p>
+<p>The co-creatable schema collection object is called 
+<b>MSXML2.XMLSchemaCache</b>. You can add schemas to it and associate those 
+schemas with a namespace URN as follows:</p><p><pre class=clscode>&lt;% 
+&nbsp;&nbsp;&nbsp; var sc = Application("schemas");
+&nbsp;&nbsp;&nbsp; if (! sc)
+&nbsp;&nbsp;&nbsp; {
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; sc = Server.CreateObject("<b>MSXML2.XMLSchemaCache</b>");
+ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;sc.add("x-schema:portfolio-schema.xml",
+ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Server.MapPath("../portfolio-schema.xml"));
+ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Application("schemas") = sc;
+&nbsp;&nbsp;&nbsp; }
+%&gt;</pre></p>
+<p>This will load the portfolio-schema.xml file once and store it in the shared 
+application scope. To use this new collection, you simply set the <b>schemas</b> 
+property on <b>IXMLDOMDocument2</b> before calling <b>doc.load</b> on the 
+document as follows:</p><p><pre class=clscode>&lt;%
+&nbsp;&nbsp;&nbsp; var doc = Server.CreateObject("Microsoft.XMLDOM");
+<b>&nbsp;&nbsp;&nbsp; doc.schemas = sc;</b>
+&nbsp;&nbsp;&nbsp; doc.async = false;
+ &nbsp;&nbsp;&nbsp;doc.load(Server.MapPath("../portfolio.xml"))
+%&gt;</pre></p>
+<p>This means that <b>doc.load</b> no longer has to retrieve a separate external 
+schema file. This can be a huge win for performance, especially if the external 
+file is being retrieved via HTTP. Note that this also allows you to get away 
+from using the "x-schema:url" namespace format and allows you to use more 
+general URNs.</p>
+<p>The result of this, as measured by my C++ program, is another 11 percent 
+improvement, which leaves us with a total <i>293 percent improvement over MSXML 
+2.5</i>.</p>
+<h2>Conclusion</h2>
+<p>The following graph sums it up beautifully. It illustrates each additional 
+performance improvement that you get when using the new MSXML3 
+features.</p><br><img 
+alt="graph showing all performance improvements discussed in the article" 
+border=0 height=341 src="../../images/xml0300-2a.gif" 
+width=582> 
+<p>All those wild claims I made in the previous article about the wonderful new 
+features of MSXML seem to be true (whew!). Quite frankly, I am blown away by the 
+above results. In this business-to-business scenario, MSXML3 is almost <i>three 
+times faster </i>than MSXML. Now I definitely need to go buy those MSXML guys 
+some lattes!</p>
+<p>MSXML is well on the way to becoming a solid component of the Web services 
+platform, and the XML Team at Microsoft is focusing on the business-to-business 
+scenarios where using XML is very compelling. </p>
+<h2>References</h2>
+<p>For further reading, see Kurt Cagle's article <a 
+href="enhancing xsl.htm">Enhancing 
+XSL</a>, which shows how to do even more stuff with the <b>IXSLTemplate</b> 
+interface.</p>
+<p><a href="msxml3perf.exe">Download the 
+source code for this article</a>  (including the <a 
+href="readme.htm" >Readme.htm</a>.)
+
+<!--CONTENT END-->
+
+
+<p>&nbsp;</p>
+        </td>
+        <td valign="top" width="15">&nbsp;</td>
+    </tr>
+
+
+
+     
+    
+    <tr>
+        <td valign="top">&nbsp;</td>
+        <td valign="top">
+        <font face="Verdana, Arial, Helvetica"
+        size="1">&#169; 2000 Microsoft
+        Corporation. All rights reserved. Terms of Use.</font> 
+            <p></p>
+        </td>
+        <td valign="top">&nbsp;</td>
+    </tr>
+</table>
+</body>
+</html>

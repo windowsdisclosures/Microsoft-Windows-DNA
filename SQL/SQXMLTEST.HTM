@@ -1,0 +1,154 @@
+<HTML>
+<HEAD>
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso-8859-1">
+<META NAME="MS.LOCALE" CONTENT="EN-US">
+<TITLE>Microsoft Windows DNA XML Resource Kit Volume 2: SQLXMLTest Sample - Mapping Schema Generator and XPath Query Tester</TITLE>
+<LINK REL=STYLESHEET TYPE="text/css" HREF="../css/ie4.css">
+</HEAD>
+
+<BODY BGCOLOR="#FFFFFF" TEXT="#000000" LEFTMARGIN=0 TOPMARGIN=0>
+
+<TABLE WIDTH="100%" BORDER="0" CELLSPACING="0" CELLPADDING="0" VALIGN="TOP">
+    <TR>
+        <TD VALIGN="top" WIDTH="23">
+		<IMG ALT="" BORDER=0 HEIGHT=1 SRC="../images/ts.gif" WIDTH=1></TD>
+	<TD>
+			<!--THIRD LEVEL NAVIGATION START-->
+<!--THIRD LEVEL NAVIGATION END-->
+
+<H1>SQLXMLTest: Mapping Schema Generator and XPath Query Tester</H1>
+<P>&nbsp;</P>
+<!--CONTENT START-->
+
+<p>Bob Beauchemin<br>
+Developmentor<br>
+
+</p>
+
+<p>
+<a href="Mappings.zip"><img src="../images/icodownl.gif" width=16 height=16 border=0 alt=""></a> 
+<a href="Mappings.zip">Download the sample:  Mappings.zip</a></p><br>
+
+<h2>Requirements</h2>
+
+<P>This sample requires the following software: </P>
+
+<UL>
+<LI>Internet Explorer 5.0</LI>
+<LI>Windows 98, Windows NT 4.0, or Windows 2000</LI>
+<LI>SQL Server 2000 beta 2 or above</LI>
+</UL>
+
+<h2>Description</h2>
+<p>This program is used to exercise a feature in SQL Server 2000 known as XML Views. It can also be used as a quick query tool using SQLOLEDB provider's ability to accept the XPath command dialect. It uses new functionality in the ADO 2.6 Command object, namely command dialect support, streamed output, and ability to use mapping schemas. </p>
+
+<p>XML Views are a feature in SQL Server 2000 that allows you to represent a series of SQL Server data elements as an XML schema. In order to map SQL Server tables, columns, and relationships (e.g. primary key/foreign key relationships) to an XML document structure, you must define a mapping schema which maps SQL Server entities to XML elements and attributes. As with an ordinary SQL View, the SQL Server entities can be from multiple tables. Relationships in a mapping schema define XML hierarchical relationships, which can be (but need not be) defined in terms of SQL relationships. </p>
+<p>
+When a mapping schema is defined, querying the XML mapping schema definition using XPath query syntax can produce XML documents. When an XPath query is run against a mapping schema, the underlying SQL Server tables are queried and an XML result fragment containing the data from the database is produced. For a complete definition of XML Views and mapping schemas, refer to the SQL Server 2000 documentation. </p>
+<p>This program can be used to generate vanilla mapping schemas, which can then be modified by hand to produce more specific mapping schemas. The "Test It" function allows you to test your mapping schema using an XPath query. </p>
+
+<h2>Example</h2>
+<p>The following steps show how to run the sample:
+<ol>
+<li>Uses a local SQL Server with a user id of "sa" and no password. You are using the SQL Server samples "pubs" database. 
+<li>Run the program 
+<li>The connection string text box contains a SQL Server 2000 ADO connection string. You may have to change the string to connect to your SQL Server (SQL Server 2000 beta 2 or above is required). You can test the connection by using the "TestConn" button at the right. 
+<li>The first multi-line text box contains a SQL Server 2000 XDR-format mapping schema. This is used, along with the XPath query above, to produce custom output from SQL Server 2000 in XML format. 
+<li>Press the "generate" button to generate a schema from SQL Server metadata. 
+<li>Take all the defaults and press the "Go" button to generate the mapping schema. 
+<li>Note the schema that is generated in the top multiline edit control. This will be used to map SQL Server tables to XML output. 
+<li>Enter "/authors" (no quotes) in the XPath Query text control. 
+<li>Press "Test It". 
+<ul>
+<li>The XDR Mapping Schema will be saved to the Current Work Path as specified below. (default is c:\temp). 
+<li>The XPath query will be submitted to SQL Server 2000, along with the mapping schema. 
+<li>The XML results produced by SQL Server 2000 will be displayed in the web browser control. </ul></ol></p>
+
+
+<h2>How It Works</h2>
+The program starts with an OLE DB connection string, default temporary path name, Xpath query, and mapping schema. The defaults are:
+<ul>
+<li>Conn String: "provider=sqloledb;data source=local;initial catalog=pubs;uid=sa"
+<li>Temp Path: "c:\temp\"
+<li>Xpath query: "/" (note: this is an invalid query for SQL Views)
+<li>Mapping schema: Empty schema with namespace definition
+</ul>
+<p>The connection is not tested at startup time. To test the connection, press the "Test Conn" button. Mapping schema files can be loaded and saved any time using the "Load" and "Save" buttons.</p>
+
+<p>When the "Test It" button is pressed, the current contents of the "Xpath query" text box is submitted to SQL Server using ADO. The contents of the mapping schema (the topmost multi-line textbox) is saved to tempdirectory\schema.xdr and used as the "mapping schema" property for this command. The results are written to a UTF-16 encoded output stream, saved in a temporary file tempdirectory\test.xml and displayed in the web browser control at the bottom of the form. Note that the contents of the mapping schema are not saved into the file that you loaded from when "Test It" is pressed, loading and saving of mapping schema is a manual, separate process.</p>
+
+<p>The most interesting (and useful) part of the demo is the "Generate" portion. When the "Generate" button is pressed, a dialog is presented containing a list of tables and views from the current database. You can choose multiple individual tables or all tables (default) and a mapping schema is generated. Some of the options you can control are:</p>
+<p><b>Element-normal form or Attribute-normal form</b> - in element normal form, all fields are discreet elements, like so:</p>
+
+<p><pre><code>&lt;customer&gt;
+&lt;custid&gt;1953&lt;/custid&gt;
+&lt;name&gt;Bob&lt;/name&gt;
+&lt;address&gt;111 Any St&lt;/name&gt;
+&lt;/customer&gt;</code>
+</pre></p>
+
+<P><b>Attribute normal form</B> looks like this:</P>
+<p><pre><code>&lt;customer custid=&quot;1953&quot; name=&quot;Bob&quot; address=&quot;111 Any St&quot;/&gt;</code></pre></p>
+
+<p><B>Generate relationship</B> – if this option is checked, sql:relationship statements are generated for each foreign key in the database. This allows you to nest table information like this:</p>
+
+<p><pre><code>&lt;customer&gt;
+&lt;custid&gt;1953&lt;/custid&gt;
+  &lt;name&gt;Bob&lt;/name&gt;
+  &lt;address&gt;111 Any St&lt;/name&gt;
+  &lt;order&gt;
+    &lt;orderid&gt;6&lt;/orderid&gt;
+    &lt;order_shipto&gt;123 Any St&lt;/order_shipto&gt;
+  &lt;/order&gt;
+    &lt;order&gt;
+    &lt;orderid&gt;7&lt;/orderid&gt;
+    &lt;order_shipto&gt;Somewherelese St&lt;/order_shipto&gt;
+  &lt;/order&gt;
+&lt;/customer&gt;</code></pre></p>
+
+<P>in element-normal form, or this:</P>
+<p>
+<pre><code>&lt;customer custid=&quot;1953&quot; name=&quot;Bob&quot; address=&quot;111 Any St&quot;&gt;
+  &lt;order ordered=&quot;6&quot; order_shipto=&quot;123 Any St&quot; /&gt;
+  &lt;order ordered=&quot;7&quot; order_shipto=&quot; Somewherelese St&quot; /&gt;
+&lt;/customer&gt;</code></pre></p>
+
+<p>in attribute-normal form.</p>
+
+<p><b>Remove Duplicate Elements</b> - When generating element-normal form (only), there is an ElementType element produced for every column in every table. If more than one table contains same named columns (this will happen with most foreign key columns by convention) duplicate collisions occur in the schema file. The reasons why you might not choose to do this is:
+<ul><li>You want to generate all tables and use only some of them, removing duplicates manually.
+<li>Removing duplicates takes much longer.</ul></p>
+<h2>Notes</h2>
+<p>User feedback is sparse, to say the least. Error messages are minimal.</p>
+<p>When generate relationships is checked, all relationships for a given table will be generated, whether or not the corresponding relationship tables are in the selection list. Superfluous relationships must be manually removed.</p>
+<p>Although the output is encoded in UTF-16 (using the "Output Encoding" property on the ADO command object) some characters (e.g. accented characters occurring in the Northwind database) are not properly encoded, causing the resulting XML to be in error.</p>
+<p>The program (especially schema generation) is slower than it needs to be, due to lack of coding optimizations and slow VB string handling. This is probably not meant to generate a mapping schema from all tables in a SAP, PeopleSoft or Baan schema, unless you have a lot of time.</p>
+<p>Relationships generated from multi-column foreign keys are not supported.</p>
+<p>Generation of ID/IDREFS is not supported.</p>
+
+
+<!--CONTENT END-->
+
+
+<P>&nbsp;</P>
+        </TD>
+        <TD VALIGN="top" WIDTH="15">&nbsp;</TD>
+    </TR>
+
+
+
+     
+    
+    <TR>
+        <TD VALIGN="top">&nbsp;</TD>
+        <TD VALIGN="top">
+        <FONT FACE="Verdana, Arial, Helvetica"
+        SIZE="1">&#169; 2000 Microsoft
+        Corporation. All rights reserved. Terms of Use.</FONT> 
+            <P></P>
+        </TD>
+        <TD VALIGN="top">&nbsp;</TD>
+    </TR>
+</TABLE>
+</BODY>
+</HTML>

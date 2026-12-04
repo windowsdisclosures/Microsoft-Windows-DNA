@@ -1,0 +1,80 @@
+<HTML>
+<HEAD>
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso-8859-1">
+<META NAME="MS.LOCALE" CONTENT="EN-US">
+<TITLE>Microsoft Windows DNA XML Resource Kit Volume 2: Visual Studio Code Samples</TITLE>
+<LINK REL=STYLESHEET TYPE="text/css" HREF="../../css/ie4.css">
+</HEAD>
+
+<BODY BGCOLOR="#FFFFFF" TEXT="#000000" LEFTMARGIN=0 TOPMARGIN=0>
+
+<TABLE WIDTH="100%" BORDER="0" CELLSPACING="0" CELLPADDING="0" VALIGN="TOP">
+    <TR>
+        <TD VALIGN="top" WIDTH="23">
+		<IMG ALT="" BORDER=0 HEIGHT=1 SRC="../../images/ts.gif" WIDTH=23></TD>
+	<TD>
+	
+			<!--THIRD LEVEL NAVIGATION START-->
+			<!--THIRD LEVEL NAVIGATION END-->
+
+<H1>A Shopping Cart Application</H1>
+<P>&nbsp;</P>
+<!--CONTENT START-->
+<P>John Lam<br>Developmentor</P><br>
+
+<p>
+<a href="Adoxml2.exe"><img src="../../images/icodownl.gif" width=16 height=16 border=0 alt=""></a> 
+<a href="Adoxml2.exe">Download the sample: Adoxml2.exe</a></p><br>
+<h2>Requirements</h2>
+<P>This sample requires Internet Explorer 5.0 on the client, and Internet Information Server 4.0 on the server. The Microsoft Data Access Components SDK Version 2.1 must be installed on the server.</P>
+
+<P><b>Note: </b>This sample also requires the RequestExLib.RequestEx COM object, which can be found in the RequestExLib.dll. You can find a copy of this DLL under the Tools\bin directory. It needs to be registered first (run regsvr32 on the file). This COM object is used to ensure that we can read code from an HTTP POST request into an XML Parser object instance using either IIS 4.0 or IIS 5.0.</P>
+
+<P>If you are running Windows 2000, the ASP scripts on the server will conditionally execute a different code path to take advantage of new features that are only available in the Microsoft Data Access Components SDK Version 2.5 and Internet Information Server 5.0.</P>
+
+<P>To install the sample, run the Setup.cmd file. This in turn invokes the Setup.js file, which creates a virtual directory for the application on your Web server. To run the sample, open the browser and navigate to http://localhost/adoxml2/adoxml2.htm.</P>
+
+<h2>Description</h2>
+<P>This sample demonstrates a simple shopping cart application. It allows a user to query the SQL Server Pubs sample database for a set of books. The application displays a tabular list of books that match her query, and presents a user interface that allows her to make purchase selections. The current set of books that the user wishes to purchase is placed inside of a shopping cart, the contents of which are also displayed in the application’s user interface. The user can issue as many queries against the database as she wishes, and can add any number of books to her shopping cart. When she has completed her shopping trip, she can proceed to the checkout, where the shopping cart application will calculate her purchase totals on the server.</P>
+
+<P>This sample demonstrates several interesting uses of XML. The first is as the means to encode <I>hierarchical</I> data streams. Most traditional RDBMS systems return tabular data sets. Unfortunately, tabular data sets are not the most efficient way to represent information that is acquired as the result of a one-to-many or a many-to-many SQL JOIN operation. XML, by its very nature, is very amenable towards the encoding of hierarchical data streams. In this sample, we will demonstrate the use of the hierarchical recordset feature of ADO 2.1, using the Microsoft Data Shape OLE DB provider. The second interesting use of XML is to dynamically create an XML document on the fly on the client. The dynamically created XML document is used to store the contents of the user’s shopping cart on the client. We ship the shopping cart XML document to the server at check out time.</P>
+<P>This application is an example of a design pattern called a <I>one-page-web application</I> (for details see &lt;insert&gt;URL to MIND Article in September 1999&lt;/insert&gt;). It renders the user interface on the fly on the client, and requests / transmits data to the server side components using XML-encoded HTTP requests. The one-page-web application consists of several components. The sample1.htm file implements the user interface. The runQueryJ.asp file is a server-side component that takes a client’s XML-encoded query request and uses it to create a hierarchical ADO recordset. This recordset is then converted on the fly into XML, and the XML-encoded recordset is transmitted back to the client code via HTTP. The checkout.asp file is another server-side component that takes the contents of the XML-encoded shopping cart, and adds up the total of all of the books contained in the shopping cart, and returns the total as an XML-encoded reply to the client code.</P>
+<P>The sample1.htm file contains a pair of &lt;DIV&gt; elements that constitute the bulk of the user interface. One of the &lt;DIV&gt; elements is used to display the contents of the shopping cart and the other is used to display the contents of the current database query. The generateCartHTML() and generateBookListHTML() functions are used to walk through an XML parser object and generate the appropriate HTML for display. The code within these functions could easily be replaced with an Extensible Stylesheet Language-Transformation (XSLT) template, thereby reducing the number of lines of code that have to be written (and tested!) in the application.</P>
+
+<P>The btnAddToCart_onclick() function demonstrates copying nodes from one XML parser object to another. When the user decides to add a selection of books to her shopping cart, this method walks through all of the elements that have been checked on the list, and adds them to the shopping cart XML parser object.</P>
+
+<P>The btnCheckout_onclick() function creates an instance of the XML HTTP Request object, and uses it to POST the XML-encoded shopping cart to the checkout.asp server-side function. This function simply calculates the total of all of the books in the user’s selection, and returns a simple XML-encoded document that contains the total price of all of the user’s selections in her shopping cart.</P>
+
+<P>The runQueryJ.asp file contains the code that generates a hierarchical recordset. It takes as its input the XML-encoded request from the client. The request contains three parameters: the computer name of the SQL Server database, the database to use, and a string that represents the WHERE clause of the SQL query. The SQL query takes into consideration that there is a many-to-many relationship between books and book authors. It generates a hierarchical recordset that contains a list of books, and for each book the list of authors for that book. It then converts that list of books to an XML-encoded data stream and transmits that data back to the client.</P>
+
+<P><B>Note </B>that this sample must be manually copied to your web server. You can find the files that you need to copy in the ADOXML2\ADOXML2_Local subdirectory. To copy the source files to the web server, run the setup.cmd script in the ADOXML2 subdirectory. You must have the Windows Scripting Host installed to run this setup script.</P>
+
+
+
+
+
+<!--CONTENT END-->
+
+
+<P>&nbsp;</P>
+        </TD>
+        <TD VALIGN="top" WIDTH="15">&nbsp;</TD>
+    </TR>
+
+
+
+     
+    
+    <TR>
+        <TD VALIGN="top">&nbsp;</TD>
+        <TD VALIGN="top">
+        <FONT FACE="Verdana, Arial, Helvetica"
+        SIZE="1">&#169; 2000 Microsoft
+        Corporation. All rights reserved. Terms of Use.</FONT> 
+            <P></P>
+        </TD>
+        <TD VALIGN="top">&nbsp;</TD>
+    </TR>
+</TABLE>
+</BODY>
+</HTML>

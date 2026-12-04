@@ -1,0 +1,427 @@
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+<meta name="MS.LOCALE" content="EN-US">
+<title>Microsoft Windows DNA XML Resource Kit Volume 2: What's New in the January 2000 Microsoft XML Parser Technology Preview</title>
+<link rel=stylesheet type="text/css" href="../../css/ie4.css">
+</head>
+
+<body bgcolor="#FFFFFF" text="#000000" leftmargin=0 topmargin=0>
+
+<table width="100%" border="0" cellspacing="0" cellpadding="0" valign="TOP">
+    <tr>
+        <td valign="top" width="23">
+		<img alt="" border=0 height="1" width="23" src="../../images/ts.gif" ></td>
+	<td>
+<h1>What's New in the January 2000 Microsoft XML Parser Technology Preview</h1>
+<p>&nbsp;</p>
+<!--CONTENT START-->
+
+<p>Charlie Heinemann<br>January 2000</p>
+<p>&nbsp;</p>
+<p><b>Summary:</b> The Microsoft XML Parser Technology Preview contains an 
+XSLT/XPath implementation; improved schema support; and new interfaces for 
+programmatically controlling transformations, queries, and validation and for 
+caching style sheets, queries, and schemas. This release is the first of many 
+Web releases of the XML parser to come. These Web releases will allow Microsoft 
+to update the parser with new standards-based functionality at more regular 
+intervals.</p>
+<p><a href="msxmlprev.exe"><img 
+alt="Download sample code" border=0 height=16 
+src="../../images/icodownl.gif" 
+width=16></a> <a 
+href="msxmlprev.exe" 
+title="Download the sample files">Download the sample files associated with this 
+article.</a></p>
+<p>This article outlines the following new features in the Microsoft XML Parser 
+Technology Preview: 
+<ul type=disc>
+  <li><a 
+  href="#msxmlprev_sidebyside">Side-by-Side 
+  Functionality</a><br><br>
+  <li><a 
+  href="#msxmlprev_xsltxpath">XSLT/XPath 
+  Support</a><br><br>
+  <li><a 
+  href="#msxmlprev_improvedschema">Improved 
+  Schema Support</a><br><br>
+  <li><a 
+  href="#msxmlprev_newinterfaces">New 
+  Interfaces</a> </li></ul>
+<p>For more detailed information about the new features, see the XML reference 
+documentation that accompanies the parser.</p>
+<h2><a name=msxmlprev_sidebyside></a>Side-by-Side Functionality</h2>
+<p>In order to ensure that installing the new Microsoft® XML Parser Technology 
+Preview will not disrupt your current XML-enabled applications, the parser is a 
+new file (Msxml2.dll) that is installed along side any existing version of the 
+Microsoft XML Parser. The ClassIDs and ProgIDs for the XML Parser Technology 
+Preview are now different than in previous versions of the Microsoft XML Parser. 
+Therefore, you will have to code to these new ClassIDs and ProgIDs to take 
+advantage of the new functionality.</p>
+<p>For more details about the side-by-side implementations, see the “MSXML 
+Technology Preview SDK,” which you can <a 
+href="http://msdn.microsoft.com/downloads/webtechnology/xml/msxml.asp" target="_blank">download 
+along with the parser</a> <img src="../../images/leave-site.gif" width="17" height="11" alt="Leave CD" border="0">.</p>
+<h2><a name=msxmlprev_xsltxpath></a>XSLT/XPath Support</h2>
+<p>The XML Parser Technology Preview contains an implementation of a subset of 
+the XSLT and XPath specifications. Because of the time necessary to develop the 
+parser, it was impossible to implement all specifications for this release. 
+Microsoft is, however, committed to full compliance and will deliver the 
+remaining features in a future release.</p>
+<p>The following sections list the features of the specifications that are not 
+available in this release. </p>
+<h3>XSLT Features Not Included in the Technology Preview</h3>
+<ul type=disc>
+  <li>xsl:transform <br><br>
+  <li>xsl:import <br><br>
+  <li>default-space, xsl:strip-space, xsl:preserve-space <br><br>
+  <li>xsl:apply-imports <br><br>
+  <li>named templates, xsl:call-template <br><br>
+  <li>xsl:namespace-alias <br><br>
+  <li>named attribute sets <br><br>
+  <li>xsl:number <br><br>
+  <li>case-order attribute<br><br>
+  <li>lang attribute </li></ul>
+<h3>XPath Features Not Included in the Technology Preview</h3>
+<ul type=disc>
+  <li>following <br><br>
+  <li>following-sibling <br><br>
+  <li>preceding <br><br>
+  <li>preceding-sibling <br><br>
+  <li>namespace <br><br>
+  <li>lang <br><br>
+  <li>sum <br><br>
+  <li>floor <br><br>
+  <li>ceiling<br><br>
+  <li>round<br><br></li></ul>
+<h2><a name=msxmlprev_improvedschema></a>Improved Schema Support</h2>
+<p>Advanced schema support is included in the XML Parser Technology Preview. The 
+data typing capability of the parser has been increased, and support for in-line 
+schemas has been added. In addition to the following sections, see the "Improved 
+Performance Through Caching" section for information about how to 
+programmatically manipulate schemas and schema collections.</p>
+<h3>In-Line Schema Support</h3>
+<p>With the XML Parser Technology Preview, schemas can appear within the XML 
+instance document. The schemas are referred to by name, using the "#" sign to 
+indicate that they are in-line. Following is an example of an instance document 
+that contains data that is validated against an in-line schema:</p><p><pre class=clscode>&lt;root xmlns:data="x-schema:#inLineSchema"&gt;
+  &lt;Schema name="inLineSchema"
+          xmlns="urn:schemas-microsoft-com:xml-data"
+    xmlns:dt="urn:schemas-microsoft-com:datatypes"&gt;
+    &lt;ElementType name="foo" dt:type="int"/&gt;
+  &lt;/Schema&gt;
+  &lt;data:foo&gt;8&lt;/data:foo&gt;
+&lt;/root&gt;
+</pre></p>
+<p>Notice that the schema reference occurs ahead of the &lt;Schema&gt; element, 
+an acceptable practice. The actual schema, however, must be defined before being 
+used for validation. Therefore, the &lt;data:foo&gt; element must occur after 
+the &lt;Schema&gt; element that defines it even if its namespace is defined 
+prior to the &lt;Schema&gt; element.</p>
+<h3>minLength and maxLength</h3>
+<p>The <b>minLength</b> and <b>maxLength</b> attributes are part of the 
+“urn:schemas-microsoft-com:datatypes” namespace and can be used to provide 
+constraints on the length of content when the data type is <b>string,</b> 
+<b>number,</b> <b>bin.hex,</b> or <b>bin.base64.</b></p>
+<p>Use <b>maxLength</b> to limit the instance length of content of data types 
+<b>string,</b> <b>number,</b> <b>bin.hex,</b> and <b>bin.base64.</b> For data 
+types <b>string</b> and <b>number,</b> the maximum length is specified in number 
+of characters. For data types <b>bin.hex</b> and <b>bin.base64,</b> the maximum 
+length is the number of bytes the binary object can be in length. The length is 
+inclusive, that is, a string may be as long as <b>maxLength,</b> but no longer. 
+The following is an example of <b>maxLength</b> on a string:</p><p><pre class=clscode>&lt;AttributeType name="city" 
+  xmlns:dt="urn:schemas-microsoft-com:datatypes"
+  dt:type="string" dt:maxLength="22"/&gt;
+</pre></p>
+<p>The preceding example indicates that the value of <b>city</b> attributes may 
+be from zero to 22 characters long.</p>
+<p>Use <b>minLength</b> to provide a minimum length of content of data types 
+<b>string,</b> <b>number,</b> <b>bin.hex,</b> and <b>bin.base64.</b> For data 
+types <b>string </b>and <b>number,</b> the minimum length is specified in number 
+of characters. For data types <b>bin.hex </b>and <b>bin.base64,</b> the minimum 
+length is the number of bytes the binary object can be in length. The length is 
+inclusive, that is, a string may be as short as <b>minLength,</b> but no 
+shorter. The following is an example of <b>minLength</b> on a string:</p><p><pre class=clscode>&lt;ElementType name="password" 
+  xmlns:dt="urn:schemas-microsoft-com:datatypes"
+  dt:type="string" dt:minLength="8"/&gt;
+</pre></p>
+<p>These constraints will be enforced at parse time and run time.</p>
+<p>The following table lays out the valid values and parent elements for both 
+<b>minLength</b> and <b>maxLength</b>:</p>
+<table border=0 cellpadding=5 cellspacing=2 class=clsref width="75%">
+
+  <tr valign=top>
+    <td bgcolor=#a6caf0 width="18%"><b>Name</b></td>
+    <td bgcolor=#a6caf0 width="46%"><b>Values</b></td>
+    <td bgcolor=#a6caf0 width="36%"><b>Valid Parent Elements</b></td></tr>
+  <tr valign=top>
+    <td bgcolor=#eeeeee width="18%"><b>maxLength</b></td>
+    <td bgcolor=#eeeeee width="46%">A four-byte integer greater than or equal 
+      to the value of <b>minLength</b> (if present): 
+      <p>0 &lt;= <i>n</i> &lt;= 2147483647</p></td>
+    <td bgcolor=#eeeeee width="36%">&lt;ElementType/&gt; 
+      <p>&lt;AttributeType/&gt;</p>
+      <p>&lt;datatype/&gt;</p></td></tr>
+  <tr valign=top>
+    <td bgcolor=#eeeeee width="18%"><b>minLength</b></td>
+    <td bgcolor=#eeeeee width="46%">A four-byte integer less than or equal to 
+      the value of <b>maxLength</b> (if present): 
+      <p>0 &lt;= <i>n</i> &lt;= 2147483647</p></td>
+    <td bgcolor=#eeeeee width="36%">&lt;ElementType/&gt; 
+      <p>&lt;AttributeType/&gt;</p>
+      <p>&lt;datatype/&gt;</p></td></tr></table><br>
+<p>If the value of the <b>dt:minLength</b> or <b>dt:maxLength</b> attribute is 
+not valid, a parse error occurs. If either of the two attributes is not present, 
+the string is not validated against the particular constraint; there is no 
+default value. Therefore, a string may have more than 2147483647 characters as 
+long as the <b>maxLength</b> attribute is not present in the element 
+declaration.</p>
+<h3>i8 and ui8</h3>
+<p>The <b>i8</b> and <b>ui8</b> data types are now supported. They can be used 
+in schema or on the instance to type data. </p>
+<h2><a name=msxmlprev_newinterfaces></a>New Interfaces</h2>
+<p>The following interfaces are new:</p>
+<table border=0 cellpadding=5 cellspacing=2 class=clsref width="75%">
+
+  <tr valign=top>
+    <td bgcolor=#a6caf0 width="50%"><b>Interface</b></td>
+    <td bgcolor=#a6caf0 width="50%"><b>Description</b></td></tr>
+  <tr valign=top>
+    <td bgcolor=#eeeeee width="50%"><b>IXMLDOMDocument2</b></td>
+    <td bgcolor=#eeeeee width="50%">A few additions to <b>IXMLDOMDocument</b> 
+      for working with the other new features.</td></tr>
+  <tr valign=top>
+    <td bgcolor=#eeeeee width="50%"><b>IXMLDOMXSLTemplate</b></td>
+    <td bgcolor=#eeeeee width="50%">Represents a reusable compiled XSL style 
+      sheet.</td></tr>
+  <tr valign=top>
+    <td bgcolor=#eeeeee width="50%"><b>IXMLDOMXSLProcessor</b></td>
+    <td bgcolor=#eeeeee width="50%">Represents an XSL transformation in 
+      progress, created from the <b>IXMLDOMXSLTemplate</b> interface.</td></tr>
+  <tr valign=top>
+    <td bgcolor=#eeeeee width="50%"><b>IXMLDOMSelection</b></td>
+    <td bgcolor=#eeeeee width="50%">An extended <b>IXMLDOMNodeList</b> 
+      interface with some new methods that make it possible to reuse compiled 
+      XPath expressions.</td></tr>
+  <tr valign=top>
+    <td bgcolor=#eeeeee width="50%"><b>IXMLDOMSchemaCollection</b></td>
+    <td bgcolor=#eeeeee width="50%">Represents a collection of loaded and 
+      pre-compiled XML-Data schemas.</td></tr></table><br>
+<p>The new interfaces enable the following functionality and improvements: 
+<ul type=disc>
+  <li><a 
+  href="#msxmlprev_progcontrol">Programmatic 
+  Control over Transformations</a><br><br>
+  <li><a 
+  href="#msxmlprev_xpathqueries">Queries 
+  Using XPath</a><br><br>
+  <li><a 
+  href="#msxmlprev_caching">Improved 
+  Performance Through Caching</a><br><br>
+  <li><a 
+  href="#msxmlprev_validation">Improved 
+  Performance for Validation</a><br><br>
+  <li><a 
+  href="#msxmlprev_assocschemas">Association 
+  of Schemas with Namespaces</a> </li></ul>
+<h3><a name=msxmlprev_progcontrol></a>Programmatic Control over Transformations 
+</h3>
+<p>With the <b>IXMLDOMXSLTemplate</b> and <b>IXMLDOMXSLProcessor</b> interfaces 
+you can now pass objects to style sheets:</p>
+<p><pre class=clscode>var xmldoc = new ActiveXObject("MSXML2.FreeThreadedDOMDocument");
+var xsldoc = new ActiveXObject("MSXML2.FreeThreadedDOMDocument");
+
+xmldoc.loadXML("&lt;root&gt;&lt;bar&gt;bar&lt;/bar&gt;&lt;/root&gt;");
+
+xsldoc.async = false;
+xsldoc.load("addObj.xsl");
+
+var objdoc = new Object();
+objdoc.arg = "My special argument";
+
+var xsltemp = new ActiveXObject("MSXML2.XSLTemplate");
+xsltemp.stylesheet = xsldoc.documentElement;
+var xslproc = xsltemp.createProcessor();
+xslproc.input = xmldoc.documentElement;
+
+xslproc.addObject(objdoc, "urn:my-object");
+
+xslproc.transform();
+</pre></p>
+<p>The style sheet "Addobj.xsl" is the following document:</p><p><pre class=clscode>&lt;xsl:stylesheet xmlns:xsl="http://www.w3.org/1999/XSL/Transform" version="1.0"
+    xmlns:myObj="urn:my-object"&gt;
+&lt;xsl:output method="xml" indent="yes"/&gt;
+
+&lt;xsl:template match="//bar"&gt;
+&lt;xsl:element name="foobar"&gt;
+&lt;xsl:value-of select="myObj:get-arg()"/&gt;&lt;xsl:value-of select="."/&gt;
+&lt;/xsl:element&gt;
+&lt;/xsl:template&gt;
+
+&lt;/xsl:stylesheet&gt;
+</pre></p>
+<p>The object passed in is associated with the namespace "urn:my-object". This 
+namespace is then declared in the style sheet with the attribute 
+<code>xmlns:myObj="urn:my-object"</code>. This allows you to use the "myObj" 
+prefix to reference properties and methods off of that object. Since the object 
+passed in is of type <b>XMLDOMElement,</b> you can call the <b>Text </b>property 
+on that object. Properties are called using the <b>get</b>- syntax. Therefore, 
+the following XSL element</p><p><pre class=clscode>&lt;xsl:value-of select="myObj:get-text()"/&gt;
+</pre></p>
+<p>causes the string "foo" to be returned, because "foo" is the value of the 
+<b>text</b> property of the node 
+(&lt;foo&gt;foo&lt;/foo<b><code>&gt;</code></b>).</p>
+<p>You can also pass parameters to style sheets in a similar manner:</p><p><pre class=clscode>var xmldoc = new ActiveXObject("MSXML2.FreeThreadedDOMDocument");
+var xsldoc = new ActiveXObject("MSXML2.FreeThreadedDOMDocument");
+
+xmldoc.loadXML("&lt;root&gt;&lt;bar&gt;bar&lt;/bar&gt;&lt;/root&gt;");
+
+xsldoc.async = false;
+xsldoc.load("addParam.xsl");
+
+var objdoc = new ActiveXObject("MSXML2.FreeThreadedDOMDocument");
+objdoc.loadXML("&lt;foo&gt;foo&lt;/foo&gt;");
+
+var xsltemp = new ActiveXObject("MSXML2.XSLTemplate");
+xsltemp.stylesheet = xsldoc.documentElement;
+var xslproc = xsltemp.createProcessor();
+xslproc.input = xmldoc.documentElement;
+
+xslproc.addParameter("fooText", objdoc.documentElement.text, "");
+
+xslproc.transform();
+
+alert(xslproc.output);
+</pre></p>
+<p>The style sheet "Addparam.xsl" is the following document:</p><p><pre class=clscode>&lt;xsl:stylesheet xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
+   version="1.0"&gt;
+&lt;xsl:output method="xml" indent="yes"/&gt;
+&lt;xsl:param name="fooText"/&gt;
+&lt;xsl:template match="//bar"&gt;
+&lt;xsl:element name="foobar"&gt;
+&lt;xsl:value-of select="$fooText"/&gt;&lt;xsl:value-of select="."/&gt;
+&lt;/xsl:element&gt;
+&lt;/xsl:template&gt;
+
+&lt;/xsl:stylesheet&gt;
+</pre></p>
+<p>The parameter passed in (the text value of the <b>documentElement</b> for 
+objdoc) is associated with the xsl:param named <i>fooText</i>. The third 
+parameter of the <b>AddParameter</b> method is the namespaceURI for the name of 
+the XSL parameter. Because it is set to an empty string, the value of the 
+<i>fooText</i> parameter can be referred to by the variable reference 
+"$fooText".</p>
+<h3><a name=msxmlprev_xpathqueries></a>Queries Using XPath</h3>
+<p>With the XPath implementation, it is now possible to query the document 
+object model (DOM) using XPath. The query language (in this case, XPath) is 
+defined through the <b>SetProperty</b> method on the <b>Document</b> object:</p><p><pre class=clscode>//Instantiate the object and load the XML document.
+var xmldoc = new ActiveXObject("MSXML2.DOMDocument");
+xmldoc.loadXML("&lt;foo&gt;&lt;a&gt;bara1&lt;/a&gt;&lt;a&gt;bara2&lt;/a&gt;&lt;b&gt;barb1&lt;/b&gt;&lt;/foo&gt;");
+
+//Set the SelectionLanguage property.
+xmldoc.setProperty("SelectionLanguage", "XPath");
+</pre></p>
+<p>The querying methods <b>SelectNodes</b> and <b>SelectSingleNode </b>can now 
+be used to query a DOM tree just as before:</p><p><pre class=clscode>var nodes = xmldoc.selectNodes("//a");
+</pre></p>
+<p>The <b>selectNodes </b>method returns an extended node list interface called 
+<b>IXMLDOMSelection.</b> This object provides you with more functionality, 
+making navigation and manipulation of the result set easier and more efficient. 
+The <b>IXMLDOMSelection</b> interface contains methods for such things as 
+removing and cloning nodes from the resulting list and setting a new context 
+node for the same query. Through the <b>XMLDOMSelection</b> object, it is 
+possible to cache a particular query and use it multiple times by simply 
+changing the context node property.</p>
+<h3><a name=msxmlprev_caching></a>Improved Performance Through Caching</h3>
+<p>As mentioned in the previous section, queries can now be cached through the 
+<b>IXMLDOMSelection</b> interface. It is also possible to cache style sheets and 
+schemas through the <b>IXMLDOMTemplate</b> and <b>IXMLDOMSchemaCollection</b> 
+interfaces, respectively.</p>
+<p>In a previous example concerning passing an object to a style sheet, the 
+following code was shown:</p><p><pre class=clscode>var xsltemp = new ActiveXObject("MSXML2.XSLTemplate");
+xsltemp.stylesheet = xsldoc.documentElement;
+var xslproc = xsltemp.createProcessor();
+xslproc.input = xmldoc.documentElement;
+</pre></p>
+<p>Within this block of code, an <b>XSLTemplate</b> object is being 
+instantiated, and an <b>XSLProcessor</b> object is instantiated from that 
+object. The style sheet is loaded via the <b>XSLTemplate</b> object and is held 
+there for use by the <b>XSLProcessor</b> objects that are instantiated from that 
+<b>XSLTemplate </b>object. This process allows you to cache style sheets and not 
+have to recompile them every time you do a transformation.</p>
+<p>To reuse the style sheet loaded above to transform a different <b>XMLDOMNode 
+</b>object, all you would have to do is set the input to the new node and call 
+<b>transform</b>:</p><p><pre class=clscode>xslproc.input = newNode;
+xslproc.transform();
+</pre></p>
+<p>Alternatively, you may want to just rerun the transformation, passing in 
+different arguments via <b>addObject.</b></p><p><pre class=clscode>objdoc.arg = "some new value";
+xslproc.transform();
+</pre></p>
+<p>Schemas are cached through the <b>IXMLDOMSchemaCollection</b> interface, 
+which allows you to build a schema cache containing compiled schemas and use 
+that schema cache during different downloads. An example follows:</p>
+<p>Load a document that references some schemas via x-schema:</p><p><pre class=clscode>var xmldoc = new ActiveXObject("MSXML2.DOMDocument");
+xmldoc.async = false;
+xmdoc.load("http://myserver/mydata.xml");
+</pre></p>
+<p>Now build a reusable cache from the schemas loaded by this document:</p><p><pre class=clscode>var cache = new ActiveXObject("MSXML2.XMLSchemaCache");
+cache.addCollection(xmldoc.namespaces);
+</pre></p>
+<p>Now use this cache in another document <b>load</b> call by setting the 
+<b>Schemas</b> property on the <b>Document</b> object:</p><p><pre class=clscode>var xmldoc2 = new ActiveXObject("MSXML2.DOMDocument");
+xmldoc2.async = false;
+xmldoc2.schemas = cache;
+xmldoc2.load("http://myserver/newdata.xml");
+</pre></p>
+<p>The second document will load much faster because the schemas are already 
+cached.</p>
+<h3><a name=msxmlprev_validation></a>Improved Performance for Validation</h3>
+<p>Another performance improvement is that you can now revalidate a loaded 
+document using the new <b>Validate</b> method on <b>IXMLDOMDocument2.</b> 
+Previously, you had to save and reload the document to revalidate.</p>
+<h3><a name=msxmlprev_assocschemas></a>Association of Schemas with 
+Namespaces</h3>
+<p>Another useful aspect of the <b>IXMLDOMSchemaCollection</b> interface is that 
+it allows you to associate namespaces with schemas programmatically rather than 
+on the instance. Previously, you could only associate the namespace with the 
+schema through a special namespace declaration starting with the string 
+"x-schema:", as follows:</p><p><pre class=clscode>&lt;data:foo xmlns:data="x-schema:dataSchema.xml"/&gt;
+</pre></p>
+<p>Now it is possible to associate that schema programmatically through the 
+<b>Add</b> method. This method takes two parameters: a namespace and a schema 
+(either a URL to a schema or the schema node itself):</p><p><pre class=clscode>schemaColl.add("urn:foo", "http://schemas/dataSchema.xml");
+</pre></p>
+<p>or</p><p><pre class=clscode>schemaColl.add("urn:foo1", oSchemaDoc); //oSchemaDoc is a DOMDocument.
+</pre></p>
+<p>The previous code adds the following namespace schema pairs to the schema 
+cache of a document: </p><p><pre class=clscode>&lt;data:foo xmlns:data="urn:foo"/&gt;
+</pre></p>
+<p>This schema cache can now be used to validate XML documents against the 
+schema at http://schemas/dataSchema.xml 
+&lt;http://schemas/dataSchema.xml&gt;.</p>
+<!--CONTENT END-->
+
+
+<p>&nbsp;</p>
+        </td>
+        <td valign="top" width="15">&nbsp;</td>
+    </tr>
+
+
+
+     
+    
+    <tr>
+        <td valign="top">&nbsp;</td>
+        <td valign="top">
+        <font face="Verdana, Arial, Helvetica"
+        size="1">&#169; 2000 Microsoft
+        Corporation. All rights reserved. Terms of Use.</font> 
+            <p></p>
+        </td>
+        <td valign="top">&nbsp;</td>
+    </tr>
+</table>
+</body>
+</html>

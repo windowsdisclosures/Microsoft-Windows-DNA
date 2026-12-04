@@ -1,0 +1,966 @@
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+<meta name="MS.LOCALE" content="EN-US">
+<title>Microsoft Windows DNA XML Resource Kit Volume 2: Figures 1199</title>
+<link rel=stylesheet type="text/css" href="../../css/ie4.css">
+</head>
+
+<body bgcolor="#FFFFFF" text="#000000" leftmargin=0 topmargin=0>
+
+<table width="100%" border="0" cellspacing="0" cellpadding="0" valign="TOP">
+    <tr>
+        <td valign="top" width="23">
+		<img alt="" border=0 height="1" width="23" src="../../images/ts.gif" ></td>
+	<td>
+
+<p>&nbsp;</p>
+<!--CONTENT START-->
+<P>
+
+
+
+
+<h2><a name="fig2">Figure 2</a>&nbsp;
+Using Patterns with XSL 
+</h2>
+<pre><code>&lt;?xml version=&quot;1.0&quot;?&gt;
+&lt;xsl:stylesheet xmlns:xsl=&quot;uri:xsl&quot;&gt;  
+    &lt;xsl:template match=&quot;/&quot;&gt;
+        &lt;HTML&gt;&lt;BODY&gt;&lt;TABLE&gt;
+        &lt;xsl:for-each select=&quot;order/item&quot;&gt;
+            &lt;TR&gt;
+                &lt;TD&gt;&lt;xsl:value-of select=&quot;name&quot;&gt;&lt;/TD&gt;
+                &lt;TD&gt;&lt;xsl:value-of select=&quot;price&quot;&gt;&lt;/TD&gt;
+            &lt;/TR&gt;
+        &lt;/xsl:for-each&gt;
+    &lt;/xsl:template&gt;
+&lt;/xsl:stylesheet&gt;
+></code></pre>
+<FORM action="">
+<input type="button" value="Back to Article" onClick="history.back()">
+</form><hr color=6699cc align=left width=500>
+
+<p>
+<h2><a name="fig4">Figure 4 </a>&nbsp;XSL Pattern Syntax
+</h2>
+<P>
+<table width=400><tr>		<td valign=top bgcolor="#cc9933">
+			<font size=1 face="verdana, arial, helv"><b>Character</b>
+<br>
+</font>
+			</TD>
+			<td valign=top bgcolor="#cc9933">
+			<font size=1 face="verdana, arial, helv"><b>Description</b>
+<br>
+</font>
+			</TD>
+
+
+
+		</tr>
+		<tr>
+			<td valign=top bgcolor="#ffffcc">
+			<font size=1 face="verdana, arial, helv">/
+<br>
+</font>
+			</TD>
+			<td valign=top bgcolor="#ffffcc">
+			<font size=1 face="verdana, arial, helv">Child operator: selects immediate children of the left-side collection. When this path operator appears at the start of the pattern, it indicates that children should be selected from the root node.
+<br>
+</font>
+			</TD>
+
+		</tr>
+		<tr>
+			<td valign=top bgcolor="#ffffcc">
+			<font size=1 face="verdana, arial, helv">//
+<br>
+</font>
+			</TD>
+			<td valign=top bgcolor="#ffffcc">
+			<font size=1 face="verdana, arial, helv">Recursive descent: searches for the specified element at any depth. When this path appears at the start of the pattern, it indicates recursive descent from the root node.
+<br>
+</font>
+			</TD>
+
+		</tr>
+		<tr>
+			<td valign=top bgcolor="#ffffcc">
+			<font size=1 face="verdana, arial, helv">.
+<br>
+</font>
+			</TD>
+			<td valign=top bgcolor="#ffffcc">
+			<font size=1 face="verdana, arial, helv">Indicates the current context.
+<br>
+</font>
+			</TD>
+
+		</tr>
+		<tr>
+			<td valign=top bgcolor="#ffffcc">
+			<font size=1 face="verdana, arial, helv">*
+<br>
+</font>
+			</TD>
+			<td valign=top bgcolor="#ffffcc">
+			<font size=1 face="verdana, arial, helv">Wildcard: selects all elements regardless of the element name.
+<br>
+</font>
+		</TD>
+
+		</tr>
+		<tr>
+			<td valign=top bgcolor="#ffffcc">
+			<font size=1 face="verdana, arial, helv">@
+<br>
+</font>
+			</TD>
+			<td valign=top bgcolor="#ffffcc">
+			<font size=1 face="verdana, arial, helv">Attribute: prefix for an attribute name.
+<br>
+</font>
+			</TD>
+
+		</tr>
+		<tr>
+			<td valign=top bgcolor="#ffffcc">
+			<font size=1 face="verdana, arial, helv">:
+<br>
+</font>
+			</TD>
+			<td valign=top bgcolor="#ffffcc">
+			<font size=1 face="verdana, arial, helv">Namespace separator: separates the namespace prefix from the element or attribute name.
+<br>
+</font>
+			</TD>
+
+		</tr>
+		<tr>
+			<td valign=top bgcolor="#ffffcc">
+			<font size=1 face="verdana, arial, helv">!
+<br>
+</font>
+		</TD>
+			<td valign=top bgcolor="#ffffcc">
+			<font size=1 face="verdana, arial, helv">Applies the specified method to the reference node.
+<br>
+</font>
+			</TD>
+
+		</tr>
+		<tr>
+			<td valign=top bgcolor="#ffffcc">
+			<font size=1 face="verdana, arial, helv">( )
+<br>
+</font>
+			</TD>
+			<td valign=top bgcolor="#ffffcc">
+			<font size=1 face="verdana, arial, helv">Groups operations to explicitly establish precedence.
+<br>
+</font>
+		</TD>
+
+		</tr>
+		<tr>
+			<td valign=top bgcolor="#ffffcc">
+			<font size=1 face="verdana, arial, helv">[ ]
+<br>
+</font>
+			</TD>
+			<td valign=top bgcolor="#ffffcc">
+			<font size=1 face="verdana, arial, helv">Applies a filter pattern. 
+<br>
+</font>
+		</TD>
+
+		</tr>
+		<tr>
+			<td valign=top bgcolor="#ffffcc">
+			<font size=1 face="verdana, arial, helv">[ ]
+<br>
+</font>
+			</TD>
+			<td valign=top bgcolor="#ffffcc">
+			<font size=1 face="verdana, arial, helv">Subscript operator: used for indexing within a collection. 
+<br>
+</font>
+		</TD>
+
+		</tr>
+</table>
+<FORM action="">
+<input type="button" value="Back to Article" onClick="history.back()">
+</form><hr color=6699cc align=left width=500>
+<p>
+<h2><a name="fig5">Figure 5 </a>&nbsp;XSL Pattern Examples
+</h2>
+<P>
+<table width=400><tr>		<td valign=top bgcolor="#cc9933">
+			<font size=1 face="verdana, arial, helv"><b>Pattern</b>
+<br>
+</font>
+			</TD>
+			<td valign=top bgcolor="#cc9933">
+			<font size=1 face="verdana, arial, helv"><b>Description</b>
+<br>
+</font>
+			</TD>
+
+		</tr>
+		<tr>
+			<td valign=top bgcolor="#ffffcc">
+			<font size=1 face="verdana, arial, helv">order/item/price
+<br>
+</font>
+			</TD>
+			<td valign=top bgcolor="#ffffcc">
+			<font size=1 face="verdana, arial, helv">Identifies price elements within item elements within order elements within the current context.
+<br>
+</font>
+			</TD>
+
+		</tr>
+		<tr>
+			<td valign=top bgcolor="#ffffcc">
+			<font size=1 face="verdana, arial, helv">order/*/price
+<br>
+</font>
+		</TD>
+			<td valign=top bgcolor="#ffffcc">
+			<font size=1 face="verdana, arial, helv">Identifies price elements that are grandchildren of order elements within the current context.
+<br>
+</font>
+			</TD>
+
+		</tr>
+		<tr>
+			<td valign=top bgcolor="#ffffcc">
+			<font size=1 face="verdana, arial, helv">order//price
+<br>
+</font>
+			</TD>
+			<td valign=top bgcolor="#ffffcc">
+			<font size=1 face="verdana, arial, helv">Identifies price elements that exist anywhere within an order element within the current context.
+<br>
+</font>
+			</TD>
+
+		</tr>
+		<tr>
+			<td valign=top bgcolor="#ffffcc">
+			<font size=1 face="verdana, arial, helv">//item/price
+<br>
+</font>
+			</TD>
+			<td valign=top bgcolor="#ffffcc">
+			<font size=1 face="verdana, arial, helv">Identifies price elements within item elements that exist anywhere within the document.
+<br>
+</font>
+			</TD>
+
+		</tr>
+		<tr>
+			<td valign=top bgcolor="#ffffcc">
+			<font size=1 face="verdana, arial, helv">.//price
+<br>
+</font>
+		</TD>
+			<td valign=top bgcolor="#ffffcc">
+			<font size=1 face="verdana, arial, helv">Identifies price elements that exist anywhere within the current context.
+<br>
+</font>
+			</TD>
+
+		</tr>
+</table>
+<FORM action="">
+<input type="button" value="Back to Article" onClick="history.back()">
+</form><hr color=6699cc align=left width=500>
+<p>
+<h2><a name="fig6">Figure 6</a>&nbsp;Collection Methods
+</h2>
+<P>
+<table width=400><tr>		<td valign=top bgcolor="#cc9933">
+			<font size=1 face="verdana, arial, helv"><b>Method</b>
+<br>
+</font>
+			</TD>
+				<td valign=top bgcolor="#cc9933">
+			<font size=1 face="verdana, arial, helv"><b>Description</b>
+
+<br>
+</font>
+			
+			</TD>
+
+		</tr>
+		<tr>
+			<td valign=top bgcolor="#ffffcc">
+			<font size=1 face="verdana, arial, helv">ancestor
+<br>
+</font>
+		</TD>
+			<td valign=top bgcolor="#ffffcc">
+			<font size=1 face="verdana, arial, helv">Finds the nearest ancestor matching the pattern. It returns either a single element result or null.
+<br>
+</font>
+		</TD>
+
+		</tr>
+		<tr>
+			<td valign=top bgcolor="#ffffcc">
+			<font size=1 face="verdana, arial, helv">attribute
+<br>
+</font>
+			</TD>
+			<td valign=top bgcolor="#ffffcc">
+			<font size=1 face="verdana, arial, helv">Returns the collection of all attribute nodes. If the optional text parameter is provided, it returns only attributes matching that particular name.
+<br>
+</font>
+		</TD>
+
+		</tr>
+		<tr>
+			<td valign=top bgcolor="#ffffcc">
+			<font size=1 face="verdana, arial, helv">comment
+<br>
+</font>
+			</TD>
+			<td valign=top bgcolor="#ffffcc">
+			<font size=1 face="verdana, arial, helv">Returns the collection of comment nodes.
+<br>
+</font>
+			</TD>
+
+		</tr>
+		<tr>
+			<td valign=top bgcolor="#ffffcc">
+			<font size=1 face="verdana, arial, helv">element
+<br>
+</font>
+		</TD>
+			<td valign=top bgcolor="#ffffcc">
+			<font size=1 face="verdana, arial, helv">Returns the collection of all element nodes. If the optional text parameter is provided, it returns only element children matching that particular name.
+<br>
+</font>
+			</TD>
+
+		</tr>
+		<tr>
+			<td valign=top bgcolor="#ffffcc">
+			<font size=1 face="verdana, arial, helv">node
+<br>
+</font>
+			</TD>
+			<td valign=top bgcolor="#ffffcc">
+			<font size=1 face="verdana, arial, helv">Returns the collection of all nonattribute nodes.
+<br>
+</font>
+		</TD>
+
+		</tr>
+		<tr>
+			<td valign=top bgcolor="#ffffcc">
+			<font size=1 face="verdana, arial, helv">pi
+<br>
+</font>
+			</TD>
+			<td valign=top bgcolor="#ffffcc">
+			<font size=1 face="verdana, arial, helv">Returns the collection of processor instruction nodes for the particular document.
+<br>
+</font>
+			</TD>
+
+		</tr>
+		<tr>
+			<td valign=top bgcolor="#ffffcc">
+			<font size=1 face="verdana, arial, helv">textnode
+<br>
+</font>
+			</TD>
+			<td valign=top bgcolor="#ffffcc">
+			<font size=1 face="verdana, arial, helv">Returns the collection of text nodes for the particular document.
+<br>
+</font>
+		</TD>
+
+		</tr>
+		</TABLE>
+<FORM action="">
+<input type="button" value="Back to Article" onClick="history.back()">
+</form><hr color=6699cc align=left width=500>
+<p>
+
+
+<h2><a name="fig7">Figure 7</a>&nbsp; Information Methods
+</h2>
+<P><table width=400><tr>		<td valign=top bgcolor="#cc9933">
+			<font size=1 face="verdana, arial, helv"><b>Method</b>
+<br>
+</font>
+			</TD>
+			<td valign=top bgcolor="#cc9933">
+			<font size=1 face="verdana, arial, helv"><b>Description</b>
+<br>
+</font>
+			</TD>
+
+		
+
+		</tr>
+		<tr>
+			<td valign=top bgcolor="#ffffcc">
+			<font size=1 face="verdana, arial, helv">date
+<br>
+</font>
+			</TD>
+			<td valign=top bgcolor="#ffffcc">
+			<font size=1 face="verdana, arial, helv">Casts values to date format
+<br>
+</font>
+			</TD>
+
+		</tr>
+		<tr>
+			<td valign=top bgcolor="#ffffcc">
+			<font size=1 face="verdana, arial, helv">end
+<br>
+</font>
+			</TD>
+			<td valign=top bgcolor="#ffffcc">
+			<font size=1 face="verdana, arial, helv">Returns true for the last element in a collection
+<br>
+</font>
+			</TD>
+
+		</tr>
+		<tr>
+			<td valign=top bgcolor="#ffffcc">
+			<font size=1 face="verdana, arial, helv">index
+<br>
+</font>
+		</TD>
+			<td valign=top bgcolor="#ffffcc">
+			<font size=1 face="verdana, arial, helv">Returns the index number of the node within the parent
+<br>
+</font>
+			</TD>
+
+		</tr>
+		<tr>
+			<td valign=top bgcolor="#ffffcc">
+			<font size=1 face="verdana, arial, helv">nodeName
+<br>
+</font>
+			</TD>
+			<td valign=top bgcolor="#ffffcc">
+			<font size=1 face="verdana, arial, helv">Specifies the tag name of the node, including the namespace prefix
+<br>
+</font>
+</TD>
+
+		</tr>
+		<tr>
+			<td valign=top bgcolor="#ffffcc">
+			<font size=1 face="verdana, arial, helv">nodeType
+<br>
+</font>
+			</TD>
+			<td valign=top bgcolor="#ffffcc">
+			<font size=1 face="verdana, arial, helv">Returns a number to indicate the type of the node
+<br>
+</font>
+			</TD>
+
+		</tr>
+		<tr>
+			<td valign=top bgcolor="#ffffcc">
+			<font size=1 face="verdana, arial, helv">text
+<br>
+</font>
+			</TD>
+			<td valign=top bgcolor="#ffffcc">
+			<font size=1 face="verdana, arial, helv">Specifies the text contained within the element
+<br>
+</font>
+			</TD>
+
+		</tr>
+		<tr>
+			<td valign=top bgcolor="#ffffcc">
+			<font size=1 face="verdana, arial, helv">value
+<br>
+</font>
+			</TD>
+			<td valign=top bgcolor="#ffffcc">
+			<font size=1 face="verdana, arial, helv">Returns a type cast version of the value of an element
+<br>
+</font>
+			</TD>
+
+		</tr>
+</table>
+
+
+<FORM action="">
+<input type="button" value="Back to Article" onClick="history.back()">
+</form><hr color=6699cc align=left width=500>
+
+<p>
+<h2><a name="fig8">Figure 8</a>&nbsp;Expression Operators
+</h2>
+<P><table width=400><tr>		
+		
+			<td valign=top bgcolor="#cc9933">
+			<font size=1 face="verdana, arial, helv"><b>Operator</b>
+<br>
+</font>
+			/TD>
+
+
+					<td valign=top bgcolor="#cc9933">
+			<font size=1 face="verdana, arial, helv"><b>Shortcut</b>
+<br>
+</font></TD>
+					<td valign=top bgcolor="#cc9933">
+			<font size=1 face="verdana, arial, helv"><b>Description</b>
+<br>
+</font>
+			</TD>
+
+
+		</tr>
+		<tr>
+			<td valign=top bgcolor="#ffffcc">
+			<font size=1 face="verdana, arial, helv">$and$
+<br>
+</font>
+			</TD>
+			<td valign=top bgcolor="#ffffcc">
+			<font size=1 face="verdana, arial, helv">&&
+<br>
+</font>
+			</TD>
+			<td valign=top bgcolor="#ffffcc">
+			<font size=1 face="verdana, arial, helv">Logical-and
+<br>
+</font>
+		</TD>
+
+		</tr>
+		<tr>
+			<td valign=top bgcolor="#ffffcc">
+			<font size=1 face="verdana, arial, helv">$or$
+<br>
+</font>
+			</TD>
+			<td valign=top bgcolor="#ffffcc">
+			<font size=1 face="verdana, arial, helv">||
+<br>
+</font>
+			</TD>
+			<td valign=top bgcolor="#ffffcc">
+			<font size=1 face="verdana, arial, helv">Logical-or
+<br>
+</font>
+		</TD>
+
+		</tr>
+		<tr>
+			<td valign=top bgcolor="#ffffcc">
+			<font size=1 face="verdana, arial, helv">$not$
+<br>
+</font>
+			</TD>
+		<td valign=top bgcolor="#ffffcc">
+			<font size=1 face="verdana, arial, helv">
+<br>
+</font>
+			</TD>	
+			<td valign=top bgcolor="#ffffcc">
+			<font size=1 face="verdana, arial, helv">Negation
+<br>
+</font>
+			</TD>
+
+		</tr>
+		<tr>
+			<td valign=top bgcolor="#ffffcc">
+			<font size=1 face="verdana, arial, helv">$eq$
+<br>
+</font>
+		</TD>
+			<td valign=top bgcolor="#ffffcc">
+			<font size=1 face="verdana, arial, helv">=
+<br>
+</font>
+		</TD>
+			<td valign=top bgcolor="#ffffcc">
+			<font size=1 face="verdana, arial, helv">Equality
+<br>
+</font>
+			</TD>
+
+		</tr>
+		<tr>
+			<td valign=top bgcolor="#ffffcc">
+			<font size=1 face="verdana, arial, helv">$ieq$
+<br>
+</font>
+			</TD>
+			<td valign=top bgcolor="#ffffcc">
+			<font size=1 face="verdana, arial, helv">
+<br>
+</font>
+		</TD>
+			<td valign=top bgcolor="#ffffcc">
+			<font size=1 face="verdana, arial, helv">Case-insensitive equality
+<br>
+</font>
+			</TD>
+
+		</tr>
+		<tr>
+			<td valign=top bgcolor="#ffffcc">
+			<font size=1 face="verdana, arial, helv">$ne$
+<br>
+</font>
+			</TD>
+			<td valign=top bgcolor="#ffffcc">
+			<font size=1 face="verdana, arial, helv">!=
+<br>
+</font>
+			</TD>
+			<td valign=top bgcolor="#ffffcc">
+			<font size=1 face="verdana, arial, helv">Not equal
+<br>
+</font>
+			</TD>
+
+		</tr>
+		<tr>
+			<td valign=top bgcolor="#ffffcc">
+			<font size=1 face="verdana, arial, helv">$ine$
+<br>
+</font>
+			</TD>
+			<td valign=top bgcolor="#ffffcc">
+			<font size=1 face="verdana, arial, helv">
+<br>
+</font>
+		</TD>
+			<td valign=top bgcolor="#ffffcc">
+			<font size=1 face="verdana, arial, helv">Case-insensitive inequality
+<br>
+</font>
+		</TD>
+
+		</tr>
+		<tr>
+			<td valign=top bgcolor="#ffffcc">
+			<font size=1 face="verdana, arial, helv">$lt$
+<br>
+</font>
+			</TD>
+			<td valign=top bgcolor="#ffffcc">
+			<font size=1 face="verdana, arial, helv">&#60;
+<br>
+</font>
+			</TD>
+			<td valign=top bgcolor="#ffffcc">
+			<font size=1 face="verdana, arial, helv">Less than
+<br>
+</font>
+		</TD>
+
+		</tr>
+		<tr>
+			<td valign=top bgcolor="#ffffcc">
+			<font size=1 face="verdana, arial, helv">$ilt$
+<br>
+</font>
+			</TD>
+			<td valign=top bgcolor="#ffffcc">
+			<font size=1 face="verdana, arial, helv">
+<br>
+</font>
+			</TD>
+			<td valign=top bgcolor="#ffffcc">
+			<font size=1 face="verdana, arial, helv">Case-insensitive less than
+<br>
+</font>
+			</TD>
+
+		</tr>
+		<tr>
+			<td valign=top bgcolor="#ffffcc">
+			<font size=1 face="verdana, arial, helv">$le$
+<br>
+</font>
+			</TD>
+			<td valign=top bgcolor="#ffffcc">
+			<font size=1 face="verdana, arial, helv">&#60;=
+<br>
+</font>
+			</TD>
+			<td valign=top bgcolor="#ffffcc">
+			<font size=1 face="verdana, arial, helv">Less than or equal
+<br>
+</font>
+			</TD>
+
+		</tr>
+		<tr>
+			<td valign=top bgcolor="#ffffcc">
+			<font size=1 face="verdana, arial, helv">$ile$
+<br>
+</font>
+			</TD>
+			<td valign=top bgcolor="#ffffcc">
+			<font size=1 face="verdana, arial, helv">
+<br>
+</font>
+			</TD>
+			<td valign=top bgcolor="#ffffcc">
+			<font size=1 face="verdana, arial, helv">Case-insensitive less than or equal
+<br>
+</font>
+			</TD>
+
+		</tr>
+		<tr>
+			<td valign=top bgcolor="#ffffcc">
+			<font size=1 face="verdana, arial, helv">$gt$
+<br>
+</font>
+			</TD>
+			<td valign=top bgcolor="#ffffcc">
+			<font size=1 face="verdana, arial, helv">&#62;
+<br>
+</font>
+			</TD>
+			<td valign=top bgcolor="#ffffcc">
+			<font size=1 face="verdana, arial, helv">Greater than
+<br>
+</font>
+			</TD>
+
+		</tr>
+		<tr>
+			<td valign=top bgcolor="#ffffcc">
+			<font size=1 face="verdana, arial, helv">$igt$
+<br>
+</font>
+		</TD>
+			<td valign=top bgcolor="#ffffcc">
+			<font size=1 face="verdana, arial, helv">
+<br>
+</font>
+			</TD>
+			<td valign=top bgcolor="#ffffcc">
+			<font size=1 face="verdana, arial, helv">Case-insensitive greater than
+<br>
+</font>
+			</TD>
+
+		</tr>
+		<tr>
+			<td valign=top bgcolor="#ffffcc">
+			<font size=1 face="verdana, arial, helv">$ge$
+<br>
+</font>
+			</TD>
+			<td valign=top bgcolor="#ffffcc">
+			<font size=1 face="verdana, arial, helv">&#62;=
+<br>
+</font>
+			</TD>
+			<td valign=top bgcolor="#ffffcc">
+			<font size=1 face="verdana, arial, helv">Greater than or equal
+<br>
+</font>
+			</TD>
+
+		</tr>
+		<tr>
+			<td valign=top bgcolor="#ffffcc">
+			<font size=1 face="verdana, arial, helv">$ige$
+<br>
+</font>
+	</TD>
+			<td valign=top bgcolor="#ffffcc">
+			<font size=1 face="verdana, arial, helv">
+<br>
+</font>
+		</TD>
+			<td valign=top bgcolor="#ffffcc">
+			<font size=1 face="verdana, arial, helv">Case-insensitive greater than or equal
+<br>
+</font>
+			</TD>
+
+		</tr>
+		<tr>
+			<td valign=top bgcolor="#ffffcc">
+			<font size=1 face="verdana, arial, helv">$all$
+<br>
+</font></TD>
+			<td valign=top bgcolor="#ffffcc">
+			<font size=1 face="verdana, arial, helv">
+<br>
+</font>
+			</TD>
+			<td valign=top bgcolor="#ffffcc">
+			<font size=1 face="verdana, arial, helv">Set operation; returns TRUE if the condition is true for all items in the collection
+<br>
+</font>
+		</TD>
+	
+
+		</tr>
+		<tr>
+			<td valign=top bgcolor="#ffffcc">
+			<font size=1 face="verdana, arial, helv">$any$
+<br>
+</font>
+			</TD>
+			<td valign=top bgcolor="#ffffcc">
+			<font size=1 face="verdana, arial, helv">
+<br>
+</font>
+			</TD>
+			<td valign=top bgcolor="#ffffcc">
+			<font size=1 face="verdana, arial, helv">Set operation; returns TRUE if the condition is true for any item in the collection
+<br>
+</font>
+			</TD>
+
+		</tr>
+	</table>
+
+<FORM action="">
+<input type="button" value="Back to Article" onClick="history.back()">
+</form><hr color=6699cc align=left width=500>
+
+<p>
+
+<h2><a name="fig9">Figure 9</a> DHTML Query Page
+</h2>
+
+<pre><code>
+&lt;!--  1999, Aaron Skonnard, http://www.skonnard.com
+      Written for Microsoft Internet Developer, Inside Knowledge --&gt;
+
+&lt;HTML&gt;
+&lt;HEAD&gt;
+&lt;META NAME=&quot;GENERATOR&quot; Content=&quot;Microsoft FrontPage 4.0&quot;&gt;
+&lt;LINK rel=&quot;stylesheet&quot; type=&quot;text/css&quot; href=&quot;main.css&quot;&gt;
+&lt;TITLE&gt;Pattern Matching Syntax Tool&lt;/TITLE&gt;
+&lt;SCRIPT ID=clientEventHandlersJS LANGUAGE=javascript&gt;
+&lt;!--
+
+function btnSelectNodes_onclick() {
+    var strResult = &quot;&quot;;
+    nl = xmlSource.SelectNodes(pattern.value);
+    for (i=0; i&lt;nl.length; i++) {
+        n = nl.item(i);
+        strResult += n.xml + &quot;\r\n\r\n&quot;;
+    }
+    divResults.innerText = strResult;
+}
+
+function btnSingleNode_onclick() {
+    var strResult = &quot;&quot;;
+    n = xmlSource.SelectSingleNode(pattern.value);
+    strResult = n.xml;
+    divResults.innerText = strResult;
+}
+
+function btnLoad_onclick() {
+    xmlSource.src = form1.file.value;
+    form1.action = form1.file.value;
+}
+
+//--&gt;
+&lt;/SCRIPT&gt;
+&lt;/HEAD&gt;
+&lt;BODY&gt;
+
+&lt;!-- XML Data Islands --&gt;
+&lt;XML id=xmlSource src = 
+orders.xml&gt;&lt;/XML&gt;
+
+&lt;H1&gt;Pattern Syntax Demo&lt;/H1&gt;
+
+&lt;TABLE width=&quot;100%&quot; height=&quot;100%&quot;&gt;
+&lt;TR&gt;
+&lt;TD valign=top width=&quot;40%&quot;&gt;
+
+&lt;h3&gt;XML Source:&lt;/h3&gt;
+&lt;IFRAME id=xmlFrame name=xmlFrame class=sourcexml 
+src=&quot;orders.xml&quot; width=400 height=&quot;80%&quot;&gt;
+&lt;/IFRAME&gt;&lt;br&gt;
+&lt;br&gt;
+&lt;FORM action=&quot;&quot; method=get id=form1 name=form1 target=xmlFrame&gt;
+&lt;INPUT id=file name=file size=30 &gt;
+&lt;INPUT type=&quot;submit&quot; value=&quot;Load&quot; 
+	id=btnLoad name=btnLoad LANGUAGE=javascript onclick=
+	&quot;return btnLoad_onclick()&quot;&gt; 
+&lt;/FORM&gt;
+&lt;br&gt;
+&lt;/TD&gt;
+
+&lt;TD valign=top align=left&gt;
+
+&lt;h3&gt;Enter Pattern String:&lt;/h3&gt;&lt;TEXTAREA cols=40 id=pattern name=pattern rows=3&gt;
+&lt;/TEXTAREA&gt;&lt;br&gt;
+&lt;INPUT type=&quot;button&quot; value=&quot;SelectNodes&quot;
+ id=btnSelectNodes name=btnSelectNodes LANGUAGE=javascript
+ onclick=&quot;return btnSelectNodes_onclick()&quot;&gt;&amp;nbsp;
+&amp;nbsp;
+&lt;INPUT type=&quot;button&quot; value=&quot;SelectSingleNode&quot; 
+id=btnSingleNode name=btnSingleNode LANGUAGE=javascript 
+onclick=&quot;return btnSingleNode_onclick()&quot;&gt;
+
+
+&lt;h3&gt;Result Collection:&lt;/h3&gt;
+&lt;DIV class=results id=divResults&gt;&lt;/DIV&gt;
+
+&lt;/TD&gt;
+&lt;/TR&gt;
+&lt;/TABLE&gt;
+&lt;/BODY&gt;
+&lt;/HTML&gt;
+</code></pre>
+<FORM action="">
+<input type="button" value="Back to Article" onClick="history.back()">
+</form>
+
+
+<!--CONTENT END-->
+
+
+<p>&nbsp;</p>
+        </td>
+        <td valign="top" width="15">&nbsp;</td>
+    </tr>
+
+
+
+     
+    
+    <tr>
+        <td valign="top">&nbsp;</td>
+        <td valign="top">
+        <font face="Verdana, Arial, Helvetica"
+        size="1">&#169; 2000 Microsoft
+        Corporation. All rights reserved. Terms of Use.</font> 
+            <p></p>
+        </td>
+        <td valign="top">&nbsp;</td>
+    </tr>
+</table>
+</body>
+</html>

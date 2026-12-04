@@ -1,0 +1,360 @@
+<HTML>
+<HEAD>
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso-8859-1">
+<META NAME="MS.LOCALE" CONTENT="EN-US">
+<TITLE>Microsoft Windows DNA XML Resource Kit Volume 2: Duwamish Books Sample Application</TITLE>
+<LINK REL=STYLESHEET TYPE="text/css" HREF="../../css/ie4.css">
+</HEAD>
+
+<BODY BGCOLOR="#FFFFFF" TEXT="#000000" LEFTMARGIN=0 TOPMARGIN=0>
+
+<TABLE WIDTH="100%" BORDER="0" CELLSPACING="0" CELLPADDING="0" VALIGN="TOP">
+    <TR>
+        <TD VALIGN="top" WIDTH="23">
+		<IMG ALT="" BORDER=0 HEIGHT=1 SRC="../../images/ts.gif" WIDTH=23></TD>
+	<TD>
+<!--THIRD LEVEL NAVIGATION START-->
+	<TABLE ALIGN=RIGHT WIDTH=150 CELLPADDING=0 CELLSPACING=0 BORDER=0 BORDERCOLOR="#FFFFFF" BGCOLOR="#ffffff">
+<TR><TD>
+<TABLE ALIGN=RIGHT CELLPADDING="0" CELLSPACING="0" WIDTH="100%" BORDER="0">
+
+<TR>
+<TD BGCOLOR="#3366CC" WIDTH=10 VALIGN="top"><IMG SRC="../../images/tab-leftoff.gif" WIDTH=10 HEIGHT=17 BORDER=0 ALT=""></TD>
+<TD BGCOLOR="#3366CC" COLSPAN="1" CLASS="clsCategory"><FONT COLOR="#FFFFFF">&nbsp;</FONT></TD>
+		</TR>
+		
+<TR>
+<TD HEIGHT="1" COLSPAN="2" VALIGN="top" BGCOLOR="#FFFFFF">&nbsp;
+</TD>
+</TR>
+<TR>
+<TD BGCOLOR="#FFFFFF" VALIGN=TOP><FONT SIZE=1>
+<SPAN CLASS="clsLeftNavDot">&nbsp;&#149;&nbsp;</SPAN></FONT></TD>
+<TD BGCOLOR="#FFFFFF"><FONT SIZE=1><a href="dw1intro.htm"><b>An Introduction to the Duwamish Books Sample Application</b></a></FONT>
+</TD>
+</TR>
+
+
+
+<TR>
+<TD HEIGHT="7" COLSPAN="2" VALIGN="top" BGCOLOR="#FFFFFF"></TD>
+</TR>
+
+<TR>
+<TD BGCOLOR="#FFFFFF" VALIGN=TOP><SPAN CLASS="clsLeftNavDot">&nbsp;&#149;&nbsp;</SPAN></TD>
+<TD BGCOLOR="#FFFFFF"><FONT SIZE="1">
+<a href="sampleapp.htm">Duwamish Books, Phase 4: Welcome to the Web</a></FONT>
+</TD>
+</TR>
+
+<TR>
+<TD HEIGHT="7" COLSPAN="2" VALIGN="top" BGCOLOR="#FFFFFF"></TD>
+</TR>
+
+<TR>
+<TD BGCOLOR="#FFFFFF" VALIGN=TOP><SPAN CLASS="clsLeftNavDot">&nbsp;&#149;&nbsp;</SPAN></TD>
+<TD BGCOLOR="#FFFFFF"><FONT SIZE="1"><a href="d4wflapi.htm">The Duwamish Books, Phase 4 Workflow API Reference</a></FONT>
+</TD>
+</TR>
+
+<TR>
+<TD HEIGHT="7" COLSPAN="2" VALIGN="top" BGCOLOR="#FFFFFF"></TD>
+</TR>
+<TR>
+<TD BGCOLOR="#FFFFFF" VALIGN=TOP><SPAN CLASS="clsLeftNavDot">&nbsp;&#149;&nbsp;</SPAN></TD>
+<TD BGCOLOR="#FFFFFF"><FONT SIZE="1"><a href="d4appcmp.htm">Three Approaches for Three Client Types</a></FONT>
+</TD>
+</TR>
+
+<TR>
+<TD HEIGHT="7" COLSPAN="2" VALIGN="top" BGCOLOR="#FFFFFF"></TD>
+</TR>
+
+
+<TR>
+<TD HEIGHT="7" COLSPAN="2" VALIGN="top" BGCOLOR="#FFFFFF"></TD>
+</TR>
+<TR>
+<TD BGCOLOR="#FFFFFF" VALIGN=TOP><SPAN CLASS="clsLeftNavDot">&nbsp;&#149;&nbsp;</SPAN></TD>
+<TD BGCOLOR="#FFFFFF"><FONT SIZE="1"><a href="d4wfldes.htm">Workflow Design for a Web Commerce Application</a></FONT>
+</TD>
+</TR>
+
+<TR>
+<TD HEIGHT="7" COLSPAN="2" VALIGN="top" BGCOLOR="#FFFFFF"></TD>
+</TR>
+<TR>
+<TD BGCOLOR="#FFFFFF" VALIGN=TOP><SPAN CLASS="clsLeftNavDot">&nbsp;&#149;&nbsp;</SPAN></TD>
+<TD BGCOLOR="#FFFFFF"><FONT SIZE="1"><a href="d4setup.htm">Installing Duwamish Books, Phase 4</a></FONT>
+</TD>
+</TR>
+
+<TR>
+<TD HEIGHT="7" COLSPAN="2" VALIGN="top" BGCOLOR="#FFFFFF"></TD>
+</TR>
+
+</TABLE>
+</TD></TR>
+</TABLE>
+
+<!--THIRD LEVEL NAVIGATION END-->
+<H1>Duwamish Books, Phase 4: Fixes in Service Pack 1</H1>
+
+<P>&nbsp;</P>
+<!--CONTENT START-->
+
+<P>by Mark McCulley</P>
+
+<P>October 1, 1999</P>
+
+<p><b>Summary:</b> Provides information about bugs
+fixed in Service Pack 1 for Phase 4 of the Duwamish Books sample application.
+(5 printed pages).</p>
+
+<p><a href="5315.exe"><img src="../../images/icodownl.gif" width=16 height=16 border=0 alt=""></a> <a href="5315.exe">Download and install the Service Pack.</a></p>
+
+<p>The primary reason we wanted to do a service pack upgrade for
+Duwamish Books, Phase 4 was to fix several bugs, some of which were related to
+running the sample on Microsoft&reg; Windows&reg; 2000. The following list summarizes
+the bugs fixed in Service Pack 1:</p>
+
+<UL>
+<LI><a href="#d4sp1bugs_topic1">Bug:
+Unable to Create Cache Component with Windows 2000</a></LI>
+
+<LI><a href="#d4sp1bugs_topic2">Bug:
+Disappearing Order Details with Windows 2000</a></LI>
+
+<LI><a href="#d4sp1bugs_topic3">Bug:
+Wrong Cursor Over &quot;Add To Shopping Cart&quot; Button</a></LI>
+
+<LI><a href="#d4sp1bugs_topic5">Bug:
+Incorrect Formatting on Some Currency Values</a></LI>
+
+<LI><a href="#d4sp1bugs_topic6">Bug:
+Use Response.Write to Send UTF-8 Strings</a></LI>
+</UL>
+<H3><a name="d4sp1bugs_topic1"></a>Bug:
+Unable to Create Cache Component with Windows 2000</H3>
+
+<p>This was probably the most serious bug present in the initial
+Phase 4 release. The symptom was an error after clicking on the <b>Categories</b> button when the application was first started
+(after an operating system reboot or a restart of IIS). Here's how the error
+was reported when running Client 3 (for Internet Explorer 5):</p>
+
+<PRE class="clsCode">Line: 269
+Char: 3
+Error: Object required: XMLCatSchDoc.documentElement
+Code: 0
+URL: http://localhost/D4_3
+</PRE>
+
+<p>It initially looked like this error was somehow related to XML,
+but the information in the error message turned out to be misleading. Running
+Client 1 (for HTML 3.2 Browsers) produced an entirely different error message:</p>
+
+<PRE class="clsCode">Error Type:
+Application object, ASP 0197 (0x80004005)
+Disallowed object use
+Cannot add object with apartment model behavior to the
+application intrinsic object.
+/D4_1/global.asa, line5</PRE>
+
+<p>What was happening was we were not being allowed to create the
+cache component under IIS 5.0, the Web server that ships with Windows 2000. The
+reason is IIS 5.0 strictly requires that objects created with application scope
+support the free-threaded marshaler. Although we had properly marked the <b>ThreadingModel</b> registry entry for the cache component as
+supporting both the single-threaded and multi-threaded models, we did not
+aggregate the free-threaded marshaler.</p>
+
+<p>The fix for this bug was to add a few lines of code to the class
+declaration in the Ccache.h source file to aggregate the free-threaded
+marshaler. The following code fragment shows the code added to the class
+declaration for the CCache class in Ccache.h (the new lines are in blue type).</p>
+
+<Pre class=clsCode>DECLARE_PROTECT_FINAL_CONSTRUCT()
+<FONT COLOR="BLUE">DECLARE_GET_CONTROLLING_UNKNOWN()</FONT>
+
+BEGIN_COM_MAP(CCache)
+&nbsp;&nbsp; COM_INTERFACE_ENTRY(ICache)
+&nbsp;&nbsp; COM_INTERFACE_ENTRY(IDispatch)
+&nbsp;&nbsp; COM_INTERFACE_ENTRY(ISupportErrorInfo)
+&nbsp;&nbsp; COM_INTERFACE_ENTRY(IConnectionPointContainer)
+&nbsp;&nbsp; COM_INTERFACE_ENTRY_IMPL(IConnectionPointContainer)
+&nbsp;&nbsp; <FONT COLOR="BLUE">COM_INTERFACE_ENTRY_AGGREGATE(IID_IMarshal, m_pUnkMarshaler.p)</FONT>
+END_COM_MAP()
+BEGIN_CONNECTION_POINT_MAP(CCache)
+CONNECTION_POINT_ENTRY(DIID__ICacheEvents)
+END_CONNECTION_POINT_MAP()
+
+<FONT COLOR="BLUE">// IID_IMarshal aggregation
+&nbsp;&nbsp; HRESULT FinalConstruct()
+&nbsp;&nbsp; {
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; return CoCreateFreeThreadedMarshaler(GetControllingUnknown(),&nbsp;
+&nbsp;&nbsp;&nbsp;
+&amp;m_pUnkMarshaler.p );
+&nbsp;&nbsp; }
+
+&nbsp;&nbsp; void FinalRelease()
+&nbsp;&nbsp; {
+
+&nbsp;&nbsp; &nbsp;&nbsp; m_pUnkMarshaler.Release();
+&nbsp;&nbsp; }
+
+&nbsp;&nbsp; CComPtr&lt;IUnknown&gt; m_pUnkMarshaler;</FONT></PRE>
+
+<p>For a complete discussion of threading issues with Active Server
+Pages (ASP) components, see the article <a href="http://msdn.microsoft.com/workshop/server/components/agility.asp" target="_blank">&quot;Agility in Server Components&quot;</a> <img src="../../images/leave-site.gif" width=17 height=11 alt="" border="0">
+in the MSDN Online Web Workshop.</p>
+
+<H3><a name="d4sp1bugs_topic2"></a>Bug:
+Disappearing Order Details with Windows 2000</H3>
+
+<p>This was another bug that appeared only when Duwamish Books was
+run on Windows 2000. The symptom was that the order details failed to appear on
+the order summary page. We traced the source of this bug to some subtle
+differences in how record pointers operate in nested recordsets in MDAC 2.5,
+the version of Microsoft Data Access Components that ships with Windows 2000.</p>
+
+<p>The fix for the bug was simple: Swap the order of the two <b>XMLOut</b> calls in the <b>GetSaleByTrackingID</b>
+procedure in the Wflow.cls file, the class file for the Workflow Layer.</p>
+
+<H3><a name="d4sp1bugs_topic3"></a>Bug:
+Wrong Cursor Over &quot;Add To Shopping Cart&quot; Button</H3>
+
+<p>The symptom of this bug was that an I-beam cursor appeared when
+the mouse pointer was over the <b>Add To Shopping Cart</b>
+button. The cursor that should appear is the hand cursor. This bug only
+appeared when running Client 3, the client that operates directly on XML and
+XSL data.</p>
+
+<p>This bug was fixed by explicitly specifying the hand cursor in
+the style attribute for the SPAN element in the Det.xsl file for Client 3. The
+following fragment shows the new code in blue type:</p>
+
+<PRE class="clsCode">&lt;span&gt;
+&nbsp; &lt;xsl:attribute name=&quot;Id&quot;&gt;tbAddItem&lt;/xsl:attribute&gt;
+&nbsp; &lt;xsl:attribute name=&quot;OnClick&quot;&gt;AddItem()&lt;/xsl:attribute&gt;
+&nbsp; &lt;xsl:attribute name=&quot;style&quot;&gt;
+&nbsp; color:white;text-decoration:none;<FONT COLOR="BLUE">cursor:hand;</FONT>
+&nbsp; &lt;/xsl:attribute&gt;
+&nbsp; Add to Shopping Cart
+&lt;/span&gt;</PRE>
+
+
+<H3><a name="d4sp1bugs_topic4"></a>Bug:
+Incorrect Error Handling in VB Components</H3>
+
+<p>This is a potentially nasty little bug that one of our engineers
+uncovered while using the Data Access Layer component in another unrelated
+development project. Take a look at the following error-handling code that was
+used in many of the transaction-based procedures in the Data Access Layer and
+Business Logic Layer components:</p>
+
+<PRE class="clsCode">ErrHandler:
+
+'store incoming values
+lErrNo = Err.Number
+sErrDesc = Err.Description
+
+'allow resume next after error
+Resume NextLine
+NextLine:
+
+'signal failure to MTS and clean up
+<FONT COLOR="BLUE">GetObjectContext.SetAbort
+On Error Resume Next</FONT>
+Set rsDetails = Nothing
+Set m_oDal = Nothing
+On Error GoTo 0
+'raise error
+Err.Raise lErrNo, OBJNAME, sErrDesc</PRE>
+
+<p>Pay particular attention to the two lines in blue type. What
+happens in this code if the <b>GetObjectContext.SetAbort</b>
+call fails? You reenter the error handler and end up in an infinite loop!</p>
+
+<p>What the author of this code meant to do was put the <B>On Error Resume Next</B> line before the call to <b>SetAbort</b>. In Service Pack 1, we made this change in several
+class modules for the Data Access Layer and Business Logic Layer components.</p>
+
+<H3><a name="d4sp1bugs_topic5"></a>Bug:
+Incorrect Formatting On Some Currency Values</H3>
+
+<p>A bug in formatting currency values caused the application to
+drop the two digits to the right of the decimal point when the digits are zeros
+in some currency values. This problem appeared on the order summary and order
+details sections on several pages of the application. A fix was applied to the <b>GetSaleByTrackingID</b>
+function in the Workflow Layer and to the <b>ValidateShoppingCart</b> function
+in the D4WFL1A.INC script include file.</p>
+
+<H3><a name="d4sp1bugs_topic6"></a>Bug: Use
+Response.Write to Send UTF-8 Strings</H3>
+
+<p>To allow Chinese, Korean, and Japanese text on the same page with
+English text, Duwamish Books sends Unicode-encoded text strings to clients. In
+the initial Phase 4 release, this was accomplished with the following ASP code
+fragment:</p>
+
+<PRE class="clsCode">Response.BinaryWrite(Chrw(&amp;HFEFF) &amp; text)</PRE>
+
+
+<p>This code prepends the text string with a Unicode byte-order mark
+and then uses <b>Response.BinaryWrite</b> to send the text to the browser.
+Although this approach worked well, there is another way to do this that is
+slightly more elegant and a bit more efficient. In Service Pack 1, the ASP code
+was changed to set the codepage to UTF-8 and use <b>Response.Write</b> to send
+text to browsers. With this approach, IIS does the encoding and it is not
+necessary to prepend the string with a byte-order mark.</p>
+
+<p>To support this change, a new script include file, D4UTIL.INC,
+was added to the COMMON subdirectory. D4UTIL.INC includes one subroutine, <b>WriteUTF8</b>:</p>
+
+<Pre class="clsCode">&lt;%
+' Routine to convert text to UTF-8 encoding and write to browser
+Sub WriteUTF8(ByRef Text)
+&nbsp;Session.CodePage = 65001
+ Response.Write(Text)
+ End Sub
+ %&gt;</PRE>
+
+<p>The <b>WriteUTF8</b> utility routine sets the codepage to 65001,
+the value for UTF-8 encoding, and calls <b>Response.Write</b> to encode the
+text and send it to the browser. An added benefit of using this approach versus
+using <b>Response.BinaryWrite</b> is that text encoded with UTF-8 is about half
+the size of text encoded with Unicode plain text.</p>
+
+<Blockquote><B>Note</B>&nbsp;&nbsp;&nbsp;If
+you change the <b>GetContext</b> and <b>PutContext</b> functions in D4CTX1S.INC
+to use a mechanism other than <b>Session</b> objects to hold context, you
+should add a call to <b>Session.Abandon</b> to the <b>WriteUTF8</b> subroutine.
+This will still allow the codepage to be set, but will release session
+resources when all of the script for a page has executed.</Blockquote>
+
+
+
+
+<!--CONTENT END-->
+
+
+<P>&nbsp;</P>
+        </TD>
+        <TD VALIGN="top" WIDTH="15">&nbsp;</TD>
+    </TR>
+
+
+
+     
+    
+    <TR>
+        <TD VALIGN="top">&nbsp;</TD>
+        <TD VALIGN="top">
+        <FONT FACE="Verdana, Arial, Helvetica"
+        SIZE="1">&#169; 2000 Microsoft
+        Corporation. All rights reserved. Terms of Use.</FONT> 
+            <P></P>
+        </TD>
+        <TD VALIGN="top">&nbsp;</TD>
+    </TR>
+</TABLE>
+</BODY>
+</HTML>

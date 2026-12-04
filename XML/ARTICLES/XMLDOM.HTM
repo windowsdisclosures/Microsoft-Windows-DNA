@@ -1,0 +1,366 @@
+<HTML>
+<HEAD>
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso-8859-1">
+<META NAME="MS.LOCALE" CONTENT="EN-US">
+<TITLE>Microsoft Windows DNA XML Resource Kit Volume 2: XML Technical Articles</TITLE>
+<LINK REL=STYLESHEET TYPE="text/css" HREF="../../css/ie4.css">
+</HEAD>
+
+<BODY BGCOLOR="#FFFFFF" TEXT="#000000" LEFTMARGIN=0 TOPMARGIN=0>
+
+<TABLE WIDTH="100%" BORDER="0" CELLSPACING="0" CELLPADDING="0" VALIGN="TOP">
+    <TR>
+        <TD VALIGN="top" WIDTH="23">
+		<IMG ALT="" BORDER=0 HEIGHT=1 SRC="../../images/ts.gif" WIDTH=23></TD>
+	<TD>
+	<!--THIRD LEVEL NAVIGATION START-->
+<!--THIRD LEVEL NAVIGATION END-->
+
+
+
+<H1><A NAME="top">A Beginner's Guide to the XML DOM</A></H1>
+<P>&nbsp;</P>
+<!--CONTENT START-->
+
+
+<P>Brian Randell<br>
+DevelopMentor<br>
+September 1999</P>
+<P>&nbsp;</P>
+<P>You are a Visual Basic&reg; developer and you receive some data in the form of an XML document. You now want to get the information from the XML document and integrate that data into your Visual Basic solutions. You could of course write code yourself to parse the contents of the XML file, which after all is just a text file. However, this isn’t very productive and negates one of the strengths of XML: that it is a structured way to represent data. </P>
+
+<P>A better approach to retrieving information from XML files is to use an XML parser. An XML parser is, quite simply, software that reads an XML file and makes available the data in it. As a Visual Basic developer you want to use a parser that supports the XML Document Object Model (DOM). The DOM defines a standard set of commands that parsers should expose so you can access HTML and XML document content from your programs. An XML parser that supports the DOM will take the data in an XML document and expose it via a set of objects that you can program against. In this article, you will learn how to access and manipulate XML documents via the XML DOM implementation, as exposed by the Microsoft&reg; XML Parser (MSXML.DLL).</P>
+
+<P>Before you read any further, you should look at a raw XML file to get an idea of how a parser can make your life easier. The following text exposes the content of the file CDS.XML that contains compact disc items. Each item contains information such as the artist, title, and tracks.</P>
+
+<PRE CLASS="clsCode"><P>&lt;?xml version="1.0"?&gt;</P>
+<P>&lt;!DOCTYPE compactdiscs SYSTEM "cds.dtd"&gt;</P>
+<P>&lt;compactdiscs&gt;</P>
+<P>  &lt;compactdisc&gt;</P>
+<P>    &lt;artist type="individual"&gt;Frank Sinatra&lt;/artist&gt;</P>
+<P>    &lt;title numberoftracks="4"&gt;In The Wee Small Hours&lt;/title&gt;</P>
+<P>&#9;&lt;tracks&gt;</P>
+<P>&#9;&#9;&lt;track&gt;In The Wee Small Hours&lt;/track&gt;</P>
+<P>&#9;&#9;&lt;track&gt;Mood Indigo&lt;/track&gt;&#9;</P>
+<P>&#9;&#9;&lt;track&gt;Glad To Be Unhappy&lt;/track&gt;</P>
+<P>&#9;&#9;&lt;track&gt;I Get Along Without You Very Well&lt;/track&gt;</P>
+<P>&#9;&lt;/tracks&gt;</P>
+<P>    &lt;price&gt;$12.99&lt;/price&gt;</P>
+<P>  &lt;/compactdisc&gt;</P>
+<P>  &lt;compactdisc&gt;</P>
+<P>    &lt;artist type="band"&gt;The Offspring&lt;/artist&gt;</P>
+<P>    &lt;title numberoftracks="5"&gt;Americana&lt;/title&gt;</P>
+<P>&#9;&lt;tracks&gt;</P>
+<P>&#9;&#9;&lt;track&gt;Welcome&lt;/track&gt;</P>
+<P>&#9;&#9;&lt;track&gt;Have You Ever&lt;/track&gt;&#9;</P>
+<P>&#9;&#9;&lt;track&gt;Staring At The Sun&lt;/track&gt;</P>
+<P>&#9;&#9;&lt;track&gt;Pretty Fly (For A White Guy)&lt;/track&gt;</P>
+<P>&#9;&lt;/tracks&gt;</P>
+<P>    &lt;price&gt;$12.99&lt;/price&gt;</P>
+<P>  &lt;/compactdisc&gt;</P>
+<P>&lt;/compactdiscs&gt;</P>
+</pre>
+
+<P>The second line of the previous document references an external DTD or Document Type Definition file. A DTD defines the layout and expected content for a particular type of XML document. An XML parser can use a DTD to determine if a document is valid. DTDs are just one way you can help a parser validate your documents. Another increasingly popular method to validate documents is XML Schemas. You define schemas using XML in contrast to DTDs, which use their own "interesting" syntax. </P>
+
+<P>The following text displays the contents of CDS.DTD used by CDS.XML:</P>
+
+<PRE CLASS="clsCode"><P>&lt;!ELEMENT compactdiscs (compactdisc*)&gt;</P>
+<P>&#9;&lt;!ELEMENT compactdisc (artist, title, tracks, price)&gt;</P>
+<P>&#9;&#9;&lt;!ENTITY % Type "individual | band"&gt;</P>
+<P>&#9;&#9;&lt;!ELEMENT artist (#PCDATA)&gt;</P>
+<P>&#9;&#9;&#9;&lt;!ATTLIST artist type (%Type;) #REQUIRED&gt;</P>
+<P>&#9;&#9;&lt;!ELEMENT title (#PCDATA)&gt;</P>
+<P>&#9;&#9;&#9;&lt;!ATTLIST title numberoftracks CDATA #REQUIRED&gt;</P>
+<P>&#9;&#9;&lt;!ELEMENT tracks (track*)&gt;</P>
+<P>&#9;&#9;&lt;!ELEMENT price (#PCDATA)&gt;</P>
+<P>&#9;&#9;&lt;!ELEMENT track (#PCDATA)&gt;</P>
+</pre>
+
+<P>This article won’t get into any depth on DTDs and XML Schemas. The <A HREF="http://msdn.microsoft.com/xml/reference/schema/start.asp" target="_blank">XML Schema</A> <img src="../../images/leave-site.gif" width=17 height=11 alt="" border="0"> language is based on the <A HREF="http://www.w3.org/TR/1998/NOTE-XML-data-0105/" target="_blank">XML-Data</A> <img src="../../images/leave-site.gif" width=17 height=11 alt="" border="0"> note submitted to the W3C.</P>
+
+
+<h2>What exactly is a DOM?</h2>
+<P>A DOM for XML is an object model that exposes the contents of an XML document. The W3C's <I>Document Object Model (DOM) Level 1 Specification</I> currently defines what a DOM should expose as properties, methods, and events. Microsoft's implementation of the DOM fully supports the W3C standard and has additional features that make it easier for you to work with XML files from your programs.</P>
+
+<h2>How do I use the XML DOM?</h2>
+<P>You use the XML DOM by creating an instance of an XML parser. To make this possible, Microsoft exposes the XML DOM via a set of standard COM interfaces, in MSXML.DLL. MSXML.DLL contains the type library and implementation code for you to work with XML documents. If you're working with a scripting client, such as VBScript executing in Internet Explorer, you use the DOM by using the CreateObject method to create an instance of the parser object. </P>
+
+<PRE CLASS="clsCode"><P>Set objParser = CreateObject( "Microsoft.XMLDOM" )</P>
+</pre><P>If you are using VBScript from an Active Server Page, you use Server.CreateObject. </P>
+<PRE CLASS="clsCode"><P>Set objParser = Server.CreateObject( "Microsoft.XMLDOM" )</P>
+</pre>
+
+<P>If you're working with Visual Basic you can access the DOM by setting a reference to the MSXML type library, provided in MSXML.DLL. To use MSXML from within Visual Basic 6.0, open the Project References dialog box and select <I>Microsoft XML, version 2.0</I> from the list of available COM objects. If you do not find this item, you'll need to obtain the MSXML library. You can then create an instance of the parser object.</P>
+
+<PRE CLASS="clsCode"><P>Dim xDoc As MSXML.DOMDocument</P>
+<P>Set xDoc = New MSXML.DOMDocument</P>
+</pre>
+
+<P>Where can you find MSXML.DLL? You can obtain the MSXML library in one of two ways. You can install Internet Explorer 5.0—the MSXML parser is an integral component. Alternatively, you can download a redistributable version of the <A HREF="../tools/xmlparser.htm" target="_top">Microsoft XML parser</A>.</P>
+
+<P>Once you reference the type library in your Visual Basic project, invoke the parser, load a document, and party on the document.</P>
+
+<h2>What am I working with?</h2>
+
+<P>If you open the MSXML library and examine its object model using the Visual Basic 6.0 Object Browser, you see that the object model is quite rich. </P>
+
+<P><IMG SRC="images/msxml_objbrowser.gif" WIDTH=476 HEIGHT=362 BORDER=0 ALT=""></P>
+
+<P>This article demonstrates how you can access an XML document using the DOMDocument class and the IXMLDOMNode interface.</P>
+
+<h2>How do I load a document?</h2>
+<P>To load an XML document, you must first create an instance of the DOMDocument class.</P>
+
+
+<PRE CLASS="clsCode"><P>Dim xDoc As MSXML.DOMDocument</P>
+<P>Set xDoc = New MSXML.DOMDocument</P></pre>
+
+
+
+<P>Once you obtain a valid reference, open a file, using the <B>Load</B> method. The MSXML parser can load XML documents from a local disk, over the network using UNC references, or via a URL.</P>
+<P>To load a document from disk create the following construct using the Load method:</P>
+
+
+<PRE CLASS="clsCode"><P>If xDoc.Load("C:\My Documents\cds.xml") Then</P>
+<P>&#9;' The document loaded successfully.</P>
+<P>&#9;' Now do something intersting.</P>
+<P>Else</P>
+<P>&#9;' The document failed to load.</P>
+<P>End If</P>
+
+</pre>
+
+<P>Once you are finished with the document, you need to release your object reference to it. The MSXML parser does not expose an explicit <B>Close </B>method. The best you can do is explicitly set the reference to <B>Nothing</B>.</P>
+
+
+
+<PRE CLASS="clsCode"><P>Set xDoc = Nothing</P>
+
+</pre><P>When you ask the parser to load a file, it does so asynchronously by default. You can change this behavior by manipulating the document's Boolean <B>async</B> property. It is important that you examine a document's <B>readyState</B> property to ensure a document is ready before you start to examine its contents. The <B>readyState</B> property can return one of five possible values as listed below:</P>
+
+<P ALIGN="CENTER"><CENTER><TABLE BORDER CELLSPACING=1 CELLPADDING=7 WIDTH=500>
+<TR><TD WIDTH="88%" VALIGN="TOP">
+<B><P>State</B></TD>
+<TD WIDTH="12%" VALIGN="TOP">
+<B><P>Value</B></TD>
+</TR>
+<TR><TD WIDTH="88%" VALIGN="TOP">
+<P>Uninitialized: loading has not started</TD>
+<TD WIDTH="12%" VALIGN="TOP">
+<P>0</TD>
+</TR>
+<TR><TD WIDTH="88%" VALIGN="TOP">
+<P>Loading: while the load method is executing</TD>
+<TD WIDTH="12%" VALIGN="TOP">
+<P>1</TD>
+</TR>
+<TR><TD WIDTH="88%" VALIGN="TOP">
+<P>Loaded: load method is complete</TD>
+<TD WIDTH="12%" VALIGN="TOP">
+<P>2</TD>
+</TR>
+<TR><TD WIDTH="88%" VALIGN="TOP">
+<P>Interactive: enough of the DOM is available for read-only examination and the data has only been partially parsed</TD>
+<TD WIDTH="12%" VALIGN="TOP">
+<P>3</TD>
+</TR>
+<TR><TD WIDTH="88%" VALIGN="TOP">
+<P>Completed: data is loaded and parsed and available for read/write operations</TD>
+<TD WIDTH="12%" VALIGN="TOP">
+<P>4</TD>
+</TR>
+</TABLE>
+</CENTER></P>
+
+<P>The MSXML parser exposes events that you can use when loading large documents to track the status of the load process. These events are also useful when loading a document from a URL over the Internet asynchronously.</P>
+
+<P>To open a file from a URL you specify the location of the file using a fully formed URL. You must include the <I>http://</I> prefix to the file location.</P>
+<P>Here is an example of loading a file from a URL:</P>
+
+<PRE CLASS="clsCode"><P>xDoc.async = False</P>
+<P>If xDoc.Load("http://www.develop.com/hp/brianr/cds.xml") Then</P>
+<P>&#9;' The document loaded successfully.</P>
+<P>&#9;' Now do something intersting.</P>
+<P>Else</P>
+<P>&#9;' The document failed to load.</P>
+<P>End If</P>
+
+</pre><P>By setting the document's <B>async</B> property to False, the parser will not return control to your code until the document is completely loaded and ready for manipulation. If you leave it set to True, you will need to either examine the <B>readyState</B> property before accessing the document or use the DOMDocument's events to have your code notified when the document is ready.</P>
+
+<h2>Dealing with Failure</h2>
+
+<P>Your document can fail to load for any number of reasons. A common cause might be that the document name passed to the <B>Load </B>method is invalid. Another cause might be that the XML document itself is invalid.</P>
+
+<P>By default, the MSXML parser will validate your document against a DTD or schema if either has been specified in the document. You can tell the parser not to validate the document by setting the validateOnParse property of the DOMDocument object reference <I>before</I> you invoke the load method.</P>
+
+<PRE CLASS="clsCode"><P>&#9;Dim xDoc As MSXML.DOMDocument</P>
+<P>&#9;Set xDoc = New MSXML.DOMDocument</P>
+
+<P>xDoc.validateOnParse = False</P>
+<P>If xDoc.Load("C:\My Documents\cds.xml") Then</P>
+<P>&#9;' The document loaded successfully.</P>
+<P>&#9;' Now do something intersting.</P>
+<P>Else</P>
+<P>&#9;' The document failed to load.</P>
+<P>End If</P>
+
+</pre><P>Be forewarned that turning off the parser's validation feature is not a good idea in production applications. An incorrect document can lead to your program failing for any number of reasons. At a minimum, it could provide invalid data to your users.</P>
+<P>Regardless of the failure type, you can ask the parser to give you information about the failure, by accessing the parseError object. Set a reference to the IXMLDOMParseError interface of the document itself in order to work with the properties of the parseError object. The IXMLDOMParseError interface exposes seven properties that you can use to investigate the cause of the error.</P>
+<P>The following example will display a message box and all the error information available from the parseError object.</P>
+
+<PRE CLASS="clsCode"><P>&#9;Dim xDoc As MSXML.DOMDocument</P>
+<P>&#9;Set xDoc = New MSXML.DOMDocument</P>
+
+<P>If xDoc.Load("C:\My Documents\cds.xml") Then</P>
+<P>&#9;' The document loaded successfully.</P>
+<P>&#9;' Now do something intersting.</P>
+<P>Else</P>
+<P>&#9;' The document failed to load.</P>
+<P>&#9;Dim strErrText As String</P>
+<P>&#9;Dim xPE As MSXML.IXMLDOMParseError</P>
+<P>   ' Obtain the ParseError object</P>
+<P>&#9;Set xPE = xDoc.parseError</P>
+<P>    </P>
+<P>   With xPE</P>
+<P>   &#9;strErrText = "Your XML Document failed to load" &amp; _</P>
+<P>        "due the following error." &amp; vbCrLf &amp; _</P>
+<P>        "Error #: " &amp; .errorCode &amp; ": " &amp; xPE.reason &amp; _</P>
+<P>        "Line #: " &amp; .Line &amp; vbCrLf &amp; _</P>
+<P>        "Line Position: " &amp; .linepos &amp; vbCrLf &amp; _</P>
+<P>        "Position In File: " &amp; .filepos &amp; vbCrLf &amp; _</P>
+<P>        "Source Text: " &amp; .srcText &amp; vbCrLf &amp; _</P>
+<P>        "Document URL: " &amp; .url</P>
+<P>    End With</P>
+<P>    </P>
+<P>    MsgBox strErrText, vbExclamation</P>
+<P>End If</P>
+
+<P>Set xPE = Nothing</P>
+
+</pre>
+
+<P>You can use the information exposed by the parseError object to display this information to the user, log it to an error file, or try to correct the error yourself.</P>
+<h2>Retrieving Information From an XML Document</h2>
+<P>Once you have a document loaded, the next step is for you to retrieve information from it. While the document object is important, you will find yourself using the IXMLDOMNode interface most of the time. You use the IXMLDOMNode interface to read and write to individual node elements. Before you do anything, you need to understand that there are currently 13 node types supported by the MSXML parser. The following tables lists a few of the most common node types you will encounter.</P>
+<TABLE BORDER CELLSPACING=1 CELLPADDING=7 WIDTH=500>
+<TR><TD WIDTH="41%" VALIGN="TOP">
+<P>DOM Node Type</TD>
+<TD WIDTH="59%" VALIGN="TOP">
+<P>Example</TD>
+</TR>
+<TR><TD WIDTH="41%" VALIGN="TOP">
+<P>NODE_ELEMENT</TD>
+<TD WIDTH="59%" VALIGN="TOP">
+<B><P>&lt;artist</B> type="band"<B>&gt;</B>The Offspring<B>&lt;/artist&gt;</B></TD>
+</TR>
+<TR><TD WIDTH="41%" VALIGN="TOP">
+<P>NODE_ATTRIBUTE</TD>
+<TD WIDTH="59%" VALIGN="TOP">
+<P>&lt;artist <B>type="band"</B>&gt;The Offspring&lt;/artist&gt;></TD>
+</TR>
+<TR><TD WIDTH="41%" VALIGN="TOP">
+<P>NODE_TEXT</TD>
+<TD WIDTH="59%" VALIGN="TOP">
+<P>&lt;artist type="band"&gt;<B>The Offspring</B>&lt;/artist&gt;</TD>
+</TR>
+<TR><TD WIDTH="41%" VALIGN="TOP">
+<P>NODE_PROCESSING_INSTRUCTION</TD>
+<TD WIDTH="59%" VALIGN="TOP">
+<P>&lt;<B>?xml version="1.0"?</B>&gt;</TD>
+</TR>
+<TR><TD WIDTH="41%" VALIGN="TOP">
+<P>NODE_DOCUMENT_TYPE</TD>
+<TD WIDTH="59%" VALIGN="TOP">
+<B><P>&lt;!DOCTYPE compactdiscs SYSTEM "cds.dtd"&gt;</B></TD>
+</TR>
+</TABLE>
+
+<P>You access the node type via two properties exposed by the IXMLDOMNode interface. The <B>nodeType</B> property exposes an enumeration of DOMNodeType items (some of which are listed in the previous table). In addition, you can use the <B>nodeTypeString</B> to retrieve a textual string for the node type.</P>
+<P>Once you have a reference to a document, you can start walking the node hierarchy. From your document reference, you can access the <B>childNodes</B> property, which gives you a top down entry point to all of the nodes in your document. The <B>childNodes </B>property exposes the IXMLDOMNodeList which supports the Visual Basic For/Each construct. Thus, you can enumerate all of the individual nodes of the <B>childNodes </B>property. In addition, the <B>childNodes</B> property exposes a <B>level</B> property, which returns the number of child nodes that exist.</P>
+<P>Not only does the document object expose a <B>childNodes</B> property, but all individual nodes do also. This, in conjunction with IXMLDOMNode's <B>hasChildNodes</B> property, makes it easy for you to walk the node hierarchy examining elements, attributes, and values.</P>
+<P>One thing to be aware of is the parent-child relationship between a document element and the element's value. For example, in the CDs XML document, the element &lt;title&gt; exposes a song title. To retrieve the actual value of the &lt;title&gt; element, you need to look for nodes of the type NODE_TEXT. Once you've found a node with some interesting data, you can examine attributes and even reach up and access its parent node via the <B>parentNode</B> property.</P>
+<h2>How do I Walk a Document?</h2>
+
+<P>You walk an XML document by traversing the set of nodes exposed by the document object. Because XML documents are hierarchical in nature, it is relatively easy to write a recursive routine to walk the entire document.</P>
+
+<P>The following routine LoadDocument opens an XML document. LoadDocument then calls another routine, DisplayNode, which actually walks the document. LoadDocument passes a reference to the currently open XML document's <B>childNodes</B> property as a parameter and an integer value specifying where to start the indent level. The code uses the Indent parameter to format the display of the text in the Visual Basic Immediate Window of the document structure.</P>
+<P>The function DisplayNode walks the document looking specifically for nodes of the type NODE_TEXT. Once the code finds a node of the type NODE_TEXT, it retrieves the text of the node using the <B>nodeValue</B> property. In addition, the <B>parentNode</B> property of the current node is used to get a to get a back-reference to a node of the type NODE_ELEMENT. Nodes of the type NODE_ELEMENT expose a <B>nodeName</B> property. The contents of <B>nodeName</B> and <B>nodeValue</B> are displayed.</P>
+<P>If a node has children, determined by checking the <B>hasChildNodes</B> property, then DisplayNode calls itself recursively until it reaches the end of the document.</P>
+<P>The DisplayNode routine writes the information to Visual Basic's Immediate window using Debug.Print.</P>
+
+<p><PRE CLASS="clsCode"><P>Public Sub LoadDocument()</P>
+
+<P>Dim xDoc As MSXML.DOMDocument</P>
+<P>Set xDoc = New MSXML.DOMDocument</P>
+<P>xDoc.validateOnParse = False</P>
+<P>If xDoc.Load("C:\My Documents\sample.xml") Then</P>
+<P>&#9;' The document loaded successfully.</P>
+<P>&#9;' Now do something intersting.</P>
+<P>&#9;DisplayNode xDoc.childNodes, 0</P>
+<P>Else</P>
+<P>&#9;' The document failed to load.</P>
+<P>&#9;' See the previous listing for error information.</P>
+<P>End If</P>
+
+<P>End Sub</P>
+
+<P>Public Sub DisplayNode(ByRef Nodes As MSXML.IXMLDOMNodeList, _ </P>
+<P>&#9;ByVal Indent As Integer)</P>
+<P>&#9;</P>
+<P>&#9;Dim xNode As MSXML.IXMLDOMNode</P>
+
+<P>&#9;Indent = Indent + 2</P>
+
+<P>&#9;For Each xNode In Nodes</P>
+<P>&#9;&#9;If xNode.nodeType = NODE_TEXT Then</P>
+<P>&#9;&#9;&#9;Debug.Print Space$(Indent) & _</P>
+			 <P>&#9;&#9;&#9;xNode.parentNode.nodeName & _
+
+				":" & xNode.nodeValue
+</P>
+<P>&#9;&#9;End If</P>
+
+<P>&#9;&#9;If xNode.hasChildNodes Then</P>
+<P>&#9;&#9;&#9;DisplayNode xNode.childNodes, Indent</P>
+<P>&#9;&#9;End If</P>
+<P>&#9;Next xNode</P>
+<P>End Sub</P>
+
+</PRE></p>
+
+
+
+<p>&nbsp;</p>
+
+<P>DisplayNode uses the <B>hasChildNodes </B>property to determine if it should call itself again. You could also use the node's <B>level </B>property and check for a value greater than 0.</P>
+
+
+<h2>Now What?</h2>
+
+<P>This article is just a teaser. You are now ready to dig deeper and expand your knowledge of XML and the MSXML parser. You can do many interesting things like update values of individual node items, search with-in a document, build your own documents, and more. Visit the <A HREF="http://msdn.microsoft.com/xml/default.asp" target="_blank">MSDN Online XML Developer Center</A> <img src="../../images/leave-site.gif" width=17 height=11 alt="" border="0"> for more examples, articles, and downloads.
+<!--CONTENT END-->
+
+
+<P>&nbsp;</P>
+        </TD>
+        <TD VALIGN="top" WIDTH="15">&nbsp;</TD>
+    </TR>
+
+
+
+     
+    
+    <TR>
+        <TD VALIGN="top">&nbsp;</TD>
+        <TD VALIGN="top">
+        <FONT FACE="Verdana, Arial, Helvetica"
+        SIZE="1">&#169; 2000 Microsoft
+        Corporation. All rights reserved. Terms of Use.</FONT> 
+            <P></P>
+        </TD>
+        <TD VALIGN="top">&nbsp;</TD>
+    </TR>
+</TABLE>
+</BODY>
+</HTML>

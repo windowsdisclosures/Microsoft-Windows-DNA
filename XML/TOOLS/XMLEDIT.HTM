@@ -1,0 +1,109 @@
+<HTML>
+<HEAD><TITLE>Architag Multi-window Real-time XML
+Editor</TITLE>
+
+<STYLE>
+BODY      {font-family:verdana;}
+.errormsg {color:red;font-size:7pt;font-weight:bold;}
+.errorsrc {font-size:7pt;font-family:monospace;
+          margin-top:0;}
+.validind {width:10px;height:10px;
+          background-color:yellow;border:thin solid black}
+</STYLE>
+
+<SCRIPT>
+function InitializeXML()
+    {
+    xmldoc = new ActiveXObject("Microsoft.XMLDOM");
+    xmldoc.onreadystatechange = ReadyStateHandler;
+    xmldoc.validateOnParse = true;
+    }
+
+function Validate()
+    {
+    errormsg.innerHTML = "";
+    errorsrc.innerText = "";
+    if (XMLSource.value == "")
+        {
+        validind.style.backgroundColor = "yellow";
+        return;
+        }
+    xmldoc.loadXML(XMLSource.value);
+    }
+
+function ReadyStateHandler()
+    {
+    if (xmldoc.readyState == 4) //READY_STATE_COMPLETED
+        if (xmldoc.childNodes.length == 0)
+            HandleError();
+        else
+            validind.style.backgroundColor = "green";
+    }
+
+function HandleError()
+    {
+    var Error = xmldoc.parseError;
+    errormsg.innerHTML = "<DIV>" + Error.reason  +
+    "</DIV><DIV>Line: " + Error.line + ", Character: " +
+    Error.linepos + "</DIV>";
+
+    var code = "";
+    if (Error.linepos > 0 && Error.srcText != "")
+        {
+        code = Error.srcText.replace(/\t/g," ") + "\n";
+        for (i = 1; i < Error.linepos; i++)
+            code += "-";
+        code += "^";
+        }
+    errorsrc.innerText = code;
+    validind.style.backgroundColor = "red";
+    }
+
+WidthFactor = 45
+HeightFactor = 25
+function ResizeBox()
+    {
+    document.all.XMLSource.style.width=document.body.clientWidth - 20;
+    document.all.XMLSource.style.height=document.body.clientHeight - 290;
+    document.all.XMLSource.style.fontSize=(document.body.clientHeight/HeightFactor) + (document.body.clientWidth/WidthFactor);
+    document.all.errormsg.style.fontSize=(document.body.clientHeight/25);
+    document.all.errorsrc.style.fontSize=(document.body.clientHeight/25);
+    }
+
+function ShowBrowser(Text)
+    {
+    HTMLWindow = window.open('', 'newWin', 'toolbar=yes,location=no,scrollbars=yes,resizable=yes,width=400,height=280');
+    HTMLWindow.document.contenttype="text/xml";
+    HTMLWindow.document.write(Text);
+    HTMLWindow.document.close();
+    HTMLWindow.focus();
+    }
+
+function ResizeText(Factor)
+    {
+    WidthFactor += Factor;
+    HeightFactor += Factor;
+    ResizeBox();
+    }
+</SCRIPT>
+</HEAD>
+
+<BODY ONLOAD="InitializeXML();ResizeBox();" ONRESIZE="ResizeBox();">
+
+<H2 STYLE="text-align:center;">Architag Real-time XML Editor <FONT SIZE="2">(<A HREF="http://architag.com/editor/" target="_blank">http://architag.com/editor/</A>)</FONT></H2>
+
+<TEXTAREA ID="XMLSource" ONKEYUP="Validate();" ONFOCUS="Validate();" STYLE="font-weight:bold;"></TEXTAREA>
+
+<DIV ID=Copyright STYLE="font-style:italic;font-size:8pt;">
+<A HREF="http://architag.com/copyright.html" target="_blank">Copyright
+</A> &copy; 1999, <A HREF="http://architag.com" target="_blank">Architag
+International Corporation</a>, all rights reserved.
+<A HREF="javascript:ResizeText(-3)">+</A>&nbsp;&nbsp;&nbsp;<A HREF="javascript:ResizeText(3)">-</A>
+</DIV>
+<BR>
+<TABLE WIDTH="100%"><TR><TD ALIGN="LEFT">
+<DIV STYLE="font-size:medium" ID="validind" CLASS=validind>&nbsp;&nbsp;&nbsp;&nbsp;</DIV>
+</TD><TD ALIGN="RIGHT"><!--<A HREF="javascript:ShowBrowser(XMLSource.value)">Show in Browser</A>--></TD></TR></TABLE>
+<DIV STYLE="font-size:medium" ID="errormsg" CLASS=errormsg></DIV>
+<XMP STYLE="font-size:medium" ID="errorsrc" CLASS=errorsrc></XMP>
+</HTML>

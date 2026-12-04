@@ -1,0 +1,961 @@
+<HTML>
+<HEAD>
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso-8859-1">
+<META NAME="MS.LOCALE" CONTENT="EN-US">
+<TITLE>Microsoft Windows DNA XML Resource Kit Volume 2: Frequently Asked Questions About XML</TITLE>
+<LINK REL=STYLESHEET TYPE="text/css" HREF="../../css/ie4.css">
+</HEAD>
+
+<BODY BGCOLOR="#FFFFFF" TEXT="#000000" LEFTMARGIN=0 TOPMARGIN=0>
+
+<TABLE WIDTH="100%" BORDER="0" CELLSPACING="0" CELLPADDING="0" VALIGN="TOP">
+    <TR>
+        <TD VALIGN="top" WIDTH="23">
+		<IMG ALT="" BORDER=0 HEIGHT=1 SRC="../../images/ts.gif" WIDTH=23></TD>
+	<TD>
+	
+	<!--THIRD LEVEL NAVIGATION START-->
+<!--THIRD LEVEL NAVIGATION END-->
+
+<H1><A NAME=top IDX_TYPE=sbngen IDX_CONCEPT=XML><A NAME="xmlfaq_06052000"></A>Frequently Asked Questions About XML</A></H1>
+<P>&nbsp;</P>
+<!--CONTENT START-->
+
+
+<P>Microsoft Corporation<BR>
+Updated June 7, 2000</P>
+
+<H2>Contents</H2>
+
+<H3>General Questions</H3>
+<P class=indent><A HREF="#xmlfaq_topic1">What is XML?</A><BR>
+<A HREF="#xmlfaq_topic2">What is MSXML?<BR>
+<A HREF="#xmlfaq_topic3">What does the Microsoft XML Parser do?</A><BR>
+<A HREF="#xmlfaq_topic4">What's the difference between MSXML, MSXML2, and MSXML3?</A><BR>
+<A HREF="#xmlfaq_topic5">Does XML replace HTML?</A><BR>
+<A HREF="#xmlfaq_topic6">What are the benefits of adding XML to HTML?</A><BR>
+<A HREF="#xmlfaq_topic7">Is XML just for hard-core developers?</A><BR>
+<A HREF="#xmlfaq_topic8">What do I need to get started with XML?</A><BR>
+<A HREF="#xmlfaq_topic9">What are some real examples of how XML can be used?</A><BR>
+<A HREF="#xmlfaq_topic10">Can I ignore XML?</A><BR>
+<A HREF="#xmlfaq_topic11">Does Microsoft Internet Explorer 4.0 support XML?</A><BR>
+<A HREF="#xmlfaq_topic12">What is the level of XML support in Internet Explorer 5.0?</A><BR>
+<A HREF="#xmlfaq_topic13">How are HTML, Dynamic HTML, and XML related?</A><BR>
+<A HREF="#xmlfaq_topic14">Why is XML so important?</A><BR>
+<A HREF="#xmlfaq_topic15">What XML products does Microsoft provide?</A><BR>
+<A HREF="#xmlfaq_topic16">Will it be necessary to compress XML for transmission over the Web?</A><BR>
+<A HREF="#xmlfaq_topic17">How secure is XML as a data format? Are there plans to add security to XML?</A><BR>
+
+<H3>Validation</H3>
+
+<A HREF="#xmlfaq_topic18">What is a DTD and what is it used for?</A><BR>
+
+<A HREF="#xmlfaq_topic19">Do Web developers have to include a DTD when they use XML to describe data?</A><BR>
+
+<A HREF="#xmlfaq_topic20">What are XML schemas? How are they different from DTDs?</A><BR>
+
+<A HREF="#xmlfaq_topic21">What are namespaces and why are they important?</A><BR>
+
+<H3>XSLT and XPath</H3>
+
+<A HREF="#xmlfaq_topic22">What is XSLT?</A><BR>
+<A HREF="#xmlfaq_topic23">What's the difference between XSL, XQL, XSL Patterns, and XSLT?</A><BR>
+<A HREF="#xmlfaq_topic24">What is XPath?</A><BR>
+<A HREF="#xmlfaq_topic25">Why is XSLT so important to XML?</A><BR>
+<A HREF="#xmlfaq_topic26">What's the difference between XSLT and CSS? Aren't they both stylesheets?</A><BR>
+<H3>Standards</H3>
+
+<A HREF="#xmlfaq_topic27">How compliant is Microsoft with the XML standards?</A><BR>
+
+<A HREF="#xmlfaq_topic28">What is the relationship between XML and the World Wide Web Consortium (W3C)?</A><BR>
+
+<A HREF="#xmlfaq_topic29">What is the status of XML with the W3C?</A><BR>
+
+<A HREF="#xmlfaq_topic30">What is the status of DOM in the W3C?</A><BR>
+
+<H3>Tools Support</H3>
+
+<A HREF="#xmlfaq_topic31">Do SQL Server and ADO Support XML?</A><BR>
+<A HREF="#xmlfaq_topic32">Are there any Microsoft tools at the moment that can help me leverage XML quickly?</A><BR>
+<A HREF="#xmlfaq_topic33">What is SOAP?</A><BR>
+<A HREF="#xmlfaq_topic34">How does XML fit into the Microsoft Windows® Distributed InterNet Applications (Windows DNA) strategy for building three-tier, Web-enabled applications?</A><BR>
+
+<H3>Issues and solutions</H3>
+
+<p><a HREF="#issues-async">Why is my document object still empty after I call the Load() method? </a><br>
+<a HREF="#issues-special">How do I load a document with foreign and special characters?</a><br>
+<a HREF="#issues-sdk">How do I use MSXML COM components in Visual Studio 6.0 C++?</a><br>
+<a HREF="#issues-Entities">How do I use HTML Entities in my XML?</a><br>
+<a HREF="#issues-WS-elements">How is white space handled in element content?</a><br>
+<a HREF="#issues-WS-attributes">How is white space handled for attributes?</a><br>
+<a HREF="#issues-WS-model">How is white space handled in the XML object model?</a><br>
+<a HREF="#issues-declaration">What does the XML declaration do?</a><br>
+<a HREF="#issues-print">How do I print my XML document in a readable format?</a><br>
+<a HREF="#issues-namespaces">How do I use namespaces in DTDs?</a><br>
+<a HREF="#issues-vbdso">How do I use XMLDSO in Visual Basic?</a><br>
+<a HREF="#issues-java">How do I use the XML DOM with Java?</a><br>
+
+</p>
+
+<H2><A NAME="xmlfaq_general"></A>General Questions</H2>
+
+<H3><A NAME="xmlfaq_topic1"></A>What is XML?</H3>
+
+<P>Extensible Markup Language (XML) is the universal language for data on the Web. It gives developers the power to deliver structured data from a wide variety of applications to the desktop for local computation and presentation. XML allows the creation of unique data formats for specific applications. It is also an ideal format for server-to-server transfer of structured data.</P>
+
+<H3><A NAME="xmlfaq_topic2"></A>What is MSXML?</H3>
+
+<P>MSXML is the Microsoft software component that provides core XML services.</P>
+
+<H3><A NAME="xmlfaq_topic3"></A>What does the Microsoft XML Parser do?</H3>
+
+<P>The latest version of Microsoft's core XML services provides the following four distinct features. 
+
+<UL type=disc>
+	<LI>A Document Object Model (DOM)-based parser that takes a text stream (a file, a string in a program, or any other text that can be converted into XML) and turns it into a navigable XML tree structure that can be programmatically manipulated. <BR><BR></LI>
+
+	<LI>A SAX (Simple API for XML) parser that is optimized for handling large documents and for high-throughput scenarios. SAX is an events-based parser that reads a document and reports parsing events (such as the start and end of elements) directly to an application. The application, which you create, implements handlers to deal with the different events, much like handling events in a graphical user interface (GUI).<BR><BR></LI>
+
+	<LI>An XSLT processor that reads an XSLT file and applies the instructions of the Extensible Stylesheet Language for Transformations (XSLT) file to an XML file to produce some kind of output. In addition to creating an XML structure, the XSLT processor can perform a certain amount of optimization on the resulting XSLT filter, and can be thought of more technically as a compiler.<BR><BR></LI>
+
+	<LI>A validating parser that reads either document type definitions (DTDs) or XML Schemas and verifies that the resulting document is in fact properly formed and that it contains no data that is in contradiction to the schema. Note that for schemas only, the validating schema returns the schema itself as an object that can be referenced for such purposes as creating options in an HTML list box.</LI>
+</UL>
+
+<P>All four features are contained in the same MSXML library package, which is available at no cost from the <A HREF="http://msdn.microsoft.com/xml/">MSDN XML Developer Center</A> <img src="../../images/leave-site.gif" width=17 height=11 alt="Leave CD" border="0">. </P>
+
+
+<H3><A NAME="xmlfaq_topic4"></A>What's the difference between MSXML, MSXML2, and MSXML3?</H3>
+
+<P>XML has undergone a number of iterations in the past three years, and it's perhaps not surprising that there are different versions of the Microsoft XML parser in existence. Internet Explorer 4.0 contained an early version of the XML parser, one that predates the existence of XSL, XML data, or most other XML technologies (and that has a completely different DOM model). This early version of the parser is contained in the MSXML.dll library. You can upgrade your parser to a more current one from the <A HREF="http://msdn.microsoft.com/xml/">MSDN XML Developer Center</A> <img src="../../images/leave-site.gif" width=17 height=11 alt="Leave CD" border="0">.</P>
+
+<P>It is highly recommended that you upgrade to the new parser because it is far superior. Internet Explorer 5.0 includes the MSXML 2.0 parser, which contained preliminary versions of XSL and XML Schema. MSXML2 is the version of the parser that ships with SQL Server 2000. MSXML2 contains many performance-enhancing features and, in general, has improved performance and scalability. MSXML3 is the version that is currently shipping as a Technology Preview. MSXML3 includes XSLT and XPath support as well as SAX interfaces.</P>
+
+<H4><A NAME="xmlfaq_topic5"></A>Does XML replace HTML?</H4>
+
+<P>XML offers more flexibility than HTML, but it's not likely that it will replace HTML any time soon. In fact, XML and HTML work quite nicely together. Microsoft expects many authors and developers to use XML and HTML in tandem, for example, by using XSLT to generate HTML.</P>
+
+
+<H3><A NAME="xmlfaq_topic6"></A>What are the benefits of adding XML to HTML?</H3>
+
+<P>Here are some benefits of using XML on the Web:
+
+<UL type=disc>
+	<LI><B>It delivers data for local computation.</B> Data delivered to the desktop is available for local computation. The data can be read by the XML parser and then delivered to a local application, such as a browser, for further viewing or processing. The data can also be manipulated using a script or other programming languages using the XML Object Model.<BR><BR></LI>
+
+	<LI><B>It gives users an appropriate view of structured data.</B> Data delivered to the desktop can be presented in multiple ways. A local data set can be dynamically presented in the view that is right for the user, based on factors such as user preference and configuration. <BR><BR></LI>
+
+	<LI><B>It enables the integration of structured data from multiple sources.</B> Typically, agents are used to integrate data from back-end databases and other applications on a middle-tier server, making this data available for delivery to the desktop or to other servers for further aggregation, processing, and distribution.<BR><BR></LI>
+
+	<LI><B>It describes data from a wide variety of applications.</B> Because XML is extensible, it can be used to describe data contained in a wide variety of applications, from describing collections of Web pages to data records. Because the data is self-describing, the data can be received and processed without the need for a built-in description of the data.<BR><BR></LI>
+
+	<LI><B>It improves performance through granular updates.</B> XML enables granular updating. Developers do not have to send the entire structured data set each time there is a change. With granular updating, only the changed element must be sent from the server to the client. The changed data can be presented without the need to refresh the entire page or table.</LI>
+</UL>
+
+<H3><A NAME="xmlfaq_topic7"></A>Is XML just for hard-core developers?</H3>
+
+<P>No. Just like HTML documents, XML documents can be created by just about anybody—even someone without any programming experience. XML is just a standard way of describing information. Moreover, it is a language that can be written without the use of any specialized software. You can author an XML document in a text editor and drop it directly into your Web site without ever needing to write a line of code in the traditional sense. </P>
+
+
+<H3><A NAME="xmlfaq_topic8"></A>What do I need to get started with XML?</H3>
+
+<P>To use XML, you need an XML parser that reads an XML document and makes its contents available for processing. Microsoft provides a parser that you can download from the <A HREF="http://msdn.microsoft.com/xml/">MSDN XML Developer Center</A> <img src="../../images/leave-site.gif" width=17 height=11 alt="Leave CD" border="0">. </P>
+
+<P>To create XML documents, you can use a text editor, such as Notepad, or any other editor you use for creating HTML pages. To create full-fledged XML applications, use a programming environment such as Microsoft&#174; Visual Studio&#174;. </P>
+
+<H3><A NAME="xmlfaq_topic9"></A>What are some real examples of how XML can be used?</H3>
+
+<P>XML is being used in a surprisingly wide number of applications, from Web site creation and documentation to database integration and distributed programming. Just a few areas where XML has found its niche include:
+
+<UL type=disc>
+	<LI><B>Business-to-business transport</B>. Business data—invoices, purchase orders, accounting and tax information, and more—are being transferred electronically between vendors in XML format. XML offers a number of advantages over the older electronic data interchange (EDI) format, not the least of which is the ease with which transforms can be written to convert from one invoice format to another.<BR><BR></LI>
+
+	<LI><B>Distributed programming.</B> XML is ideally suited for building complex multiplatform applications, making it possible to integrate your Windows servers with other operating systems.<BR><BR></LI>
+
+	<LI><B>Web site architecture.</B> Due to both the hierarchical and the distributed nature of XML, Web site developers use it increasingly in the overall architecture and navigational structures of their Web sites. More and more, tables of contents and indexes, XML structures for keeping track of user information and the state of the Web site, HTML-based components, and conduits for handling data flow are all increasingly written using XML and XSLT.<BR><BR></LI>
+
+	<LI><B>Database operations.</B> XML is gaining favor as the vehicle of choice for interacting with databases—either retrieving XML data sets from a SQL query or updating a database using an XML record. Again, we have the benefit of separating implementations. By expressing data as XML, you don't need to have any knowledge of the actual database structure.<BR><BR></LI>
+
+	<LI><B>Document management.</B> Most companies are currently swimming in a sea of paperwork, and this will only get worse with time. XML is increasingly used to encode documents into XML to make document retrieval easier or to provide some form of annotation context linked to documents that can be referenced more efficiently.</LI>
+</UL>
+
+
+<H3><A NAME="xmlfaq_topic10"></A>Can I ignore XML?</H3>
+
+<P>Not if you want you want to compete in an Internet-based world. XML is a language that is causing a paradigm shift in the way that we think about programming itself. The traditional dedicated client/server application is giving way to "access anytime, anywhere" Internet services, and XML is a logical medium to handle everything from data access to form processing to presentation in this new environment.</P>
+
+<H3><A NAME="xmlfaq_topic11"></A>Does Microsoft Internet Explorer 4.0 support XML?</H3>
+
+<P>Yes, Internet Explorer 4.0 supports XML with the following features:
+
+<UL type=disc>
+	<LI><B>A generalized</B> <B>XML parser</B> reads XML files and hands them off for processing to applications such as viewers. Microsoft has two parsers for use by application developers: the Microsoft XML parser in C++ and the Microsoft XML parser in Java.<BR><BR></LI>
+
+	<LI><B>The</B> <B>XML Object Model </B>(XML OM)<B> </B>uses the World Wide Web Consortium (W3C) standard Document Object Model (DOM) to allow programmatic access to the structured data, through the XML parsers, giving developers the power to interact and compute on the data. For more information, see the <A HREF="http://www.w3.org/DOM/" target="_blank">DOM specification</A> <IMG SRC="../../images/leave-site.gif" WIDTH=17 HEIGHT=11 BORDER=0 ALT="Non-MS link">.<BR><BR></LI>
+
+	<LI><B>The XML Data Source Object </B>(XML DSO) allows developers to connect to structured XML data and supply it to the HTML page using Dynamic HTML's data binding facility.</LI>
+</UL>
+
+
+<H3><A NAME="xmlfaq_topic12"></A>What is the level of XML support in Internet Explorer 5.0?</H3>
+
+<P>Internet Explorer 5 provides the following XML support: 
+
+<UL type=disc>
+	<LI><B>Direct viewing of XML. </B>The Microsoft XML implementation lets users view XML using XSL or cascading style sheets (CSS) with their Web browser, just as they view HTML documents. <BR><BR></LI>
+
+	<LI><B>High-performance, validating XML engine. </B>The XML engine familiar to Internet Explorer 4.0 developers has been substantially enhanced and fully supports W3C XML 1.0 and XML name spaces, which let developers qualify element names uniquely on the Web and thereby avoid conflicts between elements with the same name. Native XML support in Windows means that developers can count on the full XML processing capabilities being present to read and manipulate the data they move between their applications and components. <BR><BR></LI>
+
+	<LI><B>Extensible Style Language for Transformations (XSLT) support.</B> With the Microsoft XSLT processor, which is based on the latest W3C Working Draft, developers can apply style sheets to XML data and display the data in a dynamic and flexible way that can be easily customized. The querying capabilities of the Microsoft XSLT processor also allow developers to programmatically find and extract information within an XML data set on the client or the server. <BR><BR></LI>
+
+	<LI><B>XML Schemas.</B> <A HREF="http://www.w3.org/XML/Schema.html" target="_blank">Schemas</A> <IMG SRC="../../images/leave-site.gif" WIDTH=17 HEIGHT=11 BORDER=0 ALT="Link off CD"> define the rules of an XML document, including element names and rich data types, which elements can appear in combination, and which attributes are available for each element. In order to enable multitier applications, Microsoft will be releasing a technology preview for XML Schema based on the XML-Data Schema Reduced (XDR) submissions to the W3C XML working group. <BR><BR></LI>
+
+	<LI><B>Server-side XML.</B> Server-side XML processing allows XML to be used as a standard means of passing data between multiple distributed application servers, even across operating system boundaries. <BR><BR></LI>
+
+	<LI><B>XML Document Object Model (DOM).</B> The XML DOM is a standard object application programming interface that gives developers programmatic control of XML document content, structure, formats, and more. The Microsoft XML implementation includes full support for the W3C XML DOM recommendation and is accessible using scripts, the Visual Basic development system, C++, and other programming languages. <BR><BR></LI>
+
+	<LI><B>C++ XML Data Source Object.</B> This XML DSO allows you to bind HTML elements directly to an XML data island. In addition, it has increased performance, has a greater ability to bind to various XML nodes, and takes advantage of all the new data binding features within Internet Explorer 5 beta. </LI>
+</UL>
+
+<H3><A NAME="xmlfaq_topic13"></A>How are HTML, Dynamic HTML, and XML related?</H3>
+
+<P>HTML is used in conjunction with CSS to format and present hyperlinked pages. Dynamic HTML, through the DOM, makes all elements in HTML accessible through language-independent scripting and other programming languages, thus dramatically increasing client-side interactivity without additional requests to the server. The page's object model allows any aspect of its content (including additions, deletions, and movement) to be changed dynamically. </P>
+
+<P>By adding XML for structured data, developers have the technologies they need to build the next generation of rich, flexible Web applications. With XML, they can deliver structured data to the desktop and compute on the data with the XML Object Model. Today developers can display XML-based data in a browser, such as Microsoft Internet Explorer 4.0 and Microsoft Internet Explorer 5, or in other applications through scripting. In addition, they can also apply formatting rules to the data without complex scripting using XSLT stylesheets, which essentially transform the XML-based data into display. These two methods of displaying XML-based data make it possible to generate multiple views of complex data. </P>
+
+
+<H3><A NAME="xmlfaq_topic14"></A>Why is XML so important?</H3>
+
+<P>XML is poised to become the future of computing. As a technology its effects will permeate every aspect of programming, from embedded systems to graphical interfaces, to distributed systems and database management. It has become the de facto standard for data communication among the software industry, and is rapidly replacing EDI systems as the primary medium for business interchange in almost every industry on the planet. It will likely become the language in which most documents are created and stored, both on and off the Internet, and could well become the foundation for Internet application servers that some believe will replace many of the shrink-wrapped products currently produced.</P>
+
+<H3><A NAME="xmlfaq_topic15"></A>What XML products does Microsoft provide?</H3>
+
+<P>Microsoft has worked hard to develop XML resources in a number of areas:
+
+<UL type=disc>
+	<LI><B>Data access.</B> The most recent incarnations of ActiveX&#174; Data Objects (ADO) have had support for XML generation and consumption for nearly a year, and Microsoft SQL Server 2000 provides a number of interfaces for converting SQL-based information into XML and back again. <BR><BR></LI>
+
+	<LI><B>Browser support.</B> Microsoft was the first company to produce a commercial browser (Internet Explorer 5) capable of reading XML files, either in their raw structured form or through XSL or CSS style sheets. <BR><BR></LI>
+
+	<LI><B>BizTalk Server 2000.</B> Microsoft&#174; BizTalk™ Server 2000 provides a means to communicate across a wide variety of formats, including XML, to help facilitate business-to-business applications. BizTalk Server also includes a number of schema generation and mapping tools to vastly simplify the development of XML structures for business or commercial needs.</LI>
+</UL>
+
+
+<H3><A NAME="xmlfaq_topic16"></A>Will it be necessary to compress XML for transmission over the Web?</H3>
+
+<P>In general, the need to compress XML data is application dependent and largely a function of the amount of data being moved between the server and the client. XML compresses extremely well due to the repetitive nature of the tags used to describe the structure of the data. It is worth noting that compression is standard for HTTP 1.1 servers and clients, and XML automatically benefits from this.</P>
+
+<H3><A NAME="xmlfaq_topic17"></A>How secure is XML as a data format? Are there plans to add security to XML?</H3>
+
+<P>XML is as secure as HTML. Just as secure HTTP (HTTPS) can be used to add encryption to HTTP, thereby protecting HTML, it can also be used to protect XML. XML is a text-based format for representing structured data. This maximizes simplicity and interoperability with the data. A number of steps can be taken to add security and authentication to the XML format. First, XML can be encrypted on the server before transmission to the client, and then decrypted on the client. Digital signatures applied to the data itself can also authenticate XML.</P>
+
+
+<H2><A NAME="xmlfaq_validation"></A>Validation</H2>
+
+<H3><A NAME="xmlfaq_topic18"></A>What is a DTD and what is it used for?</H3>
+
+<P>The document type definition (DTD) defines the valid syntax of a class of XML documents. That is, it lists a number of element names, which elements can appear in combination with which other ones, what attributes are available for each element type, etc. A DTD uses a different syntax from that used by XML documents.</P>
+
+<H3><A NAME="xmlfaq_topic19"></A>Do Web developers have to include a DTD when they use XML to describe data?</H3>
+
+<P>No. XML can be used to describe data with or without a DTD. The term "valid" XML refers to XML data that references a DTD, while "well-formed" XML refers to XML that does not use a DTD. The addition of "well-formed" XML is one of the fundamental differences between XML and Standard Generalized Markup Language (SGML). Clearly, in both cases, the XML itself must conform to the standards for the language (for example, all tags must be closed and tags cannot overlap).</P>
+
+
+<H3><A NAME="xmlfaq_topic20"></A>What are XML schemas? How are they different from DTDs?</H3>
+
+<P>While XML 1.0 supplies a mechanism—the DTD—for defining the content model of an XML document, it is evident that a more comprehensive and rigorous method of defining a content model is needed. An XML schema is the definition (both in terms of its organization and its data types) of a specific XML structure. An XML schema uses the XML Schema language to specify how each type of element in the schema is defined and what data type that element has associated with it. Perhaps one of the most compelling features of schemas compared to DTDs is that a schema is itself an XML document. This means that it can be read by the same tools that read the XML it describes.</P>
+
+<P>Microsoft's XML services currently support XML-Data schemas, representing a snapshot of the W3C Schema activity at the time Internet Explorer 5 shipped in March 1999. XML-Data schemas allow developers to add data types to their XML documents and define open content models. Such extensions to the functionality of DTDs are critical to programming with XML. </P>
+
+<P>The W3C, however, is preparing XML Schema Definitions (XSD), which will be the XML Schemas standard. Microsoft plans on making support for XML Schema Definitions (XSD) part of its core XML services as soon as the specification becomes a recommendation.</P>
+
+<H3><A NAME="xmlfaq_topic21"></A>What are namespaces and why are they important?</H3>
+
+<P>Namespaces are another advanced feature of XML and are outlined in a W3C note as part of the XML 1.0 specification. They allow developers to qualify element names and relationships. Namespaces make element names uniquely recognizable to avoid name collisions for elements that have the same name but are defined in different vocabularies. They allow tags from multiple namespaces to be mixed, which is essential if data is coming from multiple sources. </P>
+
+<P>For example, a bookstore may define the &lt;TITLE&gt; tag to mean the title of a book, contained only within the &lt;BOOK&gt; element. A directory of people, however, might define &lt;TITLE&gt; to indicate a person's position, for instance:</P>
+
+<PRE CLASS="clsCode">  &lt;TITLE&gt;President&lt;/TITLE&gt;
+</PRE>
+
+<P>Namespaces help define this distinction clearly.</P>
+
+
+<H2><A NAME="xmlfaq_xslt"></A>XSLT and XPATH</H2>
+
+<H3><A NAME="xmlfaq_topic22"></A>What is XSLT?</H3>
+
+<P><A HREF="http://www.w3.org/TR/xslt" target="_blank">XSLT</A> <IMG SRC="../../images/leave-site.gif" WIDTH=17 HEIGHT=11 BORDER=0 ALT="Link off CD">, or the Extensible Stylesheet Language for Transformations, is a formal W3C recommendation that was approved on November 16, 1999. It is a language in both the markup and the programming sense of the word in that it provides a mechanism to transform an XML structure into either another XML structure, HTML, or any number of other text-based formats (such as SQL). While it can be used to create the display output of a Web page, the real power of XSLT is its ability to change the underlying structures rather than simply the media representations of those structures, as is the case with cascading style sheets (CSS).</P>
+
+<H3><A NAME="xmlfaq_topic23"></A>What's the difference between XSL, XQL, XSL Patterns, and XSLT?</H3>
+
+<P>The origins of XSLT derive from the limitation of CSS to provide a way to make structural alterations to an XML document, at a time when the compelling reason for the creation of XML was oriented more toward creating a replacement of HTML than of providing a universal data description language. The Extensible Stylesheet Language (XSL) thus became an effort to build a new way of formatting XML.</P>
+
+<P>However, it soon became evident to both the participants in the W3C Style Working group and to early XML adopters that a language that could transform XML from one format to another would radically simplify much of the code that was being generated. Microsoft released a proposal to the W3C, initially termed the XML Query Language (or XQL), which in turn was adopted by the W3C as the XSL Pattern language. Most of the features of this language in turn found their way into the final XSLT specification. </P>
+
+<P>The resulting standard incorporates parameters for modifying XSLT for varying initial conditions, named templates for creating functional blocks of code, and a number of enhanced functions for numeric and string manipulation. XSLT also has provisions for adding functionality built into the language, something that Microsoft takes advantage of in its implementation to add a number of highly useful features including access to COM objects and scripting.</P>
+
+
+<H3><A NAME="xmlfaq_topic24"></A>What is XPath?</H3>
+
+<P><A HREF="http://www.w3.org/TR/xpath" target="_blank">XPath</A> <IMG SRC="../../images/leave-site.gif" WIDTH=17 HEIGHT=11 BORDER=0 ALT="Link off CD"> is a query language defined for XML that provides a simple syntax to select the subset of nodes in a document. With XPath, you can retrieve collections of elements by specifying a directory-like path (hence the name) as well as conditions placed on the path. XPath is critical both for XSLT and the XML DOM, and also has ties to the XPointer specification (which lets you select fragments of documents based on combinations of Uniform Resource Locators [URLs] and XPath expressions).</P>
+
+<H3><A NAME="xmlfaq_topic25"></A>Why is XSLT so important to XML?</H3>
+
+<P>XSLT is a language that transforms one XML document to another. That means it provides a mechanism for single-sourcing XML data, for creating rich views in Web pages that can be dynamically changed by the user, and for filtering data for targeted communications. XSLT is robust enough to encode business rules. It can generate graphics (not just Web pages) from data. It can even handle communicating with other servers—especially in conjunction with scripting modules that can be integrated into the XSLT—and it can generate the appropriate messages within the body of XSLT itself. While it is not likely to replace most of the interactions within desktop systems (for reasons pertaining to both performance and ease of use), XSLT will likely end up becoming one of the primary "programming" languages for communicating between systems within the next few years.</P>
+
+
+<H3><A NAME="xmlfaq_topic26"></A>What's the difference between XSLT and CSS? Aren't they both style sheets?</H3>
+
+<P>Cascading style sheets (CSS) work by assigning a set of display properties to an HTML element. CSS determines the visual appearance of a page, but doesn't alter the structure of the source document. </P>
+
+<P>XSLT, on the other hand, is known as a template-based language that lets you map a certain pattern in the source document with output written in XML, HTML, or plain text. With XSLT, you can transform the structure of an XML document into a different XML document. For example, you can change the order of an XML document, add or delete elements, perform conditional tests, or iterate through collections of elements. </P>
+
+<P>XSLT and CSS are not incompatible standards. One useful technique in creating Web pages in XML is to use XSLT to transform XML into structures such as lists or tables, then apply CSS to the result to control how these structures appear in the appropriate medium. You can even create CSS from XSLT. </P>
+
+<H2><A NAME="xmlfaq_standards"></A>Standards</H2>
+
+<H3><A NAME="xmlfaq_topic27"></A>How compliant is Microsoft with the XML standards?</H3>
+
+<P>Microsoft has been at the forefront of XML practically since the inception of the language, and significantly, most of the XML recommendations and working drafts that the W3C has produced in the last several years have included input and participation from at least one, and in some cases, several Microsoft employees. Microsoft has been very much committed to working with the W3C standards bodies to insure that XML develops in a way that benefits all users, and has had critical input in the development of a number of different areas, including the XML Specification, DOM, XSLT, and Schema Definition Languages. Microsoft is committed to staying compliant with emerging specifications and standards. </P>
+
+
+<H3><A NAME="xmlfaq_topic28"></A>What is the relationship between XML and the World Wide Web Consortium (W3C)?</H3>
+
+<P>The W3C has an active XML Working Group. Microsoft was one of the cofounders of this group in June 1996, and since then numerous industry players have joined, including Netscape Communications Corp., IBM, and Oracle. For more information on the XML standards process, got to the <A HREF="http://www.w3.org/" target="_blank">W3C Web site</A> <IMG SRC="../../images/leave-site.gif" WIDTH=17 HEIGHT=11 BORDER=0 ALT="Link off CD">.</P>
+
+<H3><A NAME="xmlfaq_topic29"></A>What is the status of XML with the W3C?</H3>
+
+<P>XML version 1.0 was formally ratified in December 1998 and is now a stable standard. For more information on the current XML specification, and on the submission and review process within the W3C, please refer to the <A HREF="http://www.w3.org/" target="_blank">W3C Web site</A> <IMG SRC="../../images/leave-site.gif" WIDTH=17 HEIGHT=11 BORDER=0 ALT="Link off CD">.</P>
+
+
+<H3><A NAME="xmlfaq_topic30"></A>What is the status of DOM in the W3C?</H3>
+
+<P>The W3C document for DOM Level 1 has a status of Recommendation. This means that the W3C is now promoting it as a standard on the World Wide Web. For more information on DOM and on the submission and review process within the W3C, see the <A HREF="http://www.w3.org/DOM/" target="_blank">DOM specification</A> <IMG SRC="../../images/leave-site.gif" WIDTH=17 HEIGHT=11 BORDER=0 ALT="Link off CD">.</P>
+
+<H2><A NAME="xmlfaq_tools"></A>Tools Support</H2>
+
+<H3><A NAME="xmlfaq_topic31"></A>Do SQL Server and ADO Support XML?</H3>
+
+<P>Microsoft ActiveX Data Objects (ADO) technology provides a number of ways to convert database record sets (collections of data records) into an XML format, as well as tools to take XML in a given structure and revert it back into any database that ADO supports (including SQL Server and Oracle databases). In addition, through the XML Data Source Object in MSXML2 and MSXML3, you can load arbitrary XML directly into ADO to generate recordsets.</P>
+
+<P>SQL Server 2000 also lets you set and retrieve XML directly through a URL in much the same way that you would call up a Web page. This is a powerful mechanism for working with data, because it essentially means that you can integrate your SQL Server data into XSL filters, into Web pages, basically anywhere that an XML document can go. Furthermore, you can set up custom templates for controlling how the XML gets produced from the SQL Server data, making the database a powerful tool for generating XHTML pages.</P>
+
+<P>Finally, applications such as BizTalk Server let you map between any number of different data sources (from XML documents to databases to Excel and Word documents), create complex data pipelines for your Web architecture, and build effective schemas for your XML database needs.</P>
+
+
+<H3><A NAME="xmlfaq_topic32"></A>Are there any Microsoft tools at the moment that can help me leverage XML quickly?</H3>
+
+<P>Microsoft BizTalk Server 2000, an XML-based server for data interchange, provides the infrastructure and tools to enable e-commerce business communities. The foundation for BizTalk Server is its rules-based business document routing, transformation, and tracking infrastructure. This infrastructure enables companies to integrate, manage, and automate business processes by exchanging business documents (for example, purchase orders and invoices) among applications within or across organizational boundaries. For more information, see <A HREF="http://www.microsoft.com/biztalkserver/" target="_blank">Microsoft BizTalk Server 2000</A> <IMG SRC="../../images/leave-site.gif" WIDTH=17 HEIGHT=11 BORDER=0 ALT="Leave CD">.</P>
+
+<H3><A NAME="xmlfaq_topic33"></A>What is SOAP?</H3>
+
+<P>SOAP is the Simple Object Access Protocol, a way to create widely-distributed, complex computing environments that run over the Internet using existing Internet infrastructure. SOAP is about applications communicating directly with each other over the Internet in a very rich way. For more information about SOAP, see the <A HREF="http://msdn.microsoft.com/xml/general/soapspec.asp" target="_blank">SOAP specification</A> <IMG SRC="../../images/leave-site.gif" WIDTH=17 HEIGHT=11 BORDER=0 ALT="Leave CD">.</P>
+
+
+<H3><A NAME="xmlfaq_topic34"></A>How does XML fit into the Microsoft Windows&#174; Distributed InterNet Applications (Windows DNA) strategy for building three-tier, Web-enabled applications?</H3>
+
+<P>XML is quickly becoming the vehicle for delivering structured data from the middle tier to the desktop. XML-based data can be integrated from multiple back-end (database) sources, using agents on the middle tier. Schemas (see the XML-Data section) can improve this process, as developers can describe and exchange data more precisely.</P>
+
+<h2><a NAME="issues" IDX_TYPE="sbngen" IDX_CONCEPT="XML, issues">Issues and Solutions</a>
+  </h2>
+  <h3><a NAME="issues-async">Why is my document object still empty after I call the Load() method?</a> </h3>
+  <p>By default, operations are loaded asynchronously. This means that if you provide an http URL location, the load() method will return immediately and your document object will still be empty because the data hasn't come back from the server yet. To fix this, add the following line to your code:
+<PRE CLASS=clsCode>
+xmldoc.async = false;
+</PRE>
+Also, if you are loading http XML documents from a standalone C++ application, you will have to query the message queue in order to continue downloading. 
+</p>
+
+<h3><a NAME="issues-special">How do I load a document with foreign and special characters?</a> </h3>
+  <p>A document may contain foreign characters such as the following:
+
+<PRE CLASS=clsCode>
+&lt;test&gt;foreign characters (úóíá) &lt;/test&gt;
+</PRE>
+Foreign characters such as úóíá must be prefaced with an escape sequence. Foreign characters can be either  UTF-8 encoded or specified with a different encoding as follows: 
+
+<PRE CLASS=clsCode>
+&lt;?xml version="1.0" encoding="iso-8859-1"?&gt;
+&lt;test&gt;foreign characters (úóíá) &lt;/test&gt;
+</PRE>
+
+<p>Now your XML will load correctly.</P>
+
+<P>Other characters are reserved in XML and also need to be handled differently. The following XML:</P>
+
+<PRE CLASS=clsCode>&lt;foo&gt;This & that&lt;/foo&gt;</PRE>
+
+generates this error:
+
+<PRE CLASS=clsCode>Whitespace is not allowed at this location.
+Line 0000001: &lt;foo&gt;This & that&lt;/foo&gt;
+Pos  0000012: ----------^
+</PRE>
+
+<P>The ampersand is part of the syntactic structure of XML and will not be interpreted as an ampersand if simply placed within an XML data source. You need to substitute a special character sequence called an "entity".</P>
+
+<PRE CLASS=clsCode>&lt;foo&gt;This &amp; that&lt;/foo&gt;</PRE>
+
+<p>The following characters require the corresponding entities:</p>
+
+<PRE class="clsCode">&lt;	&amp;lt;
+&amp;	&amp;amp;
+&gt;	&amp;gt;
+"	&amp;quot;
+'	&amp;apos;
+</PRE>
+
+Quote characters are used as delimiters for attribute values inside a tag, and therefore cannot always be used inside the value of an attribute. For example, the following will return an error:
+
+<PRE class="clsCode">&lt;foo description='John's Stuff'&gt;
+</PRE>
+
+<p>The single quote is used both as an attribute delimiter and in the attribute value itself. To fix this, you can either switch to use a double quote for the attribute delimiter as follows:
+
+<PRE class="clsCode">&lt;foo description="John's Stuff"&gt;</PRE>
+
+<p>Or you can escape the single quote to the entity &apos;
+
+<PRE class="clsCode">&lt;foo description='John&apos; Stuff'&gt;</PRE>
+
+Both of the above will return the attribute value John's Stuff via the getAttribute method in the XML object model.
+
+Similarly for the double quote, you can use the entity <PRE class="clsCode">&amp;quot;.</PRE> 
+
+<p>You can also handle special characters in element content by putting your text inside a CDATA section. The following is valid:</p>
+		<PRE class="clsCode">&lt;xml&gt;
+  &lt;![CDATA[ This &amp; that &lt;stuff&gt; is just "text" content. ]]&gt;
+&lt;/xml&gt;</pre>
+		<p>In this example, the XML Object Model will show a CDATA node as a child of the <b>xml</b> node which will return the string
+
+<PRE class="clsCode">This &amp; that &lt;stuff&gt; is just "text" content.</pre>
+
+<p>as the <b>nodeValue</b>.</p>
+
+</p>
+
+<h3><a NAME="issues-sdk">How do I use MSXML COM components in Visual C++ 6.0?</a> </h3>
+<p>
+The easiest way to use MSXML COM components in Visual C++ 6.0 is to use the #import directive:
+
+<PRE CLASS=clsCode>#import "msxml.dll" named_guids no_namespace</PRE>
+
+This defines all the IXML* interfaces and interface IDs so you can use them in your application.
+
+You can also get the <a href="http://msdn.microsoft.com/downloads/tools/XMLSDK/XMLSDK.asp" target="_blank">MSXML type libraries and header files</a> <img src="../../images/leave-site.gif" width=17 height=11 alt="Leave CD" border="0">, and the uuid.lib that contains the class IIDs from the INETSDK. 
+</p>
+
+<h3><a NAME="issues-Entities">How do I use HTML Entities in my XML?</a> </h3>
+
+<p>
+The following XML contains an HTML entity:
+
+<PRE CLASS=clsCode>&lt;copyright&gt;Copyright &copy; 1999, Microsoft Inc, All rights reserved.&lt;/copyright&gt;
+</PRE>
+<p>
+It generates the following error:</p>
+
+<PRE CLASS=clsCode>Reference to undefined entity 'copy'. 
+Line: 1, Position: 23, ErrorCode: 0xC00CE002
+&lt;copyright&gt;Copyright &copy; 1999, ...
+----------------------^
+</PRE>
+<P>
+This is because XML has only five built-in entities. See <a HREF="#issues-special">How do I load a document with special characters?</a> for more information about built-in entities.</P>
+
+To use HTML entities, you need to define them with a DTD. To find out more about DTDs, see the <a href="http://www.w3.org/TR/REC-xml" target="_blank">W3C XML Recommendation</a> <img src="../../images/leave-site.gif" width=17 height=11 alt="Leave CD" border="0">. To use this DTD, include it directly in a DOCTYPE tag as follows:
+
+<PRE CLASS=clsCode>&lt;!DOCTYPE foo SYSTEM "http://msdn.microsoft.com/xml/general/htmlentities.dtd"&gt;
+&lt;copyright&gt;Copyright &copy; 1999, Microsoft Inc, All rights reserved.&lt;/copyright&gt;</PRE>
+<P>
+For this to load, you need to turn off the <b>validateOnParse</b> property of the <b>IXMLDOMDocument</b> interface. Try pasting this into the Validator Test Page, turn off DTD validation, and click Validate. Notice that the document loads and the copyright character is available in the DOM tree shown at the end of the validator page.</P>
+
+If you are already doing DTD validation, then you must include the HTML entities as a parameter entity in your existing DTD as follows:
+
+<PRE CLASS=clsCode>&lt;!ENTITY % HTMLENT SYSTEM "http://msdn.microsoft.com/xml/general/htmlentities.dtd"&gt;
+%HTMLENT;</PRE>
+This will define all the HTML entities so you can use them in your XML document.
+</p>
+
+<h3><a NAME="issues-WS-elements">How is white space handled in element content?</a> </h3>
+<p>The XML DOM has three methods for accessing the text content of elements:</p>
+<TABLE CLASS="clsStd">
+<TBODY>
+<TR>
+<TD><b>Property</b></TD>
+<TD><b>Behavior</b></TD>
+</TR>
+<TR>
+<TD>nodeValue</TD>
+<TD>Returns the original text content (including white space) on TEXT, CDATA, COMMENT, and PI nodes as specified in the original XML source. Returns null on ELEMENT nodes and on the DOCUMENT itself.</TD>
+</TR>
+<TR>
+<TD>data</TD>
+<TD>Same as nodeValue</TD>
+</TR>
+<TR>
+<TD>text</TD>
+<TD>Recursively concatenates multiple TEXT and CDATA nodes in a specified subtree and returns the combined result.</TD>
+</TR>
+</TBODY>
+</TABLE>
+  
+<p><b>Note:</b> White space consists of newline, tab, and space characters. 
+
+<p>The <b>nodeValue</b> property always returns what is in the original document independent of how the document is loaded and current <b>xml:space</b> scope.
+<p>The <b>text</b> property concatenates all text in the specified subtree and expands entities. This is dependant upon how the document is loaded, the current state of the <b>preserveWhiteSpace</b> switch, and the current <b>xml:space</b> scope, as follows:</p>
+
+<b>preserveWhiteSpace = <i>true</i> when the document is loaded</b>
+<TABLE CLASS="clsStd">
+<TBODY>
+<TR>
+<TD>preserveWhiteSpace=true</TD><TD>preserveWhiteSpace=true</TD>
+<TD>preserveWhiteSpace=false</TD><TD>preserveWhiteSpace=false</TD>
+</TR>
+<TD>xml:space=preserve</TD>
+<TD>xml:space=default</TD>
+<TD>xml:space=preserve</TD>
+<TD>xml:space=default</TD>
+</TR>
+<TR>
+<TD>preserved</TD>
+<TD>preserved</TD>
+<TD>preserved</TD>
+<TD>preserved and trimmed</TD>
+</TR>
+</TBODY>
+</TABLE>
+
+<p>
+<b>preserveWhiteSpace = <i>false</i> when the document is loaded</b>
+<TABLE CLASS="clsStd">
+<TBODY>
+<TR>
+<TD>preserveWhiteSpace=true</TD><TD>preserveWhiteSpace=true</TD>
+<TD>preserveWhiteSpace=false</TD>
+<TD>preserveWhiteSpace=false</TD>
+</TR>
+<TR>
+<TD>xml:space=preserve</TD>
+<TD>xml:space=default</TD>
+<TD>xml:space=preserve</TD>
+<TD>xml:space=default</TD>
+</TR>
+<TR>
+<TD>half preserved</TD>
+<TD>half preserved and trimmed</TD>
+<TD>half preserved</TD>
+<TD>half preserved and trimmed</TD>
+</TR>
+</TBODY>
+</TABLE>
+
+<p>Where preserved means the exact original text content as found in the original XML document, trimmed means the leading and trailing spaces have been removed, and half preserved means that "significant white space" is preserved and "insignificant white space" is normalized. Significant white space is white space inside of text content.  Insignificant white space is white space between tags as follows:</p>
+
+<PRE CLASS=clsCode>&lt;name&gt;<font color="Red">\n</font>
+<font color="Red">\t</font>&lt;first&gt;<span style="background-color:green">    </span>Jane&lt;/first&gt;<font color="Red">\n</font>
+<font color="Red">\t</font>&lt;last&gt;Smith<span style="background-color:green">     </span>&lt;/last&gt;<font color="Red">\n</font>
+&lt;/name&gt;</PRE>
+
+<p>In this example, the red is insignificant white space and can be ignored, while the green is significant white space since it is part of the text content and therefore has a significant meaning and cannot be ignored. So in this example, the <b>text</b> property returns the following results:</p>
+
+<TABLE CLASS="clsStd">
+<TBODY>
+<TR>
+<TD><b>state</b></TD>
+<TD><b>returned value</b></TD>
+</TR>
+<TR>
+<TD>preserved</TD>
+<TD><PRE CLASS=clsCode>"\n\t    Jane\n\tSmith    \n"</PRE></TD>
+</TR>
+<TR>
+<TD>preserved and trimmed</TD>
+<TD><PRE CLASS=clsCode>"Jane\n\tSmith"</PRE></TD>
+</TR>
+<TR>
+<TD>half preserved</TD>
+<TD><PRE CLASS=clsCode>"    Jane Smith    "</PRE></TD>
+</TR>
+<TR>
+<TD>half preserved and trimmed</TD>
+<TD><PRE CLASS=clsCode>"Jane Smith"</PRE></TD>
+</TR>
+</TBODY>
+</TABLE> 
+
+<p>Notice that "half preserved" normalizes insignificant white space, for example, the newlines and tab characters are collapsed down into a single space character.
+
+You can change the <b>xml:space</b> attributes and the <b>preserveWhiteSpace</b> switch and the <b>text</b> property will return a different value accordingly.</p>
+
+<b>CDATA and xml:space="preserve" subtree boundaries</b>
+<p>In the following example, the contents of the CDATA node or the "preserved" node are concatenated as they are and do not participate in the insignificant white space normalization. For example:</P>
+
+<PRE CLASS=clsCode>&lt;name&gt;<font color="Red">\n</font>
+<font color="Red">\t</font>&lt;first&gt;<span style="background-color:green"> </Span>Jane<span style="background-color:green"> </span>&lt;/first&gt;<font color="Red">\n</font>
+<font color="Red">\t</font>&lt;last&gt;&lt;![CDATA[<span style="background-color:green">     </span>Smith<span style="background-color:green">     </span>]&gt;&lt;/last&gt;<font color="Red">\n</font>
+&lt;/name&gt;</PRE>
+
+<p>In this case, the white space inside the CDATA node is never "merged" with "insignificant" white space and is never trimmed.  Therefore, the "half preserved and trimmed" case will return the following:
+
+<PRE CLASS=clsCode>"Jane <span style="background-color:green">     </span>Smith<span style="background-color:green">     </span>"</PRE>
+
+<p>Here, the insignificant white space between the &lt;/first&gt; and &lt;last&gt; tags is included regardless of the contents of the CDATA node. The same result is returned if the CDATA is replaced with the following:</p>
+
+<PRE CLASS=clsCode>&lt;last xml:space="preserve"&gt;<span style="background-color:green">     </span>Smith<span style="background-color:green">     </span>&lt;/last&gt;</PRE>
+
+<p><b>Entities are special</b>
+<p>Entities are loaded and parsed as part of the DTD and appear under the DOCTYPE node. They do not necessarily have any <b>xml:space</b> scope. For example:</p>
+
+<PRE CLASS=clsCode>&lt;!DOCTYPE foo [
+&lt;!ENTITY Jane "&lt;employee&gt;<font color="Red">\n</font>
+<font color="Red">\t</font>&lt;name&gt;<span style="background-color:green"> </span>Jane<span style="background-color:green"> </span>&lt;/name&gt;<font color="Red">\n</font>
+<font color="Red">\t</font>&lt;title&gt;Software<span style="background-color:green"> </span>Design<span style="background-color:green"> </span>Engineer&lt;/title&gt;<font color="Red">\n</font>
+&lt;/employee&gt;"&gt;
+]&gt;
+&lt;foo xml:space="preserve"&gt;&Jane;&lt;/foo&gt;</PRE>
+
+<p>Assuming that <b>preserveWhiteSpace</b>=<b>false</b> (in the scope of the DOCTYPE tag), the insignificant white space is lost when the entity is parsed. The entity will not have white space nodes. The tree will look like this:
+
+<PRE CLASS=clsCode>
+DOCTYPE foo
+    ENTITY: Jane
+        ELEMENT: employee
+            ELEMENT: name
+                TEXT: Jane 
+            ELEMENT: title
+                TEXT>:Software Design Engineer
+    ELEMENT: foo
+       ATTRIBUTE: xml:space="preserve"
+       ENTITYREF: Jane
+</PRE>	   
+
+<p>Notice that the DOM tree exposed under the ENTITY node inside the DOCTYPE does not contain any WHITESPACE nodes. This means that the children of the ENTITYREF node will also have no WHITESPACE nodes even though the entity reference is in the scope of <b>xml:space</b>="preserve".
+
+<p>Every instance of an ENTITY referenced in a given document always has the identical tree. 
+
+<p>If an entity absolutely must preserve white space, then it must specify its own <b>xml:space</b> attribute inside itself or the document <b>preserveWhiteSpace</b> switch must be set to <b>true</b>.
+</p>
+
+
+
+<h3><a NAME="issues-WS-attributes">How is white space handled for attributes?</a> </h3>
+<p>
+There are several ways of accessing an attribute value. The <b>IXMLDOMAttribute </b>interface has a <b>nodeValue</b> property, which is equal to <b>nodeValue</b> and a <b>text</b> property which is the Microsoft extension. These properties return the following:
+
+<TABLE CLASS="clsStd">
+<TBODY>
+<TR>
+<TD><b>property</b></TD>
+<TD><b>text returned</b></TD>
+</TR>
+<TR>
+<TD>attrNode.nodeValue<br>attrNode.value<br>getAttribute("name")</TD>
+<TD>Returns exact content (with entities expanded) as found in the original document.</TD>
+</TR>
+<TR>
+<TD>attrNode.nodeTypedValue</TD>
+<TD>Null</TD>
+</TR>
+<TR>
+<TD>attrNode.text</TD>
+<TD>Same as <b>nodeValue</b> except the leading and trailing white space is trimmed.</TD>
+</TR>
+</TBODY>
+</TABLE> 
+<p>
+The XML Language specification defines the following behavior for XML Applications:
+
+<TABLE CLASS="clsStd">
+<TBODY>
+<TR>
+<TD><b>Attribute type</b></TD>
+<TD><b>Text returned</b></TD>
+</TR>
+<TR>
+<TD>CDATA</TD>
+<TD>ID, IDREF, IDREFS, ENTITY, ENTITIES, NOTATION, enumeration</TD>
+</TR>
+<TR>
+<TD>half normalized</TD>
+<TD>fully normalized</TD>
+</TR>
+</TBODY>
+</TABLE>   
+  
+Where half normalized means that newlines and tab characters are converted to spaces, but multiple spaces are not collapsed into one space. 
+</P>
+
+
+<h3><a NAME="issues-WS-model">How is white space handled in the XML object model?</a> </h3>
+<p>Sometimes the XML Object Model will show TEXT nodes containing white space characters. This can be confusing when most of the time white space is stripped. For example the following XML example:
+
+<PRE CLASS=clsCode>
+&lt;?xml version="1.0" ?&gt;
+&lt;!DOCTYPE person [
+  &lt;!ELEMENT person (#PCDATA|lastname|firstname)&gt;
+  &lt;!ELEMENT lastname (#PCDATA)&gt;
+  &lt;!ELEMENT firstname (#PCDATA)&gt;
+]&gt;
+&lt;person&gt;
+  &lt;lastname&gt;Smith&lt;/lastname&gt;
+  &lt;firstname&gt;John&lt;/firstname&gt;
+&lt;/person&gt;
+</PRE>
+
+<p>Generates the following tree:
+
+<PRE CLASS=clsCode>
+Processing Instruction: xml
+DocType: person
+ELEMENT: person
+	TEXT: 
+	ELEMENT: lastname
+	TEXT: 
+	ELEMENT: firstname
+	TEXT: 
+</PRE>
+<p>The first name and last name are surrounded by TEXT nodes containing only white space because the content model for the "person" element is MIXED; it contains the #PCDATA keyword. A MIXED content model indicates that the elements can have text interspersed between them. Therefore, the following is also valid:
+
+<PRE CLASS=clsCode>
+&lt;person&gt;
+My last name is &lt;lastname&gt;Smith&lt;/lastname&gt; and my first name is
+&lt;firstname&gt;John&lt;/firstname&gt;
+&lt;/person&gt;
+</PRE>
+
+<p>And this results in the following similar looking tree:
+
+<PRE CLASS=clsCode>
+ELEMENT: person
+	TEXT: My last name is
+	ELEMENT: lastname
+	TEXT: and my first name is
+	ELEMENT: firstname
+	TEXT: 
+</PRE>	
+<p>Without the white space after the word "is" and before &lt;lastname&gt;, and the white space after the &lt;/lastname&gt; and before the word "and",  the sentence would be unintelligible. So, for MIXED content models, the combination of text, white space, and elements is relevant. For non-MIXED content models this is not the case.
+
+<p>To make the white-space-only TEXT nodes go away, remove the #PCDATA keyword from the "person" element declaration:
+
+<PRE CLASS=clsCode>
+&lt;!ELEMENT person (lastname,firstname)&gt;
+</PRE>
+
+<p>which results in the following clean tree:
+
+<PRE CLASS=clsCode>Processing Instruction: xml
+DocType: person
+ELEMENT: person
+	ELEMENT: lastname
+	ELEMENT: firstname
+</PRE>
+</P>
+
+
+<h3><a NAME="issues-declaration">What does the XML declaration do?</a> </h3>
+<p>The XML declaration must be listed at the top of the XML document:</p>
+		<PRE CLASS=clsCode>&lt;?xml version="1.0" encoding="utf-8"?&gt;</PRE>
+		<p>It specifies the following items:</p>
+		<ul>
+			<li>The document is an XML document. This can be used by MIME sniffers to detect that a file is of type text/xml when the MIME type has been lost or has not been specified.</li>
+			<li>The document follows the XML 1.0 specification. This will be important in the future when XML has other versions.</li>
+			<li>The document character encoding. The encoding attribute is optional and defaults to UTF-8.</li>
+		</ul>
+		<p><b>Note:</b> The XML declaration must be the first line in an XML document, so the following XML file:</p>
+		<PRE CLASS=clsCode>&lt;!--HEADLINE="Dow closes as techs get hammered"--&gt;
+&lt;?xml version="1.0"?&gt; </pre>
+
+		<p>generates the following parse error:</p>
+		<PRE CLASS=clsCode>Invalid xml declaration.
+Line 0000002:     &lt;?xml version="1.0"?&gt;
+Pos  0000007: ------^</pre>
+		<p><b>Note:</b> The XML declaration is optional. If you need to specify a comment or processing instruction at the top, then don't put the XML declaration in at all. However, the encoding will be UTF-8, the default.</p>
+
+
+
+<h3><a NAME="issues-print">How do I print my XML document in a readable format?</a> </h3>
+<p>When generating an XML file by building a document from scratch using the DOM, everything is on a single line with no whitepace in between.  This is the default behavior.</p>
+		<p>The default XSL style sheet built into Internet Explorer 5 displays and prints XML documents in a readable format. For example, if you have IE5 installed, try viewing the <a href="nospace.xml">nospace.xml</a> file. You should see the following tree display in your browser:</p>
+		<PRE CLASS=clsCode>- &lt;ORDER&gt;
+ - &lt;ITEM NAME="123"&gt;
+    &lt;NAME&gt;XYZ&lt;/NAME&gt; 
+    &lt;PRICE&gt;12.56&lt;/PRICE&gt; 
+   &lt;/ITEM&gt; 
+  &lt;/ORDER&gt;</pre>
+		<p>No white space is inserted into the XML.</p>
+		<p>Printing readable XML is quite tricky, especially when you have a DTD that defines different kinds of content models. For example in the mixed content model (#PCDATA), you may not want to insert spaces because this may change the meaning of the content. For example, consider the following XML:</p>
+		<PRE CLASS=clsCode>&lt;B&gt;E&lt;/B&gt;&lt;I&gt;lephant&lt;/I&gt;</pre>
+		<p>This better not be output as:</p>
+		<pre>&lt;B&gt;E&lt;/B&gt;
+&lt;I&gt;lephant&lt;/I&gt;</pre>
+		<p>because then the word boundaries are no longer correct.</p>
+		<p>All this makes automatic printing problematic.  If you do need to print readable XML, you can use the DOM to insert white space as text nodes in the appropriate places.</p>
+</p>
+
+
+
+<h3><a NAME="issues-namespaces">How do I use namespaces in DTDs?</a> </h3>
+To use a namespace in a DTD, declare it in the ATTLIST declaration of the element that uses it, as follows:
+<PRE CLASS=clsCode>
+&lt;!ELEMENT x:customer ANY &gt;
+&lt;!ATTLIST x:customer xmlns:x CDATA #FIXED "urn:..."&gt;
+</pre>
+The namespace has to be of type #FIXED. Namespaces on attributes work the same way:
+<PRE CLASS=clsCode>
+&lt;!ELEMENT customer ANY &gt;
+&lt;!ATTLIST customer
+          x:value CDATA #IMPLIED
+          xmlns:x CDATA #FIXED "urn:..."&gt;
+</pre>
+<b>Namespaces and XML Schemas</b>
+<p>DTD's and XML Schemas cannot be mixed. For example, the following
+<PRE CLASS=clsCode>
+xmlns:x CDATA #FIXED "x-schema:myschema.xml"
+</pre>
+will not result in the use of schema definitions defined in myschema.xml. The use of DTDs and XML Schemas is mutually exclusive.</p>
+
+
+
+<h3><a NAME="issues-vbdso">How do I use XMLDSO in Visual Basic?</a> </h3>
+<p>Using the following XML as an example:
+
+<PRE CLASS=clsCode>&lt;contacts&gt;
+ &lt;person&gt;
+  &lt;name&gt;Mark Hanson&lt;/name&gt; 
+  &lt;telephone&gt;206 765 4583&lt;/telephone&gt; 
+ &lt;/person&gt;
+ &lt;person&gt;
+  &lt;name&gt;Jane Smith&lt;/name&gt; 
+  &lt;telephone&gt;425 808 1111&lt;/telephone&gt; 
+ &lt;/person&gt;
+&lt;/contacts&gt;</pre>
+
+You can bind to an ADO Recordset as follows:
+</p>
+		<ol>
+			<li>Create a new VB 6.0 project.</li>
+			<li>Add references to Microsoft ActiveX Data Objects 2.1 or later, the Microsoft Data Adapter Library, and Microsoft XML, version 2.0.</li>
+			<li>Load the XML data into an XML DSO control using the following code:
+<PRE CLASS=clsCode>Dim dso As New XMLDSOControl
+Dim doc As IXMLDOMDocument
+Set doc = dso.XMLDocument
+doc.Load ("d:\test.xml")
+</pre>
+			</li>
+			<li>Map the DSO into a new <b>Recordset</b> object using a <b>DataAdapter</b> with the following code:
+<PRE CLASS=clsCode>Dim da As New DataAdapter
+Set da.Object = dso
+Dim rs As New ADODB.Recordset
+Set rs.DataSource = da</pre>
+			</li>
+			<li>Access the data:
+<PRE CLASS=clsCode>
+MsgBox rs.Fields("name").Value
+</pre>
+This displays the string "Mark Hanson"
+</li>
+</ol>
+		
+
+
+<h3><a NAME="issues-java">How do I use the XML DOM with Java?</a> </h3>
+
+<p>The <a href="http://msdn.microsoft.com/downloads/tools/XMLSDK/XMLSDK.asp" target="_blank">IE5 version of MSXML.DLL</a> <img src="../../images/leave-site.gif" width=17 height=11 alt="Leave CD" border="0"> must have already been installed. In Visual J++ 6.0, from the <b>Project</b> menu, select <b>Add COM Wrapper</b>, and choose "<b>Microsoft XML 1.0</b>" from the list of COM objects. This builds the required Java wrappers into a new package called "msxml". These pre-built <a href="http://msdn.microsoft.com//downloads/tools/javadom/DomSample.zip" target="_blank">Java wrappers</a> <img src="../../images/leave-site.gif" width=17 height=11 alt="Leave CD" border="0"> are also available for download. The classes can be used as follows:</p>
+		
+<PRE CLASS=clsCode>import com.ms.com.*;
+import msxml.*;</pre>
+<PRE CLASS=clsCode>public class Class1
+{
+  public static void main (String[] args)
+  {
+    DOMDocument doc = new DOMDocument();
+    doc.load(new Variant("file://d:/samples/ot.xml"));
+    System.out.println("Loaded " + doc.getDocumentElement().getNodeName());
+  }
+}</pre>
+<p>The code sample loads a 3.8 MB test file "ot.xml" from the sun religion example. The Variant class is used for wrapping the Win32 VARIANT primitive type.
+<p>You cannot use pointer comparisons on the nodes since each time you retrieve a node you actually get a new wrapper. So, rather than using the following code,</p>
+		<PRE CLASS=clsCode>IXMLDOMNode root1 = doc.getDocumentElement();
+IXMLDOMNode root2 = doc.getDocumentElement();
+if (root1 == root2)...</pre>
+		<p>use the following instead:</p>
+		<PRE CLASS=clsCode>if (ComLib.isEqualUnknown(root1, root2)) ....</pre>
+<p>The total size of the .class wrappers is about 160 KB. However, to be fully compliant with the W3C specification, you should use only the IXMLDOM* wrappers. The following classes are old IE 4.0 XML interfaces and can be deleted from the msxml folder:</p>
+		<ul>
+			<li>IXMLAttribute*,</li>
+			<li>IXMLDocument*, XMLDocument*</li>
+			<li>IXMLElement*,</li>
+			<li>IXMLError*,</li>
+			<li>IXMLElementCollection*,</li>
+			<li>tagXMLEMEM_TYPE*</li>
+			<li>_xml_error*</li>
+		</ul>
+		<p>This brings the size down to 147 KB. You may also want to delete the following additional items:</p>
+		<ul>
+			<li>DOMFreeThreadedDocument<br>
+			Accesses the XML document from multiple threads in a Java application.</li>
+			<li>XMLHttpRequest<br>Communicates with servers using XML DAV HTTP extensions.</li>
+			<li>IXTLRuntime<br>Defines the XSL style sheet scripting object.</li>
+			<li>XMLDSOControl<br>Binds to XML data in an HTML page.</li>
+			<li>XMLDOMDocumentEvents<br>Returns callbacks during parsing.</li>
+		</ul>
+		<p>This brings the size down to 116 KB. 
+To get it even smaller, consider the fact that the DOM itself comes in two layers: a core layer consisting of:</p>
+		<ul>
+			<li>DOMDocument, IXMLDOMDocument</li>
+			<li>IXMLDOMNode*</li>
+			<li>IXMLDOMNodeList*</li>
+			<li>IXMLDOMNamedNodeMap*</li>
+			<li>IXMLDOMDocumentFragment*</li>
+			<li>IXMLDOMImplementation</li>
+			<li>IXMLDOMParseError</li>
+		</ul>
+		<p>and DTD information that you probably want to keep:</p>
+		<ul>
+			<li>IXMLDOMDocumentType</li>
+			<li>IXMLDOMEntity</li>
+			<li>IXMLDOMNotation</li>
+		</ul>
+		<p>All nodes in an XML document are of type <b>IXMLDOMNode</b>, which provides complete functionality, but higher level wrappers exist for each node type.  Therefore, all the following interfaces can also be deleted if you modify the <b>DOMDocument</b> wrapper and change these specific types to use <b>IXMLDOMNode</b> instead:</p>
+<ul>
+			<li>IXMLDOMAttribute</li>
+			<li>IXMLDOMCDATASection</li>
+			<li>IXMLDOMCharacterData</li>
+			<li>IXMLDOMComment</li>
+			<li>IXMLDOMElement</li>
+			<li>IXMLDOMProcessingInstruction</li>
+			<li>IXMLDOMEntityReference</li>
+			<li>IXMLDOMText</li>
+		</ul>
+		
+		<p>Deleting these brings the size down to 61 KB. However, with <b>IXMLDOMElement</b>, the <b>getAttribute</b> and <b>setAttribute</b> methods are useful. Otherwise, you will need to use:</p>
+<PRE CLASS=clsCode>IXMLDOMNode.getAttributes().setNamedItem(...)</PRE>
+
+
+
+<!--CONTENT END-->
+
+
+<P>&nbsp;</P>
+        </TD>
+        <TD VALIGN="top" WIDTH="15">&nbsp;</TD>
+    </TR>
+
+
+
+     
+    
+    <TR>
+        <TD VALIGN="top">&nbsp;</TD>
+        <TD VALIGN="top">
+        <FONT FACE="Verdana, Arial, Helvetica"
+        SIZE="1">&#169; 2000 Microsoft
+        Corporation. All rights reserved. Terms of Use.</FONT> 
+            <P></P>
+        </TD>
+        <TD VALIGN="top">&nbsp;</TD>
+    </TR>
+</TABLE>
+</BODY>
+</HTML>

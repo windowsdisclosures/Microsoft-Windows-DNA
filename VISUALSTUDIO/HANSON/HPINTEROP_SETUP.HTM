@@ -1,0 +1,509 @@
+<HTML>
+<HEAD>
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso-8859-1">
+<META NAME="MS.LOCALE" CONTENT="EN-US">
+<TITLE>Microsoft Windows DNA XML Resource Kit Volume 2: Hanson Brothers Sample Application</TITLE>
+<LINK REL=STYLESHEET TYPE="text/css" HREF="../../css/ie4.css">
+</HEAD>
+
+<BODY BGCOLOR="#FFFFFF" TEXT="#000000" LEFTMARGIN=0 TOPMARGIN=0>
+
+<TABLE WIDTH="100%" BORDER="0" CELLSPACING="0" CELLPADDING="0" VALIGN="TOP">
+    <TR>
+        <TD VALIGN="top" WIDTH="23">
+		<IMG ALT="" BORDER=0 HEIGHT=1 SRC="../../images/ts.gif" WIDTH=23></TD>
+	<TD>
+<!--THIRD LEVEL NAVIGATION START-->
+	<TABLE ALIGN=RIGHT WIDTH=150 CELLPADDING=0 CELLSPACING=0 BORDER=0 BORDERCOLOR="#FFFFFF" BGCOLOR="#ffffff">
+<TR><TD>
+<TABLE ALIGN=RIGHT CELLPADDING="0" CELLSPACING="0" WIDTH="100%" BORDER="0">
+
+<TR>
+<TD BGCOLOR="#3366CC" WIDTH=10 VALIGN="top"><IMG SRC="../../images/tab-leftoff.gif" WIDTH=10 HEIGHT=17 BORDER=0 ALT=""></TD>
+<TD BGCOLOR="#3366CC" COLSPAN="1" CLASS="clsCategory"><FONT COLOR="#FFFFFF">&nbsp;</FONT></TD>
+		</TR>
+		
+<TR>
+<TD HEIGHT="1" COLSPAN="2" VALIGN="top" BGCOLOR="#FFFFFF">&nbsp;
+</TD>
+</TR>
+<TR>
+<TD BGCOLOR="#FFFFFF" VALIGN=TOP><FONT SIZE=1>
+<SPAN CLASS="clsLeftNavDot">&nbsp;&#149;&nbsp;</SPAN></FONT></TD>
+<TD BGCOLOR="#FFFFFF"><FONT SIZE=1><a href="hpinterop_core.htm">Hanson Brothers Interoperability Sample: Overview</a></FONT>
+</TD>
+</TR>
+
+
+
+<TR>
+<TD HEIGHT="7" COLSPAN="2" VALIGN="top" BGCOLOR="#FFFFFF"></TD>
+</TR>
+
+<TR>
+<TD BGCOLOR="#FFFFFF" VALIGN=TOP><SPAN CLASS="clsLeftNavDot">&nbsp;&#149;&nbsp;</SPAN></TD>
+<TD BGCOLOR="#FFFFFF"><FONT SIZE="1">
+<a href="hpinterop_setup.htm"><b>Hanson Brothers Interoperability Sample: Setup</b></a></FONT>
+</TD>
+</TR>
+
+<TR>
+<TD HEIGHT="7" COLSPAN="2" VALIGN="top" BGCOLOR="#FFFFFF"></TD>
+</TR>
+
+</TABLE>
+</TD></TR>
+</TABLE>
+
+<!--THIRD LEVEL NAVIGATION END-->
+<H1><A NAME="hbinterop_setup"></A>Hanson Brothers Interoperability Sample: Setup</H1>
+
+<P>&nbsp;</P>
+<!--CONTENT START-->
+
+
+<P>Clarity Consulting, Inc.<br>
+
+May 2000</P>
+
+<P><B>Summary:</B> Demonstrates the use of SOAP and the SOAP Toolkit for Visual Studio 6.0 to integrate COM+ components running on Windows 2000 and CORBA components running on a Solaris server. This document describes how to install the HBInterop sample application components on both platforms. Total estimated setup time: 30 minutes.</P>
+
+<P><A href="HBInterop.exe"><IMG ALT="Download sample code" BORDER=0 HEIGHT=16 WIDTH=16 src="../../images/icodownl.gif"></A> <A HREF="HBInterop.exe" TITLE="Download the sample code">Download the sample code for this article</A></P>
+
+<H4>Contents</H4>
+
+<P><A HREF="#hbinterop_s_requirements">Requirements for Installing HBInterop</A><BR>
+<A HREF="#hbinterop_s_stand">Stand-Alone Windows 2000 Server Setup</A><BR>
+<A HREF="#hbinterop_s_installing">Installing the Product Inventory Web Service on a Separate Server</A><BR>
+<A HREF="#hbinterop_s_unix">UNIX Server Setup</A><BR>
+<A HREF="#hbinterop_s_detailed">Detailed Windows 2000 Server Setup Instructions</A><BR>
+<A HREF="#hbinterop_s_testing">Testing the Setup</A><BR>
+<A HREF="#hbinterop_s_uninstalling">Uninstalling HBInterop</A><BR>
+<A HREF="#hbinterop_s_about">About the Authors</A></P>
+
+<H2><A NAME="hbinterop_s_requirements"></A>Requirements for Installing HBInterop</H2>
+<P>It is highly recommended that you read the <A HREF="hpinterop_core.htm">Hanson Brothers Interoperability Sample: Overview</A> prior to following the setup steps below.</P>
+
+<H3>Windows 2000 Requirements</H3>
+
+<P>The HBInterop sample requires Microsoft&reg; Windows&reg; 2000 Server with Internet Information Server (IIS) 5.0, Microsoft SQL Server&#153; 7.0 or SQL Server 2000, and the Microsoft SOAP Toolkit for Visual Studio 6.0. The setup program by default will install the database, business components, and Web server on the same machine. </P>
+
+<P>To work with the source code, you'll need Visual Studio&reg; 6.0 (or Visual Basic&reg; 6.0 and Visual InterDev&reg; 6.0) with Service Pack 3 running on Windows 2000. </P>
+
+<H3>UNIX Server Requirements</H3>
+
+<P>The UNIX server components were developed and tested against Sun Solaris 2.6, Oracle 8i version 8.1.6, Visibroker version 4.0, and Sun's Java API for XML Parsing (JAXP) version 1.0. The code may compile and run on later versions of the OS, but these versions have not been tested.</P>
+
+<P>To compile the C++ Common Object Request Broker Architecture (CORBA) components, you'll need Sun's Visual Workshop for C++ version 5.0, Personal Edition. To compile the Java listener, you will need version 1.2.2 of Sun's Java Development Kit and the Aurora ORB that accompanies Oracle 8i.</P>
+
+<H4>Related links and downloads</H4>
+
+<P>The Enterprise Edition, Oracle 8i version 8.1.6 can be downloaded by <A HREF="http://technet.oracle.com/membership/ "target="_blank">Oracle Technology Network members</A> <img src="../../images/leave-site.gif" width=17 height=11 alt="" border="0"> at <A HREF="http://technet.oracle.com/software/products/oracle8i/software_index.htm "target="_blank">http://technet.oracle.com/software/products/oracle8i/software_index.htm</A> <img src="../../images/leave-site.gif" width=17 height=11 alt="" border="0">.</P>
+
+<P>A 60-day trial version of Inprise Visibroker for C++ version 4 is available to <A HREF="http://community.borland.com/ "target="_blank">Borland Community members</A> <img src="../../images/leave-site.gif" width=17 height=11 alt="" border="0"> at <A HREF="http://www.inprise.com/visibroker/download/vbcpp40steps.html "target="_blank">http://www.inprise.com/visibroker/download/vbcpp40steps.html</A>&nbsp;<img src="../../images/leave-site.gif" width=17 height=11 alt="" border="0">.</P>
+
+<P>A 30-day trial version of the Sun Visual Workshop for C++ 5.0 is available at <A HREF="http://www.sun.com/forte/buy/tryvws.html "target="_blank">http://www.sun.com/forte/buy/tryvws.html</A>&nbsp;<img src="../../images/leave-site.gif" width=17 height=11 alt="" border="0">. </P>
+
+<P>The Sun Java Development Kit version 1.2.2 is available at <A HREF="http://java.sun.com/products/jdk/1.1/download-jdk-solaris.html "target="_blank">http://java.sun.com/products/jdk/1.1/download-jdk-solaris.html</A>&nbsp;<img src="../../images/leave-site.gif" width=17 height=11 alt="" border="0">.</P>
+
+<P>The Sun Java API for XML Parsing (JAXP) is available at <A HREF="http://java.sun.com/xml/download.html "target="_blank">http://java.sun.com/xml/download.html</A>&nbsp;<img src="../../images/leave-site.gif" width=17 height=11 alt="" border="0">.</P>
+
+<H3>Windows 2000 Server Setup</H3>
+
+<P>The HBInterop sample application consists of three primary groups of components: 
+
+<OL>
+	<LI>The HBRetail Web site, HBInterop COM+ component, and HBInterop SQL Server database.<BR><BR></LI>
+
+	<LI>The Inventory Management components, database, and Web Service.<BR><BR></LI>
+
+	<LI>The HBInterop Web Service.</LI>
+</OL>
+
+<P>This document describes three configurations for deploying the components. First, we will start out by installing and running all of the components on a single Windows 2000 server. Second, we'll point to a remote implementation of the Inventory Web Service. Third, we'll configure and point to a local UNIX implementation of the Inventory Web Service.</P>
+
+<P>If the recommended setup requirements described below are not compatible with your setup, please see the <A HREF="#hbinterop_s_detailed">detailed step-by-step process</A> included later in this document.</P>
+
+<H3>Simple Setup Requirements:</H3>
+
+<P>The Setup batch files were written with the following assumptions:
+
+<UL type=disc>
+	<LI>The SQL Server 2000 "sa" account password must be empty for database scripts to work.<BR><BR></LI>
+
+	<LI>The Default Web Site must be running for the setup to work.</LI>
+</UL>
+
+<P>If your computer doesn't meet all of these requirements, please follow the steps described in the Detailed Windows 2000 Server Setup Instructions section.</P>
+
+<H2><A NAME="hbinterop_s_stand"></A>Stand-Alone Windows 2000 Server Setup</H2>
+
+<P>This section of the document describes the steps necessary to install the three component groupings on a single Windows 2000 server and test the installation.
+
+<OL>
+	<LI><B>Set up the database, COM+ application, and Web sites. </B>Double-click <B>Setup.cmd </B>in the \Program Files\HBInterop directory<B>. </B>This batch file calls three other batch files to set up the server components used by the HBInterop sample. The individual batch files will be created in separate command windows and prompt you to press any key when they finish. Any errors that occur during the process will be printed to the corresponding command window. The three batch files called by Setup.cmd are:
+<UL type=disc>
+	<LI>Setupdb, which uses OSQL to create the HBInterop and HBProduct databases. It also populates the databases with data for two customers and sample products.<BR><BR></LI>
+
+	<LI>Setupcomponents, which uses a Microsoft Windows Installer (MSI) package to install the COM+ application.<BR><BR></LI>
+
+	<LI>Seutpweb, which creates three new virtual directories (HBRetail, HBInterop and ProdInv). </LI>
+</UL>
+</LI>
+
+	<LI><B>Copy the SOAP Toolkit for Visual Studio 6.0 Listener.asp into the HBInterop site. </B>The HBInterop site, located in the \Program Files\HBInterop\InteropSite directory, uses the ASP listener from the SOAP Toolkit for Visual Studio 6.0 to expose the order information to external partner organizations. You need to copy the Listener.asp file that ships with the SOAP Toolkit into the HBInterop Web site.<BR><BR></LI>
+
+	<LI><B>Implement the SOAP ISAPI DLL.</B> The HBInterop site uses the ISAPI listener from the SOAP Toolkit for Visual Studio 6.0 to expose the product information to external partner organizations. For detailed instructions on installing the ISAPI listener, follow the steps detailed in the SOAP Toolkit documentation. <BR><BR></LI>
+
+	<LI><b>Open the Internet Services Manager.</b> Click on the <B>Start</B> button, then click on <B>Programs</B>, then <B>Administrative Tools</B>. Select <B>Internet Service Manager</B> and expand the Default Web Site. <BR><BR></LI>
+
+	<LI><b>Once the Default Web Site is expanded:</b>
+<OL>
+	<LI>Select the HBInterop virtual directory and right-click to display the <B>HBInterop Properties</B> dialog box. <BR><BR></LI>
+
+	<LI>From the <B>Virtual Directory</B> tab, choose <B>Create</B> under the <B>Application Settings </B>area. <BR><BR></LI>
+
+	<LI>Click on the <B>Configuration</B> button to add the SOAP application mapping.<BR><BR></LI>
+
+	<LI>In the <B>Add/Edit Application Extension Mapping</B> dialog box, enter the following information:
+<UL type=disc>
+	<LI>Enter the path to the SoapIsapi.dll as the Executable.<BR><BR></LI>
+
+	<LI>Enter <B>sod</B> as the Extension.<BR><BR></LI>
+
+	<LI>In the <B>Verbs</B> box, select <B>Limit to:</B> and enter <B>POST</B>. <BR><BR></LI>
+
+	<LI>Make sure the <B>Script engine</B> check box is selected. </LI>
+</UL>
+</LI>
+</OL>
+</LI>
+
+	<LI><B>Repeat the steps above using the ProdInv Web site.</B></LI>
+</OL>
+
+<P>You are now finished with the Windows 2000 server setup. At this point, you can:
+
+<UL type=disc>
+	<LI>Move the Product Web Service to a separate Windows 2000 server.<BR><BR></LI>
+
+	<LI>Begin the Unix Server setup.<BR><BR></LI>
+
+	<LI>Test the setup.</LI>
+</UL>
+
+<H2><A NAME="hbinterop_s_installing"></A>Installing the Product Inventory Web Service on a Separate Server</H2>
+
+<P>In this section, we'll review the steps necessary to install the components that make up the Inventory Management system and its Web Service on a separate Windows 2000 server. This configuration allows you to test the concepts behind implementing a Web Service without installing and configuring the UNIX/CORBA components.</P>
+
+<P>This section of the document assumes that you've already followed the steps outlined in the previous section. Steps 1, 2, and 3 are performed on the server that will host the Product Inventory Web Services. Step 4 is performed on the server that was set up in the previous section and will continue to host the HBRetail and HBInterop Web sites.
+
+<OL>
+	<LI><B>Set up the Product Inventory database, COM+ application, and Web Service. </B>Double-click <B>SetupProdInvWS.cmd</B>, found in the \Program Files\HBInterop directory<B>.</B> This batch file calls three other batch files to set up the server components used by the HBInterop Product Inventory Web Service sample. The individual batch files will be created in separate command windows and prompt you to press any key when they finish. Any errors that occur during the process will be printed to the corresponding command window. The three batch files called are:
+<UL type=disc>
+	<LI>SetupInvdb, which uses OSQL to create the HBProduct database. It also populates the databases with sample product data.<BR><BR></LI>
+
+	<LI>SetupInvcomponents, which uses an MSI package to install the COM+ application.<BR><BR></LI>
+
+	<LI>SetupProdInvWS, which creates a new virtual directory (ProdInv) to host the Web Service. </LI>
+</UL>
+</LI>
+
+	<LI><B>Implement the SOAP ISAPI DLL. </B>The ProdInv site uses the ISAPI listener from the SOAP Toolkit for Visual Studio 6.0 to expose the product information to external partner organizations. For detailed instructions on installing the ISAPI listener, follow the steps detailed in the SOAP Toolkit documentation. 
+<OL>
+	<LI>Open the Internet Services Manager by clicking on the <B>Start</B> button, then click on <B>Programs</B>, then <B>Administrative Tools</B>. Select <B>Internet Service Manager</B> and expand the Default Web Site. <BR><BR></LI>
+
+	<LI>Select the ProdInv virtual directory and right click to display the <B>ProdInv Properties</B> dialog box. <BR><BR></LI>
+
+	<LI>On the <B>Virtual Directory</B> tab, choose <B>Create</B> under the <B>Application Settings</B> section. <BR><BR></LI>
+
+	<LI>Click on the <B>Configuration</B> button to add the SOAP application mapping.<BR><BR></LI>
+
+	<LI>In the <B>Add/Edit Application Extension Mapping</B> dialog box, enter the following information:
+<UL type=disc>
+	<LI>Enter the path to the SoapIsapi.dll as the Executable.<BR><BR></LI>
+
+	<LI>Enter <B>sod</B> as the Extension.<BR><BR></LI>
+
+	<LI>In the <B>Verbs</B> box, select <B>Limit to:</B> and enter <B>POST</B>.<BR><BR></LI>
+
+	<LI>Make sure the <B>Script engine</B> check box is selected. </LI>
+</UL>
+</LI>
+</OL>
+</LI>
+
+	<LI><B>Edit the SDL file on the HBRetail server. </B>The default Service Description Language (SDL) file that is installed points to the local machine (localhost) and needs to be changed to reflect the name of the new server.<B> </B>Open the Inventory.xml and Category.xml files using Notepad and replace the references to LocalHost to the name of your server.<BR><BR></LI>
+
+	<LI><B>Update the COM+ Initialization string. </B>The product class of HBProduct implements <B>IObjectConstruct</B>. HBInterop will check the constructor string for a custom URL and will use it over the internal default. 
+<P class=tl>On the machine running the HBInterop COM+ components, open the Component Services Explorer by clicking on the <B>Start </B>button and selecting <B>Programs</B>, <B>Administrative Tools</B>, and then <B>Component Services</B>. Expand the explorer so that the components in HBInterop package are visible. Right click on <B>HBProduct.Product</B> and select <B>Properties</B>. In the Properties dialog box, select the <B>Activation</B> tab. Then select the <B>Enable Object Construction</B> check box. Add your custom URL string in the <B>Constructor String</B> text box. Below is an example constructor string.</P>
+<PRE CLASS="clsCode">CORBA_ServiceURI=http://UnixListener/,CORBA_TimeOut=60000</PRE>
+</LI>
+</OL>
+
+<P>You are finished configuring the Inventory components to run on a separate server. Now when you run the HBRetail site you will retrieve the product information from the new server.</P>
+
+<H2><A NAME="hbinterop_s_unix"></A>UNIX Server Setup</H2>
+
+<P>The UNIX server setup involves the unpacking of files, establishment of an Oracle database, and compilation of the Java HBInterop Listener and C++ HBInterop server. 
+
+<OL>
+	<LI><B>Unpack files. </B>Download HBInterop.tar to $HOME, then type the following statement in the command line:
+<PRE CLASS="clsCode">tar xvf $HOME/HBInterop.tar</PRE>
+
+<P class=tl>The following files will be place in $HOME/HBInterop:</P>
+<UL type=disc>
+	<LI>Create.sql, which is SQL Script to create an Oracle user account, tablespace, and table.<BR><BR></LI>
+
+	<LI>Corba.idl, which specifies category and inventory interfaces.<BR><BR></LI>
+
+	<LI>Server.pc, a Pro*C pre-compiled C++ source code that produces the HBInterop server.<BR><BR></LI>
+
+	<LI>Makefile, which creates server.pc.<BR><BR></LI>
+
+	<LI>Listener.java, Java source code that produces the HBInterop listener.<BR><BR></LI>
+
+	<LI>Inventory.xml, from the SOAP Toolkit for Visual Studio 6.0 SDL used for specifying the inventory interface.<BR><BR></LI>
+
+	<LI>Category.xml, from the SOAP Toolkit for Visual Studio 6.0 SDL used for specifying the category interface. </LI>
+</UL>
+</LI>
+
+	<LI><B>Create environment variables.</B> The HBInterop server and HBInterop listener do not require environment variables themselves, but Oracle, Visual Workshop, JDK, JAXP, and Visibroker require several environment variables. You will want to verify that the environment variables below are set to the correct values for your server configuration. Check your command shell user manual to learn how to view and set the following environment variables.
+<UL type=disc>
+	<LI>CLASSPATH <BR><BR></LI>
+
+	<LI>ORACLE_SID <BR><BR></LI>
+
+	<LI>PATH <BR><BR></LI>
+
+	<LI>SINGLE_THREADED <BR><BR></LI>
+
+	<LI>VBROKERDIR <BR><BR></LI>
+
+	<LI>VBROKER_ADM </LI>
+</UL>
+</LI>
+
+	<LI><B>Edit Create.sql script used to create database.</B> Open the $HOME/HBInterop/create.sql file in your favorite text editor and change the following line:
+<PRE CLASS="clsCode">create tablespace prodinv datafile '$HOME/hbinteorp/prodinv.dbf'
+size 10m autoextend on next 500k maxsize 100m;</PRE>
+
+<P class=tl>Replace <CODE>$HOME/HBInterop/prodinv.dbf</CODE> with a fully-qualified path pointing to where you would like the Oracle tablespace file to reside. It is recommended that you keep this file with the other HBInterop files. </P></LI>
+
+	<LI><B>Execute SQL script to create database.</B> In the command line, type:
+<PRE CLASS="clsCode">svrmgrl &lt; $HOME/HBInterop/create.sql </PRE>
+</LI>
+
+	<LI><B>Compile server. </B>To compile the HBInterop server, change to the directory where the Server.pc file exists and type the following in the command line:
+<PRE CLASS="clsCode">Make</PRE>
+
+<P class=tl>As the make file is processed, the IDL is converted to skeleton classes, the Pro*C C++ source code is pre-compiled, and an executable called "server" is created.</P></LI>
+
+	<LI><B>Compile listener. </B>First, you need to convert the IDL into skeleton classes. Change to the directory where the Corba.idl file exists, and then type the following in the command line:
+<PRE CLASS="clsCode">idl2java CORBA.idl</PRE>
+
+<P class=tl>Next, you need to compile the listener class code with a Java compiler that is Visibroker-aware. Change to the directory where <B>Listener.java</B> exists and type the following in the command line:</P>
+<PRE CLASS="clsCode">vbjc Listener.java</PRE>
+</LI>
+
+	<LI><B>Edit service location in Category.xml and Inventory.xml. </B>You will need to update the URL attribute of the location element that can be found between the service tags. See the XML fragment below:
+<PRE CLASS="clsCode">&lt;service&gt;
+ &lt;addresses&gt;
+ &lt;location url='http://192.168.1.1/'/&gt;
+ &lt;/addresses&gt;
+ &lt;implements name='Category'/&gt;
+&lt;/service&gt;
+</PRE>
+
+<P class=tl>Open Category.xml in your favorite text editor and change the URL attribute of the location element so that it points to the listener on the UNIX server. For example, if the host name of the UNIX box where listener is running is "productserver," then the URL attribute might be:</P>
+<PRE CLASS="clsCode">url='http://product server/' </PRE>
+
+<P class=tl>Keep in mind that the listener responds to all POST submissions the same way regardless of the path following the host name or IP address. Repeat this step for Inventory.xml. You will need to open Inventory.xml in a text editor and update the URL attribute of the location element. </P></LI>
+
+	<LI><B>Test the component. </B>
+<OL>
+	<LI><B>Execute ORB.</B> Open a new terminal window and type the following in the command line:
+<PRE CLASS="clsCode">osagent</PRE>
+</LI>
+
+	<LI><B>Execute server.</B> Open a new terminal window and type the following in the command line:
+<PRE CLASS="clsCode">$HOME/HBInterop/server</PRE>
+</LI>
+
+	<LI><B>Execute listener.</B> Open a new terminal window and type the following in the command line:
+<PRE CLASS="clsCode">cd $HOME/HBInterop
+vbj Listener</PRE>
+</LI>
+
+	<LI><B>Browse Category.xml.</B> You can verify the configuration by opening Category.xml in Internet Explorer on your Windows server. For example, if the UNIX server's IP address is 192.168.1.1, you can type http://192.168.1.1/Category.xml in your browser. </LI>
+</OL>
+</LI>
+
+	<LI><B>Update the COM+ Initialization string.</B> On the Windows 2000 server, update the COM+ initialization string for the HBProduct component to point to the new UNIX listener. Open the Component Services Explorer by clicking on the <B>Start</B> button and selecting <B>Programs</B>, <B>Administrative Tools</B>, then <B>Component Services</B>. Expand the window so that the components in the HBInterop package are visible. Right click on the <B>HBProduct.Product</B> and select <B>Properties</B>. In the Properties dialog box, select the <B>Activation</B> tab. Then select the <B>Enable Object Construction</B> check box. Add your custom URL string in the <B>Constructor String</B> text box. Below is an example constructor string.
+<PRE CLASS="clsCode">CORBA_ServiceURI=http://UnixListener/,CORBA_TimeOut=60000
+</PRE>
+</LI>
+</OL>
+
+<P>You are finished configuring the Inventory components to run on a UNIX server. When you run the HBRetail site, you will now retrieve the product information from the Oracle database using the CORBA components.</P>
+
+<H2><A NAME="hbinterop_s_detailed"></A>Detailed Windows 2000 Server Setup Instructions</H2>
+
+<P>If you didn't meet the requirements for the simple setup or want to learn how to deploy the Web application by hand, the instructions below will walk you through the steps to create the HBInterop application.</P>
+
+<H3>Create the Database</H3>
+
+<P>The following steps create the SQL Server HBInterop database and populate it with customer data.
+
+<OL>
+	<LI><B>Load the database scripts.</B> Use the Query Analyzer to connect to your database using the "sa" account. Load the database/schema.sql script into the query window and run it by pressing F5. The script will create a database named HBInterop using the model database as a template. <BR><BR></LI>
+
+	<LI><B>Load the customer data into the database.</B> Load the database/schema.sql script into the query window and run it by pressing F5. Close the query window (Ctrl+F4).</LI>
+</OL>
+
+<H3>Register the Components with COM+</H3>
+
+<P>There is one COM+ application to set up that will contain two COM+ components.
+
+<OL>
+	<LI><B>Create the HBInterop application.</B> Open the Component Services Explorer by clicking on the <B>Start</B> button and selecting <B>Programs</B>, <B>Administrative Tools</B>, then <B>Component Services</B>. Create an empty application called <B>HBInterop </B>by expanding the tree on the left window down to <B>My Computer\COM+ Applications</B>. Right-click on <B>COM+ Applications</B> and select <B>Application</B> from the <B>New</B> menu.
+<P class=tl>The new application dialog box should now be on the screen. Click the <B>Empty Application</B> button and name it <B>HBInterop</B>. Leave the Application Identity option set to Interactive User. This means that you must be logged into the application server in order to use these components.</P>
+<P class=atl><B>Note   </B>Running in Server Application mode as the Interactive User may cause problems. If there is no one logged into the console, then the Web pages will fail when trying to create any of those objects. You may want to set the identity to a specific user context.</p>
+<P class=tl>Click the <B>Finish</B> button. Expand the HBInterop/Components icons on the right side of the window. Finally, drag the HBInterop.dll and FMSProduct.dll components from Components/Source/Distribution into the empty components window to register them.</P></LI>
+
+	<LI><B>Customize database connection string (optional).</B> Perform this step if you want to supply a custom database connection string.
+<P class=tl>The HBInterop classes implement <B>IobjectConstruct</B>, which allows an administrator to pass a string to components every time they are created. HBInterop classes use a custom <B>ConnectionString</B> supplied in a constructor over the internal default.</P>
+<P class=tl>Open the Component Services Explorer by clicking on the <B>Start</B> button and selecting <B>Programs</B>, <B>Administrative Tools</B>, then <B>Component Services</B>. Expand the window so that the components in <B>HBInterop</B> package are visible. Right click on HBInterop.Cart and select <B>Properties</B>. Then select the <B>Activation</B> tab from the Properties dialog box. Then select the <B>Enable Object Construction</B> check box. Add your custom connection string in the <B>Constructor String</B> text box. Below is an example constructor string.</P>
+<PRE CLASS="clsCode">ConnectionString=Data Provider=SQLOLEDB;Driver={SQL Server};
+Server=MyComputer;Database=HBINTEROP;Uid=sa;Pwd=
+</PRE>
+
+<P class=tl>You will need to provide a custom database connection in the Cart, Order, Product, and Session components</P></LI>
+
+	<LI><B>Customize URL used to access the UNIX listener (optional).</B> The product class of HBProduct implements <B>IObjectConstruct</B>. HBInterop will check the constructor string for a custom URL and will use it over the internal default. 
+<P class=tl>Open the Component Services Explorer by clicking on the <B>Start</B> button and selecting <B>Programs</B>, <B>Administrative Tools</B>, then <B>Component Services</B>. Expand the window so that the components in the <B>HBInterop</B> package are visible. Right click on HBProduct.Product and select <B>Properties</B>. In the Properties dialog box, select the <B>Activation</B> tab. Then select the <B>Enable Object Construction</B> check box. Add your custom URL string in the <B>Constructor String</B> text box. Below is an example constructor string.</P>
+<PRE CLASS="clsCode">CORBA_ServiceURI=http://UnixListener/,CORBA_TimeOut=60000
+</PRE>
+</LI>
+
+	<LI><B>Test the component and database setup.</B> Double-click on the Test HBInterop Installation.vbs script that is located in the HBInterop folder. This simple VBScript creates an instance of the <B>HBInterop.Session</B> object and uses the <B>Login</B> and <B>Logout</B> methods to verify the component and database implementations. 
+<P class=tl>If the VBS test script was able to login to the HBInterop application, you should see a dialog stating that the session was successfully created.</P></LI>
+</OL>
+
+<H3>Create the Web Applications</H3>
+
+<P>The final steps to create the Web application are listed below.
+
+<OL>
+	<LI><B>Deploy the HBRetail application directory. </B>Now that you have the plumbing and architecture in place for your application, the final addition is the presentation layer. IIS provides several ways to deploy a new Web site or add functionality to an existing Web site. In this case, all you need to do is create a new Virtual Directory for the existing Default Web Site. This operation will tell IIS that there is a new keyword or virtual directory to listen for on the Web server port. Whenever IIS receives a request for any file in that virtual directory, it will map that request to the application directory.
+<P class=tl>Launch the Computer Management Administrator tool by right-clicking on <B>My Computer</B> and selecting <B>Manage</B>. Create a new virtual directory by expanding out the tree to show Services and Applications/Internet Information Services/Default Web Site. Right-click on the <B>Default Web Site</B> and select <B>Virtual Directory</B> from the <B>New</B> menu.</P>
+<P class=tl>A dialog box appears and requests the Virtual Directory Alias. Enter <B>HBRetail</B> and press <B>Next</B>. The dialog prompts you for the path to the directory that contains the Web content. Point it to <B>c:\Program Files\HBInterop\RetailSite</B> and select <B>Next</B>.</P></LI>
+
+	<LI><B>Deploy the HBInterop application directory.</B> Launch the Computer Management Administrator tool by right-clicking on <B>My Computer</B> and selecting <B>Manage</B>. Create a new virtual directory by expanding out the tree to show Services and Applications/Internet Information Services/ Default Web Site. Right-click on the <B>Default Web Site</B> and select <B>Virtual Directory</B> from the <B>New</B> menu.
+<P class=tl>A dialog box appears and asks you for the Virtual Directory Alias. Type <B>HBInterop</B> and click <B>Next</B>. The dialog prompts you for the path to the directory that contains the Web content. Point it to <B>c:\Program Files\HBInterop\InteropSite</B> and press <B>Next</B>.</P></LI>
+
+	<LI><B>Copy the Listener.asp into the HBInterop site.</B> The HBInterop site uses the ASP listener from the SOAP Toolkit for Visual Studio 6.0 to expose the order information to external partner organizations. You need to copy the Listener.asp page that ships with the Toolkit into the HBInterop Web site.<BR><BR></LI>
+
+	<LI><B>Implement the SOAPISAPI DLL.</B> The HBInterop site uses the ISAPI listener from the SOAP Toolkit for Visual Studio 6.0 to expose the product information to external partner organizations. To install the ISAPI listener, follow the steps detailed in the Toolkit<B> </B>documentation using the HBInterop site.</LI>
+</OL>
+
+<H2><A NAME="hbinterop_s_testing"></A>Testing the Setup</H2>
+
+<OL>
+	<LI><B>Test the HBRetail site. </B>Connect to the Web site using Internet Explorer 5.0 or later. You can test the application by logging in as <B>Intetop1 </B>with the password <B>Interop1</B>. To check the functionality of the HBRetail, browse for products, fill your shopping cart, and then submit your order. Most configuration problems stem from having a bad database connection string for your database or from a bad URL for the UNIX server.<BR><BR></LI>
+
+	<LI><B>Test the HBInterop site. </B>Open and run the Visual Basic InteropDemo project that is located in the \Components\Source\InteropDemo\ directory. The HBInterop site can use this to test services that are made available. The HBInterop site exposes the following specific COM object methods:
+<UL type=disc>
+	<LI><B>BrowseCategories.</B> Press the <B>BrowseCategories</B> button on the <B>Product</B> tab. The SOAPISAPI DLL will process a request and a call will be made to the <B>BrowseCategory</B> method on the product object in the HBProduct component.<BR><BR></LI>
+
+	<LI><B>BrowseByCategory.</B> Press the <B>BrowseByCategory</B> button on the <B>Product</B> tab. The SOAPISAPI DLL will process a request and a call will be made to the <B>BrowseByCategory</B> method on product object in the HBProduct component.<BR><BR></LI>
+
+	<LI><B>Save.</B> Press the <B>Save Order</B> button on the <B>Order</B> tab. A request will be processed by the Order.asp page and a call will be made to the <B>Save</B> method on the order object in the HBInterop component.</LI>
+</UL>
+</LI>
+</OL>
+
+<P>Most problems stem from having an incorrect path or URL in SDL or SOD files. If you have problems, you'll want to check the contents of the Product.XML, Product.SOD, and the Order.XML files that are located in the InteropSite directory.</P>
+
+<H2><A NAME="hbinterop_s_uninstalling"></A>Uninstalling HBInterop</H2>
+
+<P>Follow the steps below to remove HBInterop from your Windows 2000 server.
+
+<OL>
+	<LI><B>Drop the database.</B> Use the Query Analyzer to log into the database as the "sa" account. Delete the HBInterop database and associated account using the four lines shown below.
+<PRE CLASS="clsCode"> drop database HBInterop
+ go
+ sp_droplogin "HBInterop_login"
+ go
+</PRE>
+</LI>
+
+	<LI><B>Remove the COM+ applications.</B> Launch the Component Services application from the Administrative Tools program group. Delete the four HBInterop groups. You might need to shut down each group if the groups were recently used.<BR><BR></LI>
+
+	<LI><B>Remove the HBInterop virtual root.</B> Locate the HBInterop virtual root entry under the Default Web Site entry in the Computer Management snap-in. Use the context menu to delete the entry.<BR><BR></LI>
+
+	<LI><B>Remove the HBRetail virtual root.</B> Locate the HBRetail virtual root entry under the Default Web Site entry in the Computer Management snap-in. Use the context menu to delete the entry.<BR><BR></LI>
+
+	<LI><B>Delete the local files. </B>You should now be able to delete the source files installed under C:\Program Files\HBInterop by default. </LI>
+</OL>
+
+<P>Follow the steps below to remove HBInterop from your UNIX server.
+
+<OL>
+	<LI><B>Stop the HBInterop listener.</B> Press Ctrl-C in the terminal window where the <B>HBInterop</B> listener is executing.<BR><BR></LI>
+
+	<LI><B>Stop the HBInterop server.</B> Press Ctrl-C in the terminal window where the <B>HBInterop</B> server is executing.<BR><BR></LI>
+
+	<LI><B>Stop the ORB.</B> Press Ctrl-C in the terminal window where <CODE>osagent</CODE> is executing.<BR><BR></LI>
+
+	<LI><B>Drop the database. </B>Enter the following commands in the command line:
+<PRE CLASS="clsCode">svrmgrl
+connect system/manager
+drop user iop cascade;
+drop tablespace prodinv;
+quit
+</PRE>
+</LI>
+
+	<LI><B>Remove HBInterop local files. </B>Enter the following commands in the command line:
+<PRE CLASS="clsCode">rm $HOME/HBInterop/product/*<B>
+</B>rmdir $HOME/HBInterop/product
+rm $HOME/HBInterop/*
+rmdir $HOME/HBInterop
+</PRE>
+
+<P class=atl><B>Note</B>   If you placed Prodinv.dbf in a directory other than $HOME/HBInterop, you will need to remove this data file as well.</p></LI>
+</OL>
+
+<H2><A NAME="hbinterop_s_about"></A>About the Authors</H2>
+
+<P>Jay Schmelzer is a consultant and partner with <A HREF="http://www.claritycon.com/ "target="_blank">Clarity Consulting, Inc.</A>  <img src="../../images/leave-site.gif" width=17 height=11 alt="" border="0"></P>
+
+<P>Chris Helzerman and Garrison Brinkmann are consultants with Clarity Consulting, Inc. They can be reached at HBInterop@ClarityCon.com.</P>
+
+<!--CONTENT END-->
+
+
+<P>&nbsp;</P>
+        </TD>
+        <TD VALIGN="top" WIDTH="15">&nbsp;</TD>
+    </TR>
+
+
+
+     
+    
+    <TR>
+        <TD VALIGN="top">&nbsp;</TD>
+        <TD VALIGN="top">
+        <FONT FACE="Verdana, Arial, Helvetica"
+        SIZE="1">&#169; 2000 Microsoft
+        Corporation. All rights reserved. Terms of Use.</FONT> 
+            <P></P>
+        </TD>
+        <TD VALIGN="top">&nbsp;</TD>
+    </TR>
+</TABLE>
+</BODY>
+</HTML>

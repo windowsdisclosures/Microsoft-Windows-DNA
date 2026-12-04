@@ -1,0 +1,278 @@
+<HTML>
+<HEAD>
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso-8859-1">
+<META NAME="MS.LOCALE" CONTENT="EN-US">
+<TITLE>Microsoft Windows DNA XML Resource Kit Volume 2: Visual Studio Code Samples</TITLE>
+<LINK REL=STYLESHEET TYPE="text/css" HREF="../../css/ie4.css">
+</HEAD>
+
+<BODY BGCOLOR="#FFFFFF" TEXT="#000000" LEFTMARGIN=0 TOPMARGIN=0>
+
+<TABLE WIDTH="100%" BORDER="0" CELLSPACING="0" CELLPADDING="0" VALIGN="TOP">
+    <TR>
+        <TD VALIGN="top" WIDTH="23">
+		<IMG ALT="" BORDER=0 HEIGHT=1 SRC="../../images/ts.gif" WIDTH=23></TD>
+	<TD>
+			<!--THIRD LEVEL NAVIGATION START-->
+<!--THIRD LEVEL NAVIGATION END-->
+
+<H1>Simple XML Translator</H1>
+<P>&nbsp;</P>
+<!--CONTENT START-->
+
+<p>Aaron Skonnard<br>Developmentor</p>
+<P>
+<a href="Translator.exe"><img src="../../images/icodownl.gif" width=16 height=16 border=0 alt=""></a> 
+<a href="Translator.exe">Download the sample: Translator.exe</a></p><br>
+
+
+<h2>Requirements</h2>
+<P>This sample requires the following software: </P>
+
+<UL>
+<LI>Internet Explorer 5.0</LI>
+<LI>Windows 98, Windows NT 4.0, or Windows 2000</LI>
+<LI>Microsoft Visual C++ 6.0</LI></UL>
+
+<h2>Description</h2>
+<P>This sample will demonstrate the basics of using MSXML to translate an XML document into another XML document that uses a slightly modified vocabulary. This would be useful for systems that need to interoperate but don’t use equivalent XML vocabularies to represent their data.</P>
+<P>The Translator component consists of three methods:</P>
+
+<UL>
+<LI>Translate </LI></UL>
+
+<P>
+<I>Takes in an XML string and returns the resulting translated string.</P>
+</I>
+
+<PRE CLASS="clsCode"><P>Set obj = CreateObject(&quot;Translator.TranslateOrders&quot;)</P>
+<P>MsgBox obj.Translate(xmlOrderString)</P></PRE>
+
+
+<UL>
+<LI>TranslateFileToFile</LI></UL>
+
+
+<I><P>Takes in an XML file and saves the resulting translation to the specified output file.</P>
+
+</I>
+
+<PRE CLASS="clsCode"><P>Set obj = CreateObject(&quot;Translator.TranslateOrders&quot;)</P>
+<P>obj.Translate &quot;c:\xml\orders.xml&quot;, &quot;c:\xml\neworders.xml&quot;</P></PRE>
+
+
+<UL>
+<LI>TranslateFileToObject</LI></UL>
+
+
+<I><P>Takes in an XML file and returns an DOMDocument object reference that contains the resulting translated XML tree.</P>
+</I>
+
+<PRE CLASS="clsCode"><P>Set obj = CreateObject(&quot;Translator.TranslateOrders&quot;)</P>
+<P>set xmlDoc = obj.TranslateFileToObject("c:\xml\orders.xml")</P>
+<P>MsgBox xmlDoc.documentElement.nodeName  ‘ prints &quot;invoice&quot;</P></PRE>
+
+<P>The Translator component uses an internal XSL stylesheet to perform all translations. The stylesheet being used by the sample is contained in an embedded string resource with an ID of IDS_TRANSLATE_XSL (see the project resource file for details). <B>translate.xsl</B> also contains the same stylesheet used by the embedded resource, which may be easier for you to look at. Here is what the stylesheet looks like:</P>
+<PRE CLASS="clsCode">
+<P>&lt;xsl:stylesheet xmlns:xsl="http://www.w3.org/TR/WD-xsl"&gt;</P>
+
+<P>  &lt;xsl:template&gt;</P>
+<P>    &lt;xsl:copy&gt;</P>
+<P>      &lt;xsl:apply-templates select="@*"/&gt;</P>
+<P>      &lt;xsl:apply-templates/&gt;</P>
+<P>    &lt;/xsl:copy&gt;</P>
+<P>  &lt;/xsl:template&gt;</P>
+
+<P>  &lt;xsl:template match="customer"&gt;</P>
+<P>    &lt;purchaser&gt;</P>
+<P>      &lt;xsl:attribute name="name"&gt;</P>
+<P>        &lt;xsl:value-of select="lastname"/&gt;, &lt;xsl:value-of select="firstname"/&gt;</P>
+<P>      &lt;/xsl:attribute&gt;</P>
+<P>      &lt;xsl:attribute name="phone"&gt;</P>
+<P>        &lt;xsl:value-of select="phone"/&gt;</P>
+<P>      &lt;/xsl:attribute&gt;</P>
+<P>    &lt;/purchaser&gt;</P>
+<P>  &lt;/xsl:template&gt;</P>
+
+<P>  &lt;xsl:template match="order"&gt;</P>
+<P>    &lt;entry&gt;</P>
+<P>      &lt;xsl:apply-templates select="@*"/&gt;</P>
+<P>      &lt;xsl:apply-templates /&gt;</P>
+<P>    &lt;/entry&gt;</P>
+<P>  &lt;/xsl:template&gt;</P>
+
+<P>  &lt;xsl:template match="orders"&gt;</P>
+<P>    &lt;invoice&gt;</P>
+<P>      &lt;xsl:apply-templates select="@*"/&gt;</P>
+<P>      &lt;xsl:apply-templates /&gt;</P>
+<P>    &lt;/invoice&gt;</P>
+<P>  &lt;/xsl:template&gt;</P>
+<P>  </P>
+<P>  &lt;xsl:template match="/"&gt;</P>
+<P>     &lt;xsl:apply-templates/&gt;</P>
+<P>  &lt;/xsl:template&gt;</P>
+
+<P>&lt;/xsl:stylesheet&gt;</P></PRE>
+
+<P>The component expects to receive a certain type of XML document containing orders and will translate it into a new XML orders document format. <B>orders.xml</B> contains a sample XML file that can be used:</P><PRE CLASS="clsCode">
+<P>&lt;?xml version="1.0"?&gt;</P>
+<P>&lt;orders&gt;</P>
+<P>   &lt;order id="1" itemcount="3"&gt;</P>
+<P>      &lt;customer id="100"&gt;</P>
+<P>         &lt;lastname&gt;Skonnard&lt;/lastname&gt;</P>
+<P>         &lt;firstname&gt;Aaron&lt;/firstname&gt;</P>
+<P>         &lt;phone&gt;(888)888-8888&lt;/phone&gt;</P>
+<P>      &lt;/customer&gt;</P>
+<P>&#9;  &lt;item id="5000" type="software"&gt;</P>
+<P>&#9;     &lt;manuf&gt;Microsoft&lt;/manuf&gt;</P>
+<P>&#9;     &lt;pname&gt;Microsoft Money 99&lt;/pname&gt;</P>
+<P>&#9;     &lt;price&gt;39.99&lt;/price&gt;</P>
+<P>&#9;     &lt;quant&gt;1&lt;/quant&gt;</P>
+<P>&#9;     &lt;total&gt;39.99&lt;/total&gt;</P>
+<P>&#9;  &lt;/item&gt;</P>
+<P>&#9;  &lt;item id="5010" type="software"&gt;</P>
+<P>&#9;     &lt;manuf&gt;Microsoft&lt;/manuf&gt;</P>
+<P>&#9;     &lt;pname&gt;Internet Explorer 5.0&lt;/pname&gt;</P>
+<P>&#9;     &lt;price&gt;0.00&lt;/price&gt;</P>
+<P>&#9;     &lt;quant&gt;3&lt;/quant&gt;</P>
+<P>&#9;     &lt;total&gt;0.00&lt;/total&gt;</P>
+<P>&#9;  &lt;/item&gt;</P>
+<P>&#9;  &lt;item id="5101" type="book"&gt;</P>
+<P>&#9;     &lt;manuf&gt;Addison Wesley Longman&lt;/manuf&gt;</P>
+<P>&#9;     &lt;pname&gt;Essential WinInet&lt;/pname&gt;</P>
+<P>&#9;     &lt;price&gt;44.95&lt;/price&gt;</P>
+<P>&#9;     &lt;quant&gt;2&lt;/quant&gt;</P>
+<P>&#9;     &lt;total&gt;89.90&lt;/total&gt;</P>
+<P>&#9;  &lt;/item&gt;</P>
+<P>&#9;  &lt;total&gt;129.89&lt;/total&gt;</P>
+<P>   &lt;/order&gt;</P>
+<P>   &lt;order id="2" itemcount="1"&gt;</P>
+<P>      &lt;customer id="101"&gt;</P>
+<P>         &lt;lastname&gt;Seinfield&lt;/lastname&gt;</P>
+<P>         &lt;firstname&gt;Jerry&lt;/firstname&gt;</P>
+<P>         &lt;phone&gt;(999)999-9999&lt;/phone&gt;</P>
+<P>      &lt;/customer&gt;</P>
+<P>&#9;  &lt;item id="5002" type="software"&gt;</P>
+<P>&#9;     &lt;manuf&gt;Microsoft&lt;/manuf&gt;</P>
+<P>&#9;     &lt;pname&gt;Microsoft Golf&lt;/pname&gt;</P>
+<P>&#9;     &lt;price&gt;29.99&lt;/price&gt;</P>
+<P>&#9;     &lt;quant&gt;1&lt;/quant&gt;</P>
+<P>&#9;     &lt;total&gt;29.99&lt;/total&gt;</P>
+<P>&#9;  &lt;/item&gt;</P>
+<P>&#9;  &lt;total&gt;29.99&lt;/total&gt;</P>
+<P>   &lt;/order&gt;</P>
+<P>   &lt;order id="3" itemcount="2"&gt;</P>
+<P>      &lt;customer id="102"&gt;</P>
+<P>         &lt;lastname&gt;Stockton&lt;/lastname&gt;</P>
+<P>         &lt;firstname&gt;John&lt;/firstname&gt;</P>
+<P>         &lt;phone&gt;(777)777-7777&lt;/phone&gt;</P>
+<P>      &lt;/customer&gt;</P>
+<P>&#9;  &lt;item id="5301" type="sports"&gt;</P>
+<P>&#9;     &lt;manuf&gt;Wilson&lt;/manuf&gt;</P>
+<P>&#9;     &lt;pname&gt;Basketball&lt;/pname&gt;</P>
+<P>&#9;     &lt;price&gt;19.99&lt;/price&gt;</P>
+<P>&#9;     &lt;quant&gt;1&lt;/quant&gt;</P>
+<P>&#9;     &lt;total&gt;19.99&lt;/total&gt;</P>
+<P>&#9;  &lt;/item&gt;</P>
+<P>&#9;  &lt;item id="5302" type="sports"&gt;</P>
+<P>&#9;     &lt;manuf&gt;Wilson&lt;/manuf&gt;</P>
+<P>&#9;     &lt;pname&gt;Ping Golf Balls&lt;/pname&gt;</P>
+<P>&#9;     &lt;price&gt;10.00&lt;/price&gt;</P>
+<P>&#9;     &lt;quant&gt;3&lt;/quant&gt;</P>
+<P>&#9;     &lt;total&gt;30.00&lt;/total&gt;</P>
+<P>&#9;  &lt;/item&gt;</P>
+<P>&#9;  &lt;total&gt;49.99&lt;/total&gt;</P>
+<P>   &lt;/order&gt;</P>
+<P>&lt;/orders&gt;</P></PRE>
+
+<P>To see what the translated XML document should look like, see <B>transform.xml</B>:</P>
+<PRE CLASS="clsCode">
+<P>&lt;?xml version="1.0"?&gt;</P>
+<P>&lt;invoice&gt;</P>
+<P>   &lt;entry id="1" itemcount="3"&gt;</P>
+<P>      &lt;purchaser name="Skonnard, Aaron" phone="(888)888-8888"/&gt;</P>
+<P>      &lt;item id="5000" type="software"&gt;</P>
+<P>         &lt;manuf&gt;Microsoft&lt;/manuf&gt;</P>
+<P>         &lt;pname&gt;Microsoft Money 99&lt;/pname&gt;</P>
+<P>         &lt;price&gt;39.99&lt;/price&gt;</P>
+<P>         &lt;quant&gt;1&lt;/quant&gt; </P>
+<P>         &lt;total&gt;39.99&lt;/total&gt;</P>
+<P>      &lt;/item&gt;</P>
+<P>      &lt;item id="5010" type="software"&gt;</P>
+<P>         &lt;manuf&gt;Microsoft&lt;/manuf&gt;</P>
+<P>         &lt;pname&gt;Internet Explorer 5.0&lt;/pname&gt;</P>
+<P>         &lt;price&gt;0.00&lt;/price&gt;</P>
+<P>         &lt;quant&gt;3&lt;/quant&gt;</P>
+<P>         &lt;total&gt;0.00&lt;/total&gt; </P>
+<P>      &lt;/item&gt;</P>
+<P>      &lt;item id="5101" type="book"&gt;</P>
+<P>         &lt;manuf&gt;Addison Wesley Longman&lt;/manuf&gt;</P>
+<P>         &lt;pname&gt;Essential WinInet&lt;/pname&gt; </P>
+<P>         &lt;price&gt;44.95&lt;/price&gt;</P>
+<P>         &lt;quant&gt;2&lt;/quant&gt;</P>
+<P>         &lt;total&gt;89.90&lt;/total&gt;</P>
+<P>      &lt;/item&gt;</P>
+<P>      &lt;total&gt;129.89&lt;/total&gt;</P>
+<P>   &lt;/entry&gt;</P>
+<P>   &lt;entry id="2" itemcount="1"&gt;</P>
+<P>      &lt;purchaser name="Seinfield, Jerry" phone="(999)999-9999"/&gt;</P>
+<P>      &lt;item id="5002" type="software"&gt;</P>
+<P>         &lt;manuf&gt;Microsoft&lt;/manuf&gt;</P>
+<P>         &lt;pname&gt;Microsoft Golf&lt;/pname&gt;</P>
+<P>         &lt;price&gt;29.99&lt;/price&gt;</P>
+<P>         &lt;quant&gt;1&lt;/quant&gt;</P>
+<P>         &lt;total&gt;29.99&lt;/total&gt;</P>
+<P>      &lt;/item&gt;</P>
+<P>      &lt;total&gt;29.99&lt;/total&gt;</P>
+<P>   &lt;/entry&gt;</P>
+<P>   &lt;entry id="3" itemcount="2"&gt;</P>
+<P>      &lt;purchaser name="Stockton, John" phone="(777)777-7777"/&gt;</P>
+<P>      &lt;item id="5301" type="sports"&gt;</P>
+<P>         &lt;manuf&gt;Wilson&lt;/manuf&gt;</P>
+<P>         &lt;pname&gt;Basketball&lt;/pname&gt;</P>
+<P>         &lt;price&gt;19.99&lt;/price&gt;</P>
+<P>         &lt;quant&gt;1&lt;/quant&gt;</P>
+<P>         &lt;total&gt;19.99&lt;/total&gt;</P>
+<P>      &lt;/item&gt;</P>
+<P>      &lt;item id="5302" type="sports"&gt;</P>
+<P>         &lt;manuf&gt;Wilson&lt;/manuf&gt;</P>
+<P>         &lt;pname&gt;Ping Golf Balls&lt;/pname&gt;</P>
+<P>         &lt;price&gt;10.00&lt;/price&gt;</P>
+<P>         &lt;quant&gt;3&lt;/quant&gt;</P>
+<P>         &lt;total&gt;30.00&lt;/total&gt;</P>
+<P>      &lt;/item&gt;</P>
+<P>      &lt;total&gt;49.99&lt;/total&gt;</P>
+<P>   &lt;/entry&gt;</P>
+<P>&lt;/invoice&gt;   </P>
+</PRE>
+
+
+
+
+
+
+<!--CONTENT END-->
+
+
+<P>&nbsp;</P>
+        </TD>
+        <TD VALIGN="top" WIDTH="15">&nbsp;</TD>
+    </TR>
+
+
+
+     
+    
+    <TR>
+        <TD VALIGN="top">&nbsp;</TD>
+        <TD VALIGN="top">
+        <FONT FACE="Verdana, Arial, Helvetica"
+        SIZE="1">&#169; 2000 Microsoft
+        Corporation. All rights reserved. Terms of Use.</FONT> 
+            <P></P>
+        </TD>
+        <TD VALIGN="top">&nbsp;</TD>
+    </TR>
+</TABLE>
+</BODY>
+</HTML>

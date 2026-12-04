@@ -1,0 +1,365 @@
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+<meta name="MS.LOCALE" content="EN-US">
+<title>Microsoft Windows DNA XML Resource Kit Volume 2: XML Patterns in Internet Explorer 5.0 </title>
+<link rel=stylesheet type="text/css" href="../../css/ie4.css">
+</head>
+
+<body bgcolor="#FFFFFF" text="#000000" leftmargin=0 topmargin=0>
+
+<table width="100%" border="0" cellspacing="0" cellpadding="0" valign="TOP">
+    <tr>
+        <td valign="top" width="23">
+		<img alt="" border=0 height="1" width="23" src="../../images/ts.gif" ></td>
+	<td>
+	<p><img src="../../images/mindlogo.gif" width=116 height=26 border=0 alt=""></p>
+<p><img src="../../images/insideknowledge.gif" width=300 height=85 border=0 alt=""></p>
+<h1>XML Patterns in Internet Explorer 5.0 </h1>
+<p>&nbsp;</p>
+<p>Aaron Skonnard<br>
+November 1999</p>
+<p>&nbsp;</p>
+
+
+<p><a href="inside1199.exe"><img src="../../images/icodownl.gif" width=16 height=16 border=0 alt=""> Download the code.</a></p>
+<!--CONTENT START-->
+<p>A few columns ago I briefly 
+      covered the family of X technologies, including XML, XSL, and XLL (or XML 
+      Linking). I covered just enough to help you understand the role of each 
+      technology and how they fit together. If you remember, XML is simply a 
+      textual markup language for describing the structure of your application 
+      data. XML looks a lot like HTML except that it comes with no predefined 
+      tags; you define the tags along with their semantics. Adding this kind of 
+      rich structural metadata to your application data offers tremendous 
+      benefits when transporting the data across the Internet. To use XML 
+      efficiently, you need a standard mechanism for parsing XML data.</p> 
+      <p>Microsoft® Internet Explorer 4.0 
+      introduced two XML parsers: an ActiveX® control and a Java-language 
+      applet. The ActiveX version provides an interface for interacting with the 
+      XML document object model (DOM), while the applet version is implemented 
+      as a data source object (DSO). Because it's a DSO, you can bind the applet 
+      (and any data it contains) to any data consumer, such as an HTML table. 
+      Being able to use someone else's standard XML parser is one of the primary 
+      benefits of using XML in your design; as a developer, you should never 
+      have to implement your own XML parser.</p> 
+      <p>Although at first it may appear 
+      that the XML parsers in Internet Explorer 4.0 do everything that you need 
+      them to do, they have some serious limitations. First, there is no way to 
+      query the XML data store for a given piece of data. To find data that 
+      you're interested in, you have to traverse the entire XML data tree and 
+      manually compare values. Second, these preliminary parsers don't provide 
+      any filtering mechanisms. Again, you would have to manually traverse the 
+      tree to filter the data. As you can imagine, hand-rolling this type of 
+      functionality is cumbersome and inefficient at the application level. Once 
+      you start using XML extensively to solve real business problems, its 
+      limitations become painfully obvious.</p> 
+    <p>The good news is that Internet 
+      Explorer 5.0 provides enhanced XML support that addresses these issues. 
+      Internet Explorer 5.0 integrates the XML parser into the browser and no 
+      longer requires two separate components. The integrated parser has all the 
+      capabilities of the previous ActiveX and Java-language applet versions, 
+      plus more. This in itself greatly simplifies the programming model for XML 
+      developers.</p> 
+	  <p>Even more important to 
+      developers is the new query language support that allows you to query and 
+      filter XML data. There are several working draft documents on XML query 
+      language support available on the W3C site at <a href="http://www.w3.org/" 
+      target="_blank">http://www.w3.org/</a>. <img src="../../images/leave-site.gif" width="17" height="11" alt="Leave CD" border="0"></p> 
+      <p>In Internet Explorer 5.0, this 
+      query language support is expressed through what Microsoft refers to as 
+      XSL patterns. Throughout the remainder of this column, I'll show you how 
+      to build your own powerful XSL patterns that allow you to fully manipulate 
+      your XML data stores.</p> 
+     <h2>New XML Query Language </h2>
+	 <p>Internet Explorer 5.0 introduces the concept of XML data islands. To take advantage 
+      of the Internet Explorer 5.0 XML parser in your Web application, you 
+      simply embed an XML data island in the Web page and script against the 
+      IXMLDOMDocument interface, along with the other XML-related interfaces 
+      that make up the XML library (see <b>Figure 1</b>).</p> 
+<p>  
+<img alt="Figure 1: XML-Related Interfaces" height=333 
+      src="../../images/insidefig119901.gif" 
+      width=360><br>
+  <b>Figure 1: XML-Related Interfaces</b> </p>
+<p>Here's how you can traverse all the child nodes in an XML data island 
+      (assuming that you have an XML data island embedded in the Web page with 
+      ID=xmlData):</p> 
+	<p>  <pre class="clscode"><code>
+ &lt;SCRIPT LANGUAGE=vbscript&gt;
+ sub traverseChildNodes(nodelist)
+     for each node in nodelist
+         ' do something with each node
+         if node.hasChildNodes then
+             traverseChildNodes node.childNodes      
+         end if
+     next
+ end sub
+ 
+ sub window_onload()
+     traverseChildNodes xmlData.childNodes
+ end sub
+ &lt;/SCRIPT&gt;</code></pre></p>
+ 
+     <h2>selectNodes and selectSingleNode</h2> 
+      <p>You can take advantage 
+      of the XSL pattern support in Internet Explorer 5.0 by using two new DOM 
+      methods: selectNodes and selectSingleNode. Both of these methods take a 
+      pattern string as the only input parameter. selectNodes returns a 
+      reference to an IXMLDOMNodeList, while selectSingleNode returns a 
+      reference to an IXMLDOMNode. The only difference between the two methods 
+      is that selectNodes returns all nodes that match the pattern, while 
+      selectSingleNode only returns the first node that matches the pattern.</p> 
+     <p>Here's how you might use 
+      selectNodes to traverse all order items within an XML data island:</p> 
+      <p><pre class="clscode"><code>
+ &lt;SCRIPT LANGUAGE=vbscript&gt;
+ sub traverseAllOrderItems(ordernode)
+     set nodelist = ordernode.selectNodes("//item")
+     for each node in nodelist
+         ' do something with each node
+     next
+ end sub
+ 
+ sub window_onload()
+     traverseAllOrderItems xmlData.documentElement
+ end sub
+ &lt;/SCRIPT&gt;</code></pre></p>
+ <p>The //item string passed to selectNodes is an example of a pattern. 
+      You can call selectNodes or selectSingleNode on any IXMLDOMNode object to 
+      cause the parser to apply the pattern against the given node's context. 
+      (This depends somewhat on the given pattern string as well.) Once you 
+      appreciate the power of patterns, you'll wonder how you ever got by 
+      without these two methods, which give you a pretty big bang for the buck.</p> 
+      <h2>XSL Transformations</h2> 
+	  <p>You can 
+      also take advantage of the new query language by applying patterns to XSL 
+      templates. Patterns can be used to specify both match and select 
+      attributes in XSL. The XSL file in <a 
+      href="insidetextfigs1199.htm#fig2"><b>Figure 
+      2</b></a> uses patterns to specify how a given XSL statement should apply 
+      to the XML document.</p> 
+	  <p>Notice that 
+      the default XSL template specifies a pattern that matches the root of the 
+      XML document (/). Also notice that the for-each loop only applies to items 
+      that are contained within an order item (order/item). As you can see from 
+      <a 
+      href="insidetextfigs1199.htm#fig2"><b>Figure 
+      2</b></a>, patterns give you more precise control over the XSL 
+      transformation process.</p> <p>Now that 
+      I've covered where these patterns can be used, let's dive into the details 
+      of pattern syntax.</p> 
+	  <h2>XSL Patterns</h2> 
+	  <p>XML was 
+      designed for describing the structure of data in a hierarchical format. An 
+      XML file consists of a single root node, which can contain multiple child 
+      nodes. Any node in an XML file can also contain zero or more child nodes. 
+      Hence, XML organizes data in a tree structure (see <b>Figure 3</b>).</p> 
+   <p>   <img alt="Figure 3: The XML Tree Structure" height=278 
+      src="../../images/insidefig119903.gif" 
+      width=400><br>
+	  <b>Figure 3: The XML Tree Structure</b> </p>
+<p>The XSL pattern language provides the syntax for traversing the tree 
+      structure of an XML file. <a 
+      href="insidetextfigs1199.htm#fig4"><b>Figure 
+      4</b></a> contains special characters and operators that are part of the 
+      pattern syntax.</p> 
+	  <p>The XSL pattern 
+      language looks a lot like the syntax used to traverse the file system from 
+      a command shell. If you're at the root of the C drive and you type </p>
+  <p>   <pre class="clscode"><code>
+ cd windows\system32</code></pre></p>
+ <p>the current directory will change to c:\windows\system32. The XSL 
+      pattern language works the same way for describing how to traverse the XML 
+      data tree.</p>
+	  <p>For example, a pattern 
+      of orders/order/item identifies the item elements within order elements 
+      within orders elements. This pattern is interpreted within the current 
+      node's context. A period also identifies the context of the current node. 
+      Therefore, a pattern of ./orders/order/item is equivalent to 
+      orders/order/item.</p> 
+	  <p>Using a forward 
+      slash at the beginning of a pattern causes the pattern matching to begin 
+      from the root node, while using a period-forward slash combination causes 
+      the matching to begin from the current node. The node that calls 
+      selectNodes or selectSingleNode becomes the current node. Whether you use 
+      root or relative patterns, embedded forward slash characters always select 
+      the immediate children of the left-side collection.</p> 
+     <p>If you want to match a pattern 
+      recursively against multiple levels in the hierarchy, you can use a double 
+      forward slash combination in your pattern just like you can use the single 
+      forward slash. Using // at the beginning of the pattern specifies that you 
+      should match against all levels within the tree, while using .// specifies 
+      to match against any level below the current context. Embedding // within 
+      a pattern specifies that the pattern should match against any level below 
+      the left-side collection.</p> 
+	  <p>You can 
+      also use the node wildcard character (*) for matching all elements at a 
+      given context regardless of name. When you combine all of these special 
+      characters and operators in your patterns, you can precisely identify any 
+      node or set of nodes within an XML document. Take a look at <a 
+      href="insidetextfigs1199.htm#fig5"><b>Figure 
+      5</b></a> for some pattern examples.</p> 
+      <p>You can use the @ character to 
+      identify attributes that belong to a given element. For example, to 
+      identify the type attribute on the item element, use the following 
+      pattern:</p> 
+	<p>  <pre class="clscode"><code>
+ //item/@type</code></pre></p>
+ <p>Basically, you can treat attributes just like child nodes of an 
+      element, except you must prefix the name with an @ character.</p> 
+      <h2>Collections</h2> 
+     <p>The basic patterns 
+      discussed here identify collections of elements. For example, the pattern 
+      //item identifies a collection of item elements that may exist anywhere 
+      within the document. Since you may need to identify certain elements 
+      within a collection, the pattern also provides a standard subscript 
+      operator, [ ], for indexing a collection. This subscript operator takes a 
+      zero-based index value that specifies the desired collection element. For 
+      example, the pattern //item/price[0] identifies the first price element 
+      within each item element. Furthermore, a pattern of //item[0]/price[0] 
+      identifies the first price element within the first item element within 
+      the global item collection.</p> 
+	  <p>You 
+      can group operations together in a pattern with parentheses to explicitly 
+      establish precedence. If you use parentheses to define a collection before 
+      applying the subscript operator, you get slightly different results. For 
+      example, the pattern (//item/price)[0] identifies the first price element 
+      within the entire set of price elements within item elements. You can use 
+      parentheses this way to resolve ambiguity that exists anywhere in your 
+      pattern.</p>
+	  <p>The pattern syntax also 
+      provides methods for identifying certain collections that live within a 
+      given context (see <a 
+      href="insidetextfigs1199.htm#fig6"><b>Figure 
+      6</b></a> ). For example, to identify all nonattribute nodes within all 
+      items, use the node method like this:</p> 
+
+<p><pre class="clscode"><code>
+ //item/node()</code></pre></p>
+ <p>Taking it further, the following string illustrates how to use the 
+      element method to identify the first item element within the collection of 
+      items for the first order in the document:</p> 
+<p><pre class="clscode"><code>
+ (//order[0]/element("item"))[0] </code></pre></p>
+ <p>Everything I've shown you up to 
+      this point allows you to efficiently query for elements within a data tree 
+      based on their hierarchical relationship to one another. In other words, 
+      the patterns above exploited the structure of the tree to identify the 
+      matching collection of elements. What I still haven't shown you is how to 
+      filter the data tree using pattern operators and information methods.</p> 
+     <h2>Pattern Filters</h2> 
+	 <p>Patterns may 
+      also contain expressions that specify how to filter the items within a 
+      collection. Simply use the collection subscript operator to contain the 
+      filter expression. Instead of containing a numeric index value, the 
+      subscript operator contains a filter expression that can use any of the 
+      operators or information methods described in <a 
+      href="insidetextfigs1199.htm#fig7"><b>Figure 
+      7</b></a> and <a 
+      href="insidetextfigs1199.htm#fig8"><b>Figure 
+      8</b></a>.</p>
+	  <p>The information methods 
+      allow you to retrieve values from elements and use those values in the 
+      filter expression. The date and value methods allow you to retrieve 
+      typecast values for use in comparison expressions. The nodeName, nodeType, 
+      and text methods provide access to the data that makes up the XML node. 
+      Finally, to get the index of the node or to determine if it's the last 
+      node in the collection, use the index and end methods, respectively.</p> 
+      <p>There are many operators that you 
+      can use when you create filter expressions, as shown in <a 
+      href="insidetextfigs1199.htm#fig8"><b>Figure 
+      8</b></a>. These operators allow you to create standard comparison 
+      expressions, logical and/or/not expressions, and any/all set 
+      expressions.</p>
+	  <p>The operator names all 
+      begin and end with a $ character and use abbreviations that are easy to 
+      remember. Several of the operators also have a shortcut symbol that can be 
+      used instead of the actual operator name. Most of these symbols were 
+      borrowed from the C/C++ language, except for the equality operator, which 
+      acts more like its Visual Basic counterpart. For example, the following 
+      two patterns are equivalent:</p> 
+	<p>  <pre class="clscode"><code>
+     //item[index() &gt;= 3] 
+ 
+     //item[index() $ge$ 3]</code></pre></p>
+	 <p>The previous statements also 
+      illustrate how filters are applied to a given collection. All elements 
+      that match the filter remain in the resulting collection while all 
+      elements that don't match are removed. You can apply filters at any level 
+      in the pattern and you can have more than one in the pattern. For example, 
+      here's a more complex filter expression:</p> 
+<p><pre class="clscode"><code>
+(orders//order[customer/lastname $ieq$ "Skonnard" &amp;&amp; @itemcount &gt; 1]/
+item[price &gt; 20])[index() &lt; 10]</code></pre></p>
+<p>This complex pattern identifies the first 10 items from the entire 
+      collection of items that have a price greater than 20 dollars and are 
+      within an order where the customer's last name is Skonnard and there is 
+      more than one item in the order. As you can see from this example, the 
+      pattern syntax is flexible enough to define very precise queries.</p> 
+      <p>To help you get started learning 
+      the pattern syntax, I've provided a simple DHTML page (see <a 
+      href="insidetextfigs1199.htm#fig9"><b>Figure 
+      9</b></a>) that allows you to load an XML file, enter a pattern, and call 
+      selectNodes or selectSingleNode. The nodes that match the pattern are 
+      displayed in the output area on the right (see <b>Figures 10</b>, 
+      <b>11</b>, and <b>12</b>). The best way to get familiar with patterns is 
+      to start building queries and analyzing the results. You can download the 
+      demo code from the link at the top of this 
+  article.</p>
+  <p><img alt="Figure 10: A Complex Filter Expression" 
+      height=353 
+      src="../../images/insidefig119910.gif" 
+      width=420><br>
+	  <b>Figure 10: A Complex Filter Expression</b></p> 
+  <p>&nbsp;</p>
+  <p><img alt="Figure 11: A Simple Filter Expression" 
+      height=312 
+      src="../../images/insidefig119911.gif" 
+      width=420><br>
+	  <b>Figure 11: A Simple Filter Expression</b> </p>
+	  <p>&nbsp;</p>
+  <p><img alt="Figure 12: Yet Another Filter Expression" 
+      height=264 
+      src="../../images/insidefig119912.gif" 
+      width=420><br>
+	  <b>Figure 12: Yet Another Filter Expression</b> </p>
+  
+ <h2>Conclusion</h2> 
+      <p>Internet Explorer is 
+      one of the first browsers to offer advanced XML support. While the XML 
+      parsers in Internet Explorer 4.0 had many features, they lacked basic 
+      query and filter capabilities. Internet Explorer 5.0 now adds this 
+      functionality by including support for XSL patterns. To fully take 
+      advantage of this new functionality, you must become familiar with XSL 
+      pattern language syntax and how it's used to perform advanced querying and 
+      filtering operations.</p>
+	  <p>&nbsp;</p>
+	  
+      <i>From the November 1999 issue of Microsoft Internet Developer.</i>
+
+<!--CONTENT END-->
+
+
+<p>&nbsp;</p>
+        </td>
+        <td valign="top" width="15">&nbsp;</td>
+    </tr>
+
+
+
+     
+    
+    <tr>
+        <td valign="top">&nbsp;</td>
+        <td valign="top">
+        <font face="Verdana, Arial, Helvetica"
+        size="1">&#169; 2000 Microsoft
+        Corporation. All rights reserved. Terms of Use.</font> 
+            <p></p>
+        </td>
+        <td valign="top">&nbsp;</td>
+    </tr>
+</table>
+</body>
+</html>

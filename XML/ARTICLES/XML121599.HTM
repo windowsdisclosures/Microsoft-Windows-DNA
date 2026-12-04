@@ -1,0 +1,329 @@
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+<meta name="MS.LOCALE" content="EN-US">
+<title>Microsoft Windows DNA XML Resource Kit Volume 2: What's New in XML for Microsoft Windows 2000</title>
+<link rel=stylesheet type="text/css" href="../../css/ie4.css">
+</head>
+
+<body bgcolor="#FFFFFF" text="#000000" leftmargin=0 topmargin=0>
+
+<table width="100%" border="0" cellspacing="0" cellpadding="0" valign="TOP">
+    <tr>
+        <td valign="top" width="23">
+		<img alt="" border=0 height="1" width="23" src="../../images/ts.gif" ></td>
+	<td>
+<h1>What's New in XML for Microsoft Windows 2000</h1>
+<p>&nbsp;</p>
+<!--CONTENT START-->
+<p>Charlie Heinemann <br>Microsoft Corporation<br>
+Updated January 10, 2000</p>
+<p>&nbsp;</p>
+<p><i>The following article originally appeared in the MSDN Online Voices <a 
+href="http://msdn.microsoft.com/voices/xml.asp" target="_blank">"Extreme XML"</a> <img src="../../images/leave-site.gif" width="17" height="11" alt="Leave CD" border="0">
+column.</i></p>
+<p>The Microsoft XML parser (MSXML.DLL) that ships with Microsoft® Windows® 2000 
+is essentially a service pack release. It contains a minor amount of new 
+features and a good deal of bug fixes. This version of MSXML.DLL is also 
+available in the Web release of Internet Explorer 5.01, and so it also works on 
+Windows NT 4.0. The most outstanding difference between this version of the 
+parser and its predecessor, however, is the substantial improvement made in the 
+areas of reliability and scaling. The new version of the parser is better 
+equipped for the server, with improved performance under stress and improved 
+scaling in multiprocessor scenarios.</p>
+
+
+<p>This article outlines the new features of the parser and describes changes in 
+behavior that affect its functionality. For more detailed information about the 
+new features, see the XML reference documentation at the <a 
+href="http://msdn.microsoft.com/xml/default.asp" target="_blank">XML Developer Center</a> <img src="../../images/leave-site.gif" width="17" height="11" alt="Leave CD" border="0">. </p>
+<h2>New Features of the Microsoft XML Parser</h2>
+<p>The following new features of the Microsoft XML parser are described in 
+detail:</p>
+<p><ul>
+  <li>Data type support on attributes 
+  <li>Elements as type "id" 
+  <li>Data types as element names 
+  <li>Instantiation of COM objects in XSL script blocks </li></ul></p>
+<h3>Data Type Support on Attributes</h3>
+<p>The data type support provided with the Internet Explorer 5 version of the 
+Microsoft XML parser has been expanded to include simple data type support (such 
+as "int", "float", and "date") on attributes. For the full list of supported 
+simple data types, see the XML-Data Schemas reference documentation. </p>
+<p>Expanded&nbsp;data type support within the parser makes it possible to have 
+attribute-centric data that can still be assigned a data type. The data type can 
+be declared on an attribute node through schema just as it is declared on an 
+element node. Use the <b>dt:type</b> attribute on the <b>AttributeType</b> 
+element:</p><p><pre class=clscode>&lt;AttributeType name="y" dt:type="int"/&gt;
+&lt;ElementType name="x"&gt;
+&nbsp;&nbsp;&nbsp; &lt;attribute type="y"/&gt;
+&lt;/ElementType&gt;</pre></p>
+<h3>Elements as Type "id"</h3>
+<p>An element can now be of type "id" as shown in&nbsp; the following code:</p><p><pre class=clscode>&lt;foo xmlns:dt="urn:schemas-microsoft-com:datatypes"&gt;
+&nbsp; &lt;bar dt:dt="id"&gt;fooid&lt;/bar&gt;
+&lt;/foo&gt;</pre></p>
+<p>The <b>bar</b> element has a type of "id", meaning that the text value of the 
+<b>bar</b> element can be used to reference the <b>foo</b> element. In addition 
+to assigning the "id" type to the element on the instance, a schema can also be 
+used to assign the type "id" to the element.</p>
+<p>Once an element has a type of "id", the parent of that element can be 
+referenced by the value of the <b>id </b>element. For example, if you were to 
+pass the string "fooid" to the <b>nodeFromID</b> method, that method would 
+return the <b>foo </b>element.</p>
+
+<p><pre class=clscode>xmldoc.nodeFromID("fooid")</pre></p>
+<h3>Data Types as Element Names</h3>
+<p>Currently, data types can be declared on the instance using the <b>dt:dt</b> 
+attribute or in the schema using the <b>dt:type</b> attribute or <b>datatype</b> 
+element. For the Windows 2000 release of the Microsoft XML parser, elements can 
+also be assigned types through their names.</p>
+<p>The following XML element is of type integer,&nbsp; because its name is of 
+the "urn:schemas-microsoft-com:datatypes" namespace, and it has a local name 
+that is a valid data type, "int":</p>
+
+<p><pre class=clscode>&lt;dt:int&gt;8&lt;/dt:int&gt;</pre></p>
+<p>This new way of assigning types to elements gives you a shorthand method of 
+creating typed elements.</p>
+<h3>Instantiation of COM Objects in XSL Script Blocks</h3>
+<p>In the version of the Microsoft XML parser that shipped with Internet 
+Explorer 5, the instantiation of COM objects within xsl:script blocks was not 
+allowed for security reasons. For the Windows 2000 release of the Microsoft XML 
+parser, this situation has been fixed, and COM objects can now be instantiated 
+safely within xsl:script blocks. </p>
+<h2>Changes in Behavior of the Microsoft XML Parser</h2>
+<p>A few changes in behavior were introduced with the Windows 2000 version of 
+the Microsoft XML parser. These changes are the result of both bug fixes and 
+customer feedback. The following table lists bug fixes that could result in 
+unanticipated changes in behavior.</p>
+<h3>Bug Fixes</h3>
+<table border=0 cellpadding=2 cellspacing=2 class=clsref width=589>
+
+  <tr bgcolor=#a6caf0>
+    <th valign=top width=105><b>Functional area</b> </th>
+    <th valign=top width=168><b>Bug description</b> </th>
+    <th valign=top width=316><b>Comments</b> </th></tr>
+  <tr>
+    <td bgcolor=#eeeeee valign=top width=105>XSL Patterns </td>
+    <td bgcolor=#eeeeee valign=top width=168>A query with // returns 
+      duplicates when elements are defined by an entity. </td>
+    <td bgcolor=#eeeeee valign=top width=316>XSL pattern navigation into the 
+      content of a DocumentType node is now disallowed. </td></tr>
+  <tr>
+    <td bgcolor=#eeeeee valign=top width=105>Data Types </td>
+    <td bgcolor=#eeeeee valign=top width=168>Element retains data type even 
+      after data type declaration (i.e., "dt:dt='int'") is removed. </td>
+    <td bgcolor=#eeeeee valign=top width=316>An element no longer retains its 
+      data type when data type declaration is removed. </td></tr>
+  <tr>
+    <td bgcolor=#eeeeee valign=top width=105>Namespaces </td>
+    <td bgcolor=#eeeeee valign=top width=168>Reserved namespaces are allowed 
+      to qualify elements. </td>
+    <td bgcolor=#eeeeee valign=top width=316>The prefix "xml" in any 
+      combination of uppercase or lowercase letters cannot be set by the user. 
+      It is a reserved namespace prefix. </td></tr>
+  <tr>
+    <td bgcolor=#eeeeee valign=top width=105>Namespaces </td>
+    <td bgcolor=#eeeeee valign=top width=168>Namespace declarations on empty 
+      elements are not being persisted. </td>
+    <td bgcolor=#eeeeee valign=top width=316>Namespace declarations on empty 
+      elements are now persisted. </td></tr>
+  <tr>
+    <td bgcolor=#eeeeee valign=top width=105>Data Types </td>
+    <td bgcolor=#eeeeee valign=top width=168>Data type validation is occurring 
+      prior to XSL transformations. This causes XSL elements such as the 
+      following to error: <pre class=clscode>&lt;price dt:dt="number"&gt;
+&lt;xsl:value-of select="price"/&gt;
+&lt;/price&gt;</pre></td>
+    <td bgcolor=#eeeeee valign=top width=316>The Microsoft XML parser no 
+      longer validates the data type before XSL is able to do the 
+      transformation. </td></tr>
+  <tr>
+    <td bgcolor=#eeeeee valign=top width=105>XML Data Source Object </td>
+    <td bgcolor=#eeeeee valign=top width=168>The <b>oncellchange</b> event 
+      fires twice. </td>
+    <td bgcolor=#eeeeee valign=top width=316>The <b>oncellchange</b> event now 
+      fires only once per instance of change in the data. </td></tr>
+  <tr>
+    <td bgcolor=#eeeeee valign=top width=105>Object Model </td>
+    <td bgcolor=#eeeeee valign=top width=168>Getting the 
+      <b>previousSibling</b> property of the first child of an element returns 
+      the last attribute in the <b>attributes</b> collection on the parent 
+      element (if the <b>attribute</b> collection is not empty). </td>
+    <td bgcolor=#eeeeee valign=top width=316>The <b>previousSibling</b> 
+      property of the first child of an element now returns null (regardless of 
+      whether the <b>attributes</b> collection on the parent element is empty). 
+    </td></tr>
+  <tr>
+    <td bgcolor=#eeeeee valign=top width=105>Object Model </td>
+    <td bgcolor=#eeeeee valign=top width=168>A cloned document retained the ID 
+      mappings of the original document (i.e., ID navigation returned you to the 
+      original document). </td>
+    <td bgcolor=#eeeeee valign=top width=316>The IDs in a cloned document are 
+      mapped to nodes within that cloned document, not to the nodes in the 
+      original document. </td></tr>
+  <tr>
+    <td bgcolor=#eeeeee valign=top width=105>Object Model </td>
+    <td bgcolor=#eeeeee valign=top width=168>Cloned documents do not contain a 
+      clone of the original document's inner subset. </td>
+    <td bgcolor=#eeeeee valign=top width=316>Cloned documents now contain a 
+      clone of the original document's inner subset (provided one exists). 
+</td></tr>
+  <tr>
+    <td bgcolor=#eeeeee valign=top width=105>XML DSO </td>
+    <td bgcolor=#eeeeee valign=top width=168>Replacing the root element by 
+      setting the <b>documentElement</b> property does not cause the shape of 
+      the recordset to be rebuilt. </td>
+    <td bgcolor=#eeeeee valign=top width=316>Replacing the root element by 
+      setting the <b>documentElement</b> property now causes the shape of the 
+      recordset to be rebuilt. </td></tr>
+  <tr>
+    <td bgcolor=#eeeeee valign=top width=105>Validation </td>
+    <td bgcolor=#eeeeee valign=top width=168>Invalid XML is allowed to exist 
+      in a DTD (as value of an entity). </td>
+    <td bgcolor=#eeeeee valign=top width=316>Invalid XML is no longer allowed 
+      to exist in a DTD (once the entity is resolved). </td></tr>
+  <tr>
+    <td bgcolor=#eeeeee valign=top width=105>Object Model </td>
+    <td bgcolor=#eeeeee valign=top width=168>No error messages in Visual 
+      Basic®. </td>
+    <td bgcolor=#eeeeee valign=top width=316>Error messages are now available 
+      in Visual Basic. </td></tr>
+  <tr>
+    <td bgcolor=#eeeeee valign=top width=105>Object Model </td>
+    <td bgcolor=#eeeeee valign=top width=168>Setting the 
+      <b>nodeTypedValue</b><b> </b>property of an element of type boolean 
+      results in invalid XML after persisting. </td>
+    <td bgcolor=#eeeeee valign=top width=316>The value "1" is now persisted 
+      when the boolean value is set to true rather than "-1". The value "-1" is 
+      not a valid value for nodes of type boolean. </td></tr>
+  <tr>
+    <td bgcolor=#eeeeee valign=top width=105>IE4 Object Model </td>
+    <td bgcolor=#eeeeee valign=top width=168>Attribute value incompatible with 
+      Internet Explorer 4.0. </td>
+    <td bgcolor=#eeeeee valign=top width=316>\t and new lines are now 
+      converted into '&nbsp;' (space) in attribute values. This is compatible 
+      with the Internet Explorer 4.0 implementation. </td></tr>
+  <tr>
+    <td bgcolor=#eeeeee valign=top width=105>Parser </td>
+    <td bgcolor=#eeeeee valign=top width=168>The Microsoft XML 2.0 parser does 
+      not support the encoding "us-ascii". </td>
+    <td bgcolor=#eeeeee valign=top width=316>The Microsoft XML parser now 
+      supports "us-ascii". </td></tr>
+  <tr>
+    <td bgcolor=#eeeeee valign=top width=105>Object Model </td>
+    <td bgcolor=#eeeeee valign=top width=168>Not normalizing new lines is a 
+      big problem for HTML-based XML applications. </td>
+    <td bgcolor=#eeeeee valign=top width=316>Now a carriage return and a new 
+      line are converted to a new line. </td></tr>
+  <tr>
+    <td bgcolor=#eeeeee valign=top width=105>Object Model </td>
+    <td bgcolor=#eeeeee valign=top width=168>Loading an XML document using the 
+      <b>loadXML</b> method forces <b>resolveExternals</b> to False. </td>
+    <td bgcolor=#eeeeee valign=top width=316>If there is no security context 
+      (such as in C, C++, or an HTML behavior), the <b>resolveExternals</b> 
+      property is False. If there is a security context (as in an HTML page), it 
+      should be set to True. </td></tr>
+  <tr>
+    <td bgcolor=#eeeeee valign=top width=105>Object Model </td>
+    <td bgcolor=#eeeeee valign=top width=168>The <b>loadXML</b> method returns 
+      S_FALSE if the <i>isSuccessful</i> parameter is NULL. </td>
+    <td bgcolor=#eeeeee valign=top width=316>The Microsoft XML parser returns 
+      only S_FALSE for parse failures. </td></tr>
+  <tr>
+    <td bgcolor=#eeeeee valign=top width=105>Parser </td>
+    <td bgcolor=#eeeeee valign=top width=168>The Microsoft XML 2.0 parser is 
+      unable to handle parameter entities used in element declarations such as 
+      the following: <pre class=clscode>&lt;!ELEMENT document (%inline;)&gt;</pre></td>
+    <td bgcolor=#eeeeee valign=top width=316>Now the parser parses parameter 
+      entities correctly when in element declarations: <pre class=clscode>&nbsp;&lt;!ELEMENT document (%inline;)&gt;</pre></td></tr>
+  <tr>
+    <td bgcolor=#eeeeee valign=top width=105>Data Types </td>
+    <td bgcolor=#eeeeee valign=top width=168>The bin.base64 implementation is 
+      incorrect. The Microsoft XML 2.0 parser recognizes "*" instead of "/" in 
+      the character set. </td>
+    <td bgcolor=#eeeeee valign=top width=316>The base64 character set is: 
+      <br>'ABCDEFGHIJKLMNOPQRSTUVWXYZ 
+      <br>abcdefghijklmnopqrstuvwxyz0123456789+/'. The Microsoft XML parser now 
+      recognizes this correctly. </td></tr>
+  <tr>
+    <td bgcolor=#eeeeee valign=top width=105>XSL </td>
+    <td bgcolor=#eeeeee valign=top width=168>Script in XSL can alter the DOM 
+      in Internet Explorer but not from other containers. </td>
+    <td bgcolor=#eeeeee valign=top width=316>The Microsoft XML parser is now 
+      restricted from altering the DOM regardless of the container. </td></tr>
+  <tr>
+    <td bgcolor=#eeeeee valign=top width=105>XML DSO </td>
+    <td bgcolor=#eeeeee valign=top width=168>The $Text field and the node's 
+      text value that is mapped to that field have different values. </td>
+    <td bgcolor=#eeeeee valign=top width=316>The $Text field and the node 
+      value fields are now both normalized. </td></tr>
+  <tr>
+    <td bgcolor=#eeeeee valign=top width=105>XSL </td>
+    <td bgcolor=#eeeeee valign=top width=168>XSL exposes "dt" attributes for 
+      data types defined in a schema. </td>
+    <td bgcolor=#eeeeee valign=top width=316>The <b>dt:dt</b> attribute is no 
+      longer exposed in the DOM tree when data types are defined through a 
+      schema. </td></tr>
+  <tr>
+    <td bgcolor=#eeeeee valign=top width=105>Parser </td>
+    <td bgcolor=#eeeeee valign=top width=168>IDs under entity declarations are 
+      registered. </td>
+    <td bgcolor=#eeeeee valign=top width=316>The Microsoft XML parser no 
+      longer registers IDs under entity declarations. </td></tr></table>
+<h3>Other Changes in Behavior</h3>
+<p>The following changes are based on customer feedback and could cause your 
+applications to change behavior:</p>
+<p><ul>
+  <li>Microsoft URNs are no longer case-sensitive. 
+  <li>If you call <b>id()</b> twice, referring to the same node, the second 
+  reference will be honored. 
+  <li>When accessing the <b>namespaceURI</b> property of an <b>xmlns:foo</b> and 
+  <b>xml:space</b> attribute, you will get 
+  "http://www.w3.org/XML/1998/namespace" and "" respectively. This change is now 
+  a bug and represents a break from the proper behavior in the Microsoft XML 
+  parser shipping with Internet Explorer 5. This will be corrected in a future 
+  release. </li></ul></p>
+<h3>Stress and Performance Gains</h3>
+<p>A contention problem at the automation level has been addressed that now 
+makes the parser scale positively when used in an Active Server Pages (ASP) 
+file. This means that on multi-processor computers, the throughput of your .asp 
+files using XML will increase dramatically.&nbsp; The following graph 
+illustrates these gains where the <i>x</i>-axis is the number of processors and 
+the <i>y</i>-axis is the number of ASP requests per second:</p><p><br><img 
+alt=graph border=0 height=240 
+src="../../images/xml1299-1a.gif" width=437> 
+</p>
+<p>This was measured using a simple XML.ASP page that did some DOM tree 
+operations.</p>
+<p>In addition, a number of stress bugs have been fixed that greatly improve the 
+parser's reliability under stress. The parser is now substantially more stable 
+under stress, the proof of which can be seen in the deployment of the parser by 
+Microsoft.com on some of its most heavily used sites.</p><!-- ARTICLE FOOTER START -->
+<p><i><b>Charlie Heinemann</b> is a program manager for Microsoft's XML team. 
+Coming from Texas, he knows how to think big. </i></p>
+
+<!--CONTENT END-->
+
+
+<p>&nbsp;</p>
+        </td>
+        <td valign="top" width="15">&nbsp;</td>
+    </tr>
+
+
+
+     
+    
+    <tr>
+        <td valign="top">&nbsp;</td>
+        <td valign="top">
+        <font face="Verdana, Arial, Helvetica"
+        size="1">&#169; 2000 Microsoft
+        Corporation. All rights reserved. Terms of Use.</font> 
+            <p></p>
+        </td>
+        <td valign="top">&nbsp;</td>
+    </tr>
+</table>
+</body>
+</html>

@@ -1,0 +1,278 @@
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+<meta name="MS.LOCALE" content="EN-US">
+<title>Microsoft Windows DNA XML Resource Kit Volume 2: Using XSL to Sort and Filter Your Data</title>
+<link rel=stylesheet type="text/css" href="../../css/ie4.css">
+</head>
+
+<body bgcolor="#FFFFFF" text="#000000" leftmargin=0 topmargin=0>
+
+<table width="100%" border="0" cellspacing="0" cellpadding="0" valign="TOP">
+    <tr>
+        <td valign="top" width="23">
+		<img alt="" border=0 height="1" width="23" src="../../images/ts.gif" ></td>
+	<td>
+<h1>Using XSL to Sort and Filter Your Data</h1>
+<p>&nbsp;</p>
+<!--CONTENT START-->
+
+<p>Charlie Heinemann <br>Program Manager, XML <br>Microsoft Corporation<br>Updated March 18, 1999</p>
+<p>&nbsp;</p>
+<p><i>The following article was originally published in the Site Builder Network 
+Magazine "<a href="http://msdn.microsoft.com/voices/xml.asp" target="_blank">Extreme XML</a> <img src="../../images/leave-site.gif" width="17" height="11" alt="Leave CD" border="0">" 
+column (now MSDN Online Voices <a 
+href="http://msdn.microsoft.com/voices/xml.asp" target="_blank">Extreme XML</a> <img src="../../images/leave-site.gif" width="17" height="11" alt="Leave CD" border="0">).</i></p>
+<p><a href="xmlfeb99.exe"><img 
+alt=download border=0 height=16 
+src="../../images/icodownl.gif" 
+width=16> Download the source code for this article (33.4K)</a>.</p>
+<p>In past articles, I've described ways to use Extensible Stylesheet Language 
+(XSL) to transform XML into HTML for display. There are, however, other fine 
+uses for XSL. It can be used to transform your current XML into new XML. Let's 
+say, for instance, your XML exists in the following format: </p>
+<p><pre class=clscode>&lt;patient&gt;
+  &lt;name&gt;Joe Biggs&lt;/name&gt;
+  &lt;patientID&gt;10092&lt;/patientID&gt;
+&lt;/patient&gt; </pre></p>
+<p>However, an application that uses the data expects it in another format: </p><p><pre class=clscode>&lt;patient name="Joe Biggs" patientID="10092"/&gt;
+</pre></p>
+<p>XSL can be used to transform the former into the latter, making the XML 
+friendly to the application that loads it. </p>
+<p>In addition to the above scenario, XSL can be used to sort and filter data. 
+In the remainder of this article, I will show you how to use the sorting and 
+filtering capabilities of XSL in conjunction with the XML Data Source Object 
+(XML DSO) to create a basic data entry Web application. </p>
+<h2>Transforming XML into XML</h2>
+<p>The basic data entry Web application that I will describe and which is 
+contained in the zip file accompanying this article processes the following data 
+set: </p><p><pre class=clscode>&lt;patients&gt;
+  &lt;patient patientID="10029"&gt;
+    &lt;name&gt;Harland, Calvin&lt;/name&gt;
+    &lt;address&gt;
+      &lt;street&gt;18891 SE 90th&lt;/street&gt;
+      &lt;apt&gt;J253&lt;/apt&gt;
+      &lt;city&gt;Redmond&lt;/city&gt;
+      &lt;state&gt;WA&lt;/state&gt;
+      &lt;zip&gt;98052&lt;/zip&gt;
+    &lt;/address&gt;
+    &lt;birthdate&gt;06/30/70&lt;/birthdate&gt;
+  &lt;/patient&gt;
+  &lt;patient patientID="10030"&gt;
+    &lt;name&gt;Grabel, Betty&lt;/name&gt;
+    &lt;address&gt;
+      &lt;street&gt;1222 NE 100th&lt;/street&gt;
+      &lt;apt&gt;&lt;/apt&gt;
+      &lt;city&gt;Bellevue&lt;/city&gt;
+      &lt;state&gt;WA&lt;/state&gt;
+      &lt;zip&gt;98053&lt;/zip&gt;
+    &lt;/address&gt;
+    &lt;birthdate&gt;01/09/43&lt;/birthdate&gt;
+  &lt;/patient&gt;
+  &lt;patient patientID="10540"&gt;
+    &lt;name&gt;Tucker, Rocky&lt;/name&gt;
+    &lt;address&gt;
+      &lt;street&gt;1313 Elaine&lt;/street&gt;
+      &lt;apt&gt;&lt;/apt&gt;
+      &lt;city&gt;Renton&lt;/city&gt;
+      &lt;state&gt;WA&lt;/state&gt;
+      &lt;zip&gt;98048&lt;/zip&gt;
+    &lt;/address&gt;
+    &lt;birthdate&gt;07/26/67&lt;/birthdate&gt;
+  &lt;/patient&gt;
+&lt;/patients&gt;
+</pre></p>
+<p>Now we can display the XML in the order that it exists -- an order based, I 
+assume, on patient ID. However, what if the person doing the data entry needed 
+to look the patient up by name? Then the best way to order the data set would be 
+alphabetically. To reorder the data set, we can simply apply an XSL style sheet 
+that sorts the "patient" elements in ascending order according to name. </p>
+<p>The key to such a style sheet is the "order-by" attribute, as used in the 
+following XSL element: </p><p><pre class=clscode>&lt;xsl:for-each order-by="+ name" select="patient"
+  xmlns:xsl="http://www.w3.org/TR/WD-xsl"&gt;
+</pre></p>
+<p>This element says: For the "patient" children of the root node, process those 
+children in ascending order according to the value of the "name" element within 
+each "patient" element. </p>
+<p>Within that "xsl:for-each" element are the directives on how to process each 
+"patient" element. These directives serve to generate the same XML that exists 
+in the original "patient" element. The full style sheet is then as follows: </p><p><pre class=clscode>&lt;patients&gt;
+  &lt;xsl:for-each order-by="+ name" select="patient"
+xmlns:xsl="http://www.w3.org/TR/WD-xsl"&gt;
+    &lt;patient&gt;
+      &lt;xsl:attribute name="patientID"&gt;
+        &lt;xsl:value-of select="@patientID"/&gt;&lt;/xsl:attribute&gt;
+      &lt;name&gt;&lt;xsl:value-of select="name"/&gt;&lt;/name&gt;
+      &lt;address&gt;
+        &lt;street&gt;&lt;xsl:value-of select="address/street"/&gt;&lt;/street&gt;
+        &lt;apt&gt;&lt;xsl:value-of select="address/apt"/&gt;&lt;/apt&gt;
+        &lt;city&gt;&lt;xsl:value-of select="address/city"/&gt;&lt;/city&gt;
+        &lt;state&gt;&lt;xsl:value-of select="address/state"/&gt;&lt;/state&gt;
+        &lt;zip&gt;&lt;xsl:value-of select="address/zip"/&gt;&lt;/zip&gt;
+      &lt;/address&gt;
+      &lt;birthdate&gt;&lt;xsl:value-of select="birthdate"/&gt;&lt;/birthdate&gt;
+    &lt;/patient&gt;
+  &lt;/xsl:for-each&gt;
+&lt;/patients&gt;
+</pre></p>
+<p>Notice that all I did to transform the original XML to the new XML using XSL 
+was to pass through the XML tags within the style sheet, filling those tags as I 
+went with values from the original XML. </p>
+<h2>Using XSL to Filter Your Data</h2>
+<p>
+<p>The style sheet shown above sorts the XML elements according to name. The key 
+to sorting is the value of the "order-by" attribute. Filtering, on the other 
+hand, is done through the "select" attribute. In fact, the above style sheet 
+does filter the data. This is not obvious, though, because no "patient" elements 
+get left out. However, if we change the "xsl:for-each" start tag to read: </p><p><pre class=clscode>&lt;xsl:for-each order-by="+ name" select="patient[name$lt$'M']"
+xmlns:xsl="http://www.w3.org/TR/WD-xsl"&gt;
+</pre></p>
+<p>we will process only those "patient" children that have a "name" element with 
+a value less-than 'M'. Our original XML document will be transformed into an XML 
+document that contains information about patients whose names start with letters 
+between A and M. </p>
+<h2>Using Sorted and Filtered Data in a Web Application</h2>
+<p>
+<p>Now that we have some XML data and a way to sort that XML data, let's build a 
+Web application that takes advantage of these capabilities. </p>
+<p>This Web application will display the data within the XML document in a 
+repeated table, allowing the user to change the data within the "address" 
+element. The data initially displayed will be the complete XML document with the 
+data presented as it is in the original document. </p>
+<p>The XML DSO that ships with Internet Explorer 5 binds the table below to the 
+data island pointed to by the DATASRC attribute: </p><p><pre class=clscode>&lt;TABLE DATASRC='#xmldso' BORDER CELLPADDING=3&gt;
+  &lt;THEAD&gt;
+  &lt;TH&gt;NAME&lt;/TH&gt;
+  &lt;TH&gt;PATIENT ID&lt;/TH&gt;
+  &lt;TH&gt;ADDRESS&lt;/TH&gt;
+  &lt;TH&gt;BIRTHDATE&lt;/TH&gt;
+  &lt;/THEAD&gt;
+  &lt;TR&gt;
+    &lt;TD&gt;&lt;SPAN DATAFLD="name"&gt;&lt;/SPAN&gt;&lt;/TD&gt;
+    &lt;TD&gt;&lt;SPAN DATAFLD="patientID"&gt;&lt;/SPAN&gt;&lt;/TD&gt;
+    &lt;TD&gt;&lt;TABLE DATASRC="#xmldso" DATAFLD="address"&gt;
+          &lt;TR&gt;
+            &lt;TD&gt;STREET: &lt;INPUT TYPE=TEXT DATAFLD="street"&gt;&lt;/TD&gt;
+          &lt;/TR&gt;
+          &lt;TR&gt;
+            &lt;TD&gt;APT:    &lt;INPUT TYPE=TEXT DATAFLD="apt"&gt;&lt;/TD&gt;
+          &lt;/TR&gt;
+          &lt;TR&gt;
+            &lt;TD&gt;CITY:   &lt;INPUT TYPE=TEXT DATAFLD="city"&gt;&lt;/TD&gt;
+          &lt;/TR&gt;
+          &lt;TR&gt;
+            &lt;TD&gt;STATE:  &lt;INPUT TYPE=TEXT DATAFLD="state"&gt;&lt;/TD&gt;
+          &lt;/TR&gt;
+          &lt;TR&gt;
+            &lt;TD&gt;ZIP:    &lt;INPUT TYPE=TEXT DATAFLD="zip"&gt;&lt;/TD&gt;
+          &lt;/TR&gt;
+        &lt;/TABLE&gt;
+     &lt;/TD&gt;
+     &lt;TD&gt;&lt;SPAN DATAFLD="birthdate"&gt;&lt;/SPAN&gt;&lt;/TD&gt;
+  &lt;/TR&gt;
+&lt;/TABLE&gt;
+</pre></p>
+<p>Notice that you can bind a cell within the table to the "patientID" attribute 
+just as you would bind such a cell to an XML element. Unlike the XML DSO that 
+shipped with Internet Explorer 4.0, the XML DSO that ships with Internet 
+Explorer 5 treats attributes like elements. </p>
+<p>The above table produces the following user interface:</p>
+
+<p><img src="../../images/xml0299.gif" width=377 height=339 border=0 alt="Tabular display"></p>
+<p>The records displayed in the above table are sorted according to their 
+original order in the XML document. However, we want the user to be able to sort 
+them in ways that suit her purposes. Because we are going to create new XML 
+documents and bind to those new documents, we first must retain a copy of the 
+original document. This can be done using the <b>cloneNode</b> method on the 
+<b>xmldso</b> document object: </p><p><pre class=clscode>var xmldoc = xmldso.cloneNode(true);
+</pre></p>
+<p>The variable <b>xmldoc</b> now holds the clone of the <b>xmldso</b> document 
+object. We will use <b>xmldoc</b> as our master document. </p>
+<p>We then create three buttons that allow the user to control what data is 
+presented and in what order: </p><p><pre class=clscode>&lt;INPUT TYPE=BUTTON
+  VALUE="Sort By Name" onclick="sort(sortName.XMLDocument);"&gt;
+&lt;INPUT TYPE=BUTTON
+  VALUE="Sort By Patient ID"
+  onclick="sort(sortNumber.XMLDocument);"&gt;
+&lt;INPUT TYPE=BUTTON
+  VALUE="Get Names A through M"
+  onclick="sort(getAtoM.XMLDocument);"&gt;
+</pre></p>
+<p>These buttons call the <b>sort</b> function and pass that function a parsed 
+XSL document. The <b>sort</b> function is as follows: </p><p><pre class=clscode>
+function sort(xsldoc){
+
+xmldoc.documentElement.transformNodeToObject(xsldoc.documentElement,
+
+	xmldso.XMLDocument);
+	
+}
+
+</pre></p>
+<p>Within the <b>sort</b> function, the XML document object, xmldoc, which 
+contains the master XML, assigns the new XML that results from taking the master 
+XML document, xmldoc, and applying the desired style sheet to the xmldso 
+document which is bound to the table. This is done using the new 
+transformNodeToObject method on the XML Document Object.. </p>
+<h2>Synching up the Changes Made through the User Interface</h2>
+<p>The data within the repeated table is live with respect to the XML document 
+bound to the repeated table. However, it is not live with respect to the master 
+document from which the data came. Therefore, we need to sync up the two 
+documents. To do this, I have written a <b>syncChanges()</b> function that tests 
+to see whether any of the "patient" elements within the bound document, xmldso, 
+are different than the corresponding elements in the master document, xmldoc: 
+</p><p><pre class=clscode>function syncChanges(){
+  for (var i=0;i&lt;xmldso.documentElement.childNodes.length;i++)
+  {
+    var currentNode = xmldso.documentElement
+      .childNodes(i).cloneNode(true);
+    var query = "patient[name = '" +
+      currentNode.childNodes.item(0).text + "']";
+    var origNode = xmldoc.documentElement
+      .selectSingleNode(query);
+    if (currentNode != origNode)
+    {
+      xmldoc.documentElement.replaceChild(currentNode,origNode);
+    }
+  }
+}
+</pre></p>
+<p>To ensure that the two documents are always synched, I simply amend my 
+<b>sort</b> function to include a call to <b>syncChanges()</b>: </p><p><pre class=clscode>function sort(xsldoc){
+syncChanges();
+xmldso.loadXML(xmldoc.documentElement
+  .transformNode(xsldoc.documentElement));
+}
+</pre></p>
+<p>The XML DSO allows a simple declarative method of displaying data. It also 
+has the nice feature of being live with respect to the bound XML document. Using 
+XSL, you can further increase the benefits of the XML DSO and have even greater 
+control over what data is displayed and how that data is displayed. </p><p>&nbsp;</p>
+<p><i><b>Charlie Heinemann</b> is a program manager for Microsoft's Weblications 
+team. Coming from Texas, he knows how to think big.</i></p>
+
+<!--CONTENT END-->
+
+
+<p>&nbsp;</p>
+        </td>
+        <td valign="top" width="15">&nbsp;</td>
+    </tr>
+
+
+
+     
+    
+    <tr>
+        <td valign="top">&nbsp;</td>
+        <td valign="top">
+        <font face="Verdana, Arial, Helvetica"
+        size="1">&#169; 2000 Microsoft
+        Corporation. All rights reserved. Terms of Use.</font> 
+            <p></p>
+        </td>
+        <td valign="top">&nbsp;</td>
+    </tr>
+</table>
+</body>
+</html>

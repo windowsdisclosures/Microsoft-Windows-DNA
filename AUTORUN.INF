@@ -1,0 +1,8 @@
+[autorun]
+OPEN=Bin\i386\ShelExec default.htm
+
+[autorun.x86]
+OPEN=Bin\i386\ShelExec default.htm
+
+[autorun.alpha]
+OPEN=Bin\Alpha\ShelExec default.htm

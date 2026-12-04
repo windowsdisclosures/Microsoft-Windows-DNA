@@ -1,0 +1,69 @@
+<HTML>
+<HEAD>
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso-8859-1">
+<META NAME="MS.LOCALE" CONTENT="EN-US">
+<TITLE>Microsoft Windows DNA XML Resource Kit Volume 2: Windows DNA Technical Articles</TITLE>
+<LINK REL=STYLESHEET TYPE="text/css" HREF="../../css/ie4.css">
+</HEAD>
+
+<BODY BGCOLOR="#FFFFFF" TEXT="#000000" LEFTMARGIN=0 TOPMARGIN=0>
+
+<TABLE WIDTH="100%" BORDER="0" CELLSPACING="0" CELLPADDING="0" VALIGN="TOP">
+    <TR>
+        <TD VALIGN="top" WIDTH="23">
+		<IMG ALT="" BORDER=0 HEIGHT=1 SRC="../../images/ts.gif" WIDTH=23></TD>
+	<TD>
+<H1><A NAME="windnadesign_step7"></A>Step 7: Configure and Test the Application</H1>
+<P>&nbsp;</P>
+<!--CONTENT START-->
+
+
+
+
+<P>Before the DNA PurchaseOrder application can be tested, it must be configured.</P>
+
+<P class=label><B>To configure the DNA PurchaseOrder application</B>
+
+<OL>
+	<LI>Start the Microsoft Transaction Server Explorer if it's not already running.<BR><BR></LI>
+
+	<LI>To create a new package, right-click the <B>Packages Installed</B> node under <B>My Computer</B> and select <B>Package</B> from the <B>New </B>submenu.<BR><BR></LI>
+
+	<LI>Select <B>Create an empty package</B> from the <B>Package Wizard</B>.<BR><BR></LI>
+
+	<LI>Type <I>DNA PurchaseOrder</I> for the name of the new package and click <B>Next</B>.<BR><BR></LI>
+
+	<LI>Set the identity of the package to <B>Interactive User </B>and click <B>Finish</B>.<BR><BR></LI>
+
+	<LI>To install the executants, select the <B>DNA PurchaseOrderComponents</B> node, and then right-click the <B>DNA PurchaseOrder\Components </B>node. Select <B>Component</B> from the <B>New </B>submenu, and then select <B>Install New Component</B> from the <B>Component Wizard</B>. Click <B>Add Files</B>, select <B>POExecutants.dll</B>, and then click <B>Finish</B>.<BR><BR></LI>
+
+	<LI>To define the <B>Administrators </B>role, select the <B>DNA PurchaseOrder\Roles </B>node, and then right-click the <B>DNA PurchaseOrder\Roles </B>node. Select <B>Role</B> from the <B>New</B> submenu, type <B>Administrators</B>, and click <B>OK</B>.<BR><BR></LI>
+
+	<LI>Add the Windows NT user account of the currently logged-on user to the <B>Administrators </B>role by right-clicking the <B>DNA PurchaseOrder\Roles\Administrator\Users </B>node. Select <B>User</B> from the <B>New </B>submenu, and then select the Windows NT user account of the currently logged-on user.</LI>
+</OL>
+
+<!--CONTENT END-->
+
+
+<P>&nbsp;</P>
+        </TD>
+        <TD VALIGN="top" WIDTH="15">&nbsp;</TD>
+    </TR>
+
+
+
+     
+    
+    <TR>
+        <TD VALIGN="top">&nbsp;</TD>
+        <TD VALIGN="top">
+        <FONT FACE="Verdana, Arial, Helvetica"
+        SIZE="1">&#169; 2000 Microsoft
+        Corporation. All rights reserved. Terms of Use.</FONT> 
+            <P></P>
+        </TD>
+        <TD VALIGN="top">&nbsp;</TD>
+    </TR>
+</TABLE>
+</BODY>
+</HTML>

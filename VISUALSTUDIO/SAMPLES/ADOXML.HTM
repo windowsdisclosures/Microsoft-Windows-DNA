@@ -1,0 +1,81 @@
+<HTML>
+<HEAD>
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso-8859-1">
+<META NAME="MS.LOCALE" CONTENT="EN-US">
+<TITLE>Microsoft Windows DNA XML Resource Kit Volume 2: Visual Studio Code Samples</TITLE>
+<LINK REL=STYLESHEET TYPE="text/css" HREF="../../css/ie4.css">
+</HEAD>
+
+<BODY BGCOLOR="#FFFFFF" TEXT="#000000" LEFTMARGIN=0 TOPMARGIN=0>
+
+<TABLE WIDTH="100%" BORDER="0" CELLSPACING="0" CELLPADDING="0" VALIGN="TOP">
+    <TR>
+        <TD VALIGN="top" WIDTH="23">
+		<IMG ALT="" BORDER=0 HEIGHT=1 SRC="../../images/ts.gif" WIDTH=23></TD>
+	<TD>
+<H1>ADO, ASP and XML</H1>
+<P>&nbsp;</P>
+<!--CONTENT START-->
+
+
+<P>John Lam<br>
+Developmentor</P>
+
+<p>
+<a href="Adoxml.exe"><img src="../../images/icodownl.gif" width=16 height=16 border=0 alt=""></a> 
+<a href="Adoxml.exe">Download the sample: Adoxml.exe</a></p><br>
+<h2>Requirements</h2>
+
+<P>This sample requires Internet Explorer 5.0 on the client, and Internet Information Server 4.0 on the server. The Microsoft Data Access Components Version 2.1 must be installed on the server.</P>
+
+<P>If you are running Windows 2000, the ASP scripts on the server will conditionally execute a different code path to take advantage of new features that are only available in the Microsoft Data Access Components Version 2.5 and Internet Information Server 5.0.</P>
+
+<h2>Setup</h2>
+<P>To install the sample, run the Setup.cmd file. This in turn invokes the Setup.js file, which creates a virtual directory for the application on your Web server. To run the sample, open the browser and navigate to http://localhost/adoxml/adoxml.htm.</P>
+
+<h2>Description</h2>
+<P>This sample shows how you can generate XML data from an ADO recordset. We programmatically create an ADO recordset object on the web server in response to parameters that the user selects. The client portion of the application implements a simple user interface that collects the parameters required to create the ADO recordset object.</P>
+
+<P>The client user interface code is contained in the sample1.htm file. It collects three parameters from the user: the computer that your SQL Server database resides on, the database to use, and the SQL query to execute against the database. A good choice would be to use the standard <B>pubs</B> standard database and the ubiquitous &quot;select * from titles&quot; query.</P>
+
+<P>There are two server-side Active Server Page (ASP) files that can be called from the client. The runQuery.asp file contains the VBScript version of the code and the runQueryJ.asp file contains the JavaScript version of the code. You can choose which page is called by changing the <B><I>action</I></B> attribute of the HTML &lt;FORM&gt; element in sample1.htm.</P>
+
+<P>When you click on the Submit button at the bottom of the sample1.htm page, Internet Explorer will collect the parameters entered into the user interface and transmits them to the server as part of an HTTP POST request. The ASP page retrieves those parameters by inspecting the <B><I>expando</I></B> properties of the Request object (expando properties are accessed through the default Items property / collection of the Request object: e.g. Request( &quot;txtSQL&quot; ) ). The ASP script generates an OLE DB connection string using the txtComputer and txtDatabase expando properties (if you want to use a database other than SQL Server, you can modify the OLE DB string generation code in the ASP page).</P>
+
+<P>The ASP page uses these parameters to create an ADO recordset object. Once the recordset object has been created, ADO lets you save the contents of the recordset in an XML format. There are two ways to stream the contents of the ADO recordset object back to the client. Which way that can be used depends on the version of Internet Information Server that you are using. The code in the ASP pages in this sample application use the version number of IIS to determine which code path to execute.</P>
+
+<P>If you are using IIS 4.0 and MDAC 2.1, the ADO runtime only supports saving ADO recordsets to a file in XML format. In these cases, we create a temporary XML file on disk and we use the IIS FileSystemObject and Response objects to read and stream the XML data back to the client.</P>
+
+<P>If you are using IIS 5.0 and MDAC 2.5, the ADO runtime allows you to save ADO recordsets directly to the Response object in XML format. The Save method of the ADO recordset object in ADO 2.5 allows you to pass an object reference as the first parameter (in ADO 2.1, this parameter was typed as a string). The actual streaming is accomplished under the covers using the IStream interface that is implemented only by the Response and Request objects of IIS 5.0.</P>
+
+<P><B>Note </B>that this sample must be manually copied to your web server. You can find the files that you need to copy in the ADOXML\ADOXML_Local subdirectory. To copy the source files to the web server, run the setup.cmd script in the ADOXML subdirectory. You must have the Windows Scripting Host installed to run this setup script.</P>
+
+
+
+
+
+<!--CONTENT END-->
+
+
+<P>&nbsp;</P>
+        </TD>
+        <TD VALIGN="top" WIDTH="15">&nbsp;</TD>
+    </TR>
+
+
+
+     
+    
+    <TR>
+        <TD VALIGN="top">&nbsp;</TD>
+        <TD VALIGN="top">
+        <FONT FACE="Verdana, Arial, Helvetica"
+        SIZE="1">&#169; 2000 Microsoft
+        Corporation. All rights reserved. Terms of Use.</FONT> 
+            <P></P>
+        </TD>
+        <TD VALIGN="top">&nbsp;</TD>
+    </TR>
+</TABLE>
+</BODY>
+</HTML>

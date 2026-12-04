@@ -1,0 +1,1 @@
+This software is not supported by Microsoft Product Support Services

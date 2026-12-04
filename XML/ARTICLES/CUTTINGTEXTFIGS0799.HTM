@@ -1,0 +1,534 @@
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+<meta name="MS.LOCALE" content="EN-US">
+<title>Microsoft Windows DNA XML Resource Kit Volume 2: Figures 0799</title>
+<link rel=stylesheet type="text/css" href="../../css/ie4.css">
+</head>
+
+<body bgcolor="#FFFFFF" text="#000000" leftmargin=0 topmargin=0>
+
+<table width="100%" border="0" cellspacing="0" cellpadding="0" valign="TOP">
+    <tr>
+        <td valign="top" width="23">
+		<img alt="" border=0 height="1" width="23" src="../../images/ts.gif" ></td>
+	<td>
+
+<p>&nbsp;</p>
+<!--CONTENT START-->
+<h2><a name="fig3">Figure 3 </a>&nbsp;MsMag XML Code</h2><p>
+<pre><code>
+ &lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;
+ &lt;!DOCTYPE MSMAG SYSTEM &quot;MsMag.dtd&quot;&gt;
+ &lt;?xml-stylesheet type=&quot;text/xsl&quot; href=&quot;MsMag.xsl&quot;?&gt;
+ 
+ &lt;MSMAG name=&quot;&amp;MIND;&quot; publisher=&quot;&amp;MFI;&quot; description=&quot;&amp;MIND_D;&quot;&gt;
+ &lt;EDITORIAL volume=&quot;4&quot; number=&quot;3&quot; month=&quot;March&quot; /&gt;
+ 
+ &lt;COVER
+    title=&quot;Windows 2000&quot; 
+    subtitle=&quot;What Every Web Developer Needs to Know&quot;&gt;
+ &lt;/COVER&gt;
+ 
+ &lt;ARTICLES&gt;
+ &lt;FEATURE author=&quot;D. Esposito&quot;&gt;
+ Windows 2000 for Web Developers&lt;/FEATURE&gt; 
+ &lt;FEATURE author=&quot;B. Shankle&quot;&gt;
+ Find Recombinant Success with Windows DNA&lt;/FEATURE &gt; 
+ &lt;FEATURE author=&quot;M. Tabini&quot;&gt;
+ Using Stored Procedures in SQL Server&lt;/FEATURE&gt; 
+ &lt;FEATURE author=&quot;C. Nolan&quot;&gt;
+ Put Advanced SQL Server Features to Work&lt;/FEATURE&gt; 
+ 
+ &lt;COLUMN name=&quot;Flux&quot; author=&quot;D. Boling&quot;&gt;
+ Pentium III&lt;/COLUMN&gt; 
+ &lt;COLUMN name=&quot;New Stuff&quot; author=&quot;T. Carey&quot;&gt;
+ &lt;/COLUMN&gt; 
+ &lt;COLUMN name=&quot;Geektogeek&quot; author=&quot;R. Hess&quot;&gt;
+ &lt;/COLUMN&gt; 
+ &lt;COLUMN name=&quot;Beyond the Browser&quot; author=&quot;K. Spencer&quot;&gt;
+ Visual InterDev 6.0 Form Manager&lt;/COLUMN&gt; 
+ &lt;COLUMN name=&quot;FAQ&quot; author=&quot;K. Kotipalli&quot;&gt;
+ Namespace Extension AppWizard&lt;/COLUMN&gt; 
+ &lt;COLUMN name=&quot;Extreme C++&quot; author=&quot;S. Zimmerman&quot;&gt;
+ Scalability, State and MTS&lt;/COLUMN&gt; 
+ &lt;/ARTICLES&gt;
+ 
+ &lt;/MSMAG&gt;
+</code></pre>
+<FORM action="">
+<input type="button" value="Back to Article" onClick="history.back()">
+</form><hr color=6699cc align=left width=500>
+
+
+<p>
+
+
+<h2><a name="fig5">Figure 5</a>&nbsp;MsMag.dtd</h2><p>
+<pre><code>
+ &lt;!-- Document Type Definition for a Magazine Language --&gt;
+ 
+ &lt;!ENTITY MSJ    &quot;Microsoft Systems Journal&quot;&gt;
+ &lt;!ENTITY MIND   &quot;Microsoft Internet Developer&quot;&gt;
+ &lt;!ENTITY MIND_D &quot;The Microsoft Magazine for Web Developers&quot;&gt;
+ &lt;!ENTITY MFI    &quot;Miller Freeman&quot;&gt;
+ 
+ &lt;!ENTITY % Binary  &quot;yes | no&quot;&gt;
+ 
+ &lt;!ELEMENT MSMAG (EDITORIAL, COVER*, ARTICLES, COMMENTS?)&gt;
+ &lt;!ATTLIST MSMAG name        CDATA #REQUIRED
+                 publisher   CDATA #REQUIRED
+                 description CDATA #IMPLIED&gt;
+  
+ &lt;!ELEMENT EDITORIAL (#PCDATA)&gt;               
+ &lt;!ATTLIST EDITORIAL volume    CDATA #IMPLIED 
+                     number    CDATA #IMPLIED 
+                     month     CDATA #IMPLIED
+                     year      CDATA &quot;1999&quot;  
+                     published (%Binary;) #IMPLIED&gt;
+ 
+ &lt;!ELEMENT COVER (#PCDATA)&gt;
+ &lt;!ATTLIST COVER title    CDATA #REQUIRED
+                 subtitle CDATA #REQUIRED&gt;
+ 
+ &lt;!ELEMENT ARTICLES (FEATURE+, COLUMN+)&gt;
+ 
+ &lt;!ELEMENT FEATURE (#PCDATA)&gt;
+ &lt;!ATTLIST FEATURE author CDATA #REQUIRED&gt;
+ 
+ &lt;!ELEMENT COLUMN (#PCDATA)&gt;
+ &lt;!ATTLIST COLUMN name   CDATA #REQUIRED
+                  author CDATA #REQUIRED&gt;
+ 
+ &lt;!ELEMENT COMMENTS (#PCDATA)&gt;
+</code></pre>
+
+<FORM action="">
+<input type="button" value="Back to Article" onClick="history.back()">
+</form><hr color=6699cc align=left width=500>
+
+<p>
+<h2><a name="fig6">Figure 6 </a>&nbsp; Common XSL Keywords</h2><p>
+<table width=380 border=0 CELLPADDING=3 cellspacing=2 bgcolor="#ffffff">
+ 	<tr>
+			<td valign=top bgcolor="#a6c9f8">
+			<font size=1 face="verdana, arial, helv"><b>Keyword</b><br></font>
+		</TD>
+			<td valign=top bgcolor="#a6c9f8">
+			<font size=1 face="verdana, arial, helv"><b>Description</b><br></font>
+			</TD>
+
+		</tr>
+
+		<tr>
+			<td width=50% valign=top bgcolor="#dddddd">
+			<font size=1 face="verdana, arial, helv">&lt;xsl:template match=<i>tag</i>&gt;<br></font>
+		</TD>
+			<td valign=top bgcolor="#dddddd">
+			<font size=1 face="verdana, arial, helv">Defines the HTML code for the given XML tag.<br></font>
+	</TD>
+
+		</tr>
+		<tr>
+			<td valign=top bgcolor="#dddddd">
+			<font size=1 face="verdana, arial, helv">&lt;xsl:value-of select=<i>name</i>&gt;<br></font>
+	</TD>
+			<td valign=top bgcolor="#dddddd">
+			<font size=1 face="verdana, arial, helv">Returns the value of the specified tag attribute or the text associated with the node.<br></font>
+	</TD>
+
+		</tr>
+		<tr>
+			<td valign=top bgcolor="#dddddd">
+			<font size=1 face="verdana, arial, helv">&lt;xsl:for-each select=<i>name</i>&gt;<br>...<br></font>
+			</TD>
+			<td valign=top bgcolor="#dddddd">
+			<font size=1 face="verdana, arial, helv">Repeats what follows for each element that matches the specified tag name.<br></font>
+		</TD>
+
+		</tr>
+
+		<tr>
+			<td valign=top bgcolor="#dddddd">
+			<font size=1 face="verdana, arial, helv">&lt;/xsl:for-each&gt;<br>&lt;xsl:apply-templates match=<i>name</i>&gt;<br></font>
+	</TD>
+			<td valign=top bgcolor="#dddddd">
+			<font size=1 face="verdana, arial, helv">Applies all the possible templates to the elements that match the description. <br></font>
+		</TD>
+
+		</tr>
+		<tr>
+			<td valign=top bgcolor="#dddddd">
+			<font size=1 face="verdana, arial, helv">&lt;xsl:eval&gt;<i>FuncName</i>()&lt;/xsl:eval&gt;<br></font>
+	</TD>
+			<td valign=top bgcolor="#dddddd">
+			<font size=1 face="verdana, arial, helv">Evaluates a piece of script code (VBScript or JScript). FuncName is the name of the function to execute. What the function returns replaces the command. The function can access the XML object model using this as the entry point to the XML root node.<br></font>
+		</TD>
+		</tr>
+		<tr>
+			<td valign=top bgcolor="#dddddd">
+			<font size=1 face="verdana, arial, helv">&lt;xsl:element name=&quot;Name&quot;&gt;<br></font>
+			</TD>
+			<td valign=top bgcolor="#dddddd">
+			<font size=1 face="verdana, arial, helv">Defines an HTML element dynamically. Within the body you can add as many attributes as needed.<br></font>
+			</TD>
+		</tr>
+		<tr>
+			<td valign=top bgcolor="#dddddd">
+			<font size=1 face="verdana, arial, helv">&lt;xsl:attribute name=<i>name</i>&gt;<br>Value&lt;/xsl:attribute&gt;<br></font>
+			</TD>
+			<td valign=top bgcolor="#dddddd">
+			<font size=1 face="verdana, arial, helv">Defines an attribute for an element. The name field is the name of the attribute while the content of the tag is the value assigned to the attribute.<br></font>
+		</TD>
+		</tr>
+
+		</table>
+
+<p>
+<FORM action="">
+<input type="button" value="Back to Article" onClick="history.back()">
+</form><hr color=6699cc align=left width=500>
+
+
+<p>
+<h2><a name="fig7">Figure 7</a>&nbsp;MsMag.xsl</h2><p>
+<pre><code>
+ &lt;?xml version=&quot;1.0&quot;?&gt;
+ 
+ &lt;xsl:stylesheet xmlns:xsl=&quot;http://www.w3.org/TR/WD-xsl&quot; 
+                 xmlns:html=&quot;http://www.w3.org/TR/REC-html40&quot;
+                 result-ns=&quot;&quot;
+                 language=&quot;JScript&quot;&gt;
+ 
+ &lt;xsl:template match=&quot;/&quot;&gt;
+ &lt;HTML&gt;
+ &lt;HEAD&gt;
+ &lt;LINK REL=&quot;stylesheet&quot; TYPE=&quot;text/css&quot; HREF=&quot;msmag.css&quot;/&gt;
+ &lt;TITLE&gt;&lt;xsl:value-of select=&quot;MSMAG/@name&quot;/&gt;, &lt;xsl:value-of select=&quot;MSMAG/EDITORIAL/@month&quot;/&gt;
+ &lt;xsl:value-of select=&quot;MSMAG/EDITORIAL/@year&quot;/&gt; &lt;/TITLE&gt;
+ &lt;/HEAD&gt;
+ 
+ &lt;BODY&gt;
+ &lt;TABLE width=&quot;100%&quot;&gt;
+ &lt;TR&gt;
+ &lt;TD class=&quot;EditVolume&quot;&gt;Volume &lt;xsl:value-of select=&quot;MSMAG/EDITORIAL/@volume&quot;/&gt; &lt;/TD&gt;
+ &lt;TD class=&quot;EditVolume&quot;&gt;Number &lt;xsl:value-of select=&quot;MSMAG/EDITORIAL/@number&quot;/&gt; &lt;/TD&gt;
+ &lt;TD class=&quot;EditIssue&quot;&gt; 
+ &lt;xsl:value-of select=&quot;MSMAG/EDITORIAL/@month&quot;/&gt; &lt;xsl:value-of select=&quot;MSMAG/EDITORIAL/@year&quot;/&gt; 
+ &lt;/TD&gt;
+ &lt;/TR&gt;
+ &lt;/TABLE&gt;
+ 
+ &lt;HR /&gt;
+ 
+ &lt;TABLE width=&quot;100%&quot;&gt;
+ &lt;TD class=&quot;Desc&quot;&gt; &lt;xsl:value-of select=&quot;MSMAG/@description&quot;/&gt; &lt;/TD&gt;
+ &lt;TD class=&quot;Publ&quot;&gt; &lt;xsl:value-of select=&quot;MSMAG/@publisher&quot;/&gt; &lt;/TD&gt;
+ &lt;/TABLE&gt;
+ 
+ &lt;HR /&gt;
+ 
+ &lt;TABLE width=&quot;100%&quot;&gt;
+ &lt;TR&gt;&lt;TD class=&quot;Magz&quot;&gt; &lt;xsl:value-of select=&quot;MSMAG/@name&quot;/&gt; &lt;/TD&gt;&lt;/TR&gt;
+ &lt;TR&gt;&lt;TD class=&quot;IssueTitle&quot;&gt;&lt;xsl:eval&gt;GetTitle()&lt;/xsl:eval&gt;  &lt;/TD&gt;&lt;/TR&gt;
+ &lt;TR&gt;&lt;TD class=&quot;IssueSubTitle&quot;&gt; &lt;xsl:eval&gt;GetSubTitle()&lt;/xsl:eval&gt; &lt;/TD&gt;&lt;/TR&gt;
+ &lt;/TABLE&gt;
+ 
+ &lt;TABLE width=&quot;100%&quot;&gt;
+ &lt;TR&gt;
+ 
+ &lt;TD valign=&quot;top&quot;&gt;
+ &lt;TABLE bgcolor=&quot;lightyellow&quot; border=&quot;1&quot; width=&quot;100%&quot;&gt;
+ &lt;TR&gt;&lt;TH class=&quot;ColTitle&quot;&gt;Features&lt;/TH&gt;&lt;/TR&gt;
+ 
+ &lt;TD class=&quot;StdText&quot;&gt;
+ &lt;xsl:for-each select=&quot;MSMAG/ARTICLES&quot;&gt;
+     &lt;xsl:apply-templates select=&quot;FEATURE&quot;/&gt;
+ &lt;/xsl:for-each&gt;
+ &lt;/TD&gt;
+ &lt;/TABLE&gt;
+ &lt;/TD&gt;
+ 
+ &lt;TD valign=&quot;top&quot;&gt;
+ &lt;TABLE bgcolor=&quot;lightgrey&quot; border=&quot;1&quot; width=&quot;100%&quot;&gt;
+ &lt;TR&gt;&lt;TH class=&quot;ColTitle&quot;&gt;Columns&lt;/TH&gt;&lt;/TR&gt;
+ 
+ &lt;TD class=&quot;StdText&quot;&gt;
+ &lt;xsl:for-each select=&quot;MSMAG/ARTICLES&quot;&gt;
+     &lt;xsl:apply-templates select=&quot;COLUMN&quot;/&gt;
+ &lt;/xsl:for-each&gt;
+ &lt;/TD&gt;
+ &lt;/TABLE&gt;
+ &lt;/TD&gt;
+ 
+ &lt;/TR&gt;
+ &lt;/TABLE&gt;
+ 
+ &lt;/BODY&gt;
+ &lt;/HTML&gt;
+ 
+ &lt;/xsl:template&gt;
+ 
+ 
+ &lt;xsl:script language=&quot;JScript&quot;&gt;
+ &lt;![CDATA[
+ 
+ function GetTitle() {
+   list = this.selectNodes(&quot;MSMAG/COVER&quot;);
+   if (list.length == 0)
+     return &quot;No title provided&quot;; 
+   else
+     return list.item(0).attributes.getNamedItem(&quot;title&quot;).text;
+ }
+ 
+ function GetSubTitle() {
+   list = this.selectNodes(&quot;MSMAG/COVER&quot;);
+   if (list.length == 0)
+     return &quot;No subtitle provided&quot;; 
+   else
+     return list.item(0).attributes.getNamedItem(&quot;subtitle&quot;).text;
+ }
+ 
+ ]]&gt;
+ &lt;/xsl:script&gt;
+ 
+ 
+ &lt;xsl:template match=&quot;COLUMN&quot;&gt;
+ &lt;B&gt;&lt;xsl:value-of select=&quot;@name&quot;/&gt;-&lt;/B&gt; &lt;xsl:value-of select=&quot;@author&quot;/&gt;,
+ &lt;I&gt;&lt;xsl:value-of /&gt;&lt;/I&gt; &lt;HR /&gt;
+ &lt;/xsl:template&gt;
+ 
+ &lt;xsl:template match=&quot;FEATURE&quot;&gt;
+ &lt;xsl:value-of select=&quot;@author&quot;/&gt;, &lt;I&gt;&lt;xsl:value-of /&gt;&lt;/I&gt; &lt;HR /&gt;
+ &lt;/xsl:template&gt;
+ 
+ &lt;/xsl:stylesheet&gt;
+</code></pre>
+
+<FORM action="">
+<input type="button" value="Back to Article" onClick="history.back()">
+</form><hr color=6699cc align=left width=500>
+
+
+<p>
+<h2><a name="fig10">Figure 10</a>&nbsp;Detecting the Browser</h2><p>
+<pre><code>
+ &lt;% 
+   uAgent = Request.ServerVariables(&quot;HTTP_USER_AGENT&quot;)
+   if Instr(uAgent, &quot;MSIE 5.0&quot;) &lt;= 0 then
+     Set xml = Server.CreateObject(&quot;Microsoft.XMLDOM&quot;)
+     Set xsl = Server.CreateObject(&quot;Microsoft.XMLDOM&quot;)
+ 
+     ' fully-qualified name for the XML and XSL files
+     path = Request.ServerVariables(&quot;PATH_TRANSLATED&quot;)
+     fileXML = Replace(path, &quot;.asp&quot;, &quot;.xml&quot;, 1)
+     fileXSL = Left(path, InstrRev(path, &quot;\&quot;)) + &quot;MsMag.xsl&quot;
+ 
+     ' load the documents
+     xml.load(fileXML)   
+     xsl.load(fileXSL)    
+ 
+     ' return the related HTML code
+     Response.Write xml.transformNode(xsl.documentElement)
+     Response.End
+   end if
+ %&gt;
+</code></pre>
+
+<FORM action="">
+<input type="button" value="Back to Article" onClick="history.back()">
+</form><hr color=6699cc align=left width=500>
+
+
+<p>
+
+<h2><a name="fig11">Figure 11</a>&nbsp;XML for Other Browsers</h2><p>
+<pre><code>
+ &lt;% 
+   uAgent = Request.ServerVariables(&quot;HTTP_USER_AGENT&quot;)
+   if Instr(uAgent, &quot;MSIE 5.0&quot;) &lt;= 0 then
+     Set xml = Server.CreateObject(&quot;Microsoft.XMLDOM&quot;)
+     Set xsl = Server.CreateObject(&quot;Microsoft.XMLDOM&quot;)
+ 
+     ' get the fully-qualified name for the XML and XSL files
+     path = Request.ServerVariables(&quot;PATH_TRANSLATED&quot;)
+     fileXML = Replace(path, &quot;.asp&quot;, &quot;.xml&quot;, 1)
+     fileXSL = Left(path, InstrRev(path, &quot;\&quot;)) + &quot;MsMag.xsl&quot;
+     
+     ' read the ASP file into a variable
+     Set fso = Server.CreateObject(&quot;Scripting.FileSystemObject&quot;)
+     Set f = fso.OpenTextFile(path, 1, 0)
+     strXML = f.ReadAll()
+     f.Close
+ 
+     ' strip off the chars until the final % 
+     strEndAsP = Chr(37) &amp; &quot;&gt;&quot; 
+     x = Instr(strXML, strEndASP)
+     strXML = Right(strXML, Len(strXML)-x-(Len(strEndASP)+1))
+    
+     ' creates a XML file on the fly and assigns it the XML body
+     Set f = fso.CreateTextFile(fileXML)
+     f.Write strXML
+     f.Close
+ 
+     ' load the documents
+     xml.load(fileXML)   
+     xsl.load(fileXSL)    
+ 
+     ' return the related HTML code and delete the temp XML file
+     Response.Write xml.transformNode(xsl.documentElement)
+     fso.DeleteFile fileXML
+     Response.End
+   end if
+ %&gt;
+</code></pre>
+
+<FORM action="">
+<input type="button" value="Back to Article" onClick="history.back()">
+</form><hr color=6699cc align=left width=500>
+
+<p>
+<h2><a name="fig12">Figure 12</a> &nbsp;A Typical XML Server Page</h2><p>
+<pre><code>
+ &lt;% 
+   uAgent = Request.ServerVariables(&quot;HTTP_USER_AGENT&quot;)
+   if Instr(uAgent, &quot;MSIE 5.0&quot;) &lt;= 0 then
+     Set xml = Server.CreateObject(&quot;Microsoft.XMLDOM&quot;)
+     Set xsl = Server.CreateObject(&quot;Microsoft.XMLDOM&quot;)
+ 
+     ' get the fully-qualified name for the XML and XSL files
+     path = Request.ServerVariables(&quot;PATH_TRANSLATED&quot;)
+     fileXML = Replace(path, &quot;.asp&quot;, &quot;.xml&quot;, 1)
+     fileXSL = Left(path, InstrRev(path, &quot;\&quot;)) + &quot;MsMag.xsl&quot;
+     
+     ' read the ASP file into a variable
+     Set fso = Server.CreateObject(&quot;Scripting.FileSystemObject&quot;)
+     Set f = fso.OpenTextFile(path, 1, 0)
+     strXML = f.ReadAll()
+     f.Close
+ 
+     ' strip off the chars until the final % 
+     strEndAsP = Chr(37) &amp; &quot;&gt;&quot; 
+     x = Instr(strXML, strEndASP)
+     strXML = Right(strXML, Len(strXML)-x-(Len(strEndASP)+1))
+    
+     ' creates a XML file on the fly and assigns it the XML body
+     Set f = fso.CreateTextFile(fileXML)
+     f.Write strXML
+     f.Close
+ 
+     ' load the documents
+     xml.load(fileXML)   
+     xsl.load(fileXSL)    
+ 
+     ' return the related HTML code
+     Response.Write xml.transformNode(xsl.documentElement)
+     fso.DeleteFile fileXML
+     Response.End
+   end if
+ %&gt;
+ &lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;
+ &lt;?xml-stylesheet type=&quot;text/xsl&quot; href=&quot;MsMag.xsl&quot;?&gt;
+ &lt;!DOCTYPE MSMAG SYSTEM &quot;MsMag.dtd&quot;&gt;
+ 
+ 
+ &lt;MSMAG name=&quot;&amp;MIND;&quot; publisher=&quot;&amp;MFI;&quot; description=&quot;&amp;MIND_D;&quot;&gt;
+ &lt;EDITORIAL volume=&quot;4&quot; number=&quot;3&quot; month=&quot;March&quot; /&gt;
+ 
+ &lt;COVER
+    title=&quot;Windows 2000&quot;
+    subtitle=&quot;What Every Web Developer Needs to Know&quot;&gt;
+ &lt;/COVER&gt;
+ 
+ &lt;ARTICLES&gt;
+ &lt;FEATURE author=&quot;D. Esposito&quot;&gt;
+ Windows 2000 for Web Developers&lt;/FEATURE&gt; 
+ &lt;FEATURE author=&quot;B. Shankle&quot;&gt;
+ Find Recombinant Success with Windows DNA&lt;/FEATURE &gt; 
+ &lt;FEATURE author=&quot;M. Tabini&quot;&gt;
+ Using Stored Procedures in SQL Server&lt;/FEATURE&gt; 
+ &lt;FEATURE author=&quot;C. Nolan&quot;&gt;
+ Put Advanced SQL Server Features to Work&lt;/FEATURE&gt; 
+ 
+ &lt;COLUMN name=&quot;Flux&quot; author=&quot;D. Boling&quot;&gt;
+ Pentium III&lt;/COLUMN&gt; 
+ &lt;COLUMN name=&quot;New Stuff&quot; author=&quot;T. Carey&quot;&gt;
+ &lt;/COLUMN&gt; 
+ &lt;COLUMN name=&quot;Geektogeek&quot; author=&quot;R. Hess&quot;&gt;
+ &lt;/COLUMN&gt; 
+ &lt;COLUMN name=&quot;Beyond the Browser&quot; author=&quot;K. Spencer&quot;&gt;
+ Visual InterDev 6.0 Form Manager&lt;/COLUMN&gt; 
+ &lt;COLUMN name=&quot;FAQ&quot; author=&quot;K. Kotipalli&quot;&gt;
+ Namespace Extension AppWizard&lt;/COLUMN&gt; 
+ &lt;COLUMN name=&quot;Extreme C++&quot; author=&quot;S. Zimmerman&quot;&gt;
+ Scalability, State and MTS&lt;/COLUMN&gt; 
+ &lt;/ARTICLES&gt;
+ 
+ &lt;/MSMAG&gt;
+</code></pre>
+
+<FORM action="">
+<input type="button" value="Back to Article" onClick="history.back()">
+</form><hr color=6699cc align=left width=500>
+
+
+<p>
+<h2><a name="fig13">Figure 13</a>&nbsp;XML to HTML Offline Converter</h2><p>
+<pre><code>
+ // CreateHTML.js 
+ // XML to HTML converter
+ // 
+ // Usage: CreateHTML xml xsl html
+ // --------------------------------------------------------
+ 
+ 
+ var xml, xsl;
+ var fileXML, fileXSL, fileHTM;
+ var fso, f;
+ 
+ fileXML = WScript.Arguments(0);
+ fileXSL = WScript.Arguments(1);
+ fileHTM = WScript.Arguments(2);
+ 
+ xml = new ActiveXObject(&quot;Microsoft.XMLDOM&quot;);
+ xsl = new ActiveXObject(&quot;Microsoft.XMLDOM&quot;);
+ xml.load(fileXML);
+ xsl.load(fileXSL);
+ 
+ fso = new ActiveXObject(&quot;Scripting.FileSystemObject&quot;);
+ f = fso.CreateTextFile(fileHTM);
+  
+ f.Write(xml.transformNode(xsl.documentElement));
+ f.Close();
+</code></pre>
+
+<FORM action="">
+<input type="button" value="Back to Article" onClick="history.back()">
+</form>
+
+
+<!--CONTENT END-->
+
+
+<p>&nbsp;</p>
+        </td>
+        <td valign="top" width="15">&nbsp;</td>
+    </tr>
+
+
+
+     
+    
+    <tr>
+        <td valign="top">&nbsp;</td>
+        <td valign="top">
+        <font face="Verdana, Arial, Helvetica"
+        size="1">&#169; 2000 Microsoft
+        Corporation. All rights reserved. Terms of Use.</font> 
+            <p></p>
+        </td>
+        <td valign="top">&nbsp;</td>
+    </tr>
+</table>
+</body>
+</html>

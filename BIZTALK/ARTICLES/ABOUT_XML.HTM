@@ -1,0 +1,237 @@
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+<meta name="MS.LOCALE" content="EN-US">
+<title>Microsoft Windows DNA XML Resource Kit Volume 2: The BizTalk Framework</title>
+<link rel=stylesheet type="text/css" href="../../css/ie4.css">
+</head>
+
+<body bgcolor="#FFFFFF" text="#000000" leftmargin=0 topmargin=0>
+
+<table width="100%" border="0" cellspacing="0" cellpadding="0" valign="TOP">
+    <tr>
+        <td valign="top" width="23">
+		<img alt="" border=0 height="1" width="23" src="../../images/ts.gif" ></td>
+	<td>
+<h1>The BizTalk Framework</h1>
+<p>&nbsp;</p>
+<!--CONTENT START-->
+<p>The BizTalk Framework consists of a technical 
+      specification that defines a way to use XML in a consistent way, a code 
+      set that defines a small number of mandatory and optional XML tags, and 
+      the www.biztalk.org Web portal. These three elements each combine to form 
+      the basis for achieving friction-free integration – and when coupled with 
+      technologies that are designed to move and respond to data encoded as XML, 
+      these elements of the BizTalk Framework combine to form the foundation for 
+      a glue-less world.</p>
+      <p>XML is an ideal technology to use as a cross platform data 
+      interchange mechanism. XML is ideal for two reasons. First, there is broad 
+      agreement that XML is a standard. As defined by the World Wide Web 
+      Consortium (W3C), XML is an open standard for describing data on any 
+      platform. The second reason that XML is ideal is that it is a data 
+      description technology that aligns well with the to exchange data between 
+      business processes and applications without regard to source or 
+      destination platform issues. The flexible nature of XML reduces the need 
+      for the applications to move information in a set order or 
+      format.</p>
+      <p>The special XML tags, or codes, defined by the BizTalk 
+      Framework address issues that are common to all integration solutions. The 
+      BizTalk Framework was designed to allow developers to eliminate three 
+      elements found in all glue implementations. These elements are transport 
+      selection, calling convention, and data format. The goals for the BizTalk 
+      Framework at the outset included reducing or eliminating these factors 
+      that add to the girth of any glue layer.</p>
+     <h2>Transport Independence</h2>
+      <p>The BizTalk Framework is designed to be transport 
+      agnostic. A heterogeneous mix of applications will invariably require more 
+      than a single technical mechanism for exchanging data (whether or not this 
+      need is imposed by application vendors or by implementation decisions). An 
+      examination of every approach to glue will yield discovery of a hard coded 
+      approach to transport – or "getting the data across". This can take the 
+      form of a particular type of RPC (object calling convention), a network 
+      protocol assumption (http, smtp, ftp, etc), or even a requirement for a 
+      particular message delivery or abstract method call technology (MSMQ, MQ 
+      Series, Tibco, Tuxedo, IIOP). Regardless of the glue implementation in 
+      use, you will find that the application adapters on both ends (and perhaps 
+      even the middle tier integration layer) will share a common technology. An 
+      approach that removes the transport decision from the glue layer improves 
+      the picture. Via the BizTalk Server™, along with BizTalk Framework 
+      Compatible servers from other vendors, this transport independence will be 
+      realized.</p>
+   <h2>Uncoupled – location and technology independence</h2>
+      <p>With every distributed object technology today, the 
+      application that reaches out to a separate application to make a function 
+      or method call needs to have some fundamental knowledge of the shape and 
+      calling conventions inherent in the remote application. Many of us are so 
+      used to this factor of distributed programming, that today we take it for 
+      granted. From a programmers perspective, if the application making the 
+      call knows everything it needs to know about the called application, we’re 
+      on easy street because the distributed computing platform of choice takes 
+      care of the connection, parameter passing, and managing the 
+      call.</p>
+      <p>This very simplification that is seen as a benefit by 
+      programmers, turns into a serious liability (read cost) when it comes time 
+      to manage an infrastructure built on best of breed applications. The 
+      benefits of distributed computing platforms like COM™, CORBA and to some 
+      extent younger platforms that force all programmers to use a specific 
+      language depend on several key assumptions. These assumptions include 
+      having a shared security domain context, sharing a calling convention 
+      standard, sharing data types at the binary level, and having a way to 
+      locate and activate the other application. The biggest assumption is that 
+      the applications were all designed with the other in mind – an assumption 
+      that just doesn’t pan out in a best of breed scenario.</p>
+      <p>Because so many of these assumptions (security, location, 
+      calling convention, data type standards) are impractical to achieve, the 
+      tenets that make distributed computing appear attractive begin to break 
+      down, and the implementers of integration solutions end up implementing 
+      glue layers. In these glue layers, the differences between applications – 
+      at the assumption level – are handled by a number of approaches that 
+      include: hand coding around differences, using technology bridges that 
+      make the transition easier than hand coding, and table driven 
+      transformation to track differences in type, meaning, content and security 
+      (logins). Given all of these differences, it’s not unusual to see glue 
+      projects with long implementation times and that turn into large systems 
+      unto themselves. The very problems that modular, component-based 
+      technologies were designed to address within each application simply 
+      migrate and manifest themselves between applications.</p>
+      <p>Eliminating or reducing this complexity that lives between 
+      applications is a goal. Attacking the coding tasks directly addresses the 
+      costs associated with implementation, testing and maintenance of that 
+      code. Eliminating the need to share security contexts yet remain secure, 
+      and eliminating code that manages location resolution furthers the savings 
+      that can be achieved. Sound tough? Only if you stick with a "all code" 
+      solution. These problems actually are simple to reduce by uncoupling your 
+      applications together and setting up an infrastructure that will manage 
+      the flows of information between the applications. The BizTalk Framework 
+      describes the solution to the message formatting. Infrastructures like the 
+      BizTalk Server make it possible to administratively manage these flows, 
+      flows that mirror the business events that drive the applications being 
+      integrated, by providing the mechanisms that abstract these location and 
+      technology dependencies.</p>
+      <h2>Flexible Data and Transformation</h2>
+      <p>The third important area that can be safely taken out of 
+      the glue-programmers task list is to remove the need for the adapter layer 
+      to share the same schema or data format with the partner application or 
+      use an intermediate form of data. When two applications share the exact 
+      same information and business event models, integration is simple. 
+      However, this is infrequently the case, especially in a world where the 
+      applications you purchase come from different software companies. In these 
+      cases, transformation capabilities must be brought to bear.</p>
+      <p>Calling conventions deal with the order that parameters 
+      are passed between programs as well as expectations related to how 
+      information will be returned. In object and function library (API) based 
+      software interfaces, calling convention plays a significant role in the 
+      depth of a glue layer. Programmers need to carefully align the information 
+      at hand with the expectations set by the designers of the 
+      application.</p>
+      <p>The code involved in satisfying this alignment requirement 
+      includes function or method location, ordering parameters, coding around 
+      return conventions and dealing with whether a particular call results in 
+      an immediate, deferred or null response from the called application. XML 
+      solves the parameter ordering problems, and the message driven programming 
+      model promoted by the BizTalk framework solves the remainder. When a 
+      programmer can assume that an application will properly manage a message 
+      and respond correctly – the coding tasks are reduced to simply getting 
+      data transformations (if required) correct.</p>
+      <p>The flexible nature of XML and the existence of XML Style 
+      Sheets (XSL) simplify the programming tasks associated with data 
+      transformation to a degree that allows the need to manage transforms 
+      within an adapter or glue layer unnecessary. With XSL, vendors can publish 
+      their XML data schemas that describe the information that is created or 
+      consumed as a result of business events (this is one purpose of 
+      www.biztalk.org.) Through this publication mechanism, customers and 
+      software developers can access information and XSL maps that have been 
+      published to assist with transformation—and in cases where customers have 
+      common combinations of applications. </p>
+     <h2>The XML tags</h2>
+      <p>The term "Tags" is used to describe the special markup 
+      required by the W3C XML standard. In the technical community these are 
+      more correctly referred to as "Elements and Attributes". The standard 
+      itself only describes how to create these markup tags and outlines the 
+      benefits of using them to describe data. It is up to individual developers 
+      to decide what their tags are named, what they describe and how other 
+      developers must format information so that it can be processed. These 
+      special descriptions are known as schema and are used to share intentions 
+      about what is expected and how information received for a particular event 
+      will be validated.</p>
+      <p>These three issues are covered in the technical 
+      specification for the BizTalk Framework™. The benefits that program gains 
+      when it is designed to be <em>BizTalk Conversant</em> are best summarized 
+      by the following simple metaphor.</p>
+      <h2>Applications are essentially blind</h2>
+      <p>Place yourself in a situation where you are asked to make 
+      sure that a number of documents are sorted into the proper mail slots. 
+      Someone familiar with the job teaches you the basics. You are told that 
+      each document is uniquely identifiable and matches a particular mail slot. 
+      You don’t need to know what happens to the documents once they are placed 
+      into each mail slot, but you must make sure that each document is properly 
+      categorized and delivered. At this stage, you are probably thinking, "no 
+      sweat – this sounds easy."</p>
+      <p>Now, on your first day you show up and you are told there 
+      are a few conditions that your teacher neglected to tell you about. The 
+      first of these is that you won’t be told ahead of time what language the 
+      documents will be written in. You are also told that you must make sure 
+      that the sender is allowed to send the type of document you will 
+      categorize. You must also make sure that your station is the proper 
+      sorting station – in other words, you must reject documents that were 
+      intended for other stations. You’ll need to know that several documents 
+      are closely related and that you will only need to translate some document 
+      types into the type that is appropriate for some of your mail slots. 
+      Finally, you will sometimes be expected to know how to return documents or 
+      responses to documents to the sender. Oh… and you’ll be 
+      blindfolded.</p>
+      <p>This is the situation a programmer is in when writing an 
+      application that must properly sort and route documents that use XML. The 
+      flexible nature and creative aspirations of software programmers virtually 
+      guarantees that no two programmers left to themselves will come up with 
+      the same approach to telling you the facts you need to move the document 
+      into the right slot. The information you need to extract from each 
+      document includes determining what your were sent, who it was from, where 
+      it was supposed to get to. Without these basic facts, you won’t be able to 
+      determine whether it can be translated to some other document 
+      type.</p>
+      <p>The BizTalk Framework specification solves these key 
+      problems by defining three types of XML tags. Applications that use these 
+      tags can automatically determine these essential facts. Regardless of the 
+      application or integration scenario, unless this information is 
+      determined, the document received will be useless.</p>
+      <p>The most difficult problems that XML alone solve are 
+      dwarfed in comparison to the number of additional problems that a choice 
+      to deploy XML creates. Three primary problems that any program faces when 
+      any bit of XML is presented for processing are determining the encoding 
+      approach, determining document identity and determining the sending 
+      applications intentions. Encoding deals with determining if the sender has 
+      used any recognizable tag convention. The BizTalk Framework specifies a 
+      tag that allows a program to quickly determine that XML that adheres to 
+      the BizTalk Framework is being used. Once this determination has been 
+      made, the application knows where to look to determine the document type. 
+      Finally, the optional routing tags allow an application to easily 
+      determine the senders identity and the intended use or destination of the 
+      data contained in the document.</p>
+     
+
+<!--CONTENT END-->
+
+
+<p>&nbsp;</p>
+        </td>
+        <td valign="top" width="15">&nbsp;</td>
+    </tr>
+
+
+
+     
+    
+    <tr>
+        <td valign="top">&nbsp;</td>
+        <td valign="top">
+        <font face="Verdana, Arial, Helvetica"
+        size="1">&#169; 2000 Microsoft
+        Corporation. All rights reserved. Terms of Use. </font>
+   
+        </td>
+        <td valign="top">&nbsp;</td>
+    </tr>
+</table>
+</body>
+</html>

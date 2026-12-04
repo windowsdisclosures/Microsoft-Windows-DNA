@@ -1,0 +1,106 @@
+<HTML>
+<HEAD>
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso-8859-1">
+<META NAME="MS.LOCALE" CONTENT="EN-US">
+<TITLE>Microsoft Windows DNA XML Resource Kit Volume 2: Visual Studio Code Samples</TITLE>
+<LINK REL=STYLESHEET TYPE="text/css" HREF="../../css/ie4.css">
+</HEAD>
+
+<BODY BGCOLOR="#FFFFFF" TEXT="#000000" LEFTMARGIN=0 TOPMARGIN=0>
+
+<TABLE WIDTH="100%" BORDER="0" CELLSPACING="0" CELLPADDING="0" VALIGN="TOP">
+    <TR>
+        <TD VALIGN="top" WIDTH="23">
+		<IMG ALT="" BORDER=0 HEIGHT=1 SRC="../../images/ts.gif" WIDTH=23></TD>
+	<TD>
+			<!--THIRD LEVEL NAVIGATION START-->
+<!--THIRD LEVEL NAVIGATION END-->
+
+<H1>Stock Watcher</H1>
+<P>&nbsp;</P>
+<!--CONTENT START-->
+
+<p>Aaron Skonnard<br>Developmentor</p>
+
+<p>
+<a href="StockWatcher.exe"><img src="../../images/icodownl.gif" width=16 height=16 border=0 alt=""></a> 
+<a href="StockWatcher.exe">Download the sample: StockWatcher.exe</a></p><br>
+
+<h2>Requirements</h2>
+<P>This sample requires the following software: </P>
+
+<UL>
+<LI>Internet Explorer 5.0</LI>
+<LI>Windows 98, Windows NT 4.0, or Windows 2000</LI>
+<LI>Microsoft Visual C++ 6.0</LI>
+<LI>IIS 4.0 or greater.</LI></UL>
+
+<h2>Description</h2>
+<P>This sample will demonstrate how to use XML as the communications mechanism between a WinInet client and an ISAPI extension. It consists of the following two projects:</P>
+
+<UL>
+<LI><B>StockWatcher.dsw</B> - <I>an MFC Windows application that uses WinInet</I></LI>
+<LI><B>StockQuotes\StockQuotes.dsw</B> - <I>an ISAPI extension project</I></LI></UL>
+
+<P>To begin using the sample, first you need to install the ISAPI extension into an IIS directory with execute permissions. Either compile the StockQuotes project or use the compiled DLL that comes in the project’s Debug directory. Then, create a new virtual directory with execute permissions using the Internet Services Manager (name the virtual directory <B>StockQuotes </B>and you won’t have to change the client program’s path configuration). Once you have the ISAPI extension copied into the appropriate IIS directory, you can begin testing the client application, <B>StockWatcher.exe</B>.</P>
+
+<P>The StockWatcher client application manages a stock symbols document using the MSXML parser. All symbols and their current information are stored as XML within the main document. To refresh the document, choose &quot;Refresh All Symbols&quot; from the &quot;Symbol&quot; menu and StockWatcher will send the XML document containing the stock symbols to the ISAPI extension (<B>StockQuotes.dll</B>) in order to update the current quote information (the ISAPI DLL simply returns random stock data, nothing real). </P>
+
+<P>StockWatcher uses WinInet to send the data to the Web server. You can configure the server name and the server path (to the ISAPI extension) using the Provider URL dialog (View | Stock Provider Settings).</P>
+
+<P><IMG SRC="image50.gif" WIDTH=341 HEIGHT=158 BORDER=0 ALT=""></P>
+Make sure the server name and path to your ISAPI extension are correct in this dialog. </P>
+
+<P>Again, if you named your virtual directory <B>StockQuotes</B>, the default settings as shown in this dialog will work fine. Otherwise, change the path to contain the name of your virtual directory as shown here: </P>
+
+
+<PRE CLASS="clsCode">/&lt;VIRTUAL DIRECTORY NAME&gt;/StockQuotes.dll?GetQuotes</PRE>
+
+<P>You can either enter your machine name or the standard local loopback address (127.0.0.1) for the stock quote server name.</P>
+<P>Once StockWatcher receives the response, it updates the main document with the new XML data and refreshes its views.</P>
+
+<P><IMG SRC="image51.gif" WIDTH=497 HEIGHT=223 BORDER=0 ALT=""></P>
+
+<p>&nbsp;</p>
+
+<P>The XML data that the StockWatcher client sends to the StockQuotes ISAPI extension looks like this:</P>
+<PRE CLASS="clsCode"><P>&lt;quotes&gt;</P>
+<P>&lt;quote symbol="MSFT"/&gt;</P>
+<P>&lt;quote symbol="INTC"/&gt;</P>
+<P>&lt;quote symbol="CSCO"/&gt;</P>
+<P>&lt;quote symbol="DELL"/&gt;</P>
+<P>&lt;/quotes&gt;</P></PRE>
+
+<P>And the corresponding XML data that the StockQuotes ISAPI extension sends back to the StockWatcher client looks like this:</P>
+<PRE CLASS="clsCode">
+<P>&lt;quotes&gt;</P>
+<P>&lt;quote symbol="MSFT" price="83" change="-12" open="95" volume="4041" lastupdate="09/07/99 22:58:06"/&gt;</P>
+<P>&lt;quote symbol="INTC" price="2" change="-48" open="50" volume="10291" lastupdate="09/07/99 22:58:06"/&gt;</P>
+<P>&lt;quote symbol="CSCO" price="36" change="-38" open="74" volume="11020" lastupdate="09/07/99 22:58:06"/&gt;</P>
+<P>&lt;quote symbol="DELL" price="96" change="75" open="21" volume="27348" lastupdate="09/07/99 22:58:06"/&gt;</P>
+<P>&lt;/quotes&gt;</P></PRE>
+<!--CONTENT END-->
+
+
+<P>&nbsp;</P>
+        </TD>
+        <TD VALIGN="top" WIDTH="15">&nbsp;</TD>
+    </TR>
+
+
+
+     
+    
+    <TR>
+        <TD VALIGN="top">&nbsp;</TD>
+        <TD VALIGN="top">
+        <FONT FACE="Verdana, Arial, Helvetica"
+        SIZE="1">&#169; 2000 Microsoft
+        Corporation. All rights reserved. Terms of Use.</FONT> 
+            <P></P>
+        </TD>
+        <TD VALIGN="top">&nbsp;</TD>
+    </TR>
+</TABLE>
+</BODY>
+</HTML>

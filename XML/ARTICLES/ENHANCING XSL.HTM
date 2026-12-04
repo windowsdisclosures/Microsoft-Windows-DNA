@@ -1,0 +1,1504 @@
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+<meta name="MS.LOCALE" content="EN-US">
+<title>Microsoft Windows DNA XML Resource Kit Volume 2: Enhancing XSL</title>
+<link rel=stylesheet type="text/css" href="../../css/ie4.css">
+</head>
+
+<body bgcolor="#FFFFFF" text="#000000" leftmargin=0 topmargin=0>
+
+<table width="100%" border="0" cellspacing="0" cellpadding="0" valign="TOP">
+    <tr>
+        <td valign="top" width="23">
+		<img alt="" border=0 height="1" width="23" src="../../images/ts.gif" ></td>
+	<td>
+<h1>Enhancing XSL</h1>
+<p>&nbsp;</p>
+<!--CONTENT START-->
+<p>Kurt Cagle<br>Updated April 5, 2000</p><br>
+<p><a 
+href="enhancingxsl.exe"><img 
+alt="Download sample code" border=0 height=16 
+src="../../images/icodownl.gif" width=16> Download the sample code for this article 
+(self-extracting, 38 KB)</a>. </p>
+
+<p><b>Summary:</b> XSL provides a way of performing complex transformations on 
+XML data. By using combinations of templates and scripting, you can 
+significantly expand these transformations to perform precise validation and 
+queries, incorporate subordinate documents, and generate highly sophisticated 
+applications from any data.</p>
+<p>In this article, I will look at the basic architecture of XSL, focusing on 
+how XSL uses template mechanisms to match specific nodes with output. I'll also 
+point out places where the XSL mechanism by itself suffers some limitations that 
+can be overcome through external mechanisms.</p>
+<p class=indent><b>Note</b>&nbsp;&nbsp;&nbsp;The examples in the text are 
+taken from the samples that accompany this article. You can download the samples 
+and review the corresponding sample file as you read the discussions pertaining 
+to particular examples. To run the samples, open Displaytransforms.html and 
+click the links. </p>
+<p class=label><b>Contents</b></p>
+<p><a 
+href="#enhancingxsl_enhancing">Enhancing XSL</a><br><a 
+href="#enhancingxsl_incorporating">Incorporating Script</a><br><a 
+href="#enhancingxsl_regexpressions">Using Regular Expressions</a><br><a 
+href="#enhancingxsl_activexcontrols">Calling Microsoft ActiveXControls</a><br><a 
+href="#enhancingxsl_xslt">XSL-T(transformation)</a><br><a 
+href="#enhancingxsl_parameters">Playing 
+with Parameters</a><br><a 
+href="#enhancingxsl_friendly">Making 
+Objects XSL Friendly</a><br><a 
+href="#enhancingxsl_summary">Summary</a></p>
+<h2><a name=enhancingxsl_enhancing></a>Enhancing XSL</h2>
+<p>Here's a bit of a conundrum for you: What do XSL and DNA have in common? Now, 
+I'm not talking about Microsoft® Windows® DNA, although XML is becoming an 
+integral part of it. Here I'm talking about the other kind of DNA, 
+deoxyribonucleic acid, the substance out of which we and all other life forms on 
+the planet are constructed.</p>
+<p>Give up? The answer is actually pretty simple—both are examples of matching 
+templates. DNA works by providing sequences of shapes that amino acids floating 
+around in the mitochondria need to match. You put enough of these amino acids 
+together, following the patterns exposed by the DNA (actually by RNA, DNA's 
+alter ego), and you start developing the large, complex proteins that are 
+essential for life. Only amino acids that properly match the template will fit 
+into the appropriate space, although it is possible to create similar molecules 
+that differ from these amino acids but still fit, creating transcription errors 
+and mutations. </p>
+<p>The beauty of this approach is that the processes are fundamentally local—the 
+proteins generated in the locus where eye color is determined, for example, 
+don't care what's happening half a chromosome away. Put another way, DNA 
+(technically, RNA transcription of proteins) is an example of a massively 
+parallel computation; the protein sequences aren't formed one at a time but take 
+place all over the DNA template simultaneously.</p>
+<p>Extensible Stylesheet Language (XSL) works something like that. Within an XSL 
+transformation, you'll find any number of templates that could match particular 
+Extensible Markup Language (XML) patterns. These templates don't have any 
+intrinsic notion of sequence and no preconceived concepts about the specific 
+data that they're processing—they are simply designed to match specific 
+patterns. In contrast to traditional programming subroutines, where there is a 
+fairly distinct set of processing steps that take place, XSL templates could 
+conceivably occur in any order. Like RNA transcription, they are fundamentally 
+local.</p>
+<p>That is not to say that the analogy should be taken too far. The one primary 
+difference between the two processes is that DNA is truly parallel, while XSL 
+usually does work sequentially. Within an XSL template, there is an order of 
+sorts to what matches are determined when. Given that most computer programs are 
+currently sequential Turing machines, this isn't really a major limitation. On 
+the contrary, it makes it possible to create recursive structures that you can't 
+really build with DNA (at least at the protein creation level).</p>
+<p>Indeed, some of the most powerful XSL transformations are also the simplest, 
+least "linear" ones. Consider the following XML structure, a list of employees 
+from a fictional company. (I'm only going to show a few in the interest of 
+space, but the samples that accompany this article contain a total of 20 
+employees.)</p>
+<p><pre class=clscode>&lt;!-- msdn-employees1.xml --&gt;
+&lt;employees&gt;
+   &lt;employee&gt;
+      &lt;id&gt;101&lt;/id&gt;
+      &lt;firstName&gt;John&lt;/firstName&gt;
+      &lt;lastName&gt;Coake&lt;/lastName&gt;
+      &lt;title&gt;President&lt;/title&gt;
+      &lt;dateStarted&gt;1997-11-12&lt;/dateStarted&gt;
+      &lt;salary&gt;324021&lt;/salary&gt;
+      &lt;department&gt;Administration&lt;/department&gt;
+   &lt;/employee&gt;
+   &lt;employee&gt;
+      &lt;id&gt;102&lt;/id&gt;
+      &lt;firstName&gt;Lisa&lt;/firstName&gt;
+      &lt;lastName&gt;Jacobson&lt;/lastName&gt;
+      &lt;title&gt;Chief Executive Officer&lt;/title&gt;
+      &lt;dateStarted&gt;1997-08-12&lt;/dateStarted&gt;
+      &lt;salary&gt;329215&lt;/salary&gt;
+      &lt;department&gt;Administration&lt;/department&gt;
+   &lt;/employee&gt;
+   &lt;employee&gt;
+      &lt;id&gt;103&lt;/id&gt;
+      &lt;firstName&gt;Carolyn&lt;/firstName&gt;
+      &lt;lastName&gt;Seeley&lt;/lastName&gt;
+      &lt;title&gt;Chief Financial Officer&lt;/title&gt;
+      &lt;dateStarted&gt;1998-03-16&lt;/dateStarted&gt;
+      &lt;salary&gt;232768&lt;/salary&gt;
+      &lt;department&gt;Finance&lt;/department&gt;
+   &lt;/employee&gt;
+   &lt;employee&gt;
+      &lt;id&gt;104&lt;/id&gt;
+      &lt;firstName&gt;Amy&lt;/firstName&gt;
+      &lt;lastName&gt;Anderson&lt;/lastName&gt;
+      &lt;title&gt;Chief Technical Officer&lt;/title&gt;
+      &lt;dateStarted&gt;1998-09-16&lt;/dateStarted&gt;
+      &lt;salary&gt;242768&lt;/salary&gt;
+      &lt;department&gt;Information Technologies&lt;/department&gt;
+   &lt;/employee&gt;
+   &lt;employee&gt;
+      &lt;id&gt;105&lt;/id&gt;
+      &lt;firstName&gt;Frank&lt;/firstName&gt;
+      &lt;lastName&gt;Miller&lt;/lastName&gt;
+      &lt;title&gt;Vice President, Marketing&lt;/title&gt;
+      &lt;dateStarted&gt;1998-11-03&lt;/dateStarted&gt;
+      &lt;salary&gt;210359&lt;/salary&gt;
+      &lt;department&gt;Marketing&lt;/department&gt;
+   &lt;/employee&gt;
+   &lt;employee&gt;
+      &lt;id&gt;106&lt;/id&gt;
+      &lt;firstName&gt;Mike&lt;/firstName&gt;
+      &lt;lastName&gt;Seamans&lt;/lastName&gt;
+      &lt;title&gt;Senior Analyst&lt;/title&gt;
+      &lt;dateStarted&gt;1999-03-16&lt;/dateStarted&gt;
+      &lt;salary&gt;160204&lt;/salary&gt;
+      &lt;department&gt;Information Technologies&lt;/department&gt;
+   &lt;/employee&gt;
+      &lt;!-- More employees follow --&gt;
+&lt;/employees&gt;
+</pre></p>
+<p><b>Note&nbsp;&nbsp;&nbsp;</b>If you are running Microsoft 
+Internet Explorer 5.0, you can actually see the transformation directly by 
+applying the XSL document as a style sheet to the document using a processing 
+instruction at the beginning of the XML:</p>
+<p><pre class=clscode>&lt;?xml:stylesheet type="text/xsl" href="yourTransform.xsl"?&gt;</pre></p>
+</p>
+<p>To do XSLT transformations using the Microsoft XML Parser Technology Preview 
+Release (MSXML2), you need to write script code to apply the template through 
+the use of the <b>transformNode</b> or the <b>transformNodeToObject</b> method 
+of the XML DOM document. The first method takes the XSL document as its only 
+parameter, while <b>transformNodeToObject</b> takes both the XSL document object 
+and a target document to receive the result, as follows:</p><p><pre class=clscode>Dim xmlDoc   ' as DOMDocument
+Dim xslDoc   ' as DOMDocument
+Dim targetDoc   ' as DOMDocument
+Dim rslt     ' as String
+Set xmlDoc=CreateObject("Microsoft.XMLDOM")
+Set xslDoc=CreateObject("Microsoft.XMLDOM")
+Set targetDoc=CreateObject("Microsoft.XMLDOM")
+XmlDoc.load "yourXMLDoc.xml"
+XSLDoc.load "yourTransform.xsl"
+' To output to a text stream
+Rslt=xmlDoc.transformNode(xslDoc)
+' To output to a receiving XML object
+xmlDoc.transformNodeToObject xslDoc,targetDoc
+</pre></p>
+<p>Perhaps the simplest of all XSL scripts is the identity transformation. This 
+transformation takes an XML document as input and returns the same document as 
+output. It may not be terribly exciting, but it underlies almost all XSL scripts 
+with any power behind them. </p>
+<p class=indent><b>Note</b> Unless I specify otherwise, I will be using 
+the older Microsoft 1998 XSL specification, denoted by the namespace 
+"http://www.w3.org/TR/WD-xsl". The newer XSL namespace contains some exciting 
+features that I'll be covering later, but let's get the fundamentals down 
+first.</p><p><pre class=clscode>&lt;!-- identityTransform.xsl --&gt;
+&lt;xsl:stylesheet xmlns:xsl="http://www.w3.org/TR/WD-xsl"&gt;
+   &lt;!-- Match the root node --&gt;
+   &lt;xsl:template match="/"&gt;
+      &lt;xsl:apply-templates select="*"/&gt;
+   &lt;/xsl:template&gt;
+   &lt;!-- Match everything else --&gt;
+   &lt;xsl:template match="*|@*|text()|cdata()|comment()|pi()"&gt;
+      &lt;xsl:copy&gt;&lt;xsl:apply-templates 
+select="*|@*|text()|cdata()|comment()|pi()"/&gt;&lt;/xsl:copy&gt;
+   &lt;/xsl:template&gt;
+&lt;/xsl:stylesheet&gt;
+</pre></p>
+<p>This transformation looks a little cryptic, but it breaks down into two 
+tasks: Provide a template that matches the first node; and find one that matches 
+everything else. The need for both is an artifact of the XSL parser—it needs to 
+have one match specifically designated to kick things off. The pattern "/" 
+matches the root node of the document, which is not the same thing as the first 
+node of the document. (By the way, you need something to hold not only the XML 
+structure but also any processing instructions, comments, or other resources 
+that could appear outside of the "traditional" XML object itself.) The document 
+element, which is a child of this root node, is the first "visible" node in the 
+document.</p>
+<p>This first template in turn instructs the XSL parser to find any pattern in 
+the XSL document that matches the root node's element children (designated by 
+the wildcard character "*"). The processor then starts from the end of the XSL 
+document and works its way backwards (remember this order—it's important) until 
+it encounters a template pattern that matches. In this case, it's the rather 
+unwieldy pattern <code>"*|@*|text()|cdata()| comment()|pi()"</code>. Put 
+succinctly, that's everything else—elements, attributes, text nodes, CDATA 
+sections, comments, and processing instructions. The template then copies all 
+the child nodes that apply (here, everything) and applies the same template to 
+catch all of these elements at the next level down the tree.</p>
+<p>These two patterns end up working recursively and can process an XML tree in 
+a remarkably short period of time. Of course, given that you end up with what 
+you started with, this efficiency seems to be wasted. However, the trick to 
+working with such an arrangement is to remember that the processor will look for 
+the first match it encounters starting from the end, which means that if you add 
+another template to intercept a specific element, you can change elements while 
+still retaining the older structure.</p>
+<p>To start with, suppose that you had a reorganization in your company and the 
+"Information Technologies" department had been renamed "Research." You could 
+change this in your XML document by adding one more filter to the identity 
+transformation, as follows:</p><p><pre class=clscode>&lt;xsl:stylesheet xmlns:xsl="http://www.w3.org/TR/WD-xsl"&gt;
+
+   &lt;!-- Match the root node --&gt;
+   &lt;xsl:template match="/"&gt;
+      &lt;xsl:apply-templates select="*"/&gt;
+   &lt;/xsl:template&gt;
+
+   &lt;!-- Match everything else --&gt;
+   &lt;xsl:template match="*|@*|text()|cdata()|comment()|pi()"&gt;
+      &lt;xsl:copy&gt;&lt;xsl:apply-templates 
+select="*|@*|text()|cdata()|comment()|pi()"/&gt;&lt;/xsl:copy&gt;
+   &lt;/xsl:template&gt;
+
+   &lt;!-- Match Information Technologies --&gt;
+   &lt;xsl:template match="department[.='Information Technologies']"&gt;
+      &lt;xsl:copy&gt;Research&lt;/xsl:copy&gt;
+   &lt;/xsl:template&gt;
+&lt;/xsl:stylesheet&gt;
+</pre></p>
+<p>This can be useful if you're attempting to do an XSL translation to a 
+different schema. For example, suppose that in the process of doing a 
+reorganization you wanted to change the schema in two ways: You wanted to add a 
+department code that reflected the name of the department; and you wanted to add 
+a ratings code from 1 to 10 that indicated the person's performance rating, used 
+for granting raises or setting flags for disciplinary action (along with the 
+change in research designation). Modify the XSL a bit more, placing the 
+generalized rules closer to the beginning and the increasingly specialized 
+exceptions more toward the end, as in the following example:</p><p><pre class=clscode>&lt;xsl:stylesheet xmlns:xsl="http://www.w3.org/TR/WD-xsl"&gt;
+
+   &lt;!-- Match the root node --&gt;
+   &lt;xsl:template match="/"&gt;
+      &lt;xsl:apply-templates select="*"/&gt;
+   &lt;/xsl:template&gt;
+
+   &lt;!-- Handle any node not yet matched --&gt;
+   &lt;xsl:template match="*|@*|text()|cdata()|comment()|pi()"&gt;
+      &lt;xsl:copy&gt;&lt;xsl:apply-templates 
+      select="*|@*|text()|cdata()|comment()|pi()"/&gt;&lt;/xsl:copy&gt;
+   &lt;/xsl:template&gt;
+
+   &lt;!-- For the general employee, add a rating of 5 --&gt;
+   &lt;xsl:template match="employee"&gt;
+      &lt;xsl:copy&gt;
+      &lt;xsl:apply-templates 
+      select="*|@*|text()|cdata()|comment()|pi()"/&gt;
+      &lt;rating&gt;5&lt;/rating&gt;
+      &lt;/xsl:copy&gt;
+   &lt;/xsl:template&gt;
+
+   &lt;!-- Match the general department and the departmentID --&gt;
+   &lt;xsl:template match="department"&gt;
+      &lt;xsl:copy&gt;&lt;xsl:value-of/&gt;&lt;/xsl:copy&gt;
+      &lt;departmentID&gt;&lt;xsl:choose&gt;
+         &lt;xsl:when test=".[.='Administration']"&gt;ADM&lt;/xsl:when&gt;
+         &lt;xsl:when test=".[.='Marketing']"&gt;MRK&lt;/xsl:when&gt;
+         &lt;xsl:when test=".[.='Finance']"&gt;FIN&lt;/xsl:when&gt;
+         &lt;xsl:when test=".[.='Information 
+         Technologies']"&gt;RSC&lt;/xsl:when&gt;
+      &lt;/xsl:choose&gt;&lt;/departmentID&gt;
+   &lt;/xsl:template&gt;
+
+   &lt;!-- Match the Information Technologies department, and change the
+      name of the department --&gt;
+   &lt;xsl:template match="department[.='Information Technologies']"&gt;
+      &lt;xsl:copy&gt;Research&lt;/xsl:copy&gt;
+   &lt;/xsl:template&gt;
+&lt;/xsl:stylesheet&gt;
+</pre></p>
+<p>The result is shown in msdn-employees3.xml, as follows: </p><p><pre class=clscode>&lt;!-- msdn-employees3.xml --&gt;
+&lt;employees&gt;
+   &lt;employee&gt;
+      &lt;id&gt;101&lt;/id&gt;
+      &lt;firstName&gt;John&lt;/firstName&gt;
+      &lt;lastName&gt;Coake&lt;/lastName&gt;
+      &lt;title&gt;President&lt;/title&gt;
+      &lt;dateStarted&gt;1997-11-12&lt;/dateStarted&gt;
+      &lt;salary&gt;324021&lt;/salary&gt;
+      &lt;department&gt;Administration&lt;/department&gt;
+      &lt;departmentID&gt;ADM&lt;/departmentID&gt;
+      &lt;rating&gt;5&lt;/rating&gt;
+   &lt;/employee&gt;
+   &lt;employee&gt;
+      &lt;id&gt;102&lt;/id&gt;
+      &lt;firstName&gt;Lisa&lt;/firstName&gt;
+      &lt;lastName&gt;Jacobson&lt;/lastName&gt;
+      &lt;title&gt;Chief Executive Officer&lt;/title&gt;
+      &lt;dateStarted&gt;1997-08-12&lt;/dateStarted&gt;
+      &lt;salary&gt;329215&lt;/salary&gt;
+      &lt;department&gt;Administration&lt;/department&gt;
+      &lt;departmentID&gt;ADM&lt;/departmentID&gt;
+      &lt;rating&gt;5&lt;/rating&gt;
+   &lt;/employee&gt;
+   &lt;employee&gt;
+      &lt;id&gt;103&lt;/id&gt;
+      &lt;firstName&gt;Carolyn&lt;/firstName&gt;
+      &lt;lastName&gt;Seeley&lt;/lastName&gt;
+      &lt;title&gt;Chief Financial Officer&lt;/title&gt;
+      &lt;dateStarted&gt;1998-03-16&lt;/dateStarted&gt;
+      &lt;salary&gt;232768&lt;/salary&gt;
+      &lt;department&gt;Finance&lt;/department&gt;
+      &lt;departmentID&gt;FIN&lt;/departmentID&gt;
+      &lt;rating&gt;5&lt;/rating&gt;
+   &lt;/employee&gt;
+   &lt;employee&gt;
+      &lt;id&gt;104&lt;/id&gt;
+      &lt;firstName&gt;Amy&lt;/firstName&gt;
+      &lt;lastName&gt;Anderson&lt;/lastName&gt;
+      &lt;title&gt;Chief Technical Officer&lt;/title&gt;
+      &lt;dateStarted&gt;1998-09-16&lt;/dateStarted&gt;
+      &lt;salary&gt;242768&lt;/salary&gt;
+      &lt;department&gt;Research&lt;/department&gt;
+      &lt;departmentID&gt;RSC&lt;/departmentID&gt;
+      &lt;rating&gt;5&lt;/rating&gt;
+   &lt;/employee&gt;
+   &lt;employee&gt;
+      &lt;id&gt;105&lt;/id&gt;
+      &lt;firstName&gt;Frank&lt;/firstName&gt;
+      &lt;lastName&gt;Miller&lt;/lastName&gt;
+      &lt;title&gt;Vice President, Marketing&lt;/title&gt;
+      &lt;dateStarted&gt;1998-11-03&lt;/dateStarted&gt;
+      &lt;salary&gt;210359&lt;/salary&gt;
+      &lt;department&gt;Marketing&lt;/department&gt;
+      &lt;departmentID&gt;MRK&lt;/departmentID&gt;
+      &lt;rating&gt;5&lt;/rating&gt;
+   &lt;/employee&gt;
+   &lt;employee&gt;
+      &lt;id&gt;106&lt;/id&gt;
+      &lt;firstName&gt;Mike&lt;/firstName&gt;
+      &lt;lastName&gt;Seamans&lt;/lastName&gt;
+      &lt;title&gt;Senior Analyst&lt;/title&gt;
+      &lt;dateStarted&gt;1999-03-16&lt;/dateStarted&gt;
+      &lt;salary&gt;160204&lt;/salary&gt;
+      &lt;department&gt;Research&lt;/department&gt;
+      &lt;departmentID&gt;RSC&lt;/departmentID&gt;
+      &lt;rating&gt;5&lt;/rating&gt;
+   &lt;/employee&gt;
+      &lt;!-- More employees follow --&gt;
+&lt;/employees&gt;
+</pre></p>
+<p>Notice a couple of subtle points here. For starters, even though the 
+&lt;rating&gt; tag was applied fairly early in the XSL script, it took place 
+after the general &lt;xsl:apply-templates&gt; tag. As a consequence, the rating 
+ended up at the end of the list. Because of the generally recursive nature of 
+these calls, achieving a specific order can take some work.</p>
+<p>In addition to this, notice again how order affects what templates get 
+called. If the template that specifically caught the "Information Technologies" 
+department had appeared before the generalized department template, it would 
+never have been called. Understanding this rule is perhaps one of the most 
+important aspects of working with XSL.</p>
+<h2><a name=enhancingxsl_incorporating></a>Incorporating Script</h2>
+<p>Adding scripting capability to XSL enhances its effectiveness at the cost of 
+portability. However, there are a number of transformations that are simply not 
+possible without the use of script. This section will explore the mechanics of 
+incorporating scripting nodes into an XSL transform, the power and perils of the 
+&lt;expr&gt; tag, and the use of expressions within the &lt;xsl:if&gt; and 
+&lt;xsl:when&gt; tags. I'll also look at maintaining state variables at 
+different scoping levels and controlling how to set the output of an 
+&lt;expr&gt; object so that it can produce XML as output independent of the 
+source XML document.</p>
+<p>The rating system introduced in the previous section introduces an element of 
+complexity to the script that simple matching may not always solve. For example, 
+suppose that the schema displayed in Msdn-employees3.xml had been instituted for 
+a while, and periodically, managers (or in the case of senior officers, 
+shareholders) would evaluate ratings and push salaries up or down in accordance 
+with performance. In particular, salaries would increase or decrease as 
+indicated in the following table.</p>
+<p><table border=0 cellpadding=5 cellspacing=2 class=clsref width="40%">
+
+  <tr valign=top>
+    <td bgcolor=#a6caf0 width="33%"><b>Rating</b></td>
+    <td bgcolor=#a6caf0 width="67%"><b>Percent Increase or Decrease</b></td></tr>
+  <tr valign=top>
+    <td bgcolor=#eeeeee width="33%">10</td>
+    <td bgcolor=#eeeeee width="67%">20%</td></tr>
+  <tr valign=top>
+    <td bgcolor=#eeeeee width="33%">9</td>
+    <td bgcolor=#eeeeee width="67%">15%</td></tr>
+  <tr valign=top>
+    <td bgcolor=#eeeeee width="33%">8</td>
+    <td bgcolor=#eeeeee width="67%">10%</td></tr>
+  <tr valign=top>
+    <td bgcolor=#eeeeee width="33%">7</td>
+    <td bgcolor=#eeeeee width="67%">5%</td></tr>
+  <tr valign=top>
+    <td bgcolor=#eeeeee width="33%">4–6</td>
+    <td bgcolor=#eeeeee width="67%">0%</td></tr>
+  <tr valign=top>
+    <td bgcolor=#eeeeee width="33%">2–3</td>
+    <td bgcolor=#eeeeee width="67%">-5%</td></tr>
+  <tr valign=top>
+    <td bgcolor=#eeeeee width="33%">1</td>
+    <td bgcolor=#eeeeee width="67%">-10%</td></tr></table></p><br>
+<p>Furthermore, if a rating of 3 or less occurred, the employee would be placed 
+upon probationary status, receiving a &lt;probation&gt;Warning&lt;/probation&gt; 
+tag in his or her record. If an employee already had a probation tag, the flag 
+would be set to &lt;probation&gt;Terminate&lt;/probation&gt; and the employee 
+would receive a pink slip. (This is a particularly draconian company.) </p>
+<p>The older XSL pattern-matching syntax can recognize the different ratings, 
+but calculating the new salaries is a whole different matter. There are a couple 
+of different ways that you can accomplish this, however, if you resort to some 
+of the Microsoft extensions. The simplest mechanism (though the one with the 
+most voluminous code) is the &lt;xsl:eval&gt; tag. This tag evaluates the 
+expression in a given scripting language (either JavaScript or Microsoft Visual 
+Basic® Scripting Edition (VBScript), with the default being JavaScript) and 
+returns a result. Typically, the &lt;xsl:eval&gt; node lets you generate data 
+that XSL itself wouldn't normally provide. Thus, to test for a rating of 3 or 
+less, you could write the following XSL script:</p><p><pre class=clscode>&lt;!-- Performance1.xsl --&gt;
+
+&lt;xsl:stylesheet xmlns:xsl="http://www.w3.org/TR/WD-xsl" language="JavaScript"&gt;
+   &lt;!--Match the root node --&gt;
+   &lt;xsl:template match="/"&gt;
+      &lt;xsl:apply-templates select="*"/&gt;
+   &lt;/xsl:template&gt;
+   &lt;!-- Match everything else --&gt;
+   &lt;xsl:template match="*|@*|text()|cdata()|comment()|pi()"&gt;
+      &lt;xsl:copy&gt;&lt;xsl:apply-templates 
+      select="*|@*|text()|cdata()|comment()|pi()"/&gt;&lt;/xsl:copy&gt;
+   &lt;/xsl:template&gt;
+   &lt;xsl:template match="rating"&gt;
+      &lt;xsl:copy&gt;&lt;xsl:value-of/&gt;&lt;/xsl:copy&gt;
+      &lt;xsl:if test=".[. $lt$ 4]"&gt;
+         &lt;xsl:choose&gt;
+            &lt;xsl:when
+            test="ancestor(employee)/probation[.='Warning']"&gt;
+               &lt;probation&gt;Terminate&lt;/probation&gt;
+            &lt;/xsl:when&gt;
+            &lt;xsl:otherwise&gt;
+               &lt;probation&gt;Warning&lt;/probation&gt;
+            &lt;/xsl:otherwise&gt;
+         &lt;/xsl:choose&gt;
+      &lt;/xsl:if&gt;
+   &lt;/xsl:template&gt;
+   &lt;xsl:template match="probation"/&gt;
+   &lt;xsl:template match="salary"&gt;
+      &lt;xsl:copy&gt;
+      &lt;xsl:choose&gt;
+         &lt;xsl:when test="ancestor(employee)/rating[.=10]"&gt;
+&lt;xsl:eval&gt;this.nodeTypedValue*( 1.20)&lt;/xsl:eval&gt;
+         &lt;/xsl:when&gt;
+         &lt;xsl:when test="ancestor(employee)/rating[.=9]"&gt;
+&lt;xsl:eval&gt;this.nodeTypedValue*( 1.15)&lt;/xsl:eval&gt;
+         &lt;/xsl:when&gt;
+         &lt;xsl:when test="ancestor(employee)/rating[.=8]"&gt;
+&lt;xsl:eval&gt;this.nodeTypedValue*( 1.10)&lt;/xsl:eval&gt;
+         &lt;/xsl:when&gt;
+         &lt;xsl:when test="ancestor(employee)/rating[.=7]"&gt;
+&lt;xsl:eval&gt;this.nodeTypedValue*( 1.05)&lt;/xsl:eval&gt;
+         &lt;/xsl:when&gt;
+         &lt;xsl:when test="ancestor(employee)/rating[.=3 
+         $or$ .=2]"&gt;
+&lt;xsl:eval&gt;this.nodeTypedValue*( 0.95)&lt;/xsl:eval&gt;
+         &lt;/xsl:when&gt;
+         &lt;xsl:when test="ancestor(employee)/rating[.=1]"&gt;
+&lt;xsl:eval&gt;this.nodeTypedValue*( 0.90)&lt;/xsl:eval&gt;
+         &lt;/xsl:when&gt;
+         &lt;xsl:otherwise&gt;
+            &lt;xsl:value-of/&gt;
+         &lt;/xsl:otherwise&gt;
+      &lt;/xsl:choose&gt;
+      &lt;/xsl:copy&gt;
+   &lt;/xsl:template&gt;
+&lt;/xsl:stylesheet&gt;
+</pre></p>
+<p>While there is a lot going on here, concentrate for the moment on the salary 
+match template. This provides an example of how to employ the 
+&lt;xsl:choose&gt;&lt;xsl:when/&gt;&lt;xsl:otherwise/&gt;&lt;/xsl:choose&gt; 
+structure. Each condition is contained within an &lt;xsl:when&gt; case, except 
+when the rating is 4, 5, or 6. In this case, the default &lt;xsl:otherwise&gt; 
+block simply passes the current salary back to the output stream. For any other 
+case, an &lt;xsl:eval&gt; block is used to jump briefly into the scripting world 
+to calculate a new salary.</p>
+<p>In the script, the meaning of <b>this</b><i> </i>can be a little confusing. 
+In the cases shown here, <b>this</b><i> </i>refers to the current node and it 
+exposes an interface that inherits the <b>IXMLDOMNode </b>interface from the XML 
+DOM. I used <b>this</b> to good effect to retrieve the typed value of the 
+salary. Without a schema, this value is automatically converted into a number if 
+the text is numeric and is handled as a string otherwise. The value is then 
+multiplied by the appropriate percentage and implicitly converted into a stream 
+before being inserted into the output stream. The encasing &lt;xsl:copy&gt; 
+block insures that the element is copied into the &lt;salary&gt; tag.</p>
+<p>I included the warning action to point up the difference between 
+&lt;xsl:if&gt; and the &lt;xsl:choose&gt; structure. In XSL, an <b>if</b> block 
+checks only one condition—if the condition is true, it evaluates; if not, it 
+doesn't. This is useful in situations in which you need to insert code into the 
+output stream conditionally, such as when the rating falls below 4.</p>
+<p>The &lt;xsl:choose&gt; structure, on the other hand, maintains state and lets 
+you choose between multiple possible options. It's a useful structure for cases 
+in which you might use the <b>select</b> keyword in Visual Basic or <b>switch 
+</b>in Java. It's also the preferred route for handling <b>if then else</b> 
+statements, because </p><p><pre class=clscode>&lt;xsl:choose&gt;
+&lt;xsl:when test="condition&gt;resultA&lt;/xsl:when&gt;
+&lt;xsl:otherwise&gt;resultA&lt;/xsl:otherwise&gt;
+&lt;/xsl:choose&gt;
+</pre></p>
+<p>is essentially the same as</p><p><pre class=clscode>if condition
+   then resultA
+   else resultB
+end if
+</pre></p>
+<p>You can make a fairly compelling argument about the previous XSL script—that 
+while effective, it seems unduly complex, redundant, and verbose. It would be 
+useful if you could simplify this code for maintenance purposes. You can do this 
+in the older XSL browser with another Microsoft extension to XSL, the 
+&lt;xsl:script&gt; tag. This particular tag lets you place complex blocks of 
+script into your code, both to simplify it and as a way to expand the XSL 
+functionality.</p>
+<p>However, before jumping into a discussion about writing scripts, I want to 
+discuss language scopes. Typically, the default language of an XSL script is 
+JavaScript. (Actually, the language happens to be the default script that the 
+system itself uses, but as almost nobody actually ever changes this from the 
+default of JavaScript, this means that you'll probably be writing JavaScript 
+unless you explicitly change it.) You can, however, add the <b>language</b> 
+attribute to almost all XSL tags, and the language used within the scope of that 
+tag will be that language.</p>
+<p>It's typically a good idea to specify a single language for use within the 
+XSL document and stick with it. Every time you indicate another language, the 
+XSL parser will load that language into memory, impacting performance 
+significantly. Moreover, making calls between languages is typically much more 
+expensive than making intra-language calls.</p>
+<p>So, just to be different, let's say that you decided to write your scripts in 
+VBScript and wanted to output your results through the function 
+<b>getNewSalary</b>. Following is an example of how you might want to approach 
+writing such an XSL script:</p><p><pre class=clscode>&lt;!-- Update Salary --&gt;
+&lt;xsl:stylesheet xmlns:xsl="http://www.w3.org/TR/WD-xsl" language="VBScript"&gt;
+   &lt;xsl:script&gt;&lt;![CDATA[
+function getNewSalary()
+   dim rating
+
+   dim adjustmentArray
+   
+   adjustmentArray=Array(.90,.95,.95,1.00,1.00,1.00,1.05,1.10,1.15,1.20)
+   rating=me.selectSingleNode("ancestor(employee)/rating").nodeTypedValue
+   getNewSalary=rating*me.dataTypedNode*adjustmentArray(rating-1)
+end function
+]]&gt;&lt;/xsl:script&gt;
+   &lt;!--Match the root node --&gt;
+   &lt;xsl:template match="/"&gt;
+      &lt;xsl:apply-templates select="*"/&gt;
+   &lt;/xsl:template&gt;
+   &lt;!-- Match everything else --&gt;
+   &lt;xsl:template match="*|@*|text()|cdata()|comment()|pi()"&gt;
+      &lt;xsl:copy&gt;&lt;xsl:apply-templates 
+      select="*|@*|text()|cdata()|comment()|pi()"/&gt;&lt;/xsl:copy&gt;
+   &lt;/xsl:template&gt;
+   &lt;xsl:template match="rating"&gt;
+      &lt;xsl:copy&gt;&lt;xsl:value-of/&gt;&lt;/xsl:copy&gt;
+      &lt;xsl:if test=".[. $lt$ 4]"&gt;
+         &lt;xsl:choose&gt;
+            &lt;xsl:when 
+            test="ancestor(employee)/probation[.='Warning']"&gt;
+               &lt;probation&gt;Terminate&lt;/probation&gt;
+            &lt;/xsl:when&gt;
+            &lt;xsl:otherwise&gt;
+               &lt;probation&gt;Warning&lt;/probation&gt;
+            &lt;/xsl:otherwise&gt;
+         &lt;/xsl:choose&gt;
+      &lt;/xsl:if&gt;
+   &lt;/xsl:template&gt;
+   &lt;xsl:template match="probation"/&gt;
+   &lt;xsl:template match="salary"&gt;
+      &lt;xsl:copy&gt;&lt;xsl:eval&gt;getNewSalary&lt;/xsl:eval&gt;&lt;/xsl:copy&gt;
+   &lt;/xsl:template&gt;
+&lt;/xsl:stylesheet&gt;
+</pre></p>
+<p>The &lt;xsl:script&gt; node starts and ends with a CDATA declaration 
+(&lt;![CDATA[ ]]&gt;) to make sure that white space is preserved internally and 
+that symbols such as less than (&lt;) or greater than (&gt;) don't get mistaken 
+for XML delimiters. </p>
+<p>There is nothing stopping you from having multiple script nodes in a document 
+or from having multiple functions contained in the same document. Indeed, if you 
+have large scripts or an extensive number of functions, you may find it 
+advantageous to split them up in this manner. In general, &lt;xsl:script&gt; 
+nodes are automatically loaded into memory prior to the time the processor 
+parses the templates. Furthermore, if you have a statement in the 
+&lt;xsl:script&gt; node that is outside a function, that statement will be 
+evaluated automatically before the templates are parsed, which means that you 
+can put initialization code into these script nodes and expect that it will run 
+before any processing actually takes place.</p>
+<p>In the previous script, you may have noticed that no parameters were passed. 
+This isn't because they don't work. (They do, and they are declared in exactly 
+the same way that you declare any VBScript parameters.) The reason no parameters 
+are passed in this particular case is because of the presence of the <b>me</b> 
+object. You met this object in our previous discussion of the <b>this</b> 
+object—in VBScript, <b>me</b> contains the current context. When you make a call 
+from an &lt;xsl:eval&gt; tag, <b>me</b> contains the most recent context, and 
+that context carries over into any function that is called. Because <b>me</b> 
+contains a reference to the current salary node, retrieving the salary is 
+straightforward (<b>me.nodeTypedValue</b>), and getting a reference to the 
+sibling rating node is almost as simple:</p><p><pre class=clscode>(me.selectSingleNode("ancestor(employee)/rating"))
+</pre></p>
+<p>There is one other point in the previous example that I wanted to point out, 
+concerning the following one-line template: </p><p><pre class=clscode>   &lt;xsl:template match="probation"/&gt;
+</pre></p>
+<p>This wasn't a spelling error. Sometimes you want to remove tags from an XML 
+document when using an identity transformation. In this case, I wanted to add a 
+&lt;probation&gt;Warning&lt;/probation&gt; tag if no tag had existed and the 
+condition was right (that is, if the rating had slipped below a value of 4). 
+However, if after one evaluation period the performance rating hadn't improved, 
+the tag's contents would need to be changed to 
+&lt;probation&gt;Terminate&lt;/probation&gt;. The code to handle the creation of 
+a node and the changing of a node simultaneously can get pretty hairy in XSL, so 
+it was easier to simply not pass the old node value on and to instead create a 
+new node later. Note one unexpected but desirable consequence of this: If a 
+person's performance does improve, the probation tag simply will not be passed 
+on at all, so you don't need to worry about explicitly excluding it.</p>
+<p>The Microsoft extensions to the XSL model also include one other attribute, 
+the <b>xsl:eval</b> attribute. This can apply to &lt;xsl:if&gt; and 
+&lt;xsl:when&gt; tags to replace or augment the <b>test</b> attribute. For 
+example, suppose that you wanted to retrieve a list of all employee names where 
+the last name started with the letter "J". In this case, there really isn't a 
+requirement to create an identity transformation, and for variety's sake, I take 
+that process one step further and arbitrarily say that this output is going to 
+be HTML instead, in the form of a bulleted list, as shown in the following 
+example:</p><p><pre class=clscode>&lt;!-- showJEmployees.xsl Show Employees starting with J --&gt;
+&lt;xsl:stylesheet xmlns:xsl="http://www.w3.org/TR/WD-xsl" language="VBScript"&gt;
+   &lt;xsl:template match="/"&gt;
+      &lt;ol&gt;
+      &lt;xsl:apply-templates select="//employee"/&gt;
+      &lt;/ol&gt;
+   &lt;/xsl:template&gt;
+   &lt;!-- Match employees --&gt;
+   &lt;xsl:template match="employee"&gt;
+      &lt;xsl:apply-templates select="lastName"/&gt;
+   &lt;/xsl:template&gt;
+   &lt;xsl:template match="lastName"&gt;
+&lt;xsl:if expr='left(me.text,1)="J"'&gt;
+      &lt;li&gt;
+&lt;xsl:value-of select="ancestor(employee)/firstName"/&gt; 
+&lt;xsl:value-of/&gt;
+   &lt;/li&gt;
+&lt;/xsl:if&gt;
+   &lt;/xsl:template&gt;
+&lt;/xsl:stylesheet&gt;
+</pre></p>
+<p>Here the top matching node places HTML ordered list tags (&lt;ol&gt;) around 
+the output block so that the list of names will be numbered. The template 
+matches the employee node so that the node-set (or those elements or attributes 
+that satisfy the template) consists of the entire set of employees. This in turn 
+makes a call to all <b>lastName</b> nodes within each employee node-tree. (Note 
+that you could also have just as readily specified the <b>lastName</b> node 
+directly, but if your XML structure utilized &lt;lastName&gt; outside of an 
+employee node context, these would have been picked up as well.) </p>
+<p>The expression attribute <b>xsl:expr</b> relies, like the &lt;xsl:eval&gt; 
+tag, on the most recently defined scripting language—in this case, VBScript. 
+Because I'm comparing a string within the expression string, I switched to the 
+alternate single quote notation for XML, although doubling the quotes within the 
+expression would also have been an acceptable alternative, though less legible. 
+The &lt;xsl:if&gt; and &lt;xsl:when&gt; tags look only at the result value of 
+the expression as converted into a Boolean value—thus an expression that 
+returned zero would be interpreted as false, while a nonzero return would result 
+in a true value.</p>
+<p>You can also combine <b>xsl:expr</b> and <b>xsl:test</b> attributes into the 
+same &lt;xsl:if&gt; or &lt;xsl:when&gt; tag. These work as a Boolean And. If 
+both the expression and the test return a value of True, the contents of the 
+&lt;xsl:if&gt; or &lt;xsl:when&gt; tags will be passed into the output stream. 
+Otherwise, they won't. </p>
+<p>Note that any use of &lt;xsl:if&gt; or &lt;xsl:when&gt; for filtering output 
+is less efficient than building a sound query. All possible contexts for a given 
+pattern are retrieved and then run a second time through the <b>xsl:if</b> or 
+<b>xsl:when</b> filters, whereas an efficient query will iterate through the 
+list of possible elements only once. However, in many cases, there's really no 
+way around it—the query language, while fairly sophisticated, simply can't 
+contain all of the possible contingencies of a procedural language (although it 
+is easier with the newer parser).</p>
+<p>By the way, sometimes you want the &lt;xsl:expr&gt; tag to pass structured 
+XML (or HTML) to the output stream. By default, the &lt;xsl:expr&gt; 
+automatically converts any XML into entities upon output, primarily to protect 
+the output from attempting to parse invalid XML in <b>transformNodeToObject</b> 
+calls. You can override this by applying the attribute<i> 
+</i><code>no-entities="true"</code> to the &lt;xsl:expr&gt; tag, as follows:</p><p><pre class=clscode>&lt;xsl:expr no-entities="true"&gt;
+"&lt;h1&gt;This will output as &lt;b&gt;Structured&lt;/b&gt; code.&lt;/h1&gt;"
+&lt;/xsl:expr&gt;
+</pre></p>
+<h2><a name=enhancingxsl_regexpressions></a>Using Regular Expressions</h2>
+<p>Because of the text-based nature of XML documents and the scripting engines 
+that are available in the MSXML parser implementation, regular expressions can 
+be used to extend the ability to both validate information and search for 
+information that doesn't lend itself to working with the XPath implementation. 
+This section briefly looks at regular expressions and how they can be 
+incorporated into scripting and expression nodes of XSL documents. This section 
+also shows how such regular expressions can dramatically simplify the amount of 
+code necessary to perform many tasks that don't readily lend themselves to 
+procedural scripts.</p>
+<p>This ability to combine both <b>xsl:test</b> and <b>xsl:expr</b> attributes 
+can be used to good effect with yet another "secret" language hiding within your 
+XSL parser. If you are running version 5.0 of the scripting engine (which you 
+almost certainly are if you have Internet Explorer 5.0 on your system), you can 
+take advantage of the regular expression engine that is built into both 
+JavaScript and VBScript.</p>
+<p>For those of you who have not had the delightful experience of playing with 
+regular expressions, they are essentially templates for matching particular 
+strings in a larger string. The syntax of regular expressions can be a little on 
+the terse side, but they are astonishingly powerful bits of code that can handle 
+some of the more aggravating aspects of the earlier XSL parser.</p>
+<p>For example, consider the issue of validation. You can use schemas to perform 
+some data validation, but the problem with this is that such validation is an 
+all or nothing affair—either the XML will parse or it won't. Moreover, you may 
+have some data (such as a telephone number) that a schema simply would be unable 
+to recognize. Fortunately, you can create a regular expression to attempt to 
+match specific patterns within the search string, and you can then ascertain 
+whether or not an expression is valid based on whether any part of the string 
+matched the regular expression.</p>
+<p>A regular expression can match the text precisely—for example, the regular 
+expression "Information" would match any expression that included the word 
+"Information" in it. However, you can also use specialized metacharacters to 
+match specific types or number of characters. For example, the expression "J.+" 
+would match any string that included a "J" and one or more other characters (the 
+period indicating any character that wasn't a line break, the + indicating that 
+there could be one or more of the previous item). Additionally, the backslash 
+character also designates specific characters to be metacharacters 
+themselves—their match being a specific character type, not the letter after the 
+slash. For example, the regular expression "\d+" indicates a number with one or 
+more digits.</p>
+<p>You can also specify the location where an expression starts or ends by using 
+the "^" and "$" characters, respectively. The "^" character automatically 
+matches the beginning of a string, so the regular expression "^J+" will be true 
+for any string that starts with the letter J and has more than one character. 
+Similarly, the "$" character matches the end of a string, so the expression 
+"ain$" will match the strings, "main", "complain", and "We are all expected to 
+remain".</p>
+<p>Other punctuation marks come into play with regular expressions as well. The 
+curly bracket notation {n}, where <i>n</i> is an integer, indicates that the 
+previous character or expression must be repeated <i>n</i> times. The notation 
+{n,m} likewise means that the character is repeated at least <i>n</i> and at 
+most <i>m</i> times, while {n,} points to strings where the character is 
+repeated at least <i>n</i> times, though maybe more. Thus, you could specify a 
+number that has between 6 and 8 digits with the regular expression "\d{6,8}". If 
+you wanted to find a repeated punctuation mark, in most cases you'd need to use 
+an escape character before the punctuation mark—for example, "\.{3}" might be 
+used to indicate an ellipsis ("…"), while ".{3}" indicates three non-linefeed 
+characters.</p>
+<p>Regular expressions include ways of matching between alternative characters. 
+For example, the expression [JjKkLl] will match any of the characters "J", "j", 
+"K", "k", "L", or "l". You can match a range of characters by providing the 
+first and last characters of that range: [A-Za-z] will match any alphabetic 
+character, while [A-Za-z0-9_] will match any alphanumeric character or the 
+underscore character. You can also choose between whole expressions by placing a 
+pipe character ("|") between each term; thus [red|blue|yellow] will match any 
+expression that contains any of those words. </p>
+<p>These metacharacters and several others are displayed in the "Alphanumeric 
+Metacharacters" and "Qualifiers and Punctuation Metacharacters" tables that 
+follow.</p>
+<p class=label><b>Alphanumeric Metacharacters</b></p>
+<p><table border=0 cellpadding=5 cellspacing=2 class=clsref width="90%">
+
+  <tr valign=top>
+    <td bgcolor=#a6caf0 width="25%"><b>Metacharacter</b></td>
+    <td bgcolor=#a6caf0 width="75%"><b>Meaning</b></td></tr>
+  <tr valign=top>
+    <td bgcolor=#eeeeee width="25%">[\b]</td>
+    <td bgcolor=#eeeeee width="75%">Matches a backspace.</td></tr>
+  <tr valign=top>
+    <td bgcolor=#eeeeee width="25%">\b</td>
+    <td bgcolor=#eeeeee width="75%">Matches a word boundary. For example, /\bt/ 
+      matches the "t" in "big top" but not the "t" in "install".</td></tr>
+  <tr valign=top>
+    <td bgcolor=#eeeeee width="25%">\B</td>
+    <td bgcolor=#eeeeee width="75%">Matches a nonword boundary. For example, 
+      /\Bt/ matches the "t" in "install" but not the "t" in "big top".</td></tr>
+  <tr valign=top>
+    <td bgcolor=#eeeeee width="25%">\cX</td>
+    <td bgcolor=#eeeeee width="75%">Matches a control character (where <i>X</i> 
+      is an uppercase letter). For example \cI matches the tab character (ASCII 
+      character 9 or CTRL+I).</td></tr>
+  <tr valign=top>
+    <td bgcolor=#eeeeee width="25%">\d</td>
+    <td bgcolor=#eeeeee width="75%">Matches a digit. Same as [0-9].</td></tr>
+  <tr valign=top>
+    <td bgcolor=#eeeeee width="25%">\D</td>
+    <td bgcolor=#eeeeee width="75%">Matches a nondigit character. Same as 
+      [^0-9].</td></tr>
+  <tr valign=top>
+    <td bgcolor=#eeeeee width="25%">\f</td>
+    <td bgcolor=#eeeeee width="75%">Matches a form feed.</td></tr>
+  <tr valign=top>
+    <td bgcolor=#eeeeee width="25%">\n</td>
+    <td bgcolor=#eeeeee width="75%">Matches a linefeed.</td></tr>
+  <tr valign=top>
+    <td bgcolor=#eeeeee width="25%">\o octal</td>
+    <td bgcolor=#eeeeee width="75%">Matches any octal escape value. (For 
+      example, \o7 is the bell character.)</td></tr>
+  <tr valign=top>
+    <td bgcolor=#eeeeee width="25%">\r</td>
+    <td bgcolor=#eeeeee width="75%">Matches a carriage return.</td></tr>
+  <tr valign=top>
+    <td bgcolor=#eeeeee width="25%">\s</td>
+    <td bgcolor=#eeeeee width="75%">Matches a single white space character such 
+      as a space or a tab. Equivalent to [\f\n\r\t\b].</td></tr>
+  <tr valign=top>
+    <td bgcolor=#eeeeee width="25%">\S</td>
+    <td bgcolor=#eeeeee width="75%">Matches a single character other than a 
+      white space character. Equivalent to [^\f\n\r\t\b]. </td></tr>
+  <tr valign=top>
+    <td bgcolor=#eeeeee width="25%">\t</td>
+    <td bgcolor=#eeeeee width="75%">Matches a tab.</td></tr>
+  <tr valign=top>
+    <td bgcolor=#eeeeee width="25%">\w</td>
+    <td bgcolor=#eeeeee width="75%">Matches an alphanumeric character, 
+      including the underscore character. This is the same as 
+[A-Za-z0-9_].</td></tr>
+  <tr valign=top>
+    <td bgcolor=#eeeeee width="25%">\W</td>
+    <td bgcolor=#eeeeee width="75%">Matches any character other than an 
+      alphanumeric character. Same as [^A-Za-z0-9_].</td></tr>
+  <tr valign=top>
+    <td bgcolor=#eeeeee width="25%">\x hex</td>
+    <td bgcolor=#eeeeee width="75%">Matches any hex escape value. (For example, 
+      \x20 is a space character.)</td></tr></table></p>
+<p class=label><b>Qualifiers and Punctuation Metacharacters</b></p>
+<p><table border=0 cellpadding=5 cellspacing=2 class=clsref width="90%">
+
+  <tr valign=top>
+    <td bgcolor=#a6caf0 width="25%"><b>Qualifier or Metacharacter</b></td>
+    <td bgcolor=#a6caf0 width="75%"><b>Meaning</b></td></tr>
+  <tr valign=top>
+    <td bgcolor=#eeeeee width="25%">^</td>
+    <td bgcolor=#eeeeee width="75%">Matches the beginning of input or line. For 
+      example, ^S matches the "S" in "Smith" but neither "S" in 
+  "ASSOCIATION".</td></tr>
+  <tr valign=top>
+    <td bgcolor=#eeeeee width="25%">$</td>
+    <td bgcolor=#eeeeee width="75%">Matches the end of input or line. For 
+      example, "Miller$" matches "Frank Miller" but not "Miller, Frank".</td></tr>
+  <tr valign=top>
+    <td bgcolor=#eeeeee width="25%">.</td>
+    <td bgcolor=#eeeeee width="75%">Matches any character except a newline 
+      character.</td></tr>
+  <tr valign=top>
+    <td bgcolor=#eeeeee width="25%">(x)</td>
+    <td bgcolor=#eeeeee width="75%">Matches <i>x</i> and remembers the 
+  match.</td></tr>
+  <tr valign=top>
+    <td bgcolor=#eeeeee width="25%">a|b</td>
+    <td bgcolor=#eeeeee width="75%">Matches either expression <i>a</i> or 
+      expression <i>b</i>. For example, /new|used/ will match both "new car" and 
+      "used car".</td></tr>
+  <tr valign=top>
+    <td bgcolor=#eeeeee width="25%">[xyz]</td>
+    <td bgcolor=#eeeeee width="75%">A character set, matching any of the 
+      characters. You can also set a range, such as [0-9A-Fa-f], matching only 
+      those characters that are found in a hexadecimal string.</td></tr>
+  <tr valign=top>
+    <td bgcolor=#eeeeee width="25%">[^xyz]</td>
+    <td bgcolor=#eeeeee width="75%">Matches any character that isn't in the 
+      indicated set. Note that this is contingent upon the character sets 
+    used.</td></tr>
+  <tr valign=top>
+    <td bgcolor=#eeeeee width="25%">\n</td>
+    <td bgcolor=#eeeeee width="75%">Matches <i>n</i> where <i>n</i> is a 
+      positive integer. This provides back reference to the <i>n</i>th 
+      parenthetic expression. For example, ([0-9A-Fa-f])\1 will match any 
+      2-digit hexadecimal number. If the number is greater than the number of 
+      parentheses, this expression defaults to the octal value instead.</td></tr>
+  <tr valign=top>
+    <td bgcolor=#eeeeee width="25%">*</td>
+    <td bgcolor=#eeeeee width="75%">Matches the previous character or 
+      parenthetic expression 0 or more times.</td></tr>
+  <tr valign=top>
+    <td bgcolor=#eeeeee width="25%">+</td>
+    <td bgcolor=#eeeeee width="75%">Matches the previous character or 
+      parenthetic expression 1 or more times.</td></tr>
+  <tr valign=top>
+    <td bgcolor=#eeeeee width="25%">?</td>
+    <td bgcolor=#eeeeee width="75%">Matches the previous character or 
+      parenthetic expression 0 or 1 time.</td></tr>
+  <tr valign=top>
+    <td bgcolor=#eeeeee width="25%">{n}</td>
+    <td bgcolor=#eeeeee width="75%">Where <i>n</i> is a positive integer, will 
+      match exactly <i>n</i> occurrences of the previous character or 
+      parenthetic expression. </td></tr>
+  <tr valign=top>
+    <td bgcolor=#eeeeee width="25%">{n,}</td>
+    <td bgcolor=#eeeeee width="75%">Where <i>n</i> is a positive integer, 
+      matches at least <i>n</i> occurrences of the previous character or 
+      expression.</td></tr>
+  <tr valign=top>
+    <td bgcolor=#eeeeee width="25%">{n,m}</td>
+    <td bgcolor=#eeeeee width="75%">Matches from <i>n</i> to <i>m</i> 
+      occurrences, where <i>n</i> is a positive expression and <i>m</i> is an 
+      integer greater than <i>n</i>.</td></tr>
+  <tr valign=top>
+    <td bgcolor=#eeeeee width="25%">\</td>
+    <td bgcolor=#eeeeee width="75%">Escape character. This indicates that the 
+      next character is escaped from its normal sense. For alphanumeric 
+      characters, this means that the characters become metacharacters; for 
+      punctuation marks, this means that the next character is treated as a 
+      literal for matching purposes. To search against a backslash character, 
+      use the expression "\\".</td></tr></table></p><br>
+<p>Thus, you could write out a regular expression to find a phone number of the 
+form 1-(800)-555-1212 as "1-\(\d{3}\)-\d{3}-\d{4}", or a postal code as 
+"d{5}(-\d{4})?". In the latter case, the last four numbers of the postal code 
+are contained in parentheses to group them together. The question mark character 
+then serves to indicate that the latter group is optional. </p>
+<p>In both JavaScript and VBScript, you create a regular expression via the 
+<b>RegExp</b> object, which is built into each scripting language. Once you have 
+the object, you can set the <b>pattern</b> property to a string containing the 
+pattern to match, as well as set or reset the <b>ignoreCase</b> and 
+<b>global</b> properties, which search for the pattern, ignoring case, and 
+search for as many examples of the pattern as match respectively. The 
+<b>test</b> method in turn will indicate, when passed a selection of text, 
+whether or not the regular expression matches at least something in the text. 
+</p>
+<p>To illustrate this, suppose that you just received an XML document from the 
+Web that contained a person's name and address. Before submitting the contents 
+of this block into your database, you want to validate that the information 
+received is valid. The following script demonstrates how at least the postal 
+code's validity can be tested:</p><p><pre class=clscode>&lt;contacts&gt;
+&lt;contact&gt;
+   &lt;firstName&gt;Tom&lt;/firstName&gt;
+   &lt;lastName&gt;Johnston&lt;/lastName&gt;
+   &lt;street&gt;1234 Mockingbird Lane&lt;/street&gt;
+&lt;city&gt;Olympia&lt;/city&gt;
+&lt;state&gt;WA&lt;/state&gt;
+&lt;postalcode&gt;91501&lt;/postalcode&gt;
+&lt;/contact&gt;
+&lt;contact&gt;
+   &lt;firstName&gt;Kim&lt;/firstName&gt;
+   &lt;lastName&gt;Abercrombie&lt;/lastName&gt;
+   &lt;street&gt;Seaweed Lane&lt;/street&gt;
+&lt;city&gt;Atlantis City&lt;/city&gt;
+&lt;state&gt;WA&lt;/state&gt;
+&lt;postalcode&gt;985014w-223&lt;/postalcode&gt;
+&lt;/contact&gt;
+&lt;/contacts&gt;
+
+&lt;xsl:stylesheet xmlns:xsl="http://www.w3.org/TR/WD-xsl" language="VBScript"&gt;
+&lt;xsl:script&gt;
+   dim postalcodeRE
+      set postalcodeRE =new RegExp()
+   postalcodeRE.pattern="^d{5}(-\d{4})?$"
+&lt;/xsl:script&gt;
+&lt;xsl:template match="/"&gt;
+   &lt;invalidBlocks&gt;
+   &lt;xsl:apply-templates select="contact/*"/&gt;
+   &lt;/invalidBlocks&gt;
+&lt;/xsl:template&gt;
+&lt;xsl:template match="*"/&gt;
+&lt;xsl:template match="postalcode"&gt;
+   &lt;xsl:if expr="not postalcodeRE.test(me.text)"&gt;
+      &lt;invalidBlock&gt;
+&lt;xsl:copy&gt;&lt;xsl:value-of/&gt;&lt;/xsl:copy&gt;
+&lt;reason&gt;Zip-code not well-formed.&lt;/reason&gt;
+      &lt;/invalidBlock&gt;
+   &lt;/xsl:if&gt;
+&lt;/xsl:template&gt;
+&lt;!-- more tests --&gt;
+&lt;/xsl:stylesheet&gt;
+</pre></p>
+<p>Once processed, the XSL filter will look through all of the nodes and will 
+return only those postal code nodes that are not properly formed. For the 
+preceding sample, this would return the second node's postal code:</p><p><pre class=clscode>&lt;invalidBlocks&gt;
+   &lt;invalidBlock&gt;
+&lt;postalcode&gt;985014w-223&lt;/postalcode&gt;
+      &lt;reason&gt;Postal-code not well formed&lt;/reason&gt;
+   &lt;/invalidBlock&gt;
+&lt;/invalidBlocks&gt;
+</pre></p>
+<p>Regular expressions are less important in the newer parser, where several of 
+the more common string matches are built in the XSL specification. (See the 
+later section titled "XSL-T(ransformation).") However, their use for validation, 
+text replacement, and "near-matches" should be sufficient incentive to keep them 
+in your toolbox.</p>
+<h2><a name=enhancingxsl_activexcontrols></a>Calling Microsoft ActiveX 
+Controls</h2>
+<p>The Microsoft XML Parser implementation in Microsoft® Windows® 2000 provides 
+for the ability to create ActiveX® objects from within an XSL script space. 
+While limited in some respects, this opens the door to using multiple XML 
+streams within the same XSL document, performing business object validation, and 
+connecting to databases to receive XML. This section looks at performing a 
+database query through an ADO <b>Recordset</b> as an internal object.</p>
+<p>I actually pulled a fast one here. Notice that in the previous script, I used 
+the <b>New</b> operator to instantiate an instance of a <b>RegExp</b> object. 
+This is perfectly valid, as the <b>RegExp</b> object is part of the scripting 
+library, but it also raises some interesting possibilities. One of the problems 
+with the December 1998 XSL implementation is that it allows for only one input 
+source (the XML document) and one transformation source (the XSL document). What 
+would happen, though, if you needed to retrieve information from a second XML 
+document and combine it with the first inside the XSL transformation?</p>
+<p>If you're using the Microsoft MSXML Parser from Microsoft Internet Explorer 5 
+for Microsoft Windows 98 or Microsoft Windows NT® 4.0, the answer is that you're 
+out of luck—you can still do the transformations using DOM code, but that's 
+about it. However, Windows 2000 contains a slightly improved MSXML component 
+that includes one really cool ability: You can instantiate ActiveX objects 
+inside your XSL. See <a 
+href="xml121599.htm">What's New in XML 
+for Microsoft Windows 2000</a> for more information.</p>
+<p>The code to do this should look familiar to you if you've done much scripting 
+at all. In essence, you just use a <b>CreateObject</b> call and pass the progID 
+of the object that you're wanting to create within an &lt;xsl:script&gt; 
+block.</p>
+<p>For example, consider a situation where you need to pull information from a 
+database based on keys in your XML document. Assuming that your code is as shown 
+in Msdn-employees3.xml and the data you need to add, an address block, is keyed 
+to the ID of the employee, the following XSL script could communicate with both 
+the XML and with the database through ADO 2.1 or later.</p><p><pre class=clscode>&lt;xsl:stylesheet xmlns:html="http://www.w3.org/TR/WD-xsl"&gt;
+   &lt;xsl:script language="VBScript"&gt;
+   dim conn
+   dim addressRS
+   function getConnection()
+      dim conn
+      set conn=CreateObject("ADODB.Connection")
+      set addressRS=CreateObject("ADODB.Recordset")
+      conn.open "PROVIDER=SQLSERVER;SERVER=Employess"
+      getConnection=""
+   &lt;/xsl:script&gt;
+
+   function getAddressRS()
+      id=me.selectSingleNode("id").text
+      on error resume next
+      addressRS.close
+      on error goto 0
+      addressRS.open "SELECT * FROM EmployeeAddresses WHERE 
+      id='"+id+"'"
+      getRS=""
+   end function
+
+   function closeAll()
+      addressRS.close
+      set addressRS=Nothing
+      conn.close
+      set conn=Nothing
+      closeAll=""
+   end function
+
+   &lt;/xsl:script&gt;
+
+   &lt;!-- Match the root node --&gt;
+   &lt;xsl:template match="/"&gt;
+      &lt;xsl:eval&gt;getConnection&lt;/xsl:eval&gt;
+      &lt;xsl:apply-templates select="*"/&gt;
+      &lt;xsl:eval&gt;closeAll&lt;/xsl:eval&gt;
+   &lt;/xsl:template&gt;
+
+   &lt;!-- Match everything else --&gt;
+   &lt;xsl:template match="*|@*|text()|cdata()|comment()|pi()"&gt;
+      &lt;xsl:copy&gt;&lt;xsl:apply-templates 
+      select="*|@*|text()|cdata()|comment()|pi()"/&gt;&lt;/xsl:copy&gt;
+   &lt;/xsl:template&gt;
+
+   &lt;!-- Match Information Technologies --&gt;
+   &lt;xsl:template match="employee"&gt;
+      &lt;xsl:copy&gt;
+      &lt;xsl:apply-templates select="*"/&gt;
+      &lt;xsl:eval&gt;GetAddressRS&lt;/xsl:eval&gt;
+      &lt;address&gt;
+         &lt;street&gt;&lt;xsl:eval&gt;addressRS("STREET")&lt;/xsl:eval&gt;&lt;/street&gt;
+         &lt;city&gt;&lt;xsl:eval&gt;addressRS("CITY")&lt;/xsl:eval&gt;&lt;/city&gt;
+         &lt;state&gt;&lt;xsl:eval&gt;addressRS("STATE")&lt;/xsl:eval&gt;&lt;/state&gt;
+         &lt;postalcode&gt;&lt;xsl:eval&gt;addressRS("POSTALCODE")&lt;/xsl:eval&gt;&lt;/postalcode&gt;
+      &lt;/address&gt;
+      &lt;/xsl:copy&gt;
+   &lt;/xsl:template&gt;
+
+&lt;/xsl:stylesheet&gt;
+</pre></p>
+<p>This is a simple example to show how ADO <b>Connection</b> and 
+<b>Recordset</b> objects can be incorporated into an XSL document, although it's 
+hardly efficient. (I'd actually consolidate the multiple <b>Recordset</b> calls 
+into a single call with a bunch of IDs instead, but the code to pull this off 
+rather obscures what's going on here.) The first point I want to bring to your 
+attention is the use of the &lt;xsl:eval&gt; statements for declaration. The 
+&lt;xsl:eval&gt; statement automatically places the result of any evaluation 
+directly into the output stream. For this reason, I made the <b>Recordset</b> 
+and <b>Connection</b> objects global to the script and then had the routines 
+that retrieved them return blank strings that won't cause any changes in the 
+output. </p>
+<p>The rest of the code is pretty straightforward. <b>GetConnection</b> connects 
+to the database and creates a connection object and a global recordset. 
+<b>GetAddressRS</b> in turn performs the query to return the address record 
+associated with the given employee ID, placing this record into the globally 
+defined variable <i>addressRS</i>. This variable is in turn accessed in the 
+employee template, passing the requested information directly into the output 
+stream. In the end, control returns to the root node, which explicitly closes 
+the connection. </p>
+<h2><a name=enhancingxsl_xslt></a>XSL-T(ransformation)</h2>
+<p>While this technique works well in situations where you have a clearly 
+defined situation (you know what ID you're passing, know the table to retrieve 
+the objects, the specific field information, and so forth), the goal of XSL is 
+to create generic objects that can handle a wide range of possible 
+configurations. This is not straightforward to do with the December 1998 parser, 
+however, because this parser is lacking a key ingredient—parameterization. 
+Moreover, the solution presented here forces you to use some definitely 
+nonstandard XML forms that are no longer supported by the W3C. </p>
+<p>Microsoft just released the Microsoft XML Parser Technology Preview. (See the 
+<a href="http://msdn.microsoft.com/xml/default.asp" target="_blank">MSDN XML Developer 
+Center</a> <img src="../../images/leave-site.gif" width="17" height="11" alt="Leave CD" border="0"> for more information.) This parser promises to be compliant to the 
+W3C standards and still offer extensions that will make your job easier as an 
+XML developer. When I saw the preview I thought it was eye-popping. It easily 
+answers almost all of the more egregious problems with the older parser, is 
+faster, is designed to work efficiently in a scalable fashion, and has one of 
+the most elegant solutions I've yet seen for integrating third-party components 
+with XSL. I won't be able to go over all of the elements of the parser, but I do 
+want to touch on highlights that directly impact what's been discussed here.</p>
+<p>A key problem with scalability in regard to XSL comes from the fact that the 
+XSL interpreter needs to build the templates every time <b>transformNode</b><i> 
+</i>or <b>transformNodeToObject</b> is called. If your Web site is hit 
+repeatedly while the parser is churning through a complex transformation, you 
+will notice a significant degradation in performance. However, one 
+characteristic that denotes most XSL transforms is that they don't really change 
+much from one usage to the next. If you could compile the XSL object and apply 
+the transformation from the compiled object, your performance would improve 
+dramatically. </p>
+<p>That's what the Microsoft XML team did. The new DOM document introduces the 
+XSL <b>Template</b> object. This particular object lets you load in an XSL 
+document, compile it, and then create a "processor" that will apply the compiled 
+XSL document to any new input without re-creating the XSL. One implication of 
+this is that you can effectively cache these compiled objects at start-up of 
+your service rather than rebuild it every time your page or service is accessed. 
+</p>
+<p>The following script shows how an initial template can be compiled and then 
+used in compiled form. (This is for output onto a server-side ASP.)</p><p><pre class=clscode>&lt;%@script language="JavaScript"%&gt;
+&lt;%
+// Note that these ProgIDs may change
+var xmlDoc=new ActiveXObject("MSXML2.FreeThreadedDOMDocument") 
+var xslDoc=new ActiveXObject("MSXML2.FreeThreadedDOMDocument") 
+
+xmlDoc.load(server.mapPath("Msdn-employees3.xml"))
+xslDoc.load(server.mapPath("filterEmployees.xsl"))
+
+// Note that this ProgID may change
+var xslTemplate=new ActiveXObject("MSXML2.XSLTemplate")
+
+// Compile the stylesheet
+xslTemplate.stylesheet=xslDoc
+var proc=xslTemplate.createProcessor()
+
+// Set the source of the data
+proc.input=xmlDoc
+// Set the destination of the output, here to a DIV in an HTML page
+proc.output=response
+// Transform the document
+proc.transform
+%&gt;
+</pre></p>
+<p>The initial XML and XSL documents are declared to be 
+<b>FreeThreadedDOMDocument</b> objects. While using this declaration is 
+generally desirable regardless of where the XML document is, it's mandatory when 
+using the new dataset. However, please check the latest documentation produced 
+by Microsoft for the definitive word about this or about any progID or interface 
+information discussed in this section, because it is most certainly subject to 
+change.</p>
+<p>To use compiled XSL, you need to create an explicit XSL <b>Template</b> 
+object. This object has only one property, <b>stylesheet</b>, and one method, 
+<b>createProcessor</b>. Assign the XSL object that you want to compile to the 
+<b>stylesheet</b> property first, and then call <b>createProcessor</b> to 
+actually compile it. The resulting object is the compiled style sheet, or 
+processor.</p>
+<p>Unlike the <b>DOMDocument</b> object's <b>transformNode</b> function, the 
+processor's <b>transform</b> method doesn't output any text directly. Instead, 
+it assumes that an XML DOM object was assigned as input (through the 
+<b>input</b> property) and places its result when called into an internal stream 
+object. If you set the <b>output</b> property to an object (such as the ASP 
+<b>Response</b> object) that supports streams, the data will be output to the 
+stream. Otherwise, you can query the <b>output</b> property directly and assign 
+it to a string variable, an XML DOM, a recordset, or any other interface that 
+supports streams.</p>
+<h2><a name=enhancingxsl_parameters></a>Playing with Parameters</h2>
+<p>One of the reasons that I've grown so attached to XSL is that it provides a 
+powerfully different way of programming, one based more on pattern and less on 
+procedure. However, the older implementation has a flaw that can prove maddening 
+at times—it is almost impossible to do parameterization in an effective manner. 
+Parameterization essentially implies the ability to pass information into an XSL 
+document so that it can change its output based on some external information. 
+</p>
+<p>The big problem with parameterization is that XSL has no knowledge about 
+itself in the old implementation. If you wanted to have output change in one 
+part of the XSL template based on what browser you are targeting, for example, 
+you could theoretically retrieve an &lt;xsl:if&gt; or &lt;xsl:when&gt; parameter 
+that may have been identified by an ID, modify the <b>xsl:expr</b> attribute, 
+and then perform the query. In other words, you needed to know too much about 
+the internal workings of the XSL document, which goes against the grain of 
+encapsulation that is core to both XML and object-oriented programming. </p>
+<p>Fortunately, the XSL-Transformation specification of November 1999, the 
+definitive recommendation for XSL-T by the W3C, contains a provision for passing 
+parameters within XSL documents. (Note: To work with this implementation, you do 
+need to change the namespace to "http://www.w3.org/TR/1999/Transform".) A 
+parameter is indicated in XSL through the use of the &lt;xsl:param&gt; tag. This 
+associates a parameter name (contained, not surprisingly, in the "name") 
+attribute with contents that are contained in one of two places, either as a 
+"selected" attribute or as the contained text of the parameter tags. By the way, 
+the contents don't have to be a simple value—you can actually pass XML directly 
+in through a parameter. </p>
+<p>Within the XSL structure itself, a parameter's value can be retrieved in a 
+number of different ways. In an &lt;xsl:if&gt; or &lt;xsl:when&gt; test 
+attribute, the parameter can be accessed by placing a '$' in front of its name. 
+The following transformation will retrieve all employees whose income is greater 
+than $100,000: </p><p><pre class=clscode>&lt;!-- getSalaryThresholdEmployees.xsl --&gt;
+&lt;xsl:stylesheet xmlns:xsl="http://www.w3.org/1999/XSL/Transform" version="1.0"&gt;
+&lt;xsl:param name="salaryThreshold"&gt;100000&lt;/xsl:param&gt;
+   &lt;xsl:template match="/"&gt;
+      &lt;xsl:apply-templates select="*"/&gt;
+   &lt;/xsl:template&gt;
+   &lt;xsl:template match="*|@*|text()"&gt;
+      &lt;xsl:copy&gt;&lt;xsl:apply-templates 
+      select="*|@*|text()"/&gt;&lt;/xsl:copy&gt;
+   &lt;/xsl:template&gt;
+&lt;xsl:template match="employee"&gt;
+&lt;xsl:if test="salary[number(.)&gt;$salaryThreshold]"&gt;
+      &lt;xsl:copy&gt;&lt;xsl:apply-templates select="*"/&gt;&lt;/xsl:copy&gt;
+&lt;/xsl:if&gt;
+&lt;/xsl:template&gt;
+&lt;/xsl:stylesheet&gt;
+</pre></p>
+<p>You can also use parameters directly to output values into the stream. The 
+<code>&lt;xsl:value-of select="$paramName"&gt;</code> node can be used to output 
+the text of a parameterized value, while <code>&lt;xsl:copy-of 
+select="$paramName"&gt;</code> can be used to output XML if the parameter 
+contains it. </p>
+<p>The power of this comes into play with the processor object described in the 
+previous section. Once you set up a parameter in your XSL script, you can use 
+the <b>addParameter</b><i> </i>method to pass a new value to the parameter 
+before transforming it again. The following ASP script shows how this can be 
+used in conjunction with a Web page:</p><p><pre class=clscode>&lt;%@script language="VBScript"%&gt;
+&lt;%
+dim xmlDoc
+dim xslDoc
+if session("xmlDoc")=Nothing then
+set xmlDoc=createObject("MSXML2.FreeThreadedDOMDocument")
+xmlDoc.load server.mapPath("Msdn-employees3.xml")
+set xslDoc=createObject ("MSXML2.FreeThreadedDOMDocument") 
+xslDoc.load server.mapPath("getSalaryThreshholdEmployees.xsl")
+set xslTemplate=createObject("MSXML2.XSLTemplate")
+xslTemplate.stylesheet=xslDoc
+set proc=xslTemplate.createProcessor
+session("xmlDoc")=xmlDoc
+session("proc")=proc
+else
+   set xmlDoc=session("xmlDoc")
+   set proc=session("proc")
+end if
+
+' Set the source of the data
+proc.input=xmlDoc
+' Set the destination of the output, here to a DIV in an HTML page
+proc.output=response
+' Transform the document
+' Retrieve the salary from the query string, and add it as a parameter
+proc.addParameter "salaryThreshhold",request("salary")
+proc.transform
+%&gt;
+</pre></p>
+<p>In this case, the xmlDoc containing the employees is loaded only once at the 
+beginning of the session, as is the processor object. If the session has timed 
+out, these items are re-created from scratch. The <b>addParameter</b> method 
+then passes the salary from the IIS <b>Request</b> object into a parameter node. 
+The &lt;xsl:param&gt; nodes are automatically appended to the document and are 
+always first to be compiled. The last parameter of a given name is the one that 
+the parser will use, which is why the parameter is added rather than changed 
+explicitly (which can sometimes be a much more complicated operation). </p>
+<p>Parameterization takes a little getting used to if you've worked with the 
+older parser, but the power that it adds to your XSL can't be underestimated. 
+With parameters, XSL is poised to have a significant impact upon ASP development 
+in general.</p>
+<h2><a name=enhancingxsl_friendly></a>Making Objects XSL Friendly</h2>
+<p>The invocation of ActiveX objects within XSL, discussed earlier, has several 
+significant problems. One of the biggest has to do with encapsulation. An XSL 
+document should be a world unto itself, a complete black box—you should not need 
+to know any more about how to work with the XSL entity than its expected input 
+(XML data source and parameters) and output (a stream of some sort). Yet by 
+putting the ActiveX declarations (or any code for that matter) into the box, you 
+are forced as a user of the transformation to know how the innards work.</p>
+<p>A related problem is that any objects within the XSL document know only about 
+the environments that can be defined within the scripting parser. This can be a 
+real problem with such things as ASP objects in IIS, because you can't use IIS 
+easily from within XSL (nor should you need to).</p>
+<p>As a big consumer of their own XML products, Microsoft has faced this 
+limitation time and time again, and the solution that they came up with is, 
+frankly, brilliant. In the new parser, instead of forcing you to define ActiveX 
+objects within the script, you declare a namespace extension in the XSL template 
+and then, using the processor, you assign an object to the namespace.</p>
+<p>That may not seem particularly clear, but an illustration may show what I'm 
+talking about. Suppose that I had a business object, written in Visual Basic and 
+having a progID of "acme.employeeUtils", that performed three functions: 
+<ol>
+  <li>For a given employee ID, it calculated the new salary based upon the 
+  current rating and salary (<b>acme.newSalary</b>). <br><br>
+  <li>It tested to see if the rating had fallen below acceptable levels 
+  (<b>acme.isUnsatisfactory</b>).<br><br>
+  <li>It indicated whether warnings and pink slips needed to be handed out 
+  (<b>acme.notifyUnsatisfactory</b>), returning the level of infraction as a 
+  string. </li></ol>
+<p>The specific implementation for these functions is largely irrelevant 
+(although I will touch on how they are handled in a little more detail).</p>
+<p>The new XSL parser lets you create a namespace that you can use to associate 
+the object with the transformation. In this case, I arbitrarily set up the 
+namespace <code>acme=http://www.acme.com/employeeUtils</code>. The namespace in 
+and of itself serves only to render the namespace unique and doesn't explicitly 
+need to point to anything. Once this is set up, you can make references to 
+properties or methods as if they were paths in an XPath query. For example, 
+<code>&lt;xsl:value-of select="acme:newSalary(.)"/&gt;</code> will pass the 
+current context to the <b>newSalary</b> method and then retrieve the results to 
+be displayed in the output stream. The full transformation might look something 
+like the following:</p><p><pre class=clscode>&lt;!-- Update Salary with Objects--&gt;
+&lt;xsl:stylesheet 
+xmlns:xsl="http://www.w3.org/TR/1999/Transform" 
+xmlns:acme="http://www.acme.com/employeeUtils"
+&gt;
+   &lt;xsl:template match="/"&gt;
+      &lt;xsl:apply-templates select="*"/&gt;
+   &lt;/xsl:template&gt;
+
+   &lt;xsl:template match="*|@*|text()|cdata()|comment()|pi()"&gt;
+      &lt;xsl:copy&gt;&lt;xsl:apply-templates 
+      select="*|@*|text()|cdata()|comment()|pi()"/&gt;&lt;/xsl:copy&gt;
+   &lt;/xsl:template&gt;
+
+   &lt;xsl:template match="employee"&gt;
+      &lt;xsl:apply-templates/&gt;
+   &lt;/xsl:template&gt;
+   &lt;xsl:template match="rating"&gt;
+      &lt;xsl:copy&gt;&lt;xsl:value-of/&gt;&lt;/xsl:copy&gt;
+      &lt;xsl:if test="acme:isUnsatisfactory(.)"&gt;
+         &lt;probation&gt;
+&lt;xsl:value-of select="acme:NotifyUnsatisfactory(.)"/&gt;
+&lt;/probation&gt;
+      &lt;/xsl:if&gt;
+   &lt;/xsl:template&gt;
+   &lt;xsl:template match="probation"/&gt;
+   &lt;xsl:template match="salary"&gt;
+      &lt;xsl:copy&gt;&lt;xsl:value-of 
+      select="acme:newSalary(.)"/&gt;&lt;/xsl:copy&gt;
+   &lt;/xsl:template&gt;
+&lt;/xsl:stylesheet&gt;
+</pre></p>
+<p>This is essentially the same transformation that was described in the 
+previous section, "Incorporating Script," with the critical difference being 
+that the script here is communicating directly with the outside world. In all of 
+the functions described by the acme namespace, you'll see that a period is being 
+passed. This period is the current context (any other context could have been 
+included here as well) and essentially has the characteristics of an XML DOM 
+<b>NodeList</b> (a list of elements generated in response to an XPath query), 
+typically with just one element. The implementation for the 
+<b>isUnsatisfactory</b> function shows how it would be defined (in Visual 
+Basic):</p><p><pre class=clscode>Function isUnsatisfactory(nodeList as IXMLDOMSelection) as String
+   Dim ratingNode
+Dim rating as String
+   Dim probationNode
+   Set ratingNode=nodeList(0)
+   Rating=ratingNode.nodeTypedvalue
+   If rating&lt;4 then
+      Set probationNode=ratingNode.selectSingleNodes(_
+      "//ancestor::employer/probation")
+      if probationNode is nothing then
+         isUnsatisfactory="Warning"
+      else
+         isUnsatisfactory="Terminated"
+      end if
+   else
+      isUnsatisfactory=""
+   end if
+End Function
+</pre></p>
+<p>Once the component is created, you need to use the <b>addObject </b>method to 
+pass the object into the XSL transformation. This will bind the object to the 
+namespace that you supply so that when you call the processor's <b>transform</b> 
+method, the transformation can communicate with the external object, as 
+follows:</p><p><pre class=clscode>proc.input=xmlDoc
+' Set the destination of the output, here to a DIV in an HTML page
+proc.output=response
+' Transform the document
+' Retrieve the salary from the query string, and add it as a parameter
+set axeman=createObject("acme.employeeUtils")
+proc.addObject axeman, "http://www.acme.com/employeeUtils"
+proc.transform
+</pre></p>
+<p>Notice that you are passing the namespace here, not its prefix. As a consumer 
+of the XSL template, you should not need to know what namespace prefixes it 
+uses, only that you can pass the right object to the appropriate prefix. (If you 
+think of the namespace as a GUID, this can help—it is just a means to match the 
+object with its associated prefix.) </p>
+<p>One final bit of legerdemain: You can still use scripts within an XSL 
+document, but they now utilize the same mechanism as above—you declare a 
+namespace and then map the declaration of the namespace to the appropriate 
+prefix. For example, if the methods were defined internally, they would look 
+something like the following:</p><p><pre class=clscode>&lt;xsl:stylesheet 
+xmlns:xsl="http://www.w3.org/TR/1999/Transform" 
+xmlns:acme="http://www.acme.com/employeeUtils"
+&gt;
+   &lt;msxml:script implements-prefix="acme" 
+language="Vbscript"&gt;
+      function IsUnsatisfactory(nodeList)
+         ' Implementation for isUnsatisfactory
+      end function
+      
+      function NotifyUnsatisfactory(nodeList)
+         ' Implementation for NotifyUnsatisfactory
+      end function
+
+      function NewSalary(nodeList)
+         ' Implementation for NewSalary
+      end function
+
+   &lt;/msxml:script&gt;
+   &lt;xsl:template match="/"&gt;
+      &lt;xsl:apply-templates select="*"/&gt;
+   &lt;/xsl:template&gt;
+
+   &lt;xsl:template match="*|@*|text()|cdata()|comment()|pi()"&gt;
+      &lt;xsl:copy&gt;&lt;xsl:apply-templates 
+      select="*|@*|text()|cdata()|comment()|pi()"/&gt;&lt;/xsl:copy&gt;
+   &lt;/xsl:template&gt;
+
+   &lt;xsl:template match="employee"&gt;
+      &lt;xsl:apply-templates/&gt;
+   &lt;/xsl:template&gt;
+   &lt;xsl:template match="rating"&gt;
+      &lt;xsl:copy&gt;&lt;xsl:value-of/&gt;&lt;/xsl:copy&gt;
+      &lt;xsl:if test="acme:IsUnsatisfactory(.)"&gt;
+         &lt;probation&gt;
+&lt;xsl:value-of select="acme:NotifyUnsatisfactory(.)"/&gt;
+&lt;/probation&gt;
+      &lt;/xsl:if&gt;
+   &lt;/xsl:template&gt;
+   &lt;xsl:template match="probation"/&gt;
+   &lt;xsl:template match="salary"&gt;
+      &lt;xsl:copy&gt;&lt;xsl:value-of select="acme:NewSalary(.)&lt;/xsl:copy&gt;
+   &lt;/xsl:template&gt;
+&lt;/xsl:stylesheet&gt;
+</pre></p>
+<p>Because the script block is no longer a part of the basic XSL specification, 
+it now belongs to the msxml namespace (i.e., &lt;msxml:script&gt; rather than 
+&lt;xsl:script&gt;). The <b>implements-prefix</b> attribute in turn informs the 
+parser that the methods in this script block implement the object whose 
+namespace prefix is specified in the attribute value; that is, the function 
+<b>NewSalary</b> defined in a script block with an <b>implements-prefix</b><i> 
+</i>of "acme" will be different from a <b>NewSalary</b> defined in a script 
+block with an <b>implements-prefix</b> of "ace".</p>
+<p>As a design note, you might want to think about declaring interface stubs in 
+script for interface components, especially ones that you design yourself. When 
+you apply <b>addObject</b>, the newer implementations will overwrite the older 
+stubs, but the "virtual" functions (to borrow a term from Microsoft Visual C++®) 
+will help you keep your code consistent.</p>
+<h2><a name=enhancingxsl_summary></a>Summary</h2>
+<p>In Douglas Hofsteader's marvelous book about recursion and self-referential 
+mathematics, <i>Goedel, Escher and Bach, an Eternal Gold Braid</i>, he hinted 
+that much of our perception of consciousness and self is tied into structures 
+within structures, templates that match thoughts and awareness in manifold ways. 
+XSL has this wonderful aspect of symmetry to it that could have a profound 
+effect upon the way that we program. Grapple with it, take time to appreciate 
+it, attempt to see ways of expressing both the ridiculous and the sublime with 
+it. It's worth the effort.</p>
+<p>&nbsp;</p>
+<p>Kurt Cagle is a writer and developer working in Olympia, Washington. He is 
+busy on his latest book, the <i>XML Developer's Handbook,</i> from Sybex, and 
+can be reached at cagle@olywa.net or from his (shared) Web site at <a 
+href="http://www.vbxml.com/cagle" target="_blank">http://www.vbxml.com/cagle</a>. <img src="../../images/leave-site.gif" width="17" height="11" alt="Leave CD" border="0"></p>
+<p><i>Disclaimer: The example companies, organizations, products, people, and 
+events depicted herein are fictitious. No association with any real company, 
+organization, product, person or event is intended or should be 
+inferred.</i></p>
+
+<!--CONTENT END-->
+
+
+<p>&nbsp;</p>
+        </td>
+        <td valign="top" width="15">&nbsp;</td>
+    </tr>
+
+
+
+     
+    
+    <tr>
+        <td valign="top">&nbsp;</td>
+        <td valign="top">
+        <font face="Verdana, Arial, Helvetica"
+        size="1">&#169; 2000 Microsoft
+        Corporation. All rights reserved. Terms of Use.</font> 
+            <p></p>
+        </td>
+        <td valign="top">&nbsp;</td>
+    </tr>
+</table>
+</body>
+</html>

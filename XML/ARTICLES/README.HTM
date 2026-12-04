@@ -1,0 +1,207 @@
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+<meta name="MS.LOCALE" content="EN-US">
+<title>Microsoft Windows DNA XML Resource Kit Volume 2: Inside MSXML3 Performance Readme</title>
+<link rel=stylesheet type="text/css" href="../../css/ie4.css">
+</head>
+
+<body bgcolor="#FFFFFF" text="#000000" leftmargin=0 topmargin=0>
+
+<table width="100%" border="0" cellspacing="0" cellpadding="0" valign="TOP">
+    <tr>
+        <td valign="top" width="23">
+		<img alt="" border=0 height="1" width="23" src="../../images/ts.gif" ></td>
+	<td>
+<h1>Inside MSXML3 Performance Readme</h1>
+<p>&nbsp;</p>
+<!--CONTENT START-->
+
+
+
+<p>The following table explains what each file in this package is for. </p>
+
+<table>
+  <tr>
+    <th>Filename </th>
+    <th>Description</th>
+  </tr>
+  <tr>
+    <td>ADO2.xsl </td>
+    <td>Stylesheet for transforming persisted ADO recordsets.</td>
+  </tr>
+  <tr>
+    <td>contacts.xml </td>
+    <td>A sample ADO persisted recordset. Double click this if you have Internet Explorer 5
+    installed.</td>
+  </tr>
+  <tr>
+    <td>portfolio.xml </td>
+    <td>Some sample portfolio data.</td>
+  </tr>
+  <tr>
+    <td>portfolio.xsl </td>
+    <td>An MSXML 2.5 stylesheet.</td>
+  </tr>
+  <tr>
+    <td>portfolio3.xsl </td>
+    <td>An XSLT stylesheet for use with MSXML 3.</td>
+  </tr>
+  <tr>
+    <td>portfolio-schema.xml</td>
+    <td>An XML-Data Schema for datatyping support.</td>
+  </tr>
+  <tr>
+    <td>README.HTM </td>
+    <td>This file</td>
+  </tr>
+</table>
+
+<h2>asp directory</h2>
+
+<p>Contains the source code described in the article.</p>
+
+<table>
+  <tr>
+    <th>Filename </th>
+    <th>Description</th>
+  </tr>
+  <tr>
+    <td>reset.asp </td>
+    <td>A useful asp for resetting application state.</td>
+  </tr>
+  <tr>
+    <td>test1.asp </td>
+    <td>An MSXML 2.5 version for caching XSL stylesheets.</td>
+  </tr>
+  <tr>
+    <td>test2.asp </td>
+    <td>An MSXML 3 version using rental documents.</td>
+  </tr>
+  <tr>
+    <td>test4.asp </td>
+    <td>Adding an MSXML2.XSLTemplate.</td>
+  </tr>
+  <tr>
+    <td>test5.asp </td>
+    <td>Same as 4 except using the new XSLT portfolio3.xsl stylesheet.</td>
+  </tr>
+  <tr>
+    <td>test6.asp </td>
+    <td>Adding an MSXML2.XMLSchemaCache.</td>
+  </tr>
+</table>
+
+<h2>xmlperf directory</h2>
+
+<p>Contains a C++ application which implements the same scenarios as the ASP pages, but
+written for the single purpose of getting reliable performance measurements. </p>
+
+<table>
+  <tr>
+    <th>Filename </th>
+    <th>Description</th>
+  </tr>
+  <tr>
+    <td>FileStream.hxx </td>
+    <td>A simple IStream for loading files.</td>
+  </tr>
+  <tr>
+    <td>psapi.h </td>
+    <td>Standard library for getting performance info.</td>
+  </tr>
+  <tr>
+    <td>psapi.lib </td>
+    <td>&quot;</td>
+  </tr>
+  <tr>
+    <td>StdAfx.cpp </td>
+    <td>MFC generated file.</td>
+  </tr>
+  <tr>
+    <td>StdAfx.h </td>
+    <td>MFC generated header files.</td>
+  </tr>
+  <tr>
+    <td>test.cpp </td>
+    <td>The main test code.</td>
+  </tr>
+  <tr>
+    <td>test.dsp </td>
+    <td>Visual Studio 6 project file.</td>
+  </tr>
+  <tr>
+    <td>test.dsw </td>
+    <td>Visual Studio 6 project file.</td>
+  </tr>
+  <tr>
+    <td>test.opt </td>
+    <td>Visual Studio 6 project file.</td>
+  </tr>
+  <tr>
+    <td>test1.cmd </td>
+    <td>Running the command line test over the ADO recordset sample data.</td>
+  </tr>
+  <tr>
+    <td>test2.cmd </td>
+    <td>Running the MSXML 2.5 version of the command line test over the portfolio data.</td>
+  </tr>
+  <tr>
+    <td>test3.cmd </td>
+    <td>Running the MSXML 3 version of the command line test over the portfolio data.</td>
+  </tr>
+  <tr>
+    <td>test4.cmd </td>
+    <td>Adding the XSLTemplate object.</td>
+  </tr>
+  <tr>
+    <td>test5.cmd </td>
+    <td>Adding the XSLT stylesheet.</td>
+  </tr>
+  <tr>
+    <td>test6.cmd </td>
+    <td>Adding the SchemaCollection.</td>
+  </tr>
+  <tr>
+    <td>timer.hxx </td>
+    <td>An accurate timer class.</td>
+  </tr>
+  <tr>
+    <td>unknown.hxx </td>
+    <td>A useful IUnknown template.</td>
+  </tr>
+  <tr>
+    <td>ws.cxx </td>
+    <td>A wrapper for psapi for getting workingset data.</td>
+  </tr>
+  <tr>
+    <td>ws.hxx </td>
+    <td>A wrapper for psapi for getting workingset data.</td>
+  </tr>
+</table>
+
+<!--CONTENT END-->
+
+
+<p>&nbsp;</p>
+        </td>
+        <td valign="top" width="15">&nbsp;</td>
+    </tr>
+
+
+
+     
+    
+    <tr>
+        <td valign="top">&nbsp;</td>
+        <td valign="top">
+        <font face="Verdana, Arial, Helvetica"
+        size="1">&#169; 2000 Microsoft
+        Corporation. All rights reserved. Terms of Use.</font> 
+            <p></p>
+        </td>
+        <td valign="top">&nbsp;</td>
+    </tr>
+</table>
+</body>
+</html>
